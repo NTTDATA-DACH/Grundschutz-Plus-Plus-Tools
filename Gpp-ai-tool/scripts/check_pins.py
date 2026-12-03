@@ -19,7 +19,11 @@ Prueft die Quellen-Pins der Werkzeugsammlung gegen Upstream
    <pin> HEAD -- <pfad>` statt ueber die API (HEAD, damit der Lauf auch
    vor dem Push stimmt: Pin muss den aktuellen Inhalt zeigen).
 5. SHA-256-Pin-Konstanten (*PIN*SHA256*, z. B. GPP_CATALOG_PIN_SHA256) werden gegen den Hash des
-   gepinnten Inhalts geprueft.
+   gepinnten Inhalts geprueft; die SHA-256 der Zielkataloge der Standard-Mappings
+   (C5_CATALOG_SHA256, ENISA_NIS2_CATALOG_SHA256) gegen die Datei im Arbeitsstand.
+6. Selbst-Pins auf Dateien, die es (noch) nicht gibt, werden benannt: "FEHLT" (weder lokal
+   noch im Pin-Commit, z. B. Mapping-Artefakte vor dem ersten Live-Lauf; kein Fehler) bzw.
+   "NICHT IM PIN-COMMIT" (lokal vorhanden, im Pin-Commit nicht; Fehler, die URL liefert 404).
 
 Aufruf (Repo-Wurzel oder beliebig, --root zeigt aufs Repo):
   python3 check_pins.py [--root PFAD] [--json] [--no-fetch] [--cache DIR]
@@ -49,7 +53,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 UA = f"check-pins/{VERSION}"
 
 SELF_REPO = "NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools"
@@ -87,7 +91,21 @@ KNOWN_SOURCES = [
      "BS_GK_OSCAL_JSON_DATA/BSI_GS_OSCAL_current_2023.json", "ED23_CATALOG_PIN_COMMIT"),
     ("BSI-Bund/Stand-der-Technik-Bibliothek",
      "control_layer/Mappings/IT-GS2023-zu-GSpp/ITGS-to-GS++-mapping_collection.json", "ITGS_PIN_COMMIT"),
+    # Zielkataloge der Standard-Mappings (stage_standard_mapping): im eigenen Repo, per Commit
+    # referenziert (constants.py) und per SHA-256 gepinnt (utils/target_catalogs.py).
+    (SELF_REPO, "kataloge/c5-2026-oscal-catalog.json", "C5_CATALOG_PIN_COMMIT"),
+    (SELF_REPO, "kataloge/enisa-nis2-2024-2690-oscal-catalog.json", "ENISA_NIS2_CATALOG_PIN_COMMIT"),
 ]
+
+# SHA-256-Konstanten ohne "PIN" im Namen, die auf eine Datei des eigenen Repos zeigen:
+# Name -> Pfad. Geprueft wird gegen den Arbeitsstand (was die Pipeline tatsaechlich liest).
+SELF_FILE_HASHES = {
+    "C5_CATALOG_SHA256": "kataloge/c5-2026-oscal-catalog.json",
+    "ENISA_NIS2_CATALOG_SHA256": "kataloge/enisa-nis2-2024-2690-oscal-catalog.json",
+}
+SELF_HASH_CONST = re.compile(
+    r"^(?P<name>" + "|".join(SELF_FILE_HASHES) + r")\s*=\s*[\"'](?P<hash>[0-9a-f]{64})[\"']", re.M
+)
 
 # Props/Felder, deren Aenderung kosmetisch ist (Rotation je Publikation).
 COSMETIC_PROP_NAMES = {"alt-identifier"}
@@ -327,6 +345,37 @@ def compare_content(old: bytes, new: bytes) -> ContentDiff:
 # Selbst-Pins lokal
 # --------------------------------------------------------------------------
 
+def git_has_path(root: Path, ref: str, path: str) -> bool | None:
+    """True, wenn `path` im Commit `ref` existiert; None, wenn git nicht antwortet."""
+    try:
+        r = subprocess.run(["git", "-C", str(root), "cat-file", "-e", f"{ref}:{path}"],
+                           capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return r.returncode == 0
+
+
+def self_pin_status(root: Path, pin: str, path: str) -> tuple[str, int]:
+    """Status eines Selbst-Pins (eigenes Repo) samt Exit-Code-Beitrag.
+
+    Neu erzeugte Dateien (Mapping-Artefakte vor dem ersten Live-Lauf, Katalog vor dem
+    Selbst-Pin-Commit) werden als solche benannt statt als "AKTUELL" durchzurutschen:
+    eine gepinnte URL auf eine Datei, die im Pin-Commit fehlt, liefert 404.
+    """
+    local = (root / path).exists()
+    at_pin = git_has_path(root, pin, path)
+    if at_pin is None:
+        return "UNBEKANNT (git)", 0
+    if not local and not at_pin:
+        return "FEHLT (noch nicht erzeugt; Quelle optional bis zum ersten Lauf)", 0
+    if local and not at_pin:
+        return "NICHT IM PIN-COMMIT (Datei neu; Selbst-Pin auf einen Commit setzen, der sie enthaelt)", 1
+    changed = git_path_changed(root, pin, path)
+    if changed is None:
+        return "UNBEKANNT (git)", 0
+    return ("DRIFT", 1) if changed else ("AKTUELL", 0)
+
+
 def git_path_changed(root: Path, pin: str, path: str, ref: str = "HEAD") -> bool | None:
     try:
         r = subprocess.run(["git", "-C", str(root), "diff", "--quiet", pin, ref, "--", path],
@@ -397,12 +446,9 @@ def main(argv=None) -> int:
                  "pins": {sha: sorted(fs) for sha, fs in s.pins.items()},
                  "status": "?", "upstream": None, "diff": None}
         if s.repo == SELF_REPO:
-            changed = git_path_changed(root, s.sha, s.path)
-            entry["status"] = ("AKTUELL" if changed is False else
-                               "DRIFT" if changed else "UNBEKANNT (git)")
+            entry["status"], code = self_pin_status(root, s.sha, s.path)
             entry["upstream"] = "HEAD (lokal)"
-            if changed:
-                exit_code = max(exit_code, 1)
+            exit_code = max(exit_code, code)
         elif fetcher is None:
             entry["status"] = "UEBERSPRUNGEN (--no-fetch)"
         else:
@@ -459,6 +505,23 @@ def main(argv=None) -> int:
         if ok is False:
             exit_code = max(exit_code, 1)
 
+    # 5b. SHA-256 der Zielkataloge im eigenen Repo gegen die Datei im Arbeitsstand
+    for p in iter_files(root):
+        if p.suffix != ".py":
+            continue
+        try:
+            text = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for m in SELF_HASH_CONST.finditer(text):
+            target = root / SELF_FILE_HASHES[m["name"]]
+            ok = target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() == m["hash"]
+            report["sha256"].append({"name": m["name"], "hash": m["hash"],
+                                     "file": p.relative_to(root).as_posix(), "ok": ok})
+            hashes.append(HashConst(m["name"], m["hash"], p.relative_to(root).as_posix()))
+            if not ok:
+                exit_code = max(exit_code, 1)
+
     report["orphan_bare"] = [{"name": b.name, "sha": b.sha, "file": b.file} for b in orphan_bare]
     report["exit"] = exit_code
 
@@ -504,9 +567,12 @@ def main(argv=None) -> int:
         for b in report["orphan_bare"]:
             print(f"    {b['file']}: {b['name']} = {b['sha']}")
         print()
-    if hashes and fetcher:
+    if hashes:
         bad = [h for h in report["sha256"] if h["ok"] is False]
-        print(f"SHA-256-Konstanten: {len(hashes) - len(bad)}/{len(hashes)} passen zu einem gepinnten Inhalt")
+        good = [h for h in report["sha256"] if h["ok"] is True]
+        skipped = len(report["sha256"]) - len(bad) - len(good)
+        print(f"SHA-256-Konstanten: {len(good)}/{len(report['sha256'])} passen zu einem gepinnten Inhalt"
+              + (f", {skipped} ungeprueft (--no-fetch)" if skipped else ""))
         for h in bad:
             print(f"    FALSCH: {h['file']}: {h['name']} = {h['hash']}")
         print()

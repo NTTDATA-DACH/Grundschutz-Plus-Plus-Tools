@@ -21,7 +21,16 @@ convention the BSI catalogs use for `modal_verbs.csv`, `security_level.csv`, etc
 |------------------|--------------------------------------------------------------|----------------|
 | `control_class`  | Functional class of the control (NIST-style)                 | `Technical`, `Operational`, `Management` |
 | `phase`          | ISMS lifecycle phase the control primarily applies to        | `Initiation`, `Risk Assessment`, `Risk Treatment`, `Implementation`, `Operation`, `Audit`, `Improvement` |
-| `matching-direction` | Provenance of a map entry in `hilfsdateien/gpp_ed23_anforderungen.json`: which candidate-search direction found the pair | `gpp-seitig`, `ed23-seitig`, `beide`, `qs-nachfass` |
+| `matching-direction` | Provenance of a map entry in the mapping collections under `hilfsdateien/`: which candidate-search direction found the pair. In `gpp_ed23_anforderungen.json` the target side is called `ed23-seitig`; in the standard mappings (`gpp_iso27001_2022_mapping.json`, `gpp_c5_2026_mapping.json`, `gpp_enisa_nis2_mapping.json`) it is `ziel-seitig` | ED23: `gpp-seitig`, `ed23-seitig`, `beide`, `qs-nachfass`; standard mappings: `gpp-seitig`, `ziel-seitig`, `beide` |
+| `target-section` | On the **target** item of a map entry in the standard mappings: the part of the target standard the criterion belongs to | ISO/IEC 27001:2022: `clause` (4.1–10.2), `annex-a` (A.5.1–A.8.34); BSI C5:2026: `basic`, `additional-sharpen`, `additional-complement`; NIS2 (EU) 2024/2690: `annex` |
+| `iso27001-2022-ref`, `nist-csf-2.0-ref` | On a section control of `kataloge/enisa-nis2-2024-2690-oscal-catalog.json`: the cross references of the ENISA mapping table v1.2 for that section (comma-separated). ENISA states they are no measure of equivalence | free text, e.g. `6.1.2, A.5.19` |
+| `legal-basis` | On a chapter group of the NIS2 catalog: the point of Article 21(2) of Directive (EU) 2022/2555 the chapter implements | free text |
+
+**Note on the standard mappings:** `ziel-seitig` means the pair was nominated by the pass that
+read a target criterion against the whole GS++ corpus, `gpp-seitig` by the pass that read a GS++
+control against the whole target corpus, `beide` by both. Whatever the direction, a pair is only
+published after the independent checker confirmed it; the `relationship` always describes the
+GS++ control relative to the target criterion.
 
 **Note on `matching-direction` (Issue #37, QS-Stichprobe 2026-08-30):** the value is a
 *confidence* signal about the candidate search, **not** a quality seal for the pair's content.

@@ -232,7 +232,7 @@ async def _verify_candidate(
                 prompt=prompt,
                 json_schema=verify_schema,
                 request_context_log=f"ED23SatzVerify-{req['id']}-S{satz_nr}-{candidate['control_id']}",
-                thinking=app_config.checker_thinking_level,
+                thinking=app_config.checker_thinking_level, role="judge",
             )
         except Exception as e:
             logger.warning(
@@ -394,7 +394,7 @@ async def run_stage_ed23_satz_abdeckung() -> None:
                     "url": GPP_KOMPENDIUM_JSON_PATH, "sha256": GPP_CATALOG_PIN_SHA256,
                 },
                 "maker_model": f"{app_config.gemini_model} (thinking {app_config.maker_thinking_level})",
-                "checker_model": f"{app_config.gemini_model} (thinking {app_config.checker_thinking_level})",
+                "checker_model": f"{app_config.gemini_judge_model} (thinking {app_config.checker_thinking_level})",
                 "anforderungen": len(anforderungen),
                 "normative_saetze": total_norm,
                 "normative_saetze_abgedeckt": covered_norm,

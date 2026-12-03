@@ -159,7 +159,7 @@ async def _match_chunk(
                 json_schema=schema,
                 request_context_log=f"Prozessbausteine-chunk{index}",
                 # Weighing near-miss candidates is judgment work: the checker level.
-                thinking=app_config.checker_thinking_level,
+                thinking=app_config.checker_thinking_level, role="judge",
                 system_instruction=system_instruction,
             )
         except Exception as e:

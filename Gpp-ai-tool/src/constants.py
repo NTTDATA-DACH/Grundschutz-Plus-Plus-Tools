@@ -23,7 +23,7 @@ OUTPUT_ROOT = os.path.abspath(os.environ.get("OUTPUT_ROOT", REPO_ROOT))
 ANFORDERUNG_ID_PATTERN = re.compile(r"^.*$")
 
 # --- Build ---
-BUILD_VERSION = "5.3.0"
+BUILD_VERSION = "5.4.0"
 
 # --- Data Source URLs ---
 # Input data is fetched directly from the upstream GitHub repositories (raw content), always
@@ -172,6 +172,20 @@ ED23_BAUSTEIN_ABGLEICH_CHECKER_SCHEMA_PATH = os.path.join(SRC_ROOT, "assets/sche
 # the cached corpus is billed per CALL, so batching divides the dominant cached-input cost
 # by the batch size. Keep small — per-control attention (recall) must not suffer.
 ED23_MAKER_BATCH_SIZE = int(os.environ.get("ED23_MAKER_BATCH_SIZE", "5"))
+
+# --- Standard mappings (stage_standard_mapping: ISO/IEC 27001:2022, BSI C5:2026, ENISA NIS2) ---
+# Items per maker call (GS++ controls in pass 1a, target criteria in pass 1b) and candidates
+# per checker call. Both are part of the run-directory hash: changing them starts a new run.
+STANDARD_MAPPING_BATCH_SIZE = int(os.environ.get("STANDARD_MAPPING_BATCH_SIZE", "5"))
+STANDARD_MAPPING_CHECK_CHUNK = int(os.environ.get("STANDARD_MAPPING_CHECK_CHUNK", "20"))
+# Commit of THIS repository at which the target catalogs are referenced by the published
+# mappings (target-resource href, pinned like every other source; the SHA-256 of the files
+# is in utils/target_catalogs.py). Plain literals, so scripts/check_pins.py sees them and
+# compares them with the self-pins of the GS++-oscal-app. A new catalog is committed first,
+# then pinned here; the release self-pin moves both together with the app.
+C5_CATALOG_PIN_COMMIT = "1880842a9bb07ce5d47cdda929aa31f713bc2cbf"
+ENISA_NIS2_CATALOG_PIN_COMMIT = ""
+STANDARD_CATALOG_PIN_COMMITS = {"c5": C5_CATALOG_PIN_COMMIT, "enisa-nis2": ENISA_NIS2_CATALOG_PIN_COMMIT}
 # How many ED2023 Anforderungen stage_prozessbausteine sends per request. The whole G++
 # catalog is the (cached) grounding corpus, so the chunk only bounds the *output* size and
 # keeps each 1:1 decision inside a context the model can still reason over reliably.

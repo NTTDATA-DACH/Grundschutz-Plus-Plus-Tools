@@ -1,17 +1,21 @@
 """
-The one place the pipeline talks to Gemini (google-genai >= 2.30.1, Gemini 4 Argon).
+The one place the pipeline talks to Gemini (google-genai >= 2.34.0, Gemini 4 Hydrogen + Neon).
 
-One model for everything; cost and quality are dialed per call through `thinking` (low |
-medium | high) and `max_output_tokens`, never through a second model. Maker and Checker are the
-same model in two roles (Checker at `high`).
+Two roles, resolved from Settings — never a model name at a call site:
+  - `worker` -> GEMINI_MODEL (gemini-4-hydrogen): maker and bulk passes;
+  - `judge`  -> GEMINI_JUDGE_MODEL (gemini-4-neon): checker verdicts and relation judgment.
+Within a model, cost and quality are dialed per call through `thinking` (low | medium | high |
+xhigh) and `max_output_tokens`. There is no silent fallback between the models: an operator
+whose project lacks Neon sets GEMINI_JUDGE_MODEL=gemini-4-hydrogen in .env.
 
-Argon facts the code relies on (verified 14 Oct 2026):
+Facts the code relies on (verified against the Agent Platform on 3 Dec 2026):
   - temperature/top_p/top_k are ignored, candidate_count and the penalties return 400 — no
     sampling parameters are sent; determinism lives in prompt + schema;
-  - explicit caching (caches.create / cached_content) returns 400 — there is none here.
-    Caching is implicit: a repeated prompt PREFIX (system instruction, corpus, rules) above
-    6,144 tokens is discounted by 95 %, so stages put the stable part first and the varying
-    item last;
+  - there is no explicit caching here. Caching is implicit and PER MODEL: a repeated prompt
+    PREFIX (system instruction with rules and corpus) above the minimum (4,096 tokens on the
+    Developer API, 6,144 on the Agent Platform) is discounted by 95 %. Hence: nothing volatile
+    in the system instruction (no date), the varying item last, one model per phase in one
+    go, and `run_pool` warms the prefix with item 0 before fanning out;
   - max_output_tokens counts thinking tokens; above 65,536 the SDK continues in 64K hops
     (`automatic_continuation`), one hop may run 20 minutes — hence the client timeout.
 
@@ -22,11 +26,10 @@ importing this module needs no credentials.
 """
 
 import asyncio
-import datetime
 import json
 import logging
 import random
-from typing import Any, Dict, Optional
+from typing import Any, Awaitable, Callable, Dict, List, Literal, Optional, Sequence, TypeVar
 
 from jsonschema import ValidationError, validate
 
@@ -38,6 +41,121 @@ logger = logging.getLogger(__name__)
 HTTP_TIMEOUT_MS = 1_200_000
 _BACKOFF_MIN_S = 2.0
 _BACKOFF_MAX_S = 30.0
+# Below this the model thinks the budget away and returns truncated JSON without an error.
+MIN_OUTPUT_TOKENS = 32_768
+THINKING_LEVELS = ("low", "medium", "high", "xhigh")
+# A stable prefix at least this long is expected to hit the implicit cache from call 2 on.
+CACHE_PREFIX_MIN_TOKENS = 4_096
+
+Role = Literal["worker", "judge"]
+
+# USD per 1M tokens: uncached input, cached input, output (thinking tokens bill as output).
+PRICES_USD_PER_MTOK: Dict[str, Dict[str, float]] = {
+    "gemini-4-hydrogen": {"input": 1.50, "cached": 0.075, "output": 7.50},
+    "gemini-4-neon": {"input": 3.00, "cached": 0.15, "output": 15.00},
+}
+
+_COUNTERS = ("calls", "prompt", "cached", "thoughts", "output", "big_prefix_calls")
+# Process-wide ledger per model id: every AiClient instance adds to it, `usage_report()` at
+# the end of main.py reads it, so cost surprises show up in the log, not on the invoice.
+_LEDGER: Dict[str, Dict[str, int]] = {}
+
+
+def _blank_counters() -> Dict[str, int]:
+    return {k: 0 for k in _COUNTERS}
+
+
+def reset_usage_ledger() -> None:
+    """Clears the process-wide ledger (tests)."""
+    _LEDGER.clear()
+
+
+def cost_usd(model: str, counters: Dict[str, int]) -> Optional[float]:
+    """Real cost of the counted tokens; None for a model without a price row."""
+    price = PRICES_USD_PER_MTOK.get(model)
+    if price is None:
+        return None
+    uncached = max(0, counters["prompt"] - counters["cached"])
+    return (
+        uncached * price["input"]
+        + counters["cached"] * price["cached"]
+        + (counters["output"] + counters["thoughts"]) * price["output"]
+    ) / 1_000_000
+
+
+def usage_report(ledger: Optional[Dict[str, Dict[str, int]]] = None, label: str = "run") -> Dict[str, Dict[str, Any]]:
+    """Logs and returns calls, tokens, cache hit rate and USD cost per model.
+
+    A model with more than 3 calls on a cacheable prefix and not one cached token gets an
+    explicit WARNING: the prompt order is broken or the prefix is volatile.
+    """
+    ledger = _LEDGER if ledger is None else ledger
+    report: Dict[str, Dict[str, Any]] = {}
+    for model in sorted(ledger):
+        c = ledger[model]
+        hit_rate = (100.0 * c["cached"] / c["prompt"]) if c["prompt"] else 0.0
+        usd = cost_usd(model, c)
+        report[model] = {
+            "calls": c["calls"], "prompt_tokens": c["prompt"], "cached_tokens": c["cached"],
+            "thoughts_tokens": c["thoughts"], "output_tokens": c["output"],
+            "cache_hit_rate_pct": round(hit_rate, 2),
+            "cost_usd": None if usd is None else round(usd, 4),
+        }
+        cost = "n/a (kein Preis hinterlegt)" if usd is None else f"${usd:,.2f}"
+        logger.info(
+            f"[{label}] usage {model}: {c['calls']} Calls, input={c['prompt']:,} "
+            f"(cached={c['cached']:,}, Hit-Rate {hit_rate:.1f} %), thoughts={c['thoughts']:,}, "
+            f"output={c['output']:,}, Kosten {cost}."
+        )
+        if c["big_prefix_calls"] > 3 and c["cached"] == 0:
+            logger.warning(
+                f"[{label}] {model}: {c['big_prefix_calls']} Calls mit Prefix >= "
+                f"{CACHE_PREFIX_MIN_TOKENS:,} Tokens, aber cached_tokens == 0 — das implizite "
+                "Prefix-Caching greift nicht (Prompt-Reihenfolge oder volatiler Prefix?)."
+            )
+    return report
+
+
+T = TypeVar("T")
+R = TypeVar("R")
+
+
+async def run_pool(items: Sequence[T], fn: Callable[[T], Awaitable[R]], concurrency: int) -> List[R]:
+    """Warm-then-fan-out: runs `fn(items[0])` alone to the end, then the rest with `concurrency` workers.
+
+    The first call writes the implicit prefix cache of its model; a cold fan-out would miss
+    the cache on the whole first wave. Results come back in item order. An exception from
+    `fn` propagates (the remaining workers are cancelled) — callers that want to survive a
+    failed item catch inside `fn`.
+    """
+    items = list(items)
+    if not items:
+        return []
+    results: List[Any] = [None] * len(items)
+    results[0] = await fn(items[0])
+    if len(items) == 1:
+        return results
+    queue: asyncio.Queue = asyncio.Queue()
+    for index in range(1, len(items)):
+        queue.put_nowait(index)
+
+    async def worker() -> None:
+        while True:
+            try:
+                index = queue.get_nowait()
+            except asyncio.QueueEmpty:
+                return
+            results[index] = await fn(items[index])
+
+    tasks = [asyncio.create_task(worker()) for _ in range(max(1, min(concurrency, len(items) - 1)))]
+    try:
+        await asyncio.gather(*tasks)
+    except BaseException:
+        for task in tasks:
+            task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+        raise
+    return results
 
 
 def is_recoverable(exc: BaseException) -> bool:
@@ -49,9 +167,9 @@ def is_recoverable(exc: BaseException) -> bool:
     code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
     if isinstance(code, int):
         return code == 429 or 500 <= code < 600
-    # Transport-level failures of the HTTP stack (httpx.ReadError, httpcore.ConnectError, ...)
+    # Transport-level failures of the HTTP stack (httpx/httpx2 ReadError, httpcore ConnectError, ...; google-genai 3.x moved to httpx2)
     # carry no status and often an empty message; they are connection drops, hence transient.
-    if type(exc).__module__.split(".")[0] in ("httpx", "httpcore"):
+    if type(exc).__module__.split(".")[0] in ("httpx", "httpcore", "httpx2", "httpcore2"):
         return True
     msg = str(exc).lower()
     return any(s in msg for s in (
@@ -77,7 +195,7 @@ class OutputTruncatedError(RuntimeError):
 
 
 class AiClient:
-    """Structured-output calls against one Gemini model with per-call thinking level."""
+    """Structured-output calls in two roles (worker / judge) with per-call thinking level."""
 
     def __init__(self, config):
         self.config = config
@@ -88,14 +206,28 @@ class AiClient:
         base_system_message = prompt_config.get("system_message", "")
         if not base_system_message:
             logger.warning("System message is empty. AI calls will not have a predefined persona.")
-        current_date = datetime.date.today().strftime("%Y-%m-%d")
-        self.system_message = f"{base_system_message}\n\nImportant: Today's date is {current_date}."
+        # Purely static: the system instruction is the head of the implicitly cached prefix,
+        # so nothing volatile (no date, no run id) may ever be part of it.
+        self.system_message = base_system_message
 
-        self.model = config.gemini_model
+        self.models: Dict[str, str] = {"worker": config.gemini_model, "judge": config.gemini_judge_model}
+        self.model = self.models["worker"]
         self._client = None
-        # Cumulative token bookkeeping across every successful call: stages log the totals at
-        # the end so cost surprises show up in the log, not on the invoice.
+        # Cumulative token bookkeeping across every successful call of this instance: the
+        # total over both models (`usage`) and the split per model id (`usage_by_model`).
         self.usage = {"calls": 0, "prompt": 0, "cached": 0, "thoughts": 0, "output": 0}
+        self.usage_by_model: Dict[str, Dict[str, int]] = {}
+
+    def model_for(self, role: str) -> str:
+        """Resolves a role to its configured model id; unknown roles are a programming error."""
+        try:
+            return self.models[role]
+        except KeyError:
+            raise ValueError(f"unknown role {role!r} — use 'worker' or 'judge'") from None
+
+    def usage_report(self, label: str = "run") -> Dict[str, Dict[str, Any]]:
+        """Per-model calls, tokens, cache hit rate and USD cost of this client instance."""
+        return usage_report(self.usage_by_model, label)
 
     # ── client construction (lazy, credentialed) ───────────────────────────────────────────
     def _genai(self):
@@ -135,8 +267,16 @@ class AiClient:
     # ── config ──────────────────────────────────────────────────────────────────────────────
     def _config(self, json_schema: Dict[str, Any], *, thinking: str, max_output_tokens: int,
                 system_instruction: str):
-        """GenerateContentConfig without sampling or caching fields (both are void on Argon)."""
+        """GenerateContentConfig without sampling or caching fields (both are void on Gemini 4)."""
         from google.genai import types
+
+        if thinking not in THINKING_LEVELS:
+            raise ValueError(f"thinking level {thinking!r} unknown — use one of {THINKING_LEVELS}")
+        if max_output_tokens < MIN_OUTPUT_TOKENS:
+            raise ValueError(
+                f"max_output_tokens={max_output_tokens} is below {MIN_OUTPUT_TOKENS}: the cap "
+                "includes thinking tokens, the model would return truncated JSON."
+            )
 
         schema_for_api = json.loads(json.dumps(json_schema))
         schema_for_api.pop("$schema", None)
@@ -151,7 +291,7 @@ class AiClient:
         )
 
     # ── response handling ──────────────────────────────────────────────────────────────────
-    def _log_usage(self, response, request_context_log: str) -> str:
+    def _log_usage(self, response, request_context_log: str, model: Optional[str] = None) -> str:
         """One DEBUG line per call with the numbers that explain cost and truncation.
 
         Returns the finish reason name. MAX_TOKENS means the output budget was hit (raise
@@ -166,18 +306,27 @@ class AiClient:
         cached = getattr(um, "cached_content_token_count", None) or 0
         thoughts = getattr(um, "thoughts_token_count", None) or 0
         output = getattr(um, "candidates_token_count", None) or 0
+        model = model or self.model
         self.usage["calls"] += 1
         self.usage["prompt"] += prompt
         self.usage["cached"] += cached
         self.usage["thoughts"] += thoughts
         self.usage["output"] += output
+        for ledger in (self.usage_by_model, _LEDGER):
+            row = ledger.setdefault(model, _blank_counters())
+            row["calls"] += 1
+            row["prompt"] += prompt
+            row["cached"] += cached
+            row["thoughts"] += thoughts
+            row["output"] += output
+            row["big_prefix_calls"] += 1 if prompt >= CACHE_PREFIX_MIN_TOKENS else 0
         logger.debug(
-            f"[{request_context_log}] {self.model}: finish={fr_name} prompt={prompt} "
+            f"[{request_context_log}] {model}: finish={fr_name} prompt={prompt} "
             f"cached={cached} thoughts={thoughts} out={output}"
         )
         if fr_name not in ("STOP", "?"):
             logger.warning(
-                f"[{request_context_log}] {self.model} ended with finish_reason={fr_name} — "
+                f"[{request_context_log}] {model} ended with finish_reason={fr_name} — "
                 "output may be truncated (MAX_TOKENS: raise MAX_OUTPUT_TOKENS)."
             )
         return fr_name
@@ -215,14 +364,21 @@ class AiClient:
         thinking: Optional[str] = None,
         system_instruction: Optional[str] = None,
         max_output_tokens: Optional[int] = None,
+        role: Role = "worker",
     ) -> Any:
         """Generates JSON that validates against `json_schema`.
 
-        `thinking` defaults to MAKER_THINKING_LEVEL; checkers pass CHECKER_THINKING_LEVEL.
-        `system_instruction` defaults to the shared persona from prompt_config; corpus stages
-        pass their own and keep the corpus as the stable prefix of `prompt`.
+        `role` picks the model: `worker` (GEMINI_MODEL, default — every call without a role)
+        or `judge` (GEMINI_JUDGE_MODEL). `thinking` defaults to MAKER_THINKING_LEVEL for the
+        worker and CHECKER_THINKING_LEVEL for the judge. `system_instruction` defaults to the
+        shared persona from prompt_config; corpus phases pass their static rules + corpus
+        here, so the shared prefix is cached from token 0, and keep `prompt` for the varying
+        item.
         """
-        thinking = thinking or self.config.maker_thinking_level
+        model = self.model_for(role)
+        thinking = thinking or (
+            self.config.checker_thinking_level if role == "judge" else self.config.maker_thinking_level
+        )
         max_output_tokens = max_output_tokens or self.config.max_output_tokens
         gen_config = self._config(
             json_schema, thinking=thinking, max_output_tokens=max_output_tokens,
@@ -236,12 +392,12 @@ class AiClient:
             try:
                 logger.debug(
                     f"[{request_context_log}] Attempt {attempt + 1}/{retries + 1}: "
-                    f"{self.model} thinking={thinking}"
+                    f"{model} ({role}) thinking={thinking}"
                 )
                 response = await client.aio.models.generate_content(
-                    model=self.model, contents=[prompt], config=gen_config,
+                    model=model, contents=[prompt], config=gen_config,
                 )
-                fr_name = self._log_usage(response, request_context_log)
+                fr_name = self._log_usage(response, request_context_log, model)
                 raw = self._response_text(response)
                 if fr_name == "MAX_TOKENS":
                     # Deterministic: the same prompt overruns the same budget again. Retrying

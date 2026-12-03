@@ -1,0 +1,70 @@
+{
+  "_comment": "Scripted model behaviour for tests/test_stage_standard_mapping.py. Every table is keyed by the ids the fake client finds in the prompt; anything not listed gets the default. The cases are the failure modes the pipeline must survive deterministically.",
+  "gpp_catalog": {
+    "catalog": {
+      "groups": [
+        {"id": "GC", "title": "Governance und Compliance", "groups": [
+          {"id": "GC.1", "title": "Grundlagen", "controls": [
+            {"id": "GC.1.1", "title": "Errichtung und Aufrechterhaltung eines ISMS",
+             "parts": [{"name": "statement", "prose": "Die Institution MUSS ein ISMS errichten, betreiben und fortlaufend verbessern."},
+                       {"name": "guidance", "prose": "Der Geltungsbereich wird dokumentiert."}]},
+            {"id": "GC.1.2", "title": "Leitlinie zur Informationssicherheit",
+             "parts": [{"name": "statement", "prose": "Die Leitung MUSS eine Leitlinie zur Informationssicherheit verabschieden und bekannt geben."}]}
+          ]}
+        ]},
+        {"id": "BER", "title": "Berechtigungen", "groups": [
+          {"id": "BER.2", "title": "Privilegierte Rechte", "controls": [
+            {"id": "BER.2.1", "title": "Vergabe privilegierter Rechte",
+             "parts": [{"name": "statement", "prose": "Privilegierte Rechte MÜSSEN restriktiv vergeben und regelmäßig überprüft werden."}]}
+          ]}
+        ]}
+      ]
+    }
+  },
+  "c5_targets": [
+    {"id": "ois-01-01b", "display_id": "OIS-01-01B", "group_id": "ois", "group_title": "Organisation of Information Security",
+     "label": "OIS-01-01B — Information Security Management System (ISMS) [basic]", "section": "basic",
+     "statement": "The cloud service provider maintains an information security management system.", "guidance": "Scope covers the cloud service."},
+    {"id": "ois-01-02b", "display_id": "OIS-01-02B", "group_id": "ois", "group_title": "Organisation of Information Security",
+     "label": "OIS-01-02B — Information Security Management System (ISMS) [basic]", "section": "basic",
+     "statement": "The measures for setting up the ISMS are documented.", "guidance": ""},
+    {"id": "sp-01-01b", "display_id": "SP-01-01B", "group_id": "sp", "group_title": "Security Policies and Instructions",
+     "label": "SP-01-01B — Documentation, communication and provision of policies [basic]", "section": "basic",
+     "statement": "A global information security policy is approved by top management and communicated.", "guidance": ""},
+    {"id": "idm-06-01as", "display_id": "IDM-06-01AS", "group_id": "idm", "group_title": "Identity and Access Management",
+     "label": "IDM-06-01AS — Privileged access rights [additional-sharpen]", "section": "additional-sharpen",
+     "statement": "Privileged access rights are assigned restrictively and reviewed at least every six months.", "guidance": ""}
+  ],
+  "maker_gpp": {
+    "GC.1.1": [
+      {"id": "ois-01-01b", "begruendung": "Beide verlangen den Betrieb eines ISMS."},
+      {"id": "OIS-01-02B", "begruendung": "Dokumentation des ISMS (ID in Großschreibung geliefert)."},
+      {"id": "ois-99-01b", "begruendung": "Erfundene C5-ID — muss der ID-Filter verwerfen."},
+      {"id": "A.9.99", "begruendung": "Erfundene ISO-ID — muss der ID-Filter verwerfen."}
+    ],
+    "GC.1.2": [
+      {"id": "sp-01-01b", "begruendung": "Leitlinie durch die Leitung."},
+      {"id": "ois-01-01b", "begruendung": "Nachbar-Control-Verwechslung: das ISMS gehört zu GC.1.1."}
+    ],
+    "BER.2.1": []
+  },
+  "maker_target": {
+    "ois-01-01b": [{"id": "GC.1.1", "begruendung": "ISMS-Betrieb."}, {"id": "GC.9.9", "begruendung": "Erfundene GS++-ID."}],
+    "idm-06-01as": [{"id": "BER.2.1", "begruendung": "Restriktive Vergabe privilegierter Rechte."}]
+  },
+  "checker": {
+    "GC.1.1|ois-01-02b": {"urteil": "unsicher", "pruefnotiz": "Ob die Dokumentationspflicht gedeckt ist, hängt von der Auslegung ab."},
+    "GC.1.2|ois-01-01b": {"urteil": "abgelehnt", "pruefnotiz": "Der ISMS-Betrieb gehört zum Nachbar-Control GC.1.1."}
+  },
+  "relations": {
+    "GC.1.1|ois-01-01b": {"relationship": "superset-of", "begruendung": "GS++ verlangt zusätzlich die fortlaufende Verbesserung über den ganzen Geltungsbereich."},
+    "BER.2.1|idm-06-01as": {"relationship": "subset-of", "begruendung": "Das Kriterium legt darüber hinaus ein festes Prüfintervall fest."}
+  },
+  "expected_published": [
+    ["GC.1.1", "ois-01-01b", "superset-of", "beide"],
+    ["GC.1.2", "sp-01-01b", "intersects-with", "gpp-seitig"],
+    ["BER.2.1", "idm-06-01as", "subset-of", "ziel-seitig"]
+  ],
+  "expected_review": [["GC.1.1", "ois-01-02b"]],
+  "expected_discarded_ids": 3
+}

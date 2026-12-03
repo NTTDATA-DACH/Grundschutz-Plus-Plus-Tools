@@ -403,7 +403,7 @@ async def _checker(
         try:
             return await ai_client.generate_validated_json_response(
                 prompt=prompt, json_schema=schema, request_context_log=f"ED23BausteinCheck-{record['id']}",
-                thinking=app_config.checker_thinking_level,
+                thinking=app_config.checker_thinking_level, role="judge",
             )
         except Exception as e:  # noqa: BLE001 — recorded as "nicht geprüft" on the result
             logger.warning(f"Checker call failed for {record['id']}: {e}")
@@ -704,7 +704,7 @@ async def run_stage_ed23_baustein_abgleich() -> None:
                 _atomic_save_json({CHECKPOINT_DONE: done_cp_new, CHECKPOINT_KANDIDATEN: kandidaten}, CHECKPOINT_PATH)
                 since_save = 0
         model_label = f"{app_config.gemini_model} (thinking {app_config.maker_thinking_level})"
-        checker_label = f"{app_config.gemini_model} (thinking {app_config.checker_thinking_level})"
+        checker_label = f"{app_config.gemini_judge_model} (thinking {app_config.checker_thinking_level})"
 
         async def check_and_store(aid: str) -> None:
             record = records[aid]
