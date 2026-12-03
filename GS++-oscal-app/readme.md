@@ -2,6 +2,16 @@
 
 Diese Sammlung enthält Werkzeuge zur Erstellung, Verwaltung und Dokumentation von **Systemsicherheitsprofilen (SSP)** auf dem Anwenderkatalog Grundschutz++; nutzergenerierte Inhalte (NG) sind darin als solche gekennzeichnet. Die Tools sind webbasiert (HTML/JS) und ermöglichen einen durchgängigen Workflow von der Planung bis zur Zertifizierung und dem Abarbeiten der Festellungen.
 
+## Im Browser über GitHub Pages
+
+[Grundschutz++ OSCAL Tools öffnen](https://nttdata-dach.github.io/Grundschutz-Plus-Plus-Tools/). Die Startseite leitet zur Übersicht unter `GS++-oscal-app/` weiter; Installation und Download sind dafür nicht nötig.
+
+Der Workflow **Deploy OSCAL tools to Pages** veröffentlicht Änderungen an der Sammlung, dem Handbuch und den Einzelwerkzeugen auf `main` automatisch. Ein erneuter Lauf ist unter **Actions → Deploy OSCAL tools to Pages → Run workflow → main** möglich. Unter **Settings → Pages → Build and deployment → Source** muss **GitHub Actions** gewählt sein. Erst ein erfolgreicher Deployment-Lauf stellt den jeweiligen Stand online; gegebenenfalls ist eine Freigabe der Umgebung `github-pages` nötig.
+
+Veröffentlicht werden nur die statischen App-Dateien samt Download-Archiv, Handbuch und Einzelwerkzeugen, nicht das gesamte Repository. GitHub Pages betreibt kein Backend: Arbeitsstände bleiben wie bisher im Browser, KI-Funktionen senden ihre Anfragen weiterhin direkt an den gewählten Anbieter. Die optionale Zusammenarbeit benötigt einen separat betriebenen Server. Browserdaten eines lokalen Aufrufs werden nicht automatisch auf die Pages-Adresse übertragen.
+
+Ein Build-Schritt ist nicht nötig: Der Workflow kopiert die ausgewählten Dateien unverändert in das Pages-Artefakt und ergänzt nur die Weiterleitung der Startseite. Anwendung und Quellen-Pins werden beim Bereitstellen nicht verändert.
+
 **NEU** [Schulungsvideo zu OSCAL, GS++ und den Tools](https://youtu.be/nqLAiSsXqqA)
 
 Und es gibt auch eine Anwendung den Anwenderkatalog zu betrachten: [GSpp-Viewer.html](./GSpp-Viewer.html).

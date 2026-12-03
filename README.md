@@ -2,6 +2,8 @@
 
 Dieses Repository bündelt Werkzeuge, OSCAL-Artefakte, Zielobjektkategorien, Hilfsdateien und Beispielkataloge für die praktische Arbeit mit Grundschutz++.
 
+**Direkt im Browser:** [Grundschutz++ OSCAL Tools](https://nttdata-dach.github.io/Grundschutz-Plus-Plus-Tools/) — die Startseite öffnet automatisch die Übersicht unter `GS++-oscal-app/`.
+
 Es dient als technische Arbeitsbasis, als zitierfähige Referenz für Publikationen und als zentrale Heimat für wiederverwendbare Inhalte rund um Profile, Prüfunterlagen, Kataloge und unterstützende Automatisierung.
 
 ## Werbeblock

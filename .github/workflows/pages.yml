@@ -1,0 +1,66 @@
+# Publish only the selected static tools and documentation, never the full checkout.
+# The preparation job has no deployment credentials; only main can deploy.
+name: Deploy OSCAL tools to Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'GS++-oscal-app/**'
+      - 'handbuch/*.md'
+      - 'one-page-apps/*.html'
+      - 'one-page-apps/readme.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare static site
+        shell: bash
+        run: |
+          mkdir -p _site/GS++-oscal-app _site/handbuch _site/one-page-apps
+          cp GS++-oscal-app/*.html GS++-oscal-app/*.js GS++-oscal-app/*.css \
+            GS++-oscal-app/readme.md GS++-oscal-app/GS++-oscal-app.zip _site/GS++-oscal-app/
+          cp handbuch/*.md _site/handbuch/
+          cp one-page-apps/*.html one-page-apps/readme.md _site/one-page-apps/
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta http-equiv="refresh" content="0; url=./GS++-oscal-app/">
+            <title>Grundschutz++ OSCAL Tools</title>
+          </head>
+          <body><a href="./GS++-oscal-app/">Open Grundschutz++ OSCAL Tools</a></body>
+          </html>
+          HTML
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
