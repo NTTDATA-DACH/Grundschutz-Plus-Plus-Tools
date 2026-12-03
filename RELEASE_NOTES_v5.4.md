@@ -80,7 +80,7 @@ Die übrigen Anwendungen sind bis auf den Kern-Cache-Buster unverändert.
 ## Kompatibilitäts- und Migrationshinweise
 
 - **Einmal mit Strg+F5 laden.** `gpp-core.js` trägt den Cache-Buster `v=4.3`.
-- **Pins.** Der Katalog-Pin der BSI-Bibliothek (`dc44ea4f`) ist unverändert. Die drei Mapping-Dateien werden am Tools-Commit `229ae65` geladen, der NIS2-Katalog an `8f53b42`; alle übrigen eigenen Quellen bleiben bei `1880842`.
+- **Pins.** Der Katalog-Pin der BSI-Bibliothek (`dc44ea4f`) ist unverändert. Die drei Mapping-Dateien werden am Tools-Commit `cc6ada4` geladen, der NIS2-Katalog an `8f53b42`; alle übrigen eigenen Quellen bleiben bei `1880842`.
 - **Pipeline-Umgebung.** `google-genai` ist auf `>=2.34.0,<4` gepinnt. Wer die Pipeline selbst betreibt, setzt `GEMINI_MODEL` und `GEMINI_JUDGE_MODEL` oder übernimmt die Standardwerte.
 - **Das unvollständige Annex-A-Mapping der BSI-Bibliothek** wird nicht geladen und nicht angezeigt; maßgeblich ist allein die eigene Datei.
 - **Auslieferung:** `GS++-oscal-app/GS++-oscal-app.zip` enthält die zwölf Distributionsdateien dieses Stands.
