@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSP ausfüllen / Grundschutzcheck v1.7.4</title>
+    <title>SSP ausfüllen / Grundschutzcheck v1.7.5</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -661,7 +661,7 @@
             <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1.5 animate-pulse"></span>Kein SSP geladen
         </div>
         <div id="resource-status-ind" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-700 text-slate-400 border border-slate-600 items-center hidden"></div>
-        <span class="meta-pill">Build <span id="build-version" class="font-mono">v1.7.4</span></span>
+        <span class="meta-pill">Build <span id="build-version" class="font-mono">v1.7.5</span></span>
     </div>
 </header>
 
@@ -815,9 +815,9 @@
     <div id="log-body" class="log-body cscroll"></div>
 </section>
 
-<script src="gpp-core.js?v=4.2"></script>
+<script src="gpp-core.js?v=4.3"></script>
 <script>
-    if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 4) {
+    if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 4.3) {
         document.body.innerHTML = '<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">' +
             '<h1 style="font-size:1.1rem">gpp-core.js fehlt oder ist veraltet</h1><p>Dieses Werkzeug braucht die gemeinsame Bibliothek ' +
             '<code>gpp-core.js</code> im selben Ordner. Bitte die komplette Sammlung entpacken (GS++-oscal-app.zip) ' +
@@ -829,10 +829,9 @@
         headEl: document.querySelector('#logbox .log-head'), toolId: GPP_TOOL_ID });
     /* Kein Speichermenü mehr: das SSP wird bei jeder Änderung (entprellt)
        automatisch als Einzelstück ins aktive Set geschrieben. */
-    /* Quelle für die Pin-Übersicht in config.html anmelden (Grundregel 8). */
-    gppRegisterSources(GPP_TOOL_ID, [{ id: 'ed23-anforderungen', label: 'G++/ED23 Anforderungen (Hilfsdatei)',
-        repo: 'NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools', path: 'hilfsdateien/gpp_ed23_anforderungen.json',
-        default: 'https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/hilfsdateien/gpp_ed23_anforderungen.json' }]);
+    /* Quellen für die Pin-Übersicht in config.html anmelden (Grundregel 8): die Mapping-
+       Hilfsdateien (ED23, ISO 27001/2, C5:2026, ENISA NIS2) samt Zielkatalogen aus gppMappings. */
+    gppMappings.registerSources(GPP_TOOL_ID);
 
     // ============================================================
     // LOG-KONSOLE (fünf Level, Millisekunden-Timestamps, Autoscroll, Clear)
@@ -943,7 +942,7 @@
     // CONFIG & STATE
     // ============================================================
     // Build-Version der App (nicht zu verwechseln mit dem Session-Format `_v`).
-    const BUILD_VERSION = 'v1.7.4';
+    const BUILD_VERSION = 'v1.7.5';
 
     // --- G++-Katalog-Pin (Handbuch 3.13/3.14, Katalogarbeit-Skill Grundregel 8) ---
     // Gleiche Werte wie Gpp-ai-tool/src/constants.py und die gepinnten Repo-Profile.
@@ -1090,7 +1089,9 @@ Controls (ID · Titel · Anforderung · Stufen):
         setupDragAndDrop();
         loadAICfg();
         loadPrompts();
-        loadED23Map();
+        // Mappings (ED23, ISO 27001/2, C5:2026, ENISA NIS2): zentral in gpp-core.js, nicht blockierend.
+        gppMappings.onLog = (level, text) => (L[level] || L.info)(text);
+        gppMappings.prefetch();
         bootFromSet();
 
         // Header Toggles
@@ -2493,107 +2494,14 @@ Controls (ID · Titel · Anforderung · Stufen):
             <div class="border-t border-slate-700 pt-3 flex gap-2 flex-wrap items-center">
                 <button onclick="triggerAI('${rk}', '${cid}', 'implementation')" class="px-2 py-1 bg-violet-900/50 hover:bg-violet-800 border border-violet-700/50 text-violet-300 text-[10px] font-bold uppercase rounded flex items-center gap-1 transition-colors">✎ Umsetzungsvorschlag</button>
                 <button onclick="triggerAI('${rk}', '${cid}', 'risk')" class="px-2 py-1 bg-orange-900/50 hover:bg-orange-800 border border-orange-700/50 text-orange-300 text-[10px] font-bold uppercase rounded flex items-center gap-1 transition-colors">◬ Risiken</button>
-                <button onclick="showED23('${cid}', '${rk}')" class="px-2 py-1 bg-blue-900/50 hover:bg-blue-800 border border-blue-700/50 text-blue-300 text-[10px] font-bold uppercase rounded flex items-center gap-1 transition-colors">⬡ Zeige BSI ED23 Anforderungen</button>
                 <div id="loader-${rk}" class="ai-loader ml-auto"></div>
             </div>
             <div id="ai-out-${rk}" class="hidden mt-3 p-3 bg-slate-900 border border-violet-800/30 rounded ai-response-content max-h-96 overflow-y-auto cscroll"></div>
-            <div id="ed23-${rk}" class="hidden mt-3 p-3 bg-slate-900 border border-blue-800/30 rounded max-h-96 overflow-y-auto cscroll"></div>
+            ${gppMappings.renderControlBar(cid)}
         </div>`;
     }
 
-    // --- BSI ED2023 Anforderungen (vorberechnet von Gpp-ai-tool, ohne Laufzeit-KI) ---
-    let ED23_MAP = {};
-    const ED23_MAP_URL = "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/hilfsdateien/gpp_ed23_anforderungen.json";
-    // Flatten an OSCAL 1.2.2 mapping-collection (or the legacy bespoke map) into
-    // { controlId: [{id, name, begruendung}] } for the ED23 panel.
-    function buildEd23MapFromOscal(doc) {
-        if (doc && doc.gpp_ed23_anforderungen_map) return doc.gpp_ed23_anforderungen_map;
-        const out = {}, mc = doc && doc["mapping-collection"];
-        if (!mc) return out;
-        (mc.mappings || []).forEach(mp => (mp.maps || []).forEach(m => {
-            const src = (m.sources || [])[0];
-            if (!src) return;
-            const cid = src["id-ref"];
-            (m.targets || []).forEach(t => {
-                const label = (t.props || []).find(p => p.name === "label" || p.name === "title");
-                (out[cid] = out[cid] || []).push({ id: t["id-ref"], name: (label && label.value) || "", begruendung: m.remarks || "", relationship: m.relationship || "" });
-            });
-        }));
-        return out;
-    }
-    // BSI-GSMap (ED23-UA -> GS++) als zweite, gekennzeichnete Quelle; für die Anzeige je
-    // GS++-Control invertiert, subset-of/superset-of auf die Leserichtung GS++ -> ED23 gespiegelt.
-    let BSI_ITGS_MAP = {};
-    const BSI_ITGS_MAP_URL = "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/8f0bcd1fbb4f47a7bec911fc20118ce6e8ef4dad/control_layer/Mappings/IT-GS2023-zu-GSpp/ITGS-to-GS%2B%2B-mapping_collection.json";
-    function buildBsiItgsMapFromOscal(doc) {
-        const mirror = { "subset-of": "superset-of", "superset-of": "subset-of" };
-        const out = {}, mc = doc && doc["mapping-collection"];
-        if (!mc) return out;
-        (mc.mappings || []).forEach(mp => (mp.maps || []).forEach(m => {
-            const gef = (m.props || []).filter(p => p.name === "elementare_gefaehrdung").map(p => p.value || "");
-            const kurz = gef.map(v => (v.split(":")[0] || "").trim()).filter(Boolean).join(", ");
-            (m.targets || []).forEach(t => {
-                const cid = t["id-ref"];
-                if (!cid) return;
-                (m.sources || []).forEach(s => {
-                    if (!s["id-ref"]) return;
-                    (out[cid] = out[cid] || []).push({
-                        id: s["id-ref"], name: "",
-                        begruendung: kurz ? "Elementare Gefährdungen: " + kurz : "",
-                        relationship: mirror[m.relationship] || m.relationship || ""
-                    });
-                });
-            });
-        }));
-        return out;
-    }
-    async function loadED23Map() {
-        const t0 = performance.now();
-        try {
-            L.debug('Lade BSI-ED23-Mapping (vorberechnet, ohne Laufzeit-KI)…');
-            // Repin-Override aus config.html berücksichtigen (Grundregel 8).
-            const r = await fetch(gppSource('ed23-anforderungen', ED23_MAP_URL));
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            const d = await r.json();
-            ED23_MAP = buildEd23MapFromOscal(d);
-            const controls = Object.keys(ED23_MAP).length;
-            const targets = Object.values(ED23_MAP).reduce((s, a) => s + (a ? a.length : 0), 0);
-            L.ok(`ED23-Mapping geladen: ${controls} Controls → ${targets} Anforderungen (${Math.round(performance.now() - t0)}ms).`);
-        } catch (e) {
-            console.warn("BSI ED23-Anforderungen nicht geladen:", e);
-            L.warn(`ED23-Mapping nicht geladen (${e.message}) — der ED23-Button bleibt leer.`);
-            ED23_MAP = {};
-        }
-        try {
-            const r = await fetch(gppSource('itgs-gspp-mapping', BSI_ITGS_MAP_URL));
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            BSI_ITGS_MAP = buildBsiItgsMapFromOscal(await r.json());
-            L.ok(`BSI-GSMap geladen: ${Object.keys(BSI_ITGS_MAP).length} GS++-Controls mit amtlichen ITGS-Zuordnungen.`);
-        } catch (e) {
-            console.warn("BSI-GSMap (ITGS→GS++) nicht geladen:", e);
-            L.warn(`BSI-GSMap nicht geladen (${e.message}) — Panel zeigt nur unser Mapping.`);
-            BSI_ITGS_MAP = {};
-        }
-    }
-    const ed23Esc = s => (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    function renderED23Table(list) {
-        if (!list || !list.length) return '<p class="text-xs text-slate-500 italic">Keine passenden BSI ED23-Anforderungen hinterlegt.</p>';
-        const quelleTitle = q => q === 'BSI'
-            ? 'Amtliches BSI-GSMap-Mapping (ITGS→GS++), für die Anzeige invertiert; subset/superset auf die Leserichtung GS++→ED23 gespiegelt'
-            : 'Mapping der Werkzeugsammlung (Gpp-ai-tool, Maker-Checker, Status draft)';
-        const rows = list.map(a => `<tr class="border-b border-slate-700/50 align-top"><td class="py-1 pr-2 font-mono font-bold whitespace-nowrap ${a.quelle === 'BSI' ? 'text-amber-300' : 'text-blue-300'}" title="${ed23Esc(quelleTitle(a.quelle))}">${ed23Esc(a.quelle || 'Tool')}</td><td class="py-1 pr-2 font-mono font-bold text-blue-300 whitespace-nowrap">${ed23Esc(a.id)}</td><td class="py-1 pr-2 text-slate-200">${ed23Esc(a.name)}</td><td class="py-1 pr-2 font-mono text-slate-300 whitespace-nowrap" title="OSCAL-Relation: GS++-Maßnahme relativ zur ED23-Anforderung">${ed23Esc(a.relationship || '')}</td><td class="py-1 text-slate-400">${ed23Esc(a.begruendung || '')}</td></tr>`).join('');
-        return `<div class="text-[10px] font-bold text-blue-400 uppercase mb-2">⬡ BSI IT-Grundschutz Edition 2023 – passende Anforderungen</div><table class="w-full text-xs border-collapse"><thead><tr class="text-left text-slate-500"><th class="py-1 pr-2">Quelle</th><th class="py-1 pr-2">ID</th><th class="py-1 pr-2">Name der Anforderung</th><th class="py-1 pr-2">Relation</th><th class="py-1">Begründung</th></tr></thead><tbody>${rows}</tbody></table>`;
-    }
-    window.showED23 = (cid, rk) => {
-        const box = document.getElementById('ed23-' + rk);
-        if (!box) return;
-        if (!box.classList.contains('hidden')) { box.classList.add('hidden'); return; }
-        const eintraege = (ED23_MAP[cid] || []).map(a => ({ ...a, quelle: 'Tool' }))
-            .concat((BSI_ITGS_MAP[cid] || []).map(a => ({ ...a, quelle: 'BSI' })));
-        box.innerHTML = renderED23Table(eintraege);
-        box.classList.remove('hidden');
-        L.debug(`ED23-Mapping für ${cid}: ${(ED23_MAP[cid] || []).length} eigene + ${(BSI_ITGS_MAP[cid] || []).length} BSI-Zuordnung(en) — vorberechnet, ohne Laufzeit-KI.`);
-    };
+    // Mapping-Anzeige (ED23, ISO 27001/2, C5:2026, ENISA NIS2) liegt zentral in gpp-core.js: gppMappings.
 
     window.selectImplementationComponent = encodedUuid => {
         updateSSPFromDOM();
@@ -2710,7 +2618,7 @@ Controls (ID · Titel · Anforderung · Stufen):
             out.innerHTML = gppRenderMarkdown(txt) + `<button onclick="triggerAI('${rk}','${cid}','${type}',true)" class="text-[9px] text-violet-400 hover:text-white mt-2 font-bold uppercase block text-right w-full">⋯ Neu generieren</button>`;
         } catch(e) {
             L.err(`${cid} · ${promptKind}: ${truncErr(e.message)}`);
-            out.innerHTML = `<span class="text-red-400 text-xs">Fehler: ${ed23Esc(truncErr(e.message))}</span>`;
+            out.innerHTML = `<span class="text-red-400 text-xs">Fehler: ${gppEscapeHtml(truncErr(e.message))}</span>`;
         }
         finally { loader.style.display = 'none'; }
     };

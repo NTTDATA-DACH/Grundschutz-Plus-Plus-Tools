@@ -69,3 +69,9 @@ coverage.xml
 
 # --- Other ---
 .DS_Store
+
+# --- Standard-Mappings: lokale Laufdaten und ISO-Lizenzkopie (nie committen) ---
+.work/
+*iso27001*corpus*
+*iso27002*corpus*
+!scripts/prepare_iso27001_local_corpus.py

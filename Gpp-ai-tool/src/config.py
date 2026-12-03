@@ -19,10 +19,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 _TOOL_ROOT = Path(__file__).resolve().parent.parent
 _REPO_ROOT = _TOOL_ROOT.parent
 
-# App-level names → Argon thinking levels. Argon has no "minimal" and no "off" (both HTTP 400);
-# legacy values are mapped to "low" so an old .env never 400s.
-_THINKING_LEVELS = {"low": "low", "medium": "medium", "high": "high",
-                    "minimal": "low", "off": "low", "max": "high"}
+# App-level names → Gemini 4 thinking levels (low | medium | high | xhigh). There is no
+# "minimal" and no "off" (both HTTP 400); legacy values are mapped so an old .env never 400s.
+_THINKING_LEVELS = {"low": "low", "medium": "medium", "high": "high", "xhigh": "xhigh",
+                    "minimal": "low", "off": "low", "max": "xhigh"}
 
 
 class Settings(BaseSettings):
@@ -37,10 +37,11 @@ class Settings(BaseSettings):
     gemini_api_key: str | None = Field(default=None, alias="GEMINI_API_KEY")
     region: str = Field(default="global", alias="REGION")
 
-    # --- Model: one id, quality and cost via thinking level ---
-    gemini_model: str = Field(default="gemini-4-argon", alias="GEMINI_MODEL")
+    # --- Models: two roles (worker / judge), never a model name at a call site ---
+    gemini_model: str = Field(default="gemini-4-hydrogen", alias="GEMINI_MODEL")
+    gemini_judge_model: str = Field(default="gemini-4-neon", alias="GEMINI_JUDGE_MODEL")
     maker_thinking_level: str = Field(default="medium", alias="MAKER_THINKING_LEVEL")
-    checker_thinking_level: str = Field(default="medium", alias="CHECKER_THINKING_LEVEL")
+    checker_thinking_level: str = Field(default="high", alias="CHECKER_THINKING_LEVEL")
     max_output_tokens: int = Field(default=65_536, alias="MAX_OUTPUT_TOKENS")
     max_concurrent_ai_requests: int = Field(default=5, alias="MAX_CONCURRENT_AI_REQUESTS")
     api_max_retries: int = Field(default=5, alias="API_MAX_RETRIES")
@@ -50,12 +51,26 @@ class Settings(BaseSettings):
     overwrite_temp_files: bool = Field(default=False, alias="OVERWRITE_TEMP_FILES")
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
 
+    # --- Standard mappings (stage_standard_mapping) ---
+    # Resumable per-unit checkpoints and the licensee's local ISO input. Relative paths are
+    # resolved against Gpp-ai-tool/; the whole directory is gitignored.
+    work_dir: Path = Field(default=Path(".work"), alias="WORK_DIR")
+    iso27001_local_corpus_path: Path = Field(
+        default=Path(".work/inputs/iso27001_2022_corpus.json"), alias="ISO27001_LOCAL_CORPUS_PATH"
+    )
+
+    @field_validator("work_dir", "iso27001_local_corpus_path")
+    @classmethod
+    def _tool_relative(cls, value: Path) -> Path:
+        value = Path(value).expanduser()
+        return value if value.is_absolute() else _TOOL_ROOT / value
+
     @field_validator("maker_thinking_level", "checker_thinking_level", mode="before")
     @classmethod
     def _thinking(cls, value: str) -> str:
         key = str(value or "").strip().lower()
         if key not in _THINKING_LEVELS:
-            raise ValueError(f"thinking level {value!r} unknown — use low, medium or high")
+            raise ValueError(f"thinking level {value!r} unknown — use low, medium, high or xhigh")
         return _THINKING_LEVELS[key]
 
     @field_validator("max_output_tokens")

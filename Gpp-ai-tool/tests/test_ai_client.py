@@ -67,7 +67,7 @@ async def test_returns_validated_json_and_counts_usage(monkeypatch):
     assert str(getattr(level, "value", level)).lower() == "low"
     assert cfg.max_output_tokens == 65536
     assert getattr(cfg, "temperature", None) is None
-    assert fake.calls[0]["model"] == "gemini-4-argon"
+    assert fake.calls[0]["model"] == "gemini-4-hydrogen"
 
 
 async def test_schema_violation_is_retried_within_cap(monkeypatch):
@@ -119,7 +119,7 @@ def test_is_recoverable_classification():
     assert mod.is_recoverable(SimpleNamespace(code=503))
     assert mod.is_recoverable(RuntimeError("deadline exceeded"))
     assert mod.is_recoverable(OSError("[Errno -3] Temporary failure in name resolution"))
-    import httpcore
+    import httpcore2 as httpcore  # google-genai 3.x transport (httpx2/httpcore2)
     assert mod.is_recoverable(httpcore.ReadError()) and mod.error_detail(httpcore.ReadError(), "AI call") == "AI call failed: ReadError"
     assert not mod.is_recoverable(SimpleNamespace(code=400))
     assert not mod.is_recoverable(RuntimeError("invalid argument"))

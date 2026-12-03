@@ -32,3 +32,10 @@ node_modules/
 playwright-report/
 test-results/
 
+
+# Laufverzeichnisse der Standard-Mappings (resumable Checkpoints, Download-Cache) und die
+# lokale ISO-Lizenzkopie. ISO/IEC-27001/27002-Wortlaut darf nie ins Repository.
+.work/
+*iso27001*corpus*
+*iso27002*corpus*
+!Gpp-ai-tool/scripts/prepare_iso27001_local_corpus.py

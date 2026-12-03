@@ -65,6 +65,8 @@ test('#1 Komponentenbezogener SSP -> AR -> Reimport -> POA&M Roundtrip', async (
   }, sampleSSP);
   await page.reload();
   await expect(page.locator('#ssp-status')).toContainText('Test-System');
+  // Paket D: die Control-Zeile trägt die zentrale Mapping-Leiste (gppMappings) statt des ED23-Buttons
+  await expect(page.locator('.gpp-map-bar[data-gpp-map-control="SYS.1.1.A1"]').first()).toBeAttached();
 
   // Rate same control differently on Component A (satisfied) vs Component B (not-satisfied)
   const arResult = await page.evaluate(async ({ ctrlId, compA, compB }) => {
@@ -343,6 +345,8 @@ test('#4 Stale Excel-Import mit Export-Baseline & Drei-Wege-Konfliktdialog', asy
   }, sspDoc);
   await page.reload();
   await expect(page.locator('#ssp-editor')).toBeVisible();
+  // Paket D: die Control-Karte trägt die zentrale Mapping-Leiste (gppMappings) statt des ED23-Buttons
+  await expect(page.locator('.gpp-map-bar[data-gpp-map-control="C-1"]').first()).toBeAttached();
 
   // 1. Export Excel (with _gpp_baseline), then advance SSP AFTER export
   const exportedBytesArr = await page.evaluate(async () => {
@@ -527,4 +531,336 @@ test('#9 Viewer NG-Check: fehlender oder hash-abweichender NG-Import wird NICHT 
   const validNg = await runProfile('https://mock-viewer.test/prof-valid.json');
   expect(validNg.color).toBe('var(--green)');
   expect(validNg.text).toContain('NG-Import SHA-256 geprüft');
+});
+
+// ---------------------------------------------------------------------------
+// Paket D: zentrale Multi-Standard-Mapping-Anzeige (gppMappings in gpp-core.js)
+// ---------------------------------------------------------------------------
+const XSS = '<img src=x onerror=window.__xss=1>';
+const GPP_NS = 'https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md';
+
+function mappingCollection(title, maps) {
+  return JSON.stringify({
+    'mapping-collection': {
+      uuid: '00000000-0000-4000-8000-000000000001',
+      metadata: { title, 'last-modified': '2026-12-03T00:00:00Z', version: '2026-12-03', 'oscal-version': '1.2.2' },
+      provenance: { method: 'automation', 'matching-rationale': 'semantic', status: 'draft', 'mapping-description': title },
+      mappings: [{
+        uuid: '00000000-0000-4000-8000-000000000002',
+        'source-resource': { type: 'catalog', href: 'https://mock-viewer.test/gpp.json' },
+        'target-resource': { type: 'catalog', href: 'https://example.invalid/target' },
+        maps: maps.map(([source, target, relationship, label, section, remarks, extraProps = []], i) => ({
+          uuid: `00000000-0000-4000-8000-${String(100 + i).padStart(12, '0')}`,
+          relationship,
+          sources: [{ type: 'control', 'id-ref': source }],
+          targets: [{ type: 'control', 'id-ref': target, props: [
+            { name: 'label', value: label },
+            ...(section ? [{ name: 'target-section', ns: GPP_NS, value: section }] : []),
+            ...extraProps,
+          ] }],
+          props: [{ name: 'matching-direction', ns: GPP_NS, value: 'beide' }],
+          remarks,
+        })),
+      }],
+    },
+  });
+}
+
+const MAPPING_FIXTURES = {
+  'gpp.json': JSON.stringify({
+    catalog: {
+      uuid: 'cat-gpp-mini',
+      metadata: { title: 'GS++ Mini', version: '1.0', 'last-modified': '2026-01-01T00:00:00Z', 'oscal-version': '1.2.2' },
+      groups: [{ id: 'GC', title: 'Governance', controls: [
+        { id: 'GC.1.1', title: 'Erstes Control', parts: [{ name: 'statement', prose: 'Erste Anforderung.' }] },
+        { id: 'GC.1.2', title: 'Zweites Control', parts: [{ name: 'statement', prose: 'Zweite Anforderung.' }] },
+        { id: 'GC.2.1', title: 'Drittes Control', parts: [{ name: 'statement', prose: 'Dritte Anforderung.' }] },
+      ] }],
+    },
+  }),
+  'gpp_ed23_anforderungen.json': mappingCollection('GS++ → ED23', [
+    ['GC.1.1', 'NET.1.1.A1', 'superset-of', 'Sicherheitsrichtlinie für das Netz (B)', '', '(Teilanforderung 2) Tool-Begründung.',
+      [{ name: 'statement-sentence', value: '2' }]],
+  ]),
+  // amtliches BSI-GSMap: Richtung ED23 -> GS++ (wird für die Anzeige invertiert und gespiegelt)
+  'ITGS-to-GS%2B%2B-mapping_collection.json': JSON.stringify({
+    'mapping-collection': { uuid: 'x', metadata: {}, mappings: [{ maps: [{
+      uuid: 'y', relationship: 'subset-of',
+      sources: [{ type: 'control', 'id-ref': 'SYS.1.1.A3-UA.1' }],
+      targets: [{ type: 'control', 'id-ref': 'GC.1.1' }],
+      props: [{ name: 'elementare_gefaehrdung', value: 'G 0.14: Ausspähen von Informationen' }],
+    }] }] },
+  }),
+  'gpp_iso27001_2022_mapping.json': mappingCollection('GS++ → ISO 27001', [
+    ['GC.1.1', 'A.8.2', 'subset-of', `Privilegierte Zugangsrechte ${XSS}`, 'annex-a', `ISO-Begründung ${XSS}`],
+    ['GC.1.1', '6.1.2', 'intersects-with', 'Informationssicherheitsrisikobeurteilung', 'clause', 'Klausel-Begründung.'],
+    ['GC.1.2', 'A.8.20', 'equivalent-to', 'Netzwerksicherheit', 'annex-a', 'Nachbar-Control, darf bei A.8.2 nicht treffen.'],
+  ]),
+  'gpp_c5_2026_mapping.json': mappingCollection('GS++ → C5', [
+    ['GC.1.1', 'ois-01-01b', 'equivalent-to', `OIS-01-01B — Information Security Management System (ISMS) ${XSS} [basic]`, 'basic', `C5-Begründung ${XSS}`],
+  ]),
+  'gpp_enisa_nis2_mapping.json': mappingCollection('GS++ → ENISA NIS2', [
+    ['GC.2.1', 'nis2-2.1.2', 'superset-of', `Risikomanagementrahmen ${XSS}`, 'annex', `NIS2-Begründung ${XSS}`],
+  ]),
+  'c5-2026-oscal-catalog.json': JSON.stringify({
+    catalog: { uuid: 'c5', metadata: { title: 'C5' }, groups: [{ id: 'ois', title: 'Organisation of Information Security (OIS)', controls: [
+      { id: 'ois-01', title: 'Information Security Management System (ISMS)', controls: [
+        { id: 'ois-01-01b', class: 'basic', title: 'OIS-01 Basic 01B', parts: [
+          { name: 'statement', prose: `C5-Originaltext des Kriteriums ${XSS}` },
+          { name: 'guidance', prose: 'C5-Guidance-Text.' },
+        ] },
+      ] },
+    ] }] },
+  }),
+  'enisa-nis2-2024-2690-oscal-catalog.json': JSON.stringify({
+    catalog: { uuid: 'nis2', metadata: { title: 'NIS2' }, groups: [{ id: 'nis2-2', title: 'Risikomanagement', controls: [
+      { id: 'nis2-2.1', title: 'Rahmen', controls: [
+        { id: 'nis2-2.1.2', title: 'Risikomanagementrahmen', parts: [
+          { name: 'statement', prose: `DVO-Originaltext ${XSS}` },
+          { name: 'guidance', prose: 'ENISA-Guidance-Text.' },
+        ] },
+      ] },
+    ] }] },
+  }),
+};
+
+// Offline-Routen: lokale Dateien durchlassen, Fixtures nach Dateiname ausliefern,
+// Dateien in `missing` mit 404 beantworten, alles andere abbrechen.
+async function mockMappingRoutes(page, { missing = [] } = {}) {
+  const requested = [];
+  await page.route('**/*', (route) => {
+    const url = route.request().url();
+    if (url.startsWith('http://127.0.0.1:') || url.startsWith('http://localhost:') || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+    requested.push(url);
+    const file = url.split('?')[0].split('/').pop();
+    if (missing.includes(file)) return route.fulfill({ status: 404, contentType: 'text/plain', body: 'Not Found' });
+    if (MAPPING_FIXTURES[file]) return route.fulfill({ status: 200, contentType: 'application/json', body: MAPPING_FIXTURES[file] });
+    return route.abort();
+  });
+  return requested;
+}
+
+async function openViewerWithMiniCatalog(page) {
+  await page.goto('/GSpp-Viewer.html');
+  await page.evaluate(async () => {
+    document.getElementById('urlInput').value = 'https://mock-viewer.test/gpp.json';
+    await loadFromURL();
+    await gppMappings.prefetch();
+    // Gruppen aufklappen, damit die Karten sichtbar sind
+    document.querySelectorAll('.group-content').forEach(g => g.classList.add('open'));
+  });
+}
+
+const barOf = (page, controlId) => page.locator(`.control-card[id="${controlId}"] > .gpp-map-bar`);
+const pillOf = (page, controlId, std) => barOf(page, controlId).locator(`.gpp-map-pill[data-gpp-map-std="${std}"]`);
+
+test('#11 gppMappings: Pill-Leiste, Tab-Wechsel, Spalten je Standard und XSS-Schutz', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+  await mockMappingRoutes(page);
+  await openViewerWithMiniCatalog(page);
+
+  // Pill-Leiste [ED23] [ISO 27001/2] [C5:2026] [ENISA NIS2] mit Treffer-Badges
+  await expect(barOf(page, 'GC.1.1').locator('.gpp-map-pill')).toHaveText([/^ED23\s*2$/, /^ISO 27001\/2\s*2$/, /^C5:2026\s*1$/, /^ENISA NIS2\s*0$/]);
+  const panel = barOf(page, 'GC.1.1').locator('.gpp-map-panel');
+  await expect(panel).toBeHidden();
+
+  // ISO 27001/2: Klausel-/Annex-A-Badge, Relation mit Richtungs-Tooltip, Payload nur als Text
+  await pillOf(page, 'GC.1.1', 'iso27001').click();
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('th')).toHaveText(['Klausel / Control', 'Thema', 'OSCAL-Relation', 'Begründung']);
+  const isoRows = panel.locator('table[data-gpp-map-table="iso27001"] tbody tr');
+  await expect(isoRows).toHaveCount(2);
+  await expect(isoRows.nth(0)).toContainText('6.1.2');
+  await expect(isoRows.nth(0)).toContainText('Klausel');
+  await expect(isoRows.nth(1)).toContainText('A.8.2');
+  await expect(isoRows.nth(1)).toContainText('Annex A');
+  await expect(isoRows.nth(1)).toContainText(`Privilegierte Zugangsrechte ${XSS}`);
+  await expect(isoRows.nth(1)).toContainText(`ISO-Begründung ${XSS}`);
+  await expect(isoRows.nth(1).locator('.gpp-map-rel')).toHaveText('subset-of');
+  await expect(isoRows.nth(1).locator('.gpp-map-rel')).toHaveAttribute('title', /GS\+\+-Maßnahme relativ zum/);
+  await expect(panel.locator('img')).toHaveCount(0);
+
+  // Tab-Wechsel auf C5: genau eine Tabelle, ID groß, Typ-Badge, Originaltext erst bei Klick
+  await pillOf(page, 'GC.1.1', 'c5').click();
+  await expect(panel.locator('table')).toHaveCount(1);
+  await expect(panel.locator('th')).toHaveText(['C5-Kriterium', 'Bereich & Typ', 'OSCAL-Relation', 'Begründung']);
+  const c5Row = panel.locator('table[data-gpp-map-table="c5"] tbody tr').first();
+  await expect(c5Row.locator('.gpp-map-id')).toHaveText('OIS-01-01B');
+  await expect(c5Row).toContainText('Basic');
+  await expect(c5Row).toContainText(`C5-Begründung ${XSS}`);
+  await expect(pillOf(page, 'GC.1.1', 'c5')).toHaveClass(/is-active/);
+  await expect(pillOf(page, 'GC.1.1', 'iso27001')).not.toHaveClass(/is-active/);
+  await expect(panel.locator('.gpp-map-detail')).toHaveCount(0);
+  await c5Row.locator('.gpp-map-more').click();
+  await expect(panel.locator('.gpp-map-detail')).toContainText(`C5-Originaltext des Kriteriums ${XSS}`);
+  await expect(panel.locator('.gpp-map-detail')).toContainText('C5-Guidance-Text.');
+  await expect(panel.locator('img')).toHaveCount(0);
+
+  // ED23: Tool + BSI gemischt, Sätze-Spalte, BSI-Relation gespiegelt; zweiter Klick schließt
+  await pillOf(page, 'GC.1.1', 'ed23').click();
+  await expect(panel.locator('th')).toHaveText(['Quelle', 'ID', 'Name der Anforderung', 'Sätze', 'Relation', 'Begründung']);
+  const edRows = panel.locator('table[data-gpp-map-table="ed23"] tbody tr');
+  await expect(edRows).toHaveCount(2);
+  await expect(edRows.nth(0).locator('td')).toHaveText(['Tool', 'NET.1.1.A1', 'Sicherheitsrichtlinie für das Netz (B)', '2', 'superset-of', '(Teilanforderung 2) Tool-Begründung.']);
+  await expect(edRows.nth(1).locator('td')).toHaveText(['BSI', 'SYS.1.1.A3-UA.1', '', '', 'superset-of', 'Elementare Gefährdungen: G 0.14']);
+  await pillOf(page, 'GC.1.1', 'ed23').click();
+  await expect(panel).toBeHidden();
+
+  // ENISA NIS2: Anzeige-ID ohne Präfix, Originaltext & Guidance aus dem Katalog
+  await pillOf(page, 'GC.2.1', 'enisa-nis2').click();
+  const nisPanel = barOf(page, 'GC.2.1').locator('.gpp-map-panel');
+  await expect(nisPanel.locator('th')).toHaveText(['DVO-Punkt', 'Anforderung', 'OSCAL-Relation', 'Begründung']);
+  await expect(nisPanel.locator('.gpp-map-id')).toHaveText('2.1.2');
+  await expect(nisPanel).toContainText(`NIS2-Begründung ${XSS}`);
+  await nisPanel.locator('.gpp-map-more').click();
+  await expect(nisPanel.locator('.gpp-map-detail')).toContainText(`DVO-Originaltext ${XSS}`);
+  await expect(nisPanel.locator('.gpp-map-detail')).toContainText('ENISA-Guidance-Text.');
+  await expect(nisPanel.locator('img')).toHaveCount(0);
+
+  // Leere Registerkarte: sauberer Hinweis statt Tabelle
+  await pillOf(page, 'GC.2.1', 'c5').click();
+  await expect(nisPanel).toContainText('Kein Mapping zu BSI C5:2026');
+
+  expect(await page.evaluate(() => window.__xss)).toBeUndefined();
+  expect(await page.locator('.gpp-map-bar img').count()).toBe(0);
+  expect(pageErrors).toEqual([]);
+});
+
+test('#12 Viewer: Rückwärtssuche über gemappte Ziel-IDs und Mapping-Filter', async ({ page }) => {
+  await mockMappingRoutes(page);
+  await openViewerWithMiniCatalog(page);
+  const visibleIds = () => page.evaluate(() =>
+    [...document.querySelectorAll('.control-card')].filter(c => !c.classList.contains('hidden')).map(c => c.id).sort());
+  const search = async (q) => { await page.fill('#searchInput', q); return visibleIds(); };
+
+  expect(await visibleIds()).toEqual(['GC.1.1', 'GC.1.2', 'GC.2.1']);
+  expect(await search('A.8.2')).toEqual(['GC.1.1']);          // nicht GC.1.2 (A.8.20)
+  expect(await search('a.8.20')).toEqual(['GC.1.2']);
+  expect(await search('6.1.2')).toEqual(['GC.1.1']);
+  expect(await search('OIS-01')).toEqual(['GC.1.1']);
+  expect(await search('2.1')).toEqual(['GC.2.1']);            // NIS2 ohne Präfix nis2-
+  expect(await search('nis2-2.1.2')).toEqual(['GC.2.1']);
+  expect(await search('Zweites')).toEqual(['GC.1.2']);        // bisherige Volltextsuche bleibt
+  expect(await search('')).toEqual(['GC.1.1', 'GC.1.2', 'GC.2.1']);
+
+  const filter = async (v) => { await page.selectOption('#filterMapping', v); return visibleIds(); };
+  await expect(page.locator('#filterMapping option')).toHaveCount(9);
+  expect(await filter('with:iso27001')).toEqual(['GC.1.1', 'GC.1.2']);
+  expect(await filter('without:iso27001')).toEqual(['GC.2.1']);
+  expect(await filter('with:c5')).toEqual(['GC.1.1']);
+  expect(await filter('with:enisa-nis2')).toEqual(['GC.2.1']);
+  expect(await filter('without:ed23')).toEqual(['GC.1.2', 'GC.2.1']);
+  await page.evaluate(() => resetFilters());
+  expect(await page.inputValue('#filterMapping')).toBe('all');
+  expect(await visibleIds()).toEqual(['GC.1.1', 'GC.1.2', 'GC.2.1']);
+
+  // Schnellauswahl: ENISA-NIS2-Katalog direkt nach C5:2026
+  const quick = await page.locator('#quickSelect option').evaluateAll(os => os.map(o => ({ t: o.textContent, v: o.value })));
+  const c5Idx = quick.findIndex(o => o.t === 'C5:2026');
+  expect(quick[c5Idx + 1].v).toMatch(/\/kataloge\/enisa-nis2-2024-2690-oscal-catalog\.json$/);
+});
+
+test('#13 gppMappings: fehlende Mapping-Dateien (404 / Netzfehler) blockieren nichts', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+  // ISO und C5 liefern 404; die NIS2-Datei ist gar nicht erreichbar (Abbruch = Netzfehler)
+  const saved = MAPPING_FIXTURES['gpp_enisa_nis2_mapping.json'];
+  delete MAPPING_FIXTURES['gpp_enisa_nis2_mapping.json'];
+  try {
+    await mockMappingRoutes(page, { missing: ['gpp_iso27001_2022_mapping.json', 'gpp_c5_2026_mapping.json'] });
+    await openViewerWithMiniCatalog(page);
+
+    // App läuft: Katalog geladen, ED23 funktioniert weiter
+    await expect(page.locator('.control-card')).toHaveCount(3);
+    await expect(pillOf(page, 'GC.1.1', 'ed23')).toHaveText(/^ED23\s*2$/);
+    for (const std of ['iso27001', 'c5', 'enisa-nis2']) {
+      await expect(pillOf(page, 'GC.1.1', std)).toHaveClass(/is-missing/);
+      await pillOf(page, 'GC.1.1', std).click();
+      const panel = barOf(page, 'GC.1.1').locator('.gpp-map-panel');
+      await expect(panel).toContainText('Mapping-Datei noch nicht geladen / nicht vorhanden');
+      await expect(panel.locator('table')).toHaveCount(0);
+    }
+    const state = await page.evaluate(() => ({
+      iso: gppMappings.status('iso27001'), c5: gppMappings.status('c5'), nis2: gppMappings.status('enisa-nis2'), ed23: gppMappings.status('ed23'),
+      count: gppMappings.count('iso27001', 'GC.1.1'), has: gppMappings.has('iso27001', 'GC.1.1'),
+    }));
+    expect(state).toEqual({ iso: 'missing', c5: 'missing', nis2: 'missing', ed23: 'ok', count: null, has: false });
+
+    // Suche und Mapping-Filter bleiben bedienbar
+    await page.fill('#searchInput', 'A.8.2');
+    await expect(page.locator('.control-card:not(.hidden)')).toHaveCount(0);
+    await page.fill('#searchInput', '');
+    await page.selectOption('#filterMapping', 'without:iso27001');
+    await expect(page.locator('.control-card:not(.hidden)')).toHaveCount(3);
+    expect(pageErrors).toEqual([]);
+  } finally {
+    MAPPING_FIXTURES['gpp_enisa_nis2_mapping.json'] = saved;
+  }
+});
+
+test('#14 Eine Mapping-Logik: alle vier Apps nutzen gppMappings, Quellen sind gepinnt angemeldet', async ({ page }) => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const { fileURLToPath } = await import('node:url');
+  const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const legacy = ['buildEd23MapFromOscal', 'buildBsiItgsMapFromOscal', 'loadED23Map', 'renderED23Table', 'showED23'];
+  for (const f of ['GSpp-Viewer.html', 'pruefung_ap_ar.html', 'ssp_ausfuellen.html', 'ssp_generator.html']) {
+    const src = fs.readFileSync(path.join(appDir, f), 'utf8');
+    expect(src, f).toContain('gppMappings.renderControlBar(');
+    for (const name of legacy) expect(src.includes(name), `${f} enthält noch ${name}`).toBe(false);
+  }
+  // Das BSI-Upstream-Mapping ISO-Annex-A → GS++ darf nirgends referenziert werden.
+  const forbidden = ['ISO27001', 'AnnexA', 'to', 'GS'].join('-');
+  for (const f of fs.readdirSync(appDir).filter(n => /\.(html|js|css)$/.test(n))) {
+    expect(fs.readFileSync(path.join(appDir, f), 'utf8').includes(forbidden), f).toBe(false);
+  }
+
+  // Die anderen drei Apps rendern die Leiste über dieselbe zentrale Funktion
+  const requested = await mockMappingRoutes(page);
+  for (const app of ['/pruefung_ap_ar.html', '/ssp_ausfuellen.html', '/ssp_generator.html']) {
+    await page.goto(app);
+    const res = await page.evaluate(async () => {
+      await gppMappings.prefetch();
+      const host = document.createElement('div');
+      document.body.appendChild(host);
+      gppMappings.renderControlBar('GC.1.1', { mount: host });
+      await gppMappings.toggle(host.querySelector('.gpp-map-bar'), 'iso27001');
+      const out = {
+        pills: [...host.querySelectorAll('.gpp-map-pill')].map(p => p.textContent),
+        rows: host.querySelectorAll('.gpp-map-panel tbody tr').length,
+        imgs: host.querySelectorAll('img').length,
+        xss: window.__xss,
+      };
+      host.remove();
+      return out;
+    });
+    expect(res, app).toEqual({ pills: ['ED232', 'ISO 27001/22', 'C5:20261', 'ENISA NIS20'], rows: 2, imgs: 0, xss: undefined });
+  }
+  expect(requested.some(u => u.includes(forbidden))).toBe(false);
+
+  // Release-Manifest: neue Quellen-Keys am Tools-Commit gepinnt, in config.html sichtbar
+  await page.goto('/config.html');
+  const cfg = await page.evaluate(() => {
+    renderSources();
+    const m = gppReleaseManifest.active();
+    return {
+      commit: m.toolsCommit,
+      urls: ['enisa-nis2-katalog', 'iso27001-mapping', 'c5-mapping', 'enisa-nis2-mapping'].map(k => m.sources[k]),
+      rows: [...document.querySelectorAll('#src-body [data-src]')].map(r => r.dataset.src),
+      core: GPP_CORE_VERSION,
+    };
+  });
+  const base = `https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/${cfg.commit}/`;
+  expect(cfg.urls).toEqual([
+    // der NIS2-Katalog trägt den Commit, auf den auch die Mapping-Datei als Ziel zeigt
+    `${base.replace(cfg.commit, '8f53b428966873cfc3376009899ed680a1b8d792')}kataloge/enisa-nis2-2024-2690-oscal-catalog.json`,
+    `${base}hilfsdateien/gpp_iso27001_2022_mapping.json`,
+    `${base}hilfsdateien/gpp_c5_2026_mapping.json`,
+    `${base}hilfsdateien/gpp_enisa_nis2_mapping.json`,
+  ]);
+  for (const id of ['ed23-anforderungen', 'iso27001-mapping', 'c5-mapping', 'enisa-nis2-mapping', 'c5-katalog', 'enisa-nis2-katalog']) {
+    expect(cfg.rows, id).toContain(id);
+  }
+  expect(cfg.core).toBe('4.3');
 });

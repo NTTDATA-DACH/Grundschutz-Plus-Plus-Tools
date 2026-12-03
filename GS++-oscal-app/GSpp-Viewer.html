@@ -408,12 +408,6 @@
         }
         .ai-btn:hover { background: var(--accent); color: oklch(var(--shade)); box-shadow: 0 6px 20px color-mix(in oklab, var(--accent) 40%, transparent); }
         .ed23-actions { margin: 10px 0; }
-        .ed23-btn {
-            padding: 6px 13px; border-radius: 8px; cursor: pointer;
-            background: var(--bg-elev-1); border: 1px solid var(--border-2); color: var(--text-secondary);
-            font-family: var(--font-ui); font-size: 0.76rem; font-weight: 500;
-        }
-        .ed23-btn:hover { background: var(--bg-elev-3); color: var(--text-primary); border-color: var(--accent); }
 
         /* Kein Spinner: schmale, unbestimmte Hairline-Bar am Karten-Kopf. */
         .ai-loader { display: none; position: relative; width: 110px; height: 1px; background: var(--border-2); overflow: hidden; }
@@ -439,7 +433,6 @@
         .ai-refresh-btn { background: none; border: none; color: var(--accent); cursor: pointer; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; }
         .ai-refresh-btn:hover { text-decoration: underline; }
         .ai-error { color: var(--red); }
-        .ed23-head { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
 
         @keyframes slideDown { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -553,7 +546,7 @@
 
         <section class="rail-sec" id="sec-search">
             <span class="section-label"><span class="g">⌕</span>Globale Suche</span>
-            <input type="text" id="searchInput" class="search-input" placeholder="ID, Titel oder Inhalt..." oninput="applyFilters()">
+            <input type="text" id="searchInput" class="search-input" placeholder="ID, Titel, Inhalt oder Ziel-ID (A.8.2, OIS-01, 2.1) ..." oninput="applyFilters()">
 
             <div id="filterControls" style="display:none">
                 <span class="section-label" style="margin-top:16px;"><span class="g">◇</span>Filterung</span>
@@ -564,6 +557,17 @@
                 <select id="filterHandlung" class="filter-select" onchange="applyFilters()"><option value="all">Alle Handlungen</option></select>
                 <select id="filterTag" class="filter-select" onchange="applyFilters()"><option value="all">Alle Tags</option></select>
                 <select id="filterThreat" class="filter-select" onchange="applyFilters()"><option value="all">Alle Gefährdungen</option></select>
+                <select id="filterMapping" class="filter-select" onchange="applyFilters()" title="Mapping-Filter: Controls mit bzw. ohne Zuordnung zu einem Fremdstandard">
+                    <option value="all">Mapping-Filter: Alle Controls</option>
+                    <option value="with:iso27001">Mit ISO 27001/2-Mapping</option>
+                    <option value="without:iso27001">Ohne ISO 27001/2-Mapping</option>
+                    <option value="with:c5">Mit C5:2026-Mapping</option>
+                    <option value="without:c5">Ohne C5:2026-Mapping</option>
+                    <option value="with:enisa-nis2">Mit ENISA NIS2-Mapping</option>
+                    <option value="without:enisa-nis2">Ohne ENISA NIS2-Mapping</option>
+                    <option value="with:ed23">Mit ED23-Mapping</option>
+                    <option value="without:ed23">Ohne ED23-Mapping</option>
+                </select>
                 <button class="reset-btn" onclick="resetFilters()">Filter zurücksetzen</button>
             </div>
         </section>
@@ -593,6 +597,7 @@
                 <option value="https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/WLAN-Enterprise/WLAN-Enterprise-resolved_catalog.json">WLAN-Enterprise (SdT)</option>
                 <option value="https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/WLAN-Einzelplatz-und-Gastnetze/WLAN-Einzelplatz-und-Gastnetze-resolved_catalog.json">WLAN-Einzelplatz- und Gastnetze (SdT)</option>
                 <option value="https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/kataloge/c5-2026-oscal-catalog.json">C5:2026</option>
+                <option value="https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/8f53b428966873cfc3376009899ed680a1b8d792/kataloge/enisa-nis2-2024-2690-oscal-catalog.json">ENISA NIS2 (DVO (EU) 2024/2690)</option>
                 <option value="https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/kataloge/c3a_oscal_catalog.json">C3A - Criteria enabling Cloud Computing Autonomy</option>
                 <option value="https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/beispiel-kataloge/kritis_oscal_catalog.json">KRITIS (Beispiel, Test-Katalog)</option>
                 <option value="https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/beispiel-kataloge/dsgvo_oscal_catalog.json">DSGVO (Beispiel, Test-Katalog)</option>
@@ -662,9 +667,9 @@
         </div>
     </div>
 
-<script src="gpp-core.js?v=4.2"></script>
+<script src="gpp-core.js?v=4.3"></script>
     <script>
-        if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 2) {
+        if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 4.3) {
             document.body.innerHTML = '<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">' +
                 '<h1 style="font-size:1.1rem">gpp-core.js fehlt oder ist veraltet</h1><p>Dieses Werkzeug braucht die gemeinsame Bibliothek ' +
                 '<code>gpp-core.js</code> im selben Ordner. Bitte die komplette Sammlung entpacken (GS++-oscal-app.zip) ' +
@@ -680,7 +685,7 @@
            Normalfall (Grundregel 8); die Update-Prüfung sitzt in config.html. */
         const STDT_PIN = 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35';
         const GPPT_PIN = '1880842a9bb07ce5d47cdda929aa31f713bc2cbf';
-        const GPP_SOURCES = [
+        const GPP_SOURCES = gppMappings.registerSources(GPP_TOOL_ID, [
             { id: 'methodik-katalog', label: 'G++ Methodik-Katalog', repo: 'BSI-Bund/Stand-der-Technik-Bibliothek',
               path: 'control_layer/Grundschutz++/sources/catalogs/Methodik-Grundschutz++/BSI-Methodik-Grundschutz++-catalog.json',
               default: `https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/${STDT_PIN}/control_layer/Grundschutz%2B%2B/sources/catalogs/Methodik-Grundschutz%2B%2B/BSI-Methodik-Grundschutz%2B%2B-catalog.json` },
@@ -702,11 +707,7 @@
             { id: 'wlan-gastnetze-katalog', label: 'SdT WLAN-Einzelplatz- und Gastnetze', repo: 'BSI-Bund/Stand-der-Technik-Bibliothek',
               path: 'control_layer/WLAN-Einzelplatz-und-Gastnetze/WLAN-Einzelplatz-und-Gastnetze-resolved_catalog.json',
               default: `https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/${STDT_PIN}/control_layer/WLAN-Einzelplatz-und-Gastnetze/WLAN-Einzelplatz-und-Gastnetze-resolved_catalog.json` },
-            { id: 'ed23-anforderungen', label: 'G++/ED23 Anforderungen (Hilfsdatei)', repo: 'NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools',
-              path: 'hilfsdateien/gpp_ed23_anforderungen.json',
-              default: `https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/${GPPT_PIN}/hilfsdateien/gpp_ed23_anforderungen.json` },
-        ];
-        gppRegisterSources(GPP_TOOL_ID, GPP_SOURCES);
+        ]);   // + Mapping-Quellen (ED23, ISO 27001/2, C5:2026, ENISA NIS2) samt C5- und NIS2-Katalog aus gppMappings
         // Default-URL → Quell-ID, damit Repins aus config.html beim Laden greifen
         // (Schnellauswahl und URL-Feld tragen die Default-URLs im Klartext).
         const GPP_SOURCE_ID_BY_URL = Object.fromEntries(GPP_SOURCES.map(s => [s.default, s.id]));
@@ -738,7 +739,7 @@
         };
 
         // Einzige Quelle der Build-Version. Titel und Topbar-Badge werden daraus gesetzt.
-        const BUILD_VERSION = "v9.12";
+        const BUILD_VERSION = "v9.13";
 
         const byId = id => document.getElementById(id);
 
@@ -917,115 +918,15 @@
             const hash = (rlink.hashes || []).find(h => h.algorithm === "SHA-256");
             return { url: rlink.href, sha256: hash ? hash.value : null, pinned: true };
         }
-        // Vorberechnetes Mapping G++-Control -> passende BSI ED2023-Anforderungen
-        // (erzeugt von Gpp-ai-tool stage_ed23_anforderungen, statt zur Laufzeit per KI).
-        let ED23_MAP = {};
-        const ED23_MAP_URL = "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/hilfsdateien/gpp_ed23_anforderungen.json";
-        // Flatten an OSCAL 1.2.2 mapping-collection (or the legacy bespoke map) into
-        // { controlId: [{id, name, begruendung, relationship}] } for the ED23 panel.
-        function buildEd23MapFromOscal(doc) {
-            if (doc && doc.gpp_ed23_anforderungen_map) return doc.gpp_ed23_anforderungen_map;
-            const out = {}, mc = doc && doc["mapping-collection"];
-            if (!mc) return out;
-            (mc.mappings || []).forEach(mp => (mp.maps || []).forEach(m => {
-                const src = (m.sources || [])[0];
-                if (!src) return;
-                const cid = src["id-ref"];
-                (m.targets || []).forEach(t => {
-                    const label = (t.props || []).find(p => p.name === "label" || p.name === "title");
-                    (out[cid] = out[cid] || []).push({ id: t["id-ref"], name: (label && label.value) || "", begruendung: m.remarks || "", relationship: m.relationship || "" });
-                });
-            }));
-            return out;
-        }
-        // Das amtliche BSI-GSMap-Mapping (ED23-Unteranforderung -> GS++-Maßnahme) als zweite,
-        // klar gekennzeichnete Quelle im ED23-Panel. Für die Anzeige je GS++-Control wird die
-        // Richtung invertiert; subset-of/superset-of werden dabei gespiegelt, damit die
-        // Relations-Spalte einheitlich GS++ -> ED23 liest.
-        let BSI_ITGS_MAP = {};
-        const BSI_ITGS_MAP_URL = "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/8f0bcd1fbb4f47a7bec911fc20118ce6e8ef4dad/control_layer/Mappings/IT-GS2023-zu-GSpp/ITGS-to-GS%2B%2B-mapping_collection.json";
-        function buildBsiItgsMapFromOscal(doc) {
-            const mirror = { "subset-of": "superset-of", "superset-of": "subset-of" };
-            const out = {}, mc = doc && doc["mapping-collection"];
-            if (!mc) return out;
-            (mc.mappings || []).forEach(mp => (mp.maps || []).forEach(m => {
-                const gef = (m.props || []).filter(p => p.name === "elementare_gefaehrdung").map(p => p.value || "");
-                const kurz = gef.map(v => (v.split(":")[0] || "").trim()).filter(Boolean).join(", ");
-                (m.targets || []).forEach(t => {
-                    const cid = t["id-ref"];
-                    if (!cid) return;
-                    (m.sources || []).forEach(s => {
-                        if (!s["id-ref"]) return;
-                        (out[cid] = out[cid] || []).push({
-                            id: s["id-ref"], name: "",
-                            begruendung: kurz ? "Elementare Gefährdungen: " + kurz : "",
-                            relationship: mirror[m.relationship] || m.relationship || ""
-                        });
-                    });
-                });
-            }));
-            return out;
-        }
-        async function loadED23Map() {
-            const t0 = performance.now();
-            L.info("ED23-Mapping wird geladen …");
-            try {
-                const res = await fetch(gppSource("ed23-anforderungen", ED23_MAP_URL));
-                if (!res.ok) throw new Error("HTTP " + res.status);
-                const data = await res.json();
-                ED23_MAP = buildEd23MapFromOscal(data);
-                const controls = Object.keys(ED23_MAP).length;
-                const refs = Object.values(ED23_MAP).reduce((s, v) => s + (v ? v.length : 0), 0);
-                L.ok(`ED23-Mapping geladen: ${controls} Controls, ${refs} Anforderungen (${Math.round(performance.now() - t0)}ms)`);
-            } catch (e) {
-                console.warn("BSI ED23-Anforderungen konnten nicht geladen werden:", e);
-                L.err(`ED23-Mapping konnte nicht geladen werden: ${truncateError(e.message)}`);
-                ED23_MAP = {};
-            }
-            try {
-                const res = await fetch(gppSource("itgs-gspp-mapping", BSI_ITGS_MAP_URL));
-                if (!res.ok) throw new Error("HTTP " + res.status);
-                BSI_ITGS_MAP = buildBsiItgsMapFromOscal(await res.json());
-                L.ok(`BSI-GSMap geladen: ${Object.keys(BSI_ITGS_MAP).length} GS++-Controls mit amtlichen ITGS-Zuordnungen`);
-            } catch (e) {
-                console.warn("BSI-GSMap (ITGS→GS++) konnte nicht geladen werden:", e);
-                L.warn(`BSI-GSMap nicht geladen: ${truncateError(e.message)} — Panel zeigt nur unser Mapping.`);
-                BSI_ITGS_MAP = {};
-            }
-        }
-
-        function renderED23Table(list) {
-            if (!list || list.length === 0) {
-                return '<p style="color:var(--text-quiet); font-style:italic; margin:0;">Keine passenden BSI ED23-Anforderungen hinterlegt.</p>';
-            }
-            const quelleTitle = q => q === 'BSI'
-                ? 'Amtliches BSI-GSMap-Mapping (ITGS→GS++), für die Anzeige invertiert; subset/superset auf die Leserichtung GS++→ED23 gespiegelt'
-                : 'Mapping der Werkzeugsammlung (Gpp-ai-tool, Maker-Checker, Status draft)';
-            const rows = list.map(a => `<tr>
-                <td style="white-space:nowrap; vertical-align:top; padding:6px 10px; border-bottom:1px solid var(--border-1); font-family:var(--font-mono); font-size:0.68rem; font-weight:700; color:${a.quelle === 'BSI' ? 'var(--warn, #d97706)' : 'var(--accent)'};" title="${escapeHtml(quelleTitle(a.quelle))}">${escapeHtml(a.quelle || 'Tool')}</td>
-                <td style="white-space:nowrap; font-weight:600; vertical-align:top; padding:6px 10px; border-bottom:1px solid var(--border-1); font-family:var(--font-mono); font-size:0.75rem; color:var(--text-primary);">${escapeHtml(a.id)}</td>
-                <td style="vertical-align:top; padding:6px 10px; border-bottom:1px solid var(--border-1); color:var(--text-secondary);">${escapeHtml(a.name)}</td>
-                <td style="white-space:nowrap; vertical-align:top; padding:6px 10px; border-bottom:1px solid var(--border-1); font-family:var(--font-mono); font-size:0.7rem; color:var(--text-secondary);" title="OSCAL-Relation: GS++-Maßnahme relativ zur ED23-Anforderung">${escapeHtml(a.relationship || '')}</td>
-                <td style="vertical-align:top; padding:6px 10px; border-bottom:1px solid var(--border-1); color:var(--text-tertiary);">${escapeHtml(a.begruendung || '')}</td>
-            </tr>`).join('');
-            return `<table style="width:100%; border-collapse:collapse; font-size:0.82rem;">
-                <thead><tr style="text-align:left; color:var(--accent); font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase;">
-                    <th style="padding:6px 10px;">Quelle</th><th style="padding:6px 10px;">ID</th><th style="padding:6px 10px;">Name der Anforderung</th><th style="padding:6px 10px;">Relation</th><th style="padding:6px 10px;">Begründung</th>
-                </tr></thead><tbody>${rows}</tbody></table>`;
-        }
-
-        function showED23(controlId, btn) {
-            const card = btn.closest('.control-card');
-            const responseArea = card.querySelector('.ai-response-area');
-            const contentArea = card.querySelector('.ai-response-content');
-            responseArea.classList.add('active');
-            const eintraege = (ED23_MAP[controlId] || []).map(a => ({ ...a, quelle: 'Tool' }))
-                .concat((BSI_ITGS_MAP[controlId] || []).map(a => ({ ...a, quelle: 'BSI' })));
-            contentArea.innerHTML =
-                '<div class="ed23-head">▣ BSI IT-Grundschutz Edition 2023 – passende Anforderungen</div>'
-                + renderED23Table(eintraege);
-            L.debug(`ED23-Anforderungen für ${controlId}: ${(ED23_MAP[controlId] || []).length} eigene + ${(BSI_ITGS_MAP[controlId] || []).length} BSI-Treffer`);
-        }
+        // Mappings GS++-Control -> ED23 / ISO 27001/2 / C5:2026 / ENISA NIS2: Laden und
+        // Darstellen liegen zentral in gpp-core.js (gppMappings); hier nur Logger und
+        // das Nachziehen der Filter, sobald ein Mapping geladen ist.
+        gppMappings.onLog = (level, text) => (L[level] || L.info)(text);
+        gppMappings.onChange(() => {
+            const q = document.getElementById('searchInput');
+            const f = document.getElementById('filterMapping');
+            if ((q && q.value.trim()) || (f && f.value !== 'all')) applyFilters();
+        });
 
         let activeProfileIds = null; // Speichert Set mit Control-IDs des aktiven Profils
         let activeProfileMaturity = null; // cid -> [{level, statement, guidance, assessment}] aus enhanced Profilen
@@ -2097,9 +1998,7 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
                     <button class="ai-btn" onclick="triggerAI('${control.id}', 'risk')">▶ Risiko</button>
                     <div class="ai-loader"></div>
                 </div>
-                <div class="ed23-actions">
-                    <button class="ed23-btn" onclick="showED23('${control.id}', this)">▣ Zeige BSI ED23 Anforderungen</button>
-                </div>
+                ${gppMappings.renderControlBar(control.id, { className: 'ed23-actions' })}
                 <div class="ai-response-area"><div class="ai-response-content"></div></div>
                 ${guidance ? `<div class="guidance-box">${convertOscal(guidance, control.params)}</div>` : ''}
                 ${renderMaturity(control.id, control.params)}
@@ -2142,9 +2041,15 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
             const fHandlung = document.getElementById('filterHandlung').value;
             const fTag = document.getElementById('filterTag').value;
             const fThreat = document.getElementById('filterThreat').value;
+            // Mapping-Filter "with:<standard>" / "without:<standard>"; das Mapping wird bei Bedarf
+            // nachgeladen (gppMappings.onChange ruft applyFilters danach erneut auf).
+            const [fMapMode, fMapStd] = (document.getElementById('filterMapping')?.value || 'all').split(':');
+            if (fMapStd && gppMappings.status(fMapStd) === 'idle') gppMappings.load(fMapStd);
+            // Rückwärtssuche: die Eingabe trifft auch gemappte Ziel-IDs (A.8.2, 6.1.2, OIS-01, 2.1).
+            const rawQuery = document.getElementById('searchInput').value;
 
             // Prüfe, ob überhaupt ein Filter (inkl. Profil) aktiv ist
-            const anyFilterActive = (query !== "" || fClass !== "all" || fSec !== "all" || fEff !== "all" || fMod !== "all" || fHandlung !== "all" || fTag !== "all" || fThreat !== "all" || activeProfileIds !== null);
+            const anyFilterActive = (query !== "" || fClass !== "all" || fSec !== "all" || fEff !== "all" || fMod !== "all" || fHandlung !== "all" || fTag !== "all" || fThreat !== "all" || !!fMapStd || activeProfileIds !== null);
 
             document.querySelectorAll('.filterable-item, .filterable-container').forEach(el => {
                 el.classList.add('hidden');
@@ -2167,7 +2072,8 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
                 const cardThreats = card.dataset.threats ? JSON.parse(card.dataset.threats) : [];
 
                 // Beinhaltet jetzt die Prüfung gegen das Set activeProfileIds
-                const match = (!query || card.dataset.searchText.includes(query)) &&
+                const match = (!query || card.dataset.searchText.includes(query) || gppMappings.matchesTarget(card.id, rawQuery)) &&
+                              (!fMapStd || gppMappings.has(fMapStd, card.id) === (fMapMode === 'with')) &&
                               (fClass === 'all' || card.dataset.class === fClass) &&
                               (fSec === 'all' || card.dataset.sec === fSec) &&
                               (fEff === 'all' || card.dataset.effort === fEff) &&
@@ -2239,7 +2145,7 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
 
         function resetFilters() {
             document.getElementById('searchInput').value = '';
-            ['filterClass', 'filterSec', 'filterEffort', 'filterModal', 'filterHandlung', 'filterTag', 'filterThreat'].forEach(id => document.getElementById(id).value = 'all');
+            ['filterClass', 'filterSec', 'filterEffort', 'filterModal', 'filterHandlung', 'filterTag', 'filterThreat', 'filterMapping'].forEach(id => document.getElementById(id).value = 'all');
 
             document.getElementById('profileSelect').value = '';
             document.getElementById('profileInfo').textContent = '';
@@ -2397,8 +2303,10 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
             // Lade die Liste der verfügbaren Profile initial
             fetchProfilesList();
 
-            // Lade das vorberechnete BSI ED2023-Anforderungen-Mapping
-            loadED23Map();
+            // Mappings (ED23, ISO 27001/2, C5:2026, ENISA NIS2) einmalig und nicht blockierend
+            // vorab laden — für Treffer-Badges, Mapping-Filter und Rückwärtssuche. Fehlende
+            // Dateien (404) bleiben folgenlos; die Registerkarte meldet es beim Öffnen.
+            gppMappings.prefetch();
         });
     </script>
 </body>

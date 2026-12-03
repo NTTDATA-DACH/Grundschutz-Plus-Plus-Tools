@@ -2,7 +2,7 @@
 
 Gpp-ai-tool is a Python-based automation framework designed to facilitate the migration from BSI IT-Grundschutz Edition 2023 (Ed2023) to the modernized Grundschutz++ (G++) methodology using OSCAL 1.2.2 profiles.
 
-The tool uses Gemini 4 Argon on the Gemini Enterprise Agent Platform (or the Developer API) for semantic mapping and for AI-generated enrichment; everything computable is done in code first, the model only judges the residual.
+The tool uses Gemini 4 (Hydrogen as worker, Neon as judge) on the Gemini Enterprise Agent Platform (or the Developer API) for semantic mapping and for AI-generated enrichment; everything computable is done in code first, the model only judges the residual.
 
 ## Key Features
 
@@ -36,16 +36,19 @@ The tool is configured via environment variables, read by the typed `Settings` c
 | :--- | :--- | :--- |
 | `GCP_PROJECT_ID` | Google Cloud project for the Agent Platform via ADC | one of these two is required |
 | `GEMINI_API_KEY` | Gemini Developer API key (AI Studio); no gcloud/ADC needed | one of these two is required |
-| `REGION` | Location: `global`, `eu` or `us` (Argon is served on all three) | `global` |
-| `GEMINI_MODEL` | The one model id. Cost and quality are set per call by the thinking level, never by a second model | `gemini-4-argon` |
-| `MAKER_THINKING_LEVEL` | Thinking level (`low`/`medium`/`high`) of the maker and enrichment calls (candidates, maturity texts) | `medium` |
-| `CHECKER_THINKING_LEVEL` | Thinking level of the checker/verifier calls and of judgment-heavy mapping (prozessbausteine); on Argon `high` buys little over `medium` and triples the wall-clock | `medium` |
+| `REGION` | Location: `global`, `eu` or `us`. Use `eu` for large runs: implicit prefix caching (95 % discount) hit on `eu` but practically never on `global` (probe of 3 Dec 2026) | `global` |
+| `GEMINI_MODEL` | Model of the role `worker`: maker and bulk passes. Call sites name a role, never a model | `gemini-4-hydrogen` |
+| `GEMINI_JUDGE_MODEL` | Model of the role `judge`: checker verdicts and relation judgment. Without Neon access (403) set `gemini-4-hydrogen` here and `CHECKER_THINKING_LEVEL=xhigh`; the code has no silent fallback | `gemini-4-neon` |
+| `MAKER_THINKING_LEVEL` | Thinking level (`low`/`medium`/`high`/`xhigh`) of the worker calls (candidates, maturity texts) | `medium` |
+| `CHECKER_THINKING_LEVEL` | Thinking level of the judge calls (checker/verifier, relation judgment, prozessbausteine) | `high` |
 | `MAX_OUTPUT_TOKENS` | Output budget per call, thinking tokens included (>= 32768; above 65536 the SDK runs long decode) | `65536` |
-| `MAX_CONCURRENT_AI_REQUESTS` | Size of the parallel call pool (lower it on persistent 429s; 20 is fine on Argon pay-as-you-go and cuts the checker phase to a quarter) | `5` |
+| `MAX_CONCURRENT_AI_REQUESTS` | Size of the parallel call pool (lower it on persistent 429s; 20 is fine on pay-as-you-go and cuts the checker phase to a quarter) | `5` |
 | `API_MAX_RETRIES` | Retries per call for transient errors and schema violations together (max 5) | `5` |
 | `TEST` | `true`: a few items per stage, no credentials needed | `false` |
 | `OVERWRITE_TEMP_FILES` | `true`: regenerate existing outputs (CLI alias `--fresh`) | `false` |
-| `LOG_LEVEL` | `DEBUG` shows every backend call (httpx/httpcore, urllib3); read at process start | `INFO` |
+| `WORK_DIR` | Run directories of the standard mappings (resumable per-unit checkpoints) and local inputs; relative to `Gpp-ai-tool/`, gitignored | `.work` |
+| `ISO27001_LOCAL_CORPUS_PATH` | The licensee's local ISO/IEC 27001 + 27002:2022 corpus, written by `scripts/prepare_iso27001_local_corpus.py`; never committed | `.work/inputs/iso27001_2022_corpus.json` |
+| `LOG_LEVEL` | `DEBUG` shows every backend call (httpx2/httpcore2, urllib3); read at process start | `INFO` |
 | `URL_FETCH_TIMEOUT_SECONDS` / `URL_FETCH_RETRIES` | Remote source downloads (process environment only, not `.env`) | `30` / `3` |
 | `GPP_CATALOG_PIN_COMMIT` / `GPP_CATALOG_PIN_SHA256` | Pinned G++ catalog commit and its SHA-256 (defaults in `src/constants.py`; change both together; process environment only, not `.env`) | see constants |
 | `ED23_CATALOG_PIN_COMMIT` / `ED23_BD_CATALOG_PIN_SHA256` / `ED23_PLAIN_CATALOG_PIN_SHA256` | Pinned ED23 catalog commit (NTT DATA DACH edition) and the SHA-256 of its two files (process environment only, not `.env`) | see constants |
@@ -104,6 +107,7 @@ You can run specific stages using the `--stage` argument. The full pipeline runs
 | 9 | `stage_base_process_enhanced` | **Yes** (only for controls without cached maturity texts) | Enriches the process profiles (`Zielobjektkategorien/profile/process/`) with maturity sub-statements plus classifications as `alter` blocks, writing `*_enhanced.json` next to each base process profile. Since 5.2 it harvests the existing `*_enhanced.json` into `hilfsdateien/ed23_maturity_cache.json` (key `prozess:<stem>`) and reuses every block whose m3 prose still equals the control's statement; only new or reworded controls go to the model. Existing outputs are skipped unless `OVERWRITE_TEMP_FILES=true`. |
 | — | `stage_ed23_relationen` | **Yes** | Classification pass over the existing `gpp_ed23_anforderungen.json`: assigns every verified (G++ control, ED23 Anforderung) pair a differentiated OSCAL `relationship` instead of the constant `intersects-with`. Rewrites the file in place. Not part of the full pipeline; run explicitly. |
 | — | `stage_ed23_satz_abdeckung` | **Yes** | Per-sentence coverage judgment of the **official** ED23 Kompendium: for every normative sentence of every active Anforderung, a maker-checker pass judges which G++ controls demand the same activity. Writes `hilfsdateien/ed23_satz_abdeckung.json` (no Kompendium prose is serialized). Not part of the full pipeline; run explicitly. Basis of `scripts/prozess_luecken.py`. |
+| — | `stage_standard_mapping` | **Yes** (worker + judge) | Maps the G++ catalog to other standards with one generic three-pass engine: `--target iso27001` (ISO/IEC 27001:2022 clauses 4–10 and Annex A / ISO/IEC 27002:2022, 123 units; uses the local licensed corpus if present, otherwise the project's own descriptions), `--target c5` (BSI C5:2026, the 623 leaf criteria of `kataloge/c5-2026-oscal-catalog.json`), `--target enisa-nis2` (Annex of Implementing Regulation (EU) 2024/2690, 161 points of `kataloge/enisa-nis2-2024-2690-oscal-catalog.json`), or `all`. Pass 1 (worker): bidirectional candidate search in batches, IDs filtered against the sent sets; pass 2 (judge): independent checker per G++ control, verdict `bestaetigt`/`abgelehnt`/`unsicher`; pass 3 (judge): relationship and Begründung per control over all confirmed targets. Writes `hilfsdateien/gpp_iso27001_2022_mapping.json`, `gpp_c5_2026_mapping.json`, `gpp_enisa_nis2_mapping.json` (OSCAL 1.2.2 mapping collections). Not part of the full pipeline. |
 
 #### Data flow
 
@@ -123,7 +127,7 @@ catalogs + CSV (GitHub, pinned)
   9 base_process_enhanced ──► enriched process profiles (*_enhanced.json)   …/profile/process/   [AI]
 ```
 
-Verification: `python -I ../ED23-Baustein-profile/pruefe_export.py ../ED23-Baustein-profile/DE` (schema, imports, NG hash, control-only-once), `python scripts/check_pins.py` (pins against upstream), `python scripts/prozess_luecken.py` (which process Bausteine lack a GS++ carrier).
+Verification: `python -I ../ED23-Baustein-profile/pruefe_export.py ../ED23-Baustein-profile/DE` (schema, imports, NG hash, control-only-once), `python scripts/check_pins.py` (pins against upstream, including the self-pinned target catalogs and their SHA-256), `python scripts/prozess_luecken.py` (which process Bausteine lack a GS++ carrier).
 
 ### Running a single stage locally
 
@@ -141,6 +145,25 @@ To regenerate the ED23-Baustein profiles after a catalog or mapping change (step
 ./scripts/run_local.sh --stage stage_ng_katalog
 ./scripts/run_local.sh --stage stage_ED23_profiles_enhanced   # maturity texts from the cache, model only for the rest
 ```
+
+To map the G++ catalog to ISO/IEC 27001:2022, BSI C5:2026 and the NIS2 implementing regulation:
+
+```bash
+uv run python scripts/build_enisa_nis2_catalog.py --check      # the NIS2 catalog is reproducible from its pinned sources
+uv run python scripts/prepare_iso27001_local_corpus.py <your ISO files>   # only for --target iso27001; stays local
+REGION=eu ./scripts/run_local.sh --stage stage_standard_mapping --target c5 --limit 5   # smoke run, < $1
+REGION=eu ./scripts/run_local.sh --stage stage_standard_mapping --target all --check quick --version-date 2026-12-03
+```
+
+Every run first prints a cost estimate per model to stderr and ends with the real usage (calls, tokens, cache hit rate, USD). The run directory `.work/mappings/<target>-<hash>/` holds one JSON line per finished unit (`maker_gpp.jsonl`, `maker_target.jsonl`, `checker.jsonl`, `relations.jsonl`): an aborted run continues where it stopped, a finished run makes no call and — with the same `--version-date` — writes a byte-identical file. If any unit fails, nothing is published and the command exits with an error; start it again. Pairs the checker judged `unsicher` are never published; they are listed in `unsicher_review.json` in the run directory for a manual review. `--limit N` writes its export into the run directory, never over the published file. Use `REGION=eu`: the static prompt prefix (rules + corpus) is only discounted by implicit caching there.
+
+**Check depth and cost (`--check`).** `full` (default) is the three-pass run with the judge model: about 1,600 judge calls per target, in the order of $60–140 each. `quick` replaces passes 2 and 3 by one worker call per ~12 candidate pairs (thinking `low`) that returns verdict and relation together: about $0.003 per pair, a few dollars per target; this is how the published files were made. `none` publishes the maker candidates as they are (relation `intersects-with`, prop `check-status=ungeprueft`). In `quick` and `none`, candidates found only from the target side are left out: on the judged sample the judge confirmed about 70 % of the pairs found from both sides, 30 % of the GS++-side-only and 10 % of the target-side-only ones. Maker results and judge verdicts already in the run directory are reused by every mode.
+
+**Partial matches (`--soft all|FILE`, with `--check quick`).** The strict check asks for the same subject of regulation and leaves many controls without a mapping. `--soft` runs a second, softer pass over the pairs that were not published — for every control (`all`) or for the control ids in a JSON list (`FILE`): a pair is accepted when implementing the G++ control fulfils a nameable part of the target criterion or vice versa; merely supporting or preparing it is not enough. Controls in scope that had no candidate at all get one more candidate search. Accepted pairs carry `check-status=teilweise`. The published ISO file was made with `--soft all`, the C5 and NIS2 files with the list of controls that had no ISO or NIS2 mapping after the strict check.
+
+**ISO without a licensed text.** If no local corpus exists, `--target iso27001` uses the project's own German descriptions of the 30 clauses and 93 Annex A / ISO/IEC 27002 controls (`src/utils/iso27001_2022_beschreibungen.py`, written from general knowledge, ID list cross-checked against the ENISA mapping table). With a local corpus the norm text is used for matching and the leak guard applies.
+
+**ISO/IEC 27001 and 27002 are copyrighted.** Their wording never enters this repository: the local corpus lives under `.work/inputs/` (gitignored, plus the name patterns `*iso27001*corpus*`/`*iso27002*corpus*`), the published labels are the project's own German topics from `src/utils/iso27001_2022_units.py`, and before the ISO mapping is written every `remarks` and prop value is checked against the local corpus — a shared run of eight words aborts the export. Annex-A controls always carry the prefix `A.` (`A.5.1`), because `5.1`–`5.3`, `6.2`, `6.3`, `7.1`–`7.4` and `8.1`–`8.3` are also clauses of ISO/IEC 27001. The incomplete upstream BSI Annex-A mapping is deliberately not imported.
 
 The same pattern works for any stage name listed above. By default `OVERWRITE_TEMP_FILES` is `false`, so stages reuse existing outputs — a re-run only fills the gaps and rewrites only files whose content changed. `--fresh` (or `OVERWRITE_TEMP_FILES=true`) starts over; `--clear-all` first harvests the maturity texts of the existing profiles into `hilfsdateien/ed23_maturity_cache.json` and then wipes the generated output directories (the AI caches `ed23_maturity_cache.json` and `ed23_baustein_abgleich.json` survive; `--clear-ai-cache` removes them explicitly).
 

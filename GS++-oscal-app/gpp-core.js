@@ -24,8 +24,10 @@
    Kern auf, statt beim ersten Aufruf einer neuen Funktion das ganze Skript
    abzubrechen. Die Prüfung auf ein beliebiges Symbol reicht dafür nicht.
    v4: gppAi (KI-Aufrufe mit Schema, Pool, Chunking, Cache) und gppDocText
-   (Text aus PDF/DOCX/…) — Generator und Editor haben keine eigene Kopie mehr. */
-const GPP_CORE_VERSION = "4.2";
+   (Text aus PDF/DOCX/…) — Generator und Editor haben keine eigene Kopie mehr.
+   4.3: gppMappings (zentrale Multi-Standard-Mapping-Anzeige ED23, ISO 27001/2,
+   C5:2026, ENISA NIS2) — die vier Apps haben keine eigene ED23-Kopie mehr. */
+const GPP_CORE_VERSION = "4.3";
 const GPP_CFG_PREFIX = "gpp:cfg:";
 
 /* gpp-core.css gehoert seit Issue #40 zum Kern (Design-Tokens, Scrollbalken):
@@ -491,10 +493,10 @@ const GPP_RELEASE_MANIFEST_NS = "https://github.com/NTT-Data-Deutschland-SE/Grun
 const GPP_RELEASE_MANIFESTS = [
   {
     id: "release-5.2",
-    label: "GS++ Release 5.2 (BSI SdT dc44ea4 · Tools 1880842)",
+    label: "GS++ Release 5.2 (BSI SdT dc44ea4 · Tools cc6ada4)",
     date: "2026-11-23",
     sdtCommit: "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35",
-    toolsCommit: "1880842a9bb07ce5d47cdda929aa31f713bc2cbf",
+    toolsCommit: "cc6ada4bef89f070aaa91d44cddf4be56beac81a",
     catalog: {
       commit: "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35",
       sha256: "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a",
@@ -512,6 +514,13 @@ const GPP_RELEASE_MANIFESTS = [
       "methodik-profil": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/Zielobjektkategorien/profile/process/methodik_process_profile.json",
       "methodik-profil-enhanced": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/Zielobjektkategorien/profile/process/methodik_process_profile_enhanced.json",
       "ed23-anforderungen": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/hilfsdateien/gpp_ed23_anforderungen.json",
+      /* Multi-Standard-Mappings (gppMappings). Die Dateien entstehen erst mit dem Live-Lauf der
+         Mapping-Pipeline; bis zum Umpinnen liefert dieser Commit 404 — gppMappings zeigt dann
+         „Mapping-Datei noch nicht geladen / nicht vorhanden". */
+      "enisa-nis2-katalog": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/8f53b428966873cfc3376009899ed680a1b8d792/kataloge/enisa-nis2-2024-2690-oscal-catalog.json",
+      "iso27001-mapping": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/cc6ada4bef89f070aaa91d44cddf4be56beac81a/hilfsdateien/gpp_iso27001_2022_mapping.json",
+      "c5-mapping": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/cc6ada4bef89f070aaa91d44cddf4be56beac81a/hilfsdateien/gpp_c5_2026_mapping.json",
+      "enisa-nis2-mapping": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/cc6ada4bef89f070aaa91d44cddf4be56beac81a/hilfsdateien/gpp_enisa_nis2_mapping.json",
     },
   },
 ];
@@ -2932,4 +2941,626 @@ async function gppDocText(file, opts = {}) {
   }
   return String(text || "").split(GPP_NUL).join("").trim();
 }
+/* ---------- gppMappings: zentrale Multi-Standard-Mapping-Anzeige (v4.3) ----------
+   EIN Ort für das Laden und Darstellen aller Mappings GS++-Control → Fremdstandard.
+   Vorher trugen Viewer, Prüfung AP/AR, SSP ausfüllen und SSP-Generator je eine
+   eigene Kopie von buildEd23MapFromOscal / buildBsiItgsMapFromOscal / loadED23Map /
+   renderED23Table / showED23. Jetzt rufen alle vier nur noch
+     gppMappings.renderControlBar(controlId, options)
+   und bekommen eine kompakte Pill-Leiste [ED23] [ISO 27001/2] [C5:2026] [ENISA NIS2]
+   mit Treffer-Badges und umschaltbarer Tabelle direkt unter dem Control.
+
+   Datenquellen (alle über gppSource, also Release-Manifest bzw. Experten-Override):
+     ed23        ed23-anforderungen (Quelle „Tool") + itgs-gspp-mapping (Quelle „BSI",
+                 amtliches ITGS→GS++-Mapping, für die Anzeige invertiert)
+     iso27001    iso27001-mapping  — ausschließlich die eigene Hilfsdatei
+     c5          c5-mapping        (+ c5-katalog für den Originaltext, erst bei Klick)
+     enisa-nis2  enisa-nis2-mapping (+ enisa-nis2-katalog für Originaltext & Guidance)
+
+   Regeln:
+   - Lazy: geladen wird beim ersten Öffnen oder über prefetch() (nicht blockierend).
+     Fehlt eine Datei (404, noch nicht generiert, offline), zeigt die Registerkarte
+     „Mapping-Datei noch nicht geladen / nicht vorhanden" — kein Wurf, kein Startabbruch.
+   - XSS: JEDE Zeichenkette aus JSON (IDs, Labels, Relation, Begründung, Katalogtexte)
+     läuft durch gppEsc bzw. wird per textContent gesetzt. Kein rohes innerHTML mit Daten.
+   - relationship beschreibt immer die GS++-Maßnahme relativ zum Ziel. */
+const gppEsc = gppEscapeHtml;
+
+const GPP_MAPPING_REL_HINT = {
+  "equal-to": "identisch",
+  "equivalent-to": "inhaltlich gleichwertig",
+  "subset-of": "GS++-Maßnahme ist Teilmenge — das Ziel fordert mehr",
+  "superset-of": "GS++-Maßnahme geht über das Ziel hinaus",
+  "intersects-with": "überschneidet sich teilweise",
+};
+const GPP_MAPPING_TOOLS_REPO = "NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools";
+/* Für die Pin-Übersicht in config.html; default-URL = Tools-Commit des ersten Manifests. */
+const GPP_MAPPING_SOURCES = [
+  { id: "ed23-anforderungen", label: "G++/ED23 Anforderungen (Hilfsdatei)", path: "hilfsdateien/gpp_ed23_anforderungen.json" },
+  { id: "iso27001-mapping", label: "G++ → ISO/IEC 27001/27002:2022 Mapping (Hilfsdatei)", path: "hilfsdateien/gpp_iso27001_2022_mapping.json" },
+  { id: "c5-mapping", label: "G++ → BSI C5:2026 Mapping (Hilfsdatei)", path: "hilfsdateien/gpp_c5_2026_mapping.json" },
+  { id: "enisa-nis2-mapping", label: "G++ → ENISA NIS2 Mapping (Hilfsdatei)", path: "hilfsdateien/gpp_enisa_nis2_mapping.json" },
+  { id: "c5-katalog", label: "BSI C5:2026 Katalog", path: "kataloge/c5-2026-oscal-catalog.json" },
+  { id: "enisa-nis2-katalog", label: "ENISA NIS2 Katalog (DVO (EU) 2024/2690 + ENISA Guidance)", path: "kataloge/enisa-nis2-2024-2690-oscal-catalog.json" },
+];
+const GPP_MAPPING_MISSING_TEXT = "Mapping-Datei noch nicht geladen / nicht vorhanden";
+
+const GPP_MAPPING_STANDARDS = [
+  { id: "ed23", pill: "ED23", name: "BSI IT-Grundschutz Edition 2023",
+    title: "BSI IT-Grundschutz Edition 2023 – passende Anforderungen",
+    target: "ED23-Anforderung", empty: "Keine passenden BSI ED23-Anforderungen hinterlegt." },
+  { id: "iso27001", pill: "ISO 27001/2", name: "ISO/IEC 27001/27002:2022",
+    title: "ISO/IEC 27001:2022 (Klauseln 4–10) und Annex A / ISO/IEC 27002:2022",
+    target: "ISO-Klausel bzw. zum Annex-A-Control", source: "iso27001-mapping" },
+  { id: "c5", pill: "C5:2026", name: "BSI C5:2026",
+    title: "BSI C5:2026 – passende Kriterien",
+    target: "C5-Kriterium", source: "c5-mapping", catalog: "c5-katalog" },
+  { id: "enisa-nis2", pill: "ENISA NIS2", name: "ENISA NIS2 (DVO (EU) 2024/2690)",
+    title: "ENISA NIS2 – Durchführungsverordnung (EU) 2024/2690, Anhang",
+    target: "DVO-Punkt", source: "enisa-nis2-mapping", catalog: "enisa-nis2-katalog" },
+];
+
+const gppMappings = {
+  MISSING_TEXT: GPP_MAPPING_MISSING_TEXT,
+  /* Optionaler Logger der einbindenden App: (level, text) mit level ok|warn|debug. */
+  onLog: null,
+  _state: {},
+  _catalogs: {},
+  _listeners: [],
+  _index: null,
+
+  /* ----- Stammdaten ----- */
+  standards() { return GPP_MAPPING_STANDARDS.map(s => ({ id: s.id, pill: s.pill, name: s.name, title: s.title })); },
+  _def(stdId) { return GPP_MAPPING_STANDARDS.find(s => s.id === stdId) || null; },
+  _st(stdId) {
+    if (!this._def(stdId)) return null;
+    return this._state[stdId] || (this._state[stdId] = { status: "idle", byControl: {}, promise: null, error: "", notes: [], meta: null });
+  },
+  _log(level, text) {
+    try { if (typeof this.onLog === "function") this.onLog(level, text); } catch (e) { /* Logger darf nie stören */ }
+  },
+  _defaultUrl(path) {
+    return `https://raw.githubusercontent.com/${GPP_MAPPING_TOOLS_REPO}/${GPP_RELEASE_MANIFESTS[0].toolsCommit}/${path}`;
+  },
+  /* Quellen-Definitionen im Format von gppRegisterSources. */
+  sources() {
+    return GPP_MAPPING_SOURCES.map(s => ({ id: s.id, label: s.label, repo: GPP_MAPPING_TOOLS_REPO, path: s.path, default: this._defaultUrl(s.path) }));
+  },
+  /* Meldet die Mapping-Quellen zusammen mit den eigenen Quellen des Tools an
+     (eigene Einträge gewinnen bei gleicher ID). Gibt die vereinte Liste zurück. */
+  registerSources(toolId, ownSources = []) {
+    const own = ownSources || [];
+    const ids = new Set(own.map(s => s.id));
+    const all = own.concat(this.sources().filter(s => !ids.has(s.id)));
+    gppRegisterSources(toolId, all);
+    return all;
+  },
+  _sourceUrl(sourceId) {
+    const def = GPP_MAPPING_SOURCES.find(s => s.id === sourceId);
+    return gppSource(sourceId, def ? this._defaultUrl(def.path) : "");
+  },
+  async _fetchJson(url) {
+    if (!url) throw new Error("keine URL hinterlegt");
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  },
+
+  /* ----- Parser ----- */
+  _prop(obj, ...names) {
+    const p = ((obj && obj.props) || []).find(x => x && names.includes(x.name));
+    return p && p.value != null ? String(p.value) : "";
+  },
+  /* OSCAL 1.2.2 mapping-collection (Quelle = GS++-Control) → { controlId: [Eintrag] } */
+  _parseCollection(doc) {
+    const out = {}, mc = doc && doc["mapping-collection"];
+    if (!mc) return out;
+    (mc.mappings || []).forEach(mp => ((mp && mp.maps) || []).forEach(m => {
+      if (!m) return;
+      const richtung = this._prop(m, "matching-direction");
+      (m.sources || []).forEach(s => {
+        const cid = s && s["id-ref"];
+        if (!cid) return;
+        (m.targets || []).forEach(t => {
+          if (!t || !t["id-ref"]) return;
+          (out[cid] = out[cid] || []).push({
+            id: String(t["id-ref"]),
+            label: this._prop(t, "label", "title"),
+            section: this._prop(t, "target-section"),
+            sentence: this._prop(t, "statement-sentence"),
+            relationship: String(m.relationship || ""),
+            direction: richtung,
+            remarks: String(m.remarks || ""),
+          });
+        });
+      });
+    }));
+    return out;
+  },
+  _collectionMeta(doc) {
+    const mc = doc && doc["mapping-collection"];
+    if (!mc) return null;
+    return { version: String((mc.metadata && mc.metadata.version) || ""), status: String((mc.provenance && mc.provenance.status) || "") };
+  },
+  /* ED23-Hilfsdatei: mapping-collection oder das alte Eigenformat gpp_ed23_anforderungen_map. */
+  _parseEd23Tool(doc) {
+    const out = {};
+    if (doc && doc.gpp_ed23_anforderungen_map) {
+      Object.entries(doc.gpp_ed23_anforderungen_map).forEach(([cid, list]) => {
+        out[cid] = (list || []).map(a => ({
+          id: String(a.id || ""), label: String(a.name || ""), section: "", sentence: "",
+          relationship: String(a.relationship || ""), direction: "", remarks: String(a.begruendung || ""), quelle: "Tool",
+        }));
+      });
+      return out;
+    }
+    const parsed = this._parseCollection(doc);
+    Object.keys(parsed).forEach(cid => { out[cid] = parsed[cid].map(e => ({ ...e, quelle: "Tool" })); });
+    return out;
+  },
+  /* Amtliches BSI-GSMap-Mapping (ED23-Unteranforderung → GS++-Maßnahme): je GS++-Control
+     invertiert; subset-of/superset-of gespiegelt, damit die Relation GS++ → ED23 liest. */
+  _parseEd23Bsi(doc) {
+    const mirror = { "subset-of": "superset-of", "superset-of": "subset-of" };
+    const out = {}, mc = doc && doc["mapping-collection"];
+    if (!mc) return out;
+    (mc.mappings || []).forEach(mp => ((mp && mp.maps) || []).forEach(m => {
+      if (!m) return;
+      const gef = (m.props || []).filter(p => p && p.name === "elementare_gefaehrdung").map(p => String(p.value || ""));
+      const kurz = gef.map(v => (v.split(":")[0] || "").trim()).filter(Boolean).join(", ");
+      (m.targets || []).forEach(t => {
+        const cid = t && t["id-ref"];
+        if (!cid) return;
+        (m.sources || []).forEach(s => {
+          if (!s || !s["id-ref"]) return;
+          (out[cid] = out[cid] || []).push({
+            id: String(s["id-ref"]), label: "", section: "", sentence: "",
+            relationship: mirror[m.relationship] || String(m.relationship || ""), direction: "",
+            remarks: kurz ? "Elementare Gefährdungen: " + kurz : "", quelle: "BSI",
+          });
+        });
+      });
+    }));
+    return out;
+  },
+
+  /* ----- Laden ----- */
+  async _loadInto(stdId, st) {
+    const def = this._def(stdId);
+    if (stdId === "ed23") {
+      const manifest = gppReleaseManifest.active();
+      const teile = [
+        { name: "ED23-Mapping (Tool)", url: () => this._sourceUrl("ed23-anforderungen"), parse: d => this._parseEd23Tool(d) },
+        { name: "BSI-GSMap (ITGS→GS++)", url: () => gppSource("itgs-gspp-mapping", manifest && manifest.bsiItgsMap ? manifest.bsiItgsMap.url : ""), parse: d => this._parseEd23Bsi(d) },
+      ];
+      const ergebnisse = await Promise.all(teile.map(async teil => {
+        try { return { teil, map: teil.parse(await this._fetchJson(teil.url())) }; }
+        catch (e) { return { teil, fehler: String((e && e.message) || e) }; }
+      }));
+      const ok = ergebnisse.filter(r => r.map);
+      if (!ok.length) throw new Error(ergebnisse.map(r => `${r.teil.name}: ${r.fehler}`).join(" · "));
+      const merged = {};
+      ok.forEach(r => Object.keys(r.map).forEach(cid => { merged[cid] = (merged[cid] || []).concat(r.map[cid]); }));
+      st.byControl = merged;
+      st.notes = ergebnisse.filter(r => r.fehler).map(r => `${r.teil.name} nicht geladen (${r.fehler}) — die Tabelle zeigt nur die übrige Quelle.`);
+      return;
+    }
+    const doc = await this._fetchJson(this._sourceUrl(def.source));
+    if (!doc || !doc["mapping-collection"]) throw new Error("keine OSCAL mapping-collection");
+    st.byControl = this._parseCollection(doc);
+    st.meta = this._collectionMeta(doc);
+  },
+  /* Lädt ein Mapping genau einmal; wirft nie. Ergebnis: der Zustand mit
+     status "ok" | "missing". */
+  load(stdId) {
+    const st = this._st(stdId);
+    if (!st) return Promise.resolve(null);
+    if (st.promise) return st.promise;
+    st.status = "loading";
+    const t0 = (typeof performance !== "undefined" && performance.now) ? performance.now() : 0;
+    st.promise = (async () => {
+      try {
+        st.byControl = {}; st.notes = []; st.error = ""; st.meta = null;
+        await this._loadInto(stdId, st);
+        st.status = "ok";
+        const controls = Object.keys(st.byControl).length;
+        const refs = Object.values(st.byControl).reduce((s, v) => s + v.length, 0);
+        const ms = t0 ? ` (${Math.round(performance.now() - t0)}ms)` : "";
+        this._log("ok", `${this._def(stdId).pill}-Mapping geladen: ${controls} Controls, ${refs} Zuordnungen${ms}`);
+        st.notes.forEach(n => this._log("warn", n));
+      } catch (e) {
+        st.status = "missing";
+        st.byControl = {};
+        st.error = String((e && e.message) || e);
+        console.warn(`gppMappings: ${stdId} nicht geladen:`, e);
+        this._log("warn", `${this._def(stdId).pill}-Mapping: ${GPP_MAPPING_MISSING_TEXT} (${st.error})`);
+      }
+      this._index = null;
+      try { this._refreshBars(stdId); } catch (e) { console.warn(e); }
+      this._listeners.slice().forEach(fn => { try { fn(stdId, st); } catch (e) { console.warn(e); } });
+      return st;
+    })();
+    return st.promise;
+  },
+  /* Verwirft den Ladezustand (z. B. nach „Erneut versuchen") und lädt neu. */
+  reload(stdId) {
+    const st = this._st(stdId);
+    if (!st) return Promise.resolve(null);
+    st.promise = null;
+    return this.load(stdId);
+  },
+  /* Einmaliger, nicht blockierender Vorab-Abruf; Rückgabe-Promise wirft nie. */
+  prefetch(stdIds) {
+    const ids = (stdIds && stdIds.length ? stdIds : GPP_MAPPING_STANDARDS.map(s => s.id)).filter(id => this._def(id));
+    return Promise.all(ids.map(id => this.load(id)));
+  },
+  /* fn(stdId, zustand) nach jedem abgeschlossenen Ladeversuch. */
+  onChange(fn) { if (typeof fn === "function") this._listeners.push(fn); },
+
+  /* ----- Abfragen ----- */
+  status(stdId) { const st = this._st(stdId); return st ? st.status : "unknown"; },
+  entries(stdId, controlId) {
+    const st = this._st(stdId);
+    return (st && st.status === "ok" && st.byControl[controlId]) || [];
+  },
+  /* Trefferzahl, oder null solange (noch) nichts geladen ist. */
+  count(stdId, controlId) {
+    const st = this._st(stdId);
+    return st && st.status === "ok" ? (st.byControl[controlId] || []).length : null;
+  },
+  has(stdId, controlId) { return this.entries(stdId, controlId).length > 0; },
+  /* Anzeige-ID: C5 groß (OIS-01-01B), NIS2 ohne Präfix (2.1.2). */
+  displayId(stdId, id) {
+    const s = String(id == null ? "" : id);
+    if (stdId === "c5") return s.toUpperCase();
+    if (stdId === "enisa-nis2") return s.replace(/^nis2-/i, "");
+    return s;
+  },
+  _targetIds(controlId) {
+    if (!this._index) {
+      const idx = new Map();
+      GPP_MAPPING_STANDARDS.forEach(def => {
+        const st = this._state[def.id];
+        if (!st || st.status !== "ok") return;
+        Object.keys(st.byControl).forEach(cid => {
+          let set = idx.get(cid);
+          if (!set) idx.set(cid, set = new Set());
+          st.byControl[cid].forEach(e => {
+            set.add(e.id.toLowerCase());
+            set.add(this.displayId(def.id, e.id).toLowerCase());
+          });
+        });
+      });
+      this._index = new Map([...idx].map(([cid, set]) => [cid, [...set]]));
+    }
+    return this._index.get(controlId) || [];
+  },
+  /* Rückwärtssuche: trifft die Eingabe eine gemappte Ziel-ID des Controls?
+     Verglichen wird segmentweise ab dem Anfang der ID — „A.8.2" findet A.8.2, aber
+     nicht A.8.20; „OIS-01" findet OIS-01-01B; „2.1" findet die DVO-Punkte 2.1 und 2.1.x. */
+  matchesTarget(controlId, query) {
+    const q = String(query || "").trim().toLowerCase();
+    if (!q) return false;
+    const endetAufTrenner = /[.\-]$/.test(q);
+    return this._targetIds(controlId).some(id =>
+      id === q || (id.startsWith(q) && (endetAufTrenner || /[.\-]/.test(id.charAt(q.length)))));
+  },
+
+  /* ----- Darstellung ----- */
+  _ensureStyle() {
+    if (typeof document === "undefined" || document.getElementById("gpp-map-style")) return;
+    const el = document.createElement("style");
+    el.id = "gpp-map-style";
+    el.textContent = `
+.gpp-map-bar { margin: 8px 0; font-size: 12px; line-height: 1.45; text-align: left; }
+.gpp-map-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.gpp-map-cap { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-quiet, #8b8b99); margin-right: 2px; }
+.gpp-map-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; cursor: pointer;
+  background: var(--bg-elev-1, transparent); border: 1px solid var(--border-2, #555); color: var(--text-secondary, #bbb);
+  font: inherit; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.gpp-map-pill:hover { border-color: var(--accent, #a78bfa); color: var(--text-primary, #eee); }
+.gpp-map-pill.is-active { background: var(--accent-soft, rgba(167,139,250,.15)); border-color: var(--accent, #a78bfa); color: var(--text-primary, #eee); }
+.gpp-map-pill.is-missing { border-style: dashed; opacity: .7; }
+.gpp-map-badge { display: inline-block; min-width: 16px; padding: 0 5px; border-radius: 999px; text-align: center;
+  background: var(--accent, #a78bfa); color: var(--bg-deep, #111); font-size: 10px; font-weight: 700; }
+.gpp-map-badge:empty { display: none; }
+.gpp-map-pill.is-empty .gpp-map-badge, .gpp-map-pill.is-missing .gpp-map-badge { background: var(--bg-elev-3, rgba(128,128,128,.25)); color: var(--text-tertiary, #999); }
+.gpp-map-panel { margin-top: 8px; padding: 10px 12px; max-height: 26rem; overflow: auto; border-radius: 8px;
+  background: var(--bg-elev-1, rgba(128,128,128,.06)); border: 1px solid var(--border-1, #444); border-left: 2px solid var(--accent, #a78bfa); }
+.gpp-map-panel[hidden] { display: none; }
+.gpp-map-head { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--accent, #a78bfa); margin-bottom: 4px; }
+.gpp-map-sub, .gpp-map-note, .gpp-map-empty, .gpp-map-missing { color: var(--text-tertiary, #999); font-size: 11px; margin: 0 0 6px; }
+.gpp-map-empty { font-style: italic; }
+.gpp-map-note { color: var(--amber, #d97706); }
+.gpp-map-missing strong { display: block; color: var(--amber, #d97706); font-size: 12px; margin-bottom: 2px; }
+.gpp-map-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.gpp-map-table th { text-align: left; padding: 4px 8px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-quiet, #8b8b99); font-weight: 600; }
+.gpp-map-table td { padding: 5px 8px; vertical-align: top; border-top: 1px solid var(--border-1, #444); color: var(--text-secondary, #bbb); }
+.gpp-map-id { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; white-space: nowrap; color: var(--text-primary, #eee); }
+.gpp-map-rel { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; white-space: nowrap; cursor: help; }
+.gpp-map-why { color: var(--text-tertiary, #999); }
+.gpp-map-tag { display: inline-block; padding: 0 6px; margin: 0 4px 2px 0; border-radius: 4px; font-size: 10px; font-weight: 700; white-space: nowrap;
+  border: 1px solid var(--border-2, #555); color: var(--text-secondary, #bbb); }
+.gpp-map-tag.t-a { border-color: var(--blue, #60a5fa); color: var(--blue, #60a5fa); }
+.gpp-map-tag.t-b { border-color: var(--green, #4ade80); color: var(--green, #4ade80); }
+.gpp-map-tag.t-c { border-color: var(--amber, #d97706); color: var(--amber, #d97706); }
+.gpp-map-more, .gpp-map-retry { display: block; margin-top: 3px; padding: 0; background: none; border: none; cursor: pointer;
+  color: var(--accent, #a78bfa); font: inherit; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.gpp-map-more:hover, .gpp-map-retry:hover { text-decoration: underline; }
+.gpp-map-detail > td { background: var(--bg-sunken, rgba(0,0,0,.2)); }
+.gpp-map-detail h5 { margin: 6px 0 2px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-quiet, #8b8b99); font-weight: 700; }
+.gpp-map-detail p { margin: 0 0 6px; white-space: pre-wrap; color: var(--text-secondary, #bbb); }
+.gpp-map-detail .gpp-map-dtitle { font-weight: 700; color: var(--text-primary, #eee); }
+`;
+    document.head.appendChild(el);
+  },
+  _badge(stdId, controlId) {
+    const st = this._st(stdId);
+    if (!st || st.status === "idle") return { text: "", cls: "", title: "noch nicht geladen — wird beim Öffnen geladen" };
+    if (st.status === "loading") return { text: "…", cls: "is-empty", title: "wird geladen" };
+    if (st.status === "missing") return { text: "–", cls: "is-missing", title: GPP_MAPPING_MISSING_TEXT };
+    const n = (st.byControl[controlId] || []).length;
+    return { text: String(n), cls: n ? "has-hits" : "is-empty", title: n === 1 ? "1 Zuordnung" : n + " Zuordnungen" };
+  },
+  _pillHtml(def, controlId) {
+    const b = this._badge(def.id, controlId);
+    return `<button type="button" class="gpp-map-pill ${b.cls}" data-gpp-map-std="${gppEsc(def.id)}" title="${gppEsc(def.name + " — " + b.title)}" onclick="gppMappings._onPill(event, this)">${gppEsc(def.pill)}<span class="gpp-map-badge">${gppEsc(b.text)}</span></button>`;
+  },
+  /* Pill-Leiste für ein Control. Liefert einen HTML-String (alle Daten escaped) für
+     Template-Strings; mit options.mount wird stattdessen in dieses Element gerendert
+     und das Element zurückgegeben.
+       options.standards  Teilmenge/Reihenfolge der Standards (Default: alle vier)
+       options.label      Beschriftung vor den Pills (Default "Mappings", false = keine)
+       options.className  zusätzliche CSS-Klasse(n) am Wurzelelement
+       options.mount      Ziel-Element (optional) */
+  renderControlBar(controlId, options = {}) {
+    this._ensureStyle();
+    const cid = String(controlId == null ? "" : controlId);
+    const defs = (options.standards && options.standards.length
+      ? options.standards.map(id => this._def(id)).filter(Boolean)
+      : GPP_MAPPING_STANDARDS);
+    const label = options.label === false ? "" : (options.label || "Mappings");
+    const cls = String(options.className || "").replace(/[^A-Za-z0-9_\- ]/g, "");
+    const html = `<div class="gpp-map-bar${cls ? " " + cls : ""}" data-gpp-map-control="${gppEsc(cid)}" onclick="event.stopPropagation()">`
+      + `<div class="gpp-map-pills">${label ? `<span class="gpp-map-cap">${gppEsc(label)}</span>` : ""}${defs.map(d => this._pillHtml(d, cid)).join("")}</div>`
+      + `<div class="gpp-map-panel" hidden></div></div>`;
+    if (options.mount && options.mount.nodeType === 1) {
+      options.mount.innerHTML = html;
+      return options.mount;
+    }
+    return html;
+  },
+  /* Badges aller sichtbaren Leisten nach einem Ladeversuch nachziehen. */
+  _refreshBars(stdId) {
+    if (typeof document === "undefined") return;
+    const def = this._def(stdId);
+    document.querySelectorAll(".gpp-map-pill").forEach(btn => {
+      if (btn.dataset.gppMapStd !== stdId) return;
+      const bar = btn.closest(".gpp-map-bar");
+      if (!bar) return;
+      const b = this._badge(stdId, bar.dataset.gppMapControl || "");
+      btn.classList.remove("has-hits", "is-empty", "is-missing");
+      if (b.cls) btn.classList.add(b.cls);
+      btn.title = def.name + " — " + b.title;
+      const badge = btn.querySelector(".gpp-map-badge");
+      if (badge) badge.textContent = b.text;
+    });
+  },
+  _onPill(ev, btn) {
+    if (ev) ev.stopPropagation();
+    const bar = btn.closest(".gpp-map-bar");
+    if (!bar) return;
+    this.toggle(bar, btn.dataset.gppMapStd);
+  },
+  /* Öffnet/schließt eine Registerkarte einer Leiste (auch programmatisch nutzbar). */
+  async toggle(bar, stdId) {
+    const panel = bar.querySelector(".gpp-map-panel");
+    const def = this._def(stdId);
+    if (!panel || !def) return;
+    const pills = bar.querySelectorAll(".gpp-map-pill");
+    if (bar.dataset.gppMapOpen === stdId) {
+      delete bar.dataset.gppMapOpen;
+      panel.hidden = true;
+      panel.textContent = "";
+      pills.forEach(p => p.classList.remove("is-active"));
+      return;
+    }
+    bar.dataset.gppMapOpen = stdId;
+    pills.forEach(p => p.classList.toggle("is-active", p.dataset.gppMapStd === stdId));
+    panel.hidden = false;
+    if (this.status(stdId) !== "ok") {
+      panel.innerHTML = `<div class="gpp-map-head">${gppEsc(def.title)}</div><p class="gpp-map-empty">Mapping wird geladen …</p>`;
+    }
+    await this.load(stdId);
+    if (bar.dataset.gppMapOpen !== stdId) return;   // inzwischen umgeschaltet oder geschlossen
+    panel.innerHTML = this.renderTable(stdId, bar.dataset.gppMapControl || "");
+  },
+  _onRetry(ev, btn) {
+    if (ev) ev.stopPropagation();
+    const bar = btn.closest(".gpp-map-bar");
+    const stdId = bar && bar.dataset.gppMapOpen;
+    if (!stdId) return;
+    const panel = bar.querySelector(".gpp-map-panel");
+    panel.innerHTML = `<p class="gpp-map-empty">Mapping wird geladen …</p>`;
+    this.reload(stdId).then(() => {
+      if (bar.dataset.gppMapOpen === stdId) panel.innerHTML = this.renderTable(stdId, bar.dataset.gppMapControl || "");
+    });
+  },
+  _relCell(def, e) {
+    const hint = GPP_MAPPING_REL_HINT[e.relationship];
+    const tip = `OSCAL-Relation: GS++-Maßnahme relativ zum ${def.target}`
+      + (hint ? ` — ${e.relationship}: ${hint}` : "")
+      + (e.direction ? ` · Matching-Richtung: ${e.direction}` : "");
+    return `<td class="gpp-map-rel" title="${gppEsc(tip)}">${gppEsc(e.relationship)}</td>`;
+  },
+  _natCmp(a, b) { return String(a).localeCompare(String(b), "de", { numeric: true, sensitivity: "base" }); },
+  _c5Parts(e) {
+    const anzeige = this.displayId("c5", e.id);
+    let titel = e.label || "";
+    const m = titel.match(/\s*\[([^\]]*)\]\s*$/);
+    const ausLabel = m ? m[1] : "";
+    if (m) titel = titel.slice(0, m.index);
+    if (titel.toLowerCase().startsWith(e.id.toLowerCase())) titel = titel.slice(e.id.length).replace(/^\s*[—–\-:]\s*/, "");
+    const sektion = (e.section || ausLabel || "").toLowerCase();
+    const typ = sektion === "basic" ? { text: "Basic", cls: "t-b" }
+      : sektion === "additional-sharpen" ? { text: "Additional · Verschärfung", cls: "t-c" }
+      : sektion === "additional-complement" ? { text: "Additional · Ergänzung", cls: "t-c" }
+      : sektion.startsWith("additional") ? { text: "Additional", cls: "t-c" }
+      : { text: e.section || ausLabel || "", cls: "" };
+    return { anzeige, titel: titel.trim(), bereich: anzeige.split("-")[0], typ };
+  },
+  _moreBtn(stdId, id, text) {
+    return `<button type="button" class="gpp-map-more" data-gpp-map-std="${gppEsc(stdId)}" data-gpp-map-target="${gppEsc(id)}" onclick="gppMappings._onDetail(event, this)">${gppEsc(text)}</button>`;
+  },
+  /* Tabelle (oder Fallback-Hinweis) einer Registerkarte als HTML-String, alles escaped. */
+  renderTable(stdId, controlId) {
+    const def = this._def(stdId), st = this._st(stdId);
+    if (!def) return "";
+    const head = `<div class="gpp-map-head">${gppEsc(def.title)}</div>`;
+    if (st.status !== "ok") {
+      return head + `<div class="gpp-map-missing"><strong>${gppEsc(GPP_MAPPING_MISSING_TEXT)}</strong>`
+        + (st.status === "missing"
+          ? `${gppEsc(def.pill)}: ${gppEsc(st.error || "unbekannter Fehler")}<button type="button" class="gpp-map-retry" onclick="gppMappings._onRetry(event, this)">↻ Erneut versuchen</button>`
+          : "")
+        + `</div>`;
+    }
+    const notes = st.notes.map(n => `<p class="gpp-map-note">${gppEsc(n)}</p>`).join("");
+    const list = (st.byControl[controlId] || []).slice();
+    if (!list.length) {
+      return head + notes + `<p class="gpp-map-empty">${gppEsc(def.empty || `Kein Mapping zu ${def.name} für dieses Control hinterlegt.`)}</p>`;
+    }
+    let sub = "", cols, rows;
+    if (stdId === "ed23") {
+      const quelleTitle = q => q === "BSI"
+        ? "Amtliches BSI-GSMap-Mapping (ITGS→GS++), für die Anzeige invertiert; subset/superset auf die Leserichtung GS++→ED23 gespiegelt"
+        : "Mapping der Werkzeugsammlung (Gpp-ai-tool, Maker-Checker, Status draft)";
+      cols = ["Quelle", "ID", "Name der Anforderung", "Sätze", "Relation", "Begründung"];
+      rows = list.map(e => `<tr>`
+        + `<td title="${gppEsc(quelleTitle(e.quelle))}"><span class="gpp-map-tag ${e.quelle === "BSI" ? "t-c" : "t-a"}">${gppEsc(e.quelle || "Tool")}</span></td>`
+        + `<td class="gpp-map-id">${gppEsc(e.id)}</td>`
+        + `<td>${gppEsc(e.label)}</td>`
+        + `<td class="gpp-map-rel" title="Nummer des tragenden Satzes (Teilanforderung) der ED23-Anforderung">${gppEsc(e.sentence)}</td>`
+        + this._relCell(def, e)
+        + `<td class="gpp-map-why">${gppEsc(e.remarks)}</td></tr>`);
+    } else {
+      list.sort((a, b) => this._natCmp(this.displayId(stdId, a.id), this.displayId(stdId, b.id)));
+      const m = st.meta || {};
+      sub = `<p class="gpp-map-sub">${gppEsc("Mapping der Werkzeugsammlung (Gpp-ai-tool, Maker-Checker)"
+        + (m.status ? ` · Status ${m.status}` : "") + (m.version ? ` · Stand ${m.version}` : "")
+        + " · Entwurf, fachlich zu prüfen")}</p>`;
+      if (stdId === "iso27001") {
+        cols = ["Klausel / Control", "Thema", "OSCAL-Relation", "Begründung"];
+        rows = list.map(e => {
+          const annex = e.section ? e.section.toLowerCase() === "annex-a" : /^A\./i.test(e.id);
+          return `<tr><td><span class="gpp-map-id">${gppEsc(e.id)}</span> <span class="gpp-map-tag ${annex ? "t-b" : "t-a"}">${annex ? "Annex A" : "Klausel"}</span></td>`
+            + `<td>${gppEsc(e.label)}</td>` + this._relCell(def, e)
+            + `<td class="gpp-map-why">${gppEsc(e.remarks)}</td></tr>`;
+        });
+      } else if (stdId === "c5") {
+        cols = ["C5-Kriterium", "Bereich & Typ", "OSCAL-Relation", "Begründung"];
+        rows = list.map(e => {
+          const p = this._c5Parts(e);
+          return `<tr><td><span class="gpp-map-id">${gppEsc(p.anzeige)}</span>${this._moreBtn(stdId, e.id, "▸ Originaltext")}</td>`
+            + `<td><span class="gpp-map-tag t-a">${gppEsc(p.bereich)}</span>${p.typ.text ? `<span class="gpp-map-tag ${p.typ.cls}">${gppEsc(p.typ.text)}</span>` : ""}<div>${gppEsc(p.titel)}</div></td>`
+            + this._relCell(def, e)
+            + `<td class="gpp-map-why">${gppEsc(e.remarks)}</td></tr>`;
+        });
+      } else {
+        cols = ["DVO-Punkt", "Anforderung", "OSCAL-Relation", "Begründung"];
+        rows = list.map(e => `<tr><td><span class="gpp-map-id">${gppEsc(this.displayId(stdId, e.id))}</span>${this._moreBtn(stdId, e.id, "▸ Originaltext & Guidance")}</td>`
+          + `<td>${gppEsc(e.label)}</td>` + this._relCell(def, e)
+          + `<td class="gpp-map-why">${gppEsc(e.remarks)}</td></tr>`);
+      }
+    }
+    return head + sub + notes
+      + `<table class="gpp-map-table" data-gpp-map-table="${gppEsc(stdId)}"><thead><tr>${cols.map(c => `<th>${gppEsc(c)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
+  },
+
+  /* ----- Originaltext aus dem Zielkatalog (C5, ENISA NIS2) — erst bei Klick ----- */
+  /* Promise<Map id → { control, pfad[] }> oder null, wenn der Katalog fehlt. Wirft nie. */
+  _catalog(stdId) {
+    const def = this._def(stdId);
+    if (!def || !def.catalog) return Promise.resolve(null);
+    if (this._catalogs[stdId]) return this._catalogs[stdId];
+    const p = (async () => {
+      try {
+        const doc = await this._fetchJson(this._sourceUrl(def.catalog));
+        const idx = new Map();
+        /* tolerant gegenüber der Schachtelungstiefe: Gruppen in Gruppen, Controls in Controls */
+        const walk = (node, pfad) => {
+          if (!node || typeof node !== "object") return;
+          (node.groups || []).forEach(g => walk(g, g && g.title ? pfad.concat(String(g.title)) : pfad));
+          (node.controls || []).forEach(c => {
+            if (!c) return;
+            if (c.id != null && !idx.has(String(c.id))) idx.set(String(c.id), { control: c, pfad });
+            walk(c, c.title ? pfad.concat(String(c.title)) : pfad);
+          });
+        };
+        walk(doc && doc.catalog, []);
+        if (!idx.size) throw new Error("Katalog enthält keine Controls");
+        return idx;
+      } catch (e) {
+        console.warn(`gppMappings: Katalog ${def.catalog} nicht geladen:`, e);
+        this._log("warn", `${def.pill}-Katalog nicht geladen (${String((e && e.message) || e)}) — Originaltexte nicht verfügbar.`);
+        delete this._catalogs[stdId];   // nächster Klick versucht es erneut
+        return null;
+      }
+    })();
+    this._catalogs[stdId] = p;
+    return p;
+  },
+  _partText(part) {
+    const out = [];
+    const walk = (q, tiefe) => {
+      if (!q) return;
+      const lab = tiefe ? this._prop(q, "label") : "";
+      const zeile = [lab, q.prose ? String(q.prose) : ""].filter(Boolean).join(" ");
+      if (zeile) out.push(zeile);
+      (q.parts || []).forEach(c => walk(c, tiefe + 1));
+    };
+    walk(part, 0);
+    return out.join("\n");
+  },
+  async _onDetail(ev, btn) {
+    if (ev) ev.stopPropagation();
+    const row = btn.closest("tr");
+    if (!row) return;
+    const next = row.nextElementSibling;
+    if (next && next.classList.contains("gpp-map-detail")) { next.remove(); return; }
+    const stdId = btn.dataset.gppMapStd, id = btn.dataset.gppMapTarget || "";
+    const def = this._def(stdId);
+    const detail = document.createElement("tr");
+    detail.className = "gpp-map-detail";
+    const td = document.createElement("td");
+    td.colSpan = row.children.length;
+    td.textContent = "Originaltext wird geladen …";
+    detail.appendChild(td);
+    row.after(detail);
+    const idx = await this._catalog(stdId);
+    if (!detail.isConnected) return;
+    td.textContent = "";
+    /* ab hier ausschließlich textContent — Katalogtexte sind fremde Daten */
+    const add = (tag, text, cls) => {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      el.textContent = text;
+      td.appendChild(el);
+    };
+    if (!idx) { add("p", `Katalog (${def ? def.name : stdId}) noch nicht geladen / nicht vorhanden — Originaltext nicht verfügbar.`, "gpp-map-empty"); return; }
+    const hit = idx.get(id) || idx.get(id.toLowerCase());
+    if (!hit) { add("p", `${this.displayId(stdId, id)} ist im geladenen Katalog nicht enthalten.`, "gpp-map-empty"); return; }
+    const c = hit.control;
+    add("p", [this.displayId(stdId, id), ...hit.pfad.slice(-2), c.title ? String(c.title) : ""].filter(Boolean).join(" · "), "gpp-map-dtitle");
+    const parts = c.parts || [];
+    const stmts = parts.filter(p => p && p.name === "statement").map(p => this._partText(p)).filter(Boolean);
+    const guid = parts.filter(p => p && p.name === "guidance").map(p => this._partText(p)).filter(Boolean);
+    add("h5", stdId === "c5" ? "Kriterium (Originaltext)" : "Anforderung (Originaltext)");
+    if (stmts.length) stmts.forEach(t => add("p", t));
+    else add("p", "Kein Originaltext im Katalog hinterlegt.", "gpp-map-empty");
+    if (guid.length) {
+      add("h5", stdId === "enisa-nis2" ? "ENISA-Guidance" : "Ergänzende Hinweise (Guidance)");
+      guid.forEach(t => add("p", t));
+    }
+  },
+};
 /* ==GPP-CORE-END== */

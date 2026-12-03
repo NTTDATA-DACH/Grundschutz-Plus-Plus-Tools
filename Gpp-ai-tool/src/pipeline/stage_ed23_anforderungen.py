@@ -416,7 +416,7 @@ async def _verify_candidate(
                 prompt=prompt,
                 json_schema=verify_schema,
                 request_context_log=f"ED23Verify-{control_id}-{candidate['id']}",
-                thinking=app_config.checker_thinking_level,
+                thinking=app_config.checker_thinking_level, role="judge",
             )
         except Exception as e:
             logger.warning(
@@ -641,7 +641,8 @@ async def run_stage_ed23_anforderungen() -> None:
     expected_hashes: Dict[str, str] = {
         cid: compute_control_input_hash(
             cid, ctrl, corpus_hash, prompt_hash,
-            app_config.gemini_model, app_config.maker_thinking_level, app_config.checker_thinking_level,
+            f"{app_config.gemini_model}|{app_config.gemini_judge_model}",
+            app_config.maker_thinking_level, app_config.checker_thinking_level,
         )
         for cid, ctrl in control_items
     }
@@ -720,6 +721,7 @@ async def run_stage_ed23_anforderungen() -> None:
     stand = datetime.date.today().isoformat()
     run_provenance = {
         "model": app_config.gemini_model,
+        "judge_model": app_config.gemini_judge_model,
         "maker_thinking": app_config.maker_thinking_level,
         "checker_thinking": app_config.checker_thinking_level,
         "gpp_pin": GPP_CATALOG_PIN_COMMIT,
