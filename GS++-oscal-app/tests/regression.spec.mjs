@@ -853,7 +853,8 @@ test('#14 Eine Mapping-Logik: alle vier Apps nutzen gppMappings, Quellen sind ge
   });
   const base = `https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/${cfg.commit}/`;
   expect(cfg.urls).toEqual([
-    `${base}kataloge/enisa-nis2-2024-2690-oscal-catalog.json`,
+    // der NIS2-Katalog trägt den Commit, auf den auch die Mapping-Datei als Ziel zeigt
+    `${base.replace(cfg.commit, '8f53b428966873cfc3376009899ed680a1b8d792')}kataloge/enisa-nis2-2024-2690-oscal-catalog.json`,
     `${base}hilfsdateien/gpp_iso27001_2022_mapping.json`,
     `${base}hilfsdateien/gpp_c5_2026_mapping.json`,
     `${base}hilfsdateien/gpp_enisa_nis2_mapping.json`,

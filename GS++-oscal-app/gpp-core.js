@@ -493,10 +493,10 @@ const GPP_RELEASE_MANIFEST_NS = "https://github.com/NTT-Data-Deutschland-SE/Grun
 const GPP_RELEASE_MANIFESTS = [
   {
     id: "release-5.2",
-    label: "GS++ Release 5.2 (BSI SdT dc44ea4 · Tools 1880842)",
+    label: "GS++ Release 5.2 (BSI SdT dc44ea4 · Tools 229ae65)",
     date: "2026-11-23",
     sdtCommit: "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35",
-    toolsCommit: "1880842a9bb07ce5d47cdda929aa31f713bc2cbf",
+    toolsCommit: "229ae6546faa3531012ac0fc74053a53ac34c94a",
     catalog: {
       commit: "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35",
       sha256: "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a",
@@ -517,10 +517,10 @@ const GPP_RELEASE_MANIFESTS = [
       /* Multi-Standard-Mappings (gppMappings). Die Dateien entstehen erst mit dem Live-Lauf der
          Mapping-Pipeline; bis zum Umpinnen liefert dieser Commit 404 — gppMappings zeigt dann
          „Mapping-Datei noch nicht geladen / nicht vorhanden". */
-      "enisa-nis2-katalog": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/kataloge/enisa-nis2-2024-2690-oscal-catalog.json",
-      "iso27001-mapping": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/hilfsdateien/gpp_iso27001_2022_mapping.json",
-      "c5-mapping": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/hilfsdateien/gpp_c5_2026_mapping.json",
-      "enisa-nis2-mapping": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/hilfsdateien/gpp_enisa_nis2_mapping.json",
+      "enisa-nis2-katalog": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/8f53b428966873cfc3376009899ed680a1b8d792/kataloge/enisa-nis2-2024-2690-oscal-catalog.json",
+      "iso27001-mapping": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/229ae6546faa3531012ac0fc74053a53ac34c94a/hilfsdateien/gpp_iso27001_2022_mapping.json",
+      "c5-mapping": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/229ae6546faa3531012ac0fc74053a53ac34c94a/hilfsdateien/gpp_c5_2026_mapping.json",
+      "enisa-nis2-mapping": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/229ae6546faa3531012ac0fc74053a53ac34c94a/hilfsdateien/gpp_enisa_nis2_mapping.json",
     },
   },
 ];
