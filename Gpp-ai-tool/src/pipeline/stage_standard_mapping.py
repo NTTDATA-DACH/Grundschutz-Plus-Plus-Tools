@@ -75,6 +75,7 @@ from utils.oscal_mapping import (
     STANDARD_SPECS,
     MappingTargetSpec,
     QUICK_DESCRIPTION,
+    SOFT_DESCRIPTION,
     UNCHECKED_DESCRIPTION,
     to_standard_mapping_collection,
 )
@@ -302,6 +303,49 @@ GS++-Control relativ zum Ziel-Kriterium:
 
 begruendung: EIN kurzer deutscher Satz (höchstens 30 Wörter) in eigenen Worten: was sich deckt bzw. woran
 es scheitert. Korrektes Deutsch mit Umlauten und ß.{iso_regel}
+
+Formales: genau ein Eintrag je Kandidat, adressiert über seine Nummer (K1 -> nr 1, ...)."""
+# Soft pass (--soft): partial matches for controls the strict check left without a mapping.
+SOFT_VERSION = "s2"
+SOFT_MAKER_HINT = (
+    "Hinweis: Für die folgenden Controls wurde bisher kein Ziel-Kriterium gefunden. Nenne deshalb auch "
+    "Teilüberdeckungen: Ziel-Kriterien, die einen Teil des Controls verlangen, die das Control als "
+    "Einzelmaßnahme konkretisiert oder die dasselbe Schutzziel am selben Gegenstand verfolgen. Ein "
+    "plausibler Teil-Treffer ist besser als keiner; passt wirklich nichts, bleibt die Liste leer."
+)
+SOFT_CHECK_SYSTEM = """Du prüfst vorgeschlagene Zuordnungen zwischen Controls des BSI Grundschutz++ (GS++) und
+Kriterien von {ziel}. Ziel ist eine Orientierungshilfe für Anwender: Wer ein GS++-Control umsetzt, soll
+sehen, bei welchen Kriterien des anderen Standards ihm das hilft. Deshalb zählen ausdrücklich auch
+TEILWEISE Zuordnungen. Die Anfrage enthält ein oder mehrere GS++-Controls (je mit ===) und darunter
+nummerierte Kandidaten [K1], [K2], ...; jeder Kandidat nennt, zu welchem Control er gehört.
+
+Urteil je Kandidat:
+- "bestaetigt": Wer das GS++-Control umsetzt, erfüllt damit einen BENENNBAREN TEIL des Ziel-Kriteriums
+  (oder umgekehrt). Dazu genügt EINES davon:
+    * das GS++-Control ist eine konkrete Einzelmaßnahme, die das (allgemeinere) Ziel-Kriterium für
+      einen Teilbereich unmittelbar erfüllt,
+    * das Ziel-Kriterium ist eine Einzelmaßnahme, die vom (allgemeineren) GS++-Control mit verlangt wird,
+    * beide verlangen dieselbe Art von Maßnahme am selben Gegenstand, bei unterschiedlichem Umfang,
+      Detailgrad oder unterschiedlicher Lebenszyklusphase.
+  Unterschiedlicher Umfang ist ausdrücklich kein Ablehnungsgrund.
+- "abgelehnt":
+    * nur gemeinsames Schlagwort oder Oberthema, anderer Gegenstand oder anderes Schutzziel,
+    * nur mittelbarer Zusammenhang: das Control "unterstützt", "bereitet vor", "liefert eine Grundlage
+      für" oder "ist Voraussetzung für" das Ziel-Kriterium, ohne selbst einen Teil davon zu erfüllen,
+    * das Ziel-Kriterium ist eine allgemeine Querschnittspflicht (Dokumentenlenkung, Rollen, Ressourcen,
+      Führung, Richtlinien allgemein) und das Control nur einer von beliebig vielen Anwendungsfällen davon.
+  Faustregel: Würde ein Auditor das umgesetzte Control als Nachweis für einen Teil des Ziel-Kriteriums
+  akzeptieren? Wenn ja "bestaetigt", sonst "abgelehnt".
+
+relationship beschreibt das GS++-Control relativ zum Ziel-Kriterium:
+- "subset-of": das Control ist der engere Teil; das Ziel-Kriterium verlangt mehr oder ist allgemeiner.
+- "superset-of": das Control ist umfassender und schließt das Ziel-Kriterium ein.
+- "intersects-with": beide decken sich in einem Teil, und jede Seite hat etwas Eigenes.
+- "equivalent-to" / "equal-to": nur bei gleichem Umfang.
+Bei "abgelehnt" trage "intersects-with" ein.
+
+begruendung: EIN kurzer deutscher Satz (höchstens 30 Wörter) in eigenen Worten: welcher Teil sich deckt
+bzw. wozu das Control beiträgt, oder woran es scheitert. Korrektes Deutsch mit Umlauten und ß.{iso_regel}
 
 Formales: genau ein Eintrag je Kandidat, adressiert über seine Nummer (K1 -> nr 1, ...)."""
 QUICK_CHECK_SCHEMA: Dict[str, Any] = {
@@ -664,6 +708,7 @@ async def run_target_mapping(
     iso_corpus_texts: Optional[List[str]] = None,
     href: Optional[str] = None,
     check_mode: str = "full",
+    soft_scope: Any = None,
 ) -> RunResult:
     """Runs the three passes for one target standard and writes the OSCAL export.
 
@@ -821,20 +866,20 @@ async def run_target_mapping(
                 else:
                     eligible.append((gpp_id, cand))
 
-        quick: Dict[Tuple[str, str], Dict[str, Any]] = {}
-        if check_mode == "quick":
-            store_q = UnitStore(run_dir / "quick_check.jsonl")
+        async def pair_check(name: str, version: str, system: str, thinking: str,
+                             items: List[Tuple[str, Dict[str, Any]]]) -> Dict[Tuple[str, str], Dict[str, Any]]:
+            """One cheap worker pass over (control, candidate) pairs: verdict and relation together."""
+            store = UnitStore(run_dir / f"{name}.jsonl")
             groups: List[List[Tuple[str, Dict[str, Any]]]] = [[]]
-            for gpp_id, cand in eligible:  # whole controls per call, about QUICK_CHECK_PAIRS pairs
+            for gpp_id, cand in items:  # whole controls per call, about QUICK_CHECK_PAIRS pairs
                 if len(groups[-1]) >= QUICK_CHECK_PAIRS and groups[-1][-1][0] != gpp_id:
                     groups.append([])
                 groups[-1].append((gpp_id, cand))
-            units_q = [(g, _unit_key("quick", QUICK_CHECK_VERSION, [(c, x["target_id"]) for c, x in g]))
-                       for g in groups if g]
-            quick_system = QUICK_CHECK_SYSTEM.format(
-                ziel=TARGET_NAMES[target_key], iso_regel=ISO_RULE_RELATION if target_key == "iso27001" else "")
+            # key prefix "quick" (not the store name) is what the published runs were written with
+            prefix = "quick" if name == "quick_check" else name
+            units = [(g, _unit_key(prefix, version, [(c, x["target_id"]) for c, x in g])) for g in groups if g]
 
-            async def quick_check(item: Tuple[List[Tuple[str, Dict[str, Any]]], str]) -> None:
+            async def one(item: Tuple[List[Tuple[str, Dict[str, Any]]], str]) -> None:
                 group, key = item
 
                 async def work() -> None:
@@ -849,27 +894,33 @@ async def run_target_mapping(
                                      f"{_clip(target.statement, QUICK_STATEMENT_CHARS)}")
                     calls["n"] += 1
                     response = await client().generate_validated_json_response(
-                        "\n\n".join(parts), QUICK_CHECK_SCHEMA, f"{target_key}-q-{group[0][0]}-n{len(group)}",
-                        system_instruction=quick_system, role="worker", thinking="low",
+                        "\n\n".join(parts), QUICK_CHECK_SCHEMA,
+                        f"{target_key}-{name[0]}-{group[0][0]}-n{len(group)}",
+                        system_instruction=system, role="worker", thinking=thinking,
                     )
                     rows = _numbered(response, "urteile", len(group))
-                    await store_q.put(key, {"urteile": [
+                    await store.put(key, {"urteile": [
                         {"control_id": gpp_id, "target_id": cand["target_id"], "urteil": row.get("urteil"),
                          "relationship": row.get("relationship"), "begruendung": str(row.get("begruendung", "")).strip()}
                         for (gpp_id, cand), row in zip(group, rows)]})
 
-                await guarded("quick_check", f"{group[0][0]}..{group[-1][0]}", work)
+                await guarded(name, f"{group[0][0]}..{group[-1][0]}", work)
 
-            pending_q = [u for u in units_q if u[1] not in store_q.done]
-            logger.info(f"[{target_key}] Schnellprüfung (worker, thinking low): {len(pending_q)} von "
-                        f"{len(units_q)} Einheiten offen, {len(eligible)} Paare.")
-            await run_pool(pending_q, quick_check, pool)
+            pending = [u for u in units if u[1] not in store.done]
+            logger.info(f"[{target_key}] {name} (worker, thinking {thinking}): {len(pending)} von "
+                        f"{len(units)} Einheiten offen, {len(items)} Paare.")
+            await run_pool(pending, one, pool)
             if failures:
                 finish(False, False, None, {})
-                raise IncompleteRunError(f"{target_key}: {len(failures)} Schnellprüf-Einheiten offen; erneut starten.")
-            for _group, key in units_q:
-                for row in store_q.done[key]["urteile"]:
-                    quick[(row["control_id"], row["target_id"])] = row
+                raise IncompleteRunError(f"{target_key}: {len(failures)} Einheiten in {name} offen; erneut starten.")
+            return {(row["control_id"], row["target_id"]): row
+                    for _group, key in units for row in store.done[key]["urteile"]}
+
+        iso_regel = ISO_RULE_RELATION if target_key == "iso27001" else ""
+        quick: Dict[Tuple[str, str], Dict[str, Any]] = {}
+        if check_mode == "quick":
+            quick = await pair_check("quick_check", QUICK_CHECK_VERSION, QUICK_CHECK_SYSTEM.format(
+                ziel=TARGET_NAMES[target_key], iso_regel=iso_regel), "low", eligible)
 
         pairs_u: List[Dict[str, Any]] = []
         for gpp_id, cand in eligible:
@@ -892,8 +943,68 @@ async def run_target_mapping(
             pairs_u.append({"gpp_id": gpp_id, "target_id": target.id, "label": target.label,
                             "section": target.section, "relationship": relationship,
                             "direction": cand["direction"], "begruendung": remark, "check_status": status})
+        # --- soft pass (--soft): partial matches for the controls in scope ------------------
+        if soft_scope is not None and check_mode == "quick":
+            scope = set(gpp) if soft_scope == "all" else {c for c in soft_scope if c in gpp}
+            published = {(p["gpp_id"], p["target_id"]) for p in pairs_u}
+            # 1. candidate search once more for scope controls that have no candidate at all
+            store_m = UnitStore(run_dir / "soft_maker.jsonl")
+            empty = [c for c in gpp if c in scope and c not in candidates]
+            units_m = [(b, _unit_key("softmaker", SOFT_VERSION, b)) for b in _chunks(empty, STANDARD_MAPPING_BATCH_SIZE)]
+
+            async def soft_maker(item: Tuple[List[str], str]) -> None:
+                batch, key = item
+
+                async def work() -> None:
+                    prompt = (SOFT_MAKER_HINT + f"\n\nOrdne die folgenden {len(batch)} GS++-Controls zu.\n\n"
+                              + batch_controls_block([(cid, gpp[cid]) for cid in batch]))
+                    response = await ask(prompt, MAKER_GPP_SCHEMA, f"s1-{batch[0]}..{batch[-1]}", prompts["maker_gpp"], "worker")
+                    answered, missing, _discarded = filter_maker_response(response, "control_id", batch, valid_targets)
+                    if missing:
+                        raise ValueError(f"Antwort ohne Ergebnis für {missing}")
+                    await store_m.put(key, {"ids": batch, "treffer": answered})
+
+                await guarded("soft_maker", f"{batch[0]}..{batch[-1]}", work)
+
+            pending_m = [u for u in units_m if u[1] not in store_m.done]
+            logger.info(f"[{target_key}] weiche Kandidatensuche: {len(pending_m)} von {len(units_m)} Batches offen "
+                        f"({len(empty)} Controls ohne Kandidaten).")
+            await run_pool(pending_m, soft_maker, pool)
+            if failures:
+                finish(False, False, None, {})
+                raise IncompleteRunError(f"{target_key}: {len(failures)} Einheiten der weichen Suche offen; erneut starten.")
+            extra = merge_candidates([store_m.done[k] for _, k in units_m], [], list(gpp), [t.id for t in targets])
+            # 2. soft verdict for everything in scope that is not published yet
+            soft_items: List[Tuple[str, Dict[str, Any]]] = []
+            for gpp_id in gpp:
+                if gpp_id in scope:
+                    for cand in candidates.get(gpp_id, []) + extra.get(gpp_id, []):
+                        if (gpp_id, cand["target_id"]) not in published:
+                            soft_items.append((gpp_id, cand))
+            soft = await pair_check("soft_check", SOFT_VERSION, SOFT_CHECK_SYSTEM.format(
+                ziel=TARGET_NAMES[target_key], iso_regel=iso_regel), "low", soft_items)
+            for gpp_id, cand in soft_items:
+                row = soft[(gpp_id, cand["target_id"])]
+                remark = row["begruendung"] or (cand["maker_notes"][0] if cand["maker_notes"] else "")
+                if row["urteil"] != "bestaetigt" or not remark:
+                    count("weich_abgelehnt")
+                    continue
+                if spec.check_iso_leak and leak_index and find_verbatim_leak(remark, leak_index):
+                    count("leak_guard_zurueckgehalten")
+                    continue
+                count("veroeffentlicht_teilweise")
+                target = by_target[cand["target_id"]]
+                pairs_u.append({
+                    "gpp_id": gpp_id, "target_id": target.id, "label": target.label, "section": target.section,
+                    "relationship": row["relationship"] if row["relationship"] in RELATIONSHIPS else "intersects-with",
+                    "direction": cand["direction"], "begruendung": remark, "check_status": "teilweise"})
+            order_g = {cid: n for n, cid in enumerate(gpp)}
+            order_t = {t.id: n for n, t in enumerate(targets)}
+            pairs_u.sort(key=lambda p: (order_g[p["gpp_id"]], order_t[p["target_id"]]))
         ziel = spec.description.split(" zu ", 1)[1].split(". Bidirektionale", 1)[0]
         description = (QUICK_DESCRIPTION if check_mode == "quick" else UNCHECKED_DESCRIPTION).format(ziel=ziel)
+        if any(p["check_status"] == "teilweise" for p in pairs_u):
+            description += SOFT_DESCRIPTION
         if target_key == "iso27001":
             description += (" Enthält keinen Normwortlaut: Labels sind eigene deutsche Themenbezeichnungen; die "
                             "Annex-A-Controls entsprechen den Controls 5.1–8.34 von ISO/IEC 27002:2022.")
@@ -1081,6 +1192,7 @@ def _review_row(gpp_id: str, gpp: Dict[str, Dict[str, str]], by_target: Dict[str
 async def run_stage_standard_mapping(
     target: str = "all", *, limit: Optional[int] = None, fresh: bool = False, version_date: Optional[str] = None,
     check_mode: str = "full",
+    soft_scope: Any = None,
 ) -> List[RunResult]:
     """CLI entry: `--stage stage_standard_mapping --target {iso27001,c5,enisa-nis2,all}`."""
     keys = list(TARGET_KEYS) if target == "all" else [target]
@@ -1104,7 +1216,7 @@ async def run_stage_standard_mapping(
             results.append(await run_target_mapping(
                 key, gpp=gpp, targets=targets, target_corpus_sha=corpus_sha, limit=limit, fresh=fresh,
                 version_date=version_date, target_file_sha256=file_sha, iso_corpus_texts=iso_texts,
-                check_mode=check_mode,
+                check_mode=check_mode, soft_scope=soft_scope,
             ))
         except IncompleteRunError as e:
             logger.error(str(e))

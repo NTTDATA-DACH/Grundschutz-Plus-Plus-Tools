@@ -171,7 +171,13 @@ ED23_SPEC = MappingTargetSpec(
     ),
 )
 
-CHECK_STATUSES = ("bestaetigt", "ungeprueft")
+CHECK_STATUSES = ("bestaetigt", "teilweise", "ungeprueft")
+
+SOFT_DESCRIPTION = (
+    " Einträge mit check-status „teilweise“ stammen aus einem zweiten, weicheren Prüfdurchgang für "
+    "Paare, die die strenge Prüfung nicht bestanden hatten: Hier genügt, dass das GS++-Control "
+    "nachvollziehbar zur Erfüllung des Ziel-Kriteriums beiträgt oder umgekehrt (Teilüberdeckung)."
+)
 
 UNCHECKED_DESCRIPTION = (
     "Automatisch erzeugte Zuordnung der Grundschutz++-Controls zu {ziel}. Bidirektionale "

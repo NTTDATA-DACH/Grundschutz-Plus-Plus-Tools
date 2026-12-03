@@ -494,3 +494,45 @@ async def test_check_quick_failure_publishes_nothing(tmp_path):
         await _run(tmp_path, Failing(), check_mode="quick")
     assert not (tmp_path / "out" / "gpp_c5_2026_mapping.json").exists()
     assert client.calls == []
+
+
+class SoftClient(QuickClient):
+    """Quick check rejects everything in `reject`; the soft pass accepts whatever it is asked."""
+
+    async def generate_validated_json_response(self, prompt, json_schema, request_context_log="", **kw):
+        label = request_context_log
+        if "-s1-" in label:      # soft candidate search for controls without any candidate
+            self.calls.append({"label": label, "prompt": prompt})
+            ids = re.findall(r"^### (\S+) —", prompt, re.M)
+            return {"ergebnisse": [{"control_id": i, "treffer": [{"id": "ois-01-01b", "begruendung": "Teilaspekt."}]}
+                                   for i in ids]}
+        if "-s-" in label:
+            self.calls.append({"label": label, "prompt": prompt, "system": kw.get("system_instruction")})
+            n = len(re.findall(r"^\[K\d+\] zu ", prompt, re.M))
+            return {"urteile": [{"nr": k, "urteil": "bestaetigt", "relationship": "subset-of",
+                                 "begruendung": "Weich: deckt einen Teil ab."} for k in range(1, n + 1)]}
+        return await super().generate_validated_json_response(prompt, json_schema, label, **kw)
+
+
+async def test_soft_pass_adds_partial_matches_only_in_scope_and_marks_them(tmp_path):
+    strict = await _run(tmp_path, SoftClient(), check_mode="quick")
+    _, before = _maps(strict.output_path)
+    victim = before[0]
+    control, target = victim["sources"][0]["id-ref"], victim["targets"][0]["id-ref"]
+
+    # a fresh work dir where the strict check rejects that target: without --soft the pair is gone
+    client = SoftClient(reject=[target])
+    result = await _run(tmp_path, client, check_mode="quick", work_dir=tmp_path / "w2", soft_scope=[control])
+    _, maps = _maps(result.output_path)
+    assert validate_oscal(str(result.output_path), MAPPING_SCHEMA)
+    partial = [m for m in maps if _prop(m["props"], "check-status") == "teilweise"]
+    assert partial and {m["sources"][0]["id-ref"] for m in partial} == {control}      # scope respected
+    assert target in {m["targets"][0]["id-ref"] for m in partial}
+    assert all(m["remarks"].startswith("Weich") for m in partial)
+    assert "weicheren Prüfdurchgang" in json.dumps(_maps(result.output_path)[0], ensure_ascii=False)
+    keys = [(m["sources"][0]["id-ref"], m["targets"][0]["id-ref"]) for m in maps]
+    assert len(keys) == len(set(keys))                                                # no pair twice
+
+    again = SoftClient(reject=[target])
+    await _run(tmp_path, again, check_mode="quick", work_dir=tmp_path / "w2", soft_scope=[control])
+    assert again.calls == []                                                          # fully resumable

@@ -8,6 +8,7 @@ entry point for the GCP Cloud Run job.
 
 import logging
 import asyncio
+import json
 import argparse
 
 import os
@@ -62,6 +63,11 @@ async def main() -> None:
         help="stage_standard_mapping: full = judge model checks, then relations (expensive); "
              "quick = one cheap worker pass for verdict and relation; none = maker candidates as they are.",
     )
+    parser.add_argument(
+        "--soft", default=None, metavar="all|FILE",
+        help="stage_standard_mapping with --check quick: second, softer pass that also accepts partial "
+             "matches (check-status teilweise). 'all' = every control; FILE = JSON list of control ids.",
+    )
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be >= 1")
@@ -93,6 +99,8 @@ async def main() -> None:
             if args.stage == "stage_standard_mapping":
                 await stage_standard_mapping.run_stage_standard_mapping(
                     args.target, limit=args.limit, fresh=args.fresh, version_date=args.version_date, check_mode=args.check,
+                    soft_scope=(None if not args.soft else "all" if args.soft == "all"
+                                else json.loads(open(args.soft, encoding="utf-8").read())),
                 )
             elif args.stage == "stage_gpp":
                 stage_gpp.run_stage_gpp()
