@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from constants import REPO_ROOT
+from utils.iso27001_2022_beschreibungen import BESCHREIBUNG_DE
 from utils.iso27001_2022_units import (
     ISO27001_2022_UNITS,
     SECTION_ANNEX_A,
@@ -232,14 +233,26 @@ def iso_corpus_texts(doc: Dict[str, Any]) -> List[str]:
     return texts
 
 
-def load_iso27001_2022_targets(path: str | os.PathLike) -> Tuple[List[TargetControl], str, List[str]]:
-    """Returns targets, corpus hash and the corpus texts for the leak guard."""
+def iso_targets_builtin() -> List[TargetControl]:
+    """The 123 units with this project's own German descriptions as statement (no norm wording)."""
+    missing = [u["id"] for u in ISO27001_2022_UNITS if not BESCHREIBUNG_DE.get(u["id"], "").strip()]
+    if missing or len(BESCHREIBUNG_DE) != len(ISO27001_2022_UNITS):
+        raise ValueError(f"Eigene ISO-Beschreibungen passen nicht zur Einheitenliste (fehlend: {missing[:8]})")
+    return [TargetControl(
+        id=u["id"], display_id=u["display_id"], group_id=u["group_id"], group_title=u["group_title"],
+        label=u["thema_de"], section=u["section"], statement=BESCHREIBUNG_DE[u["id"]], guidance="",
+    ) for u in ISO27001_2022_UNITS]
+
+
+def load_iso27001_2022_targets(path: str | os.PathLike) -> Tuple[List[TargetControl], Optional[str], List[str]]:
+    """Returns targets, corpus hash and the corpus texts for the leak guard.
+
+    With a licensed local corpus at `path` the norm text is used (and guarded against leaks).
+    Without one the project's own descriptions are the target corpus; then there is no norm
+    text in the run at all and the list of leak-guard texts is empty.
+    """
     if not os.path.exists(path):
-        raise FileNotFoundError(
-            f"Lokaler ISO-Korpus fehlt: {path}. Mit eigener Lizenzkopie erzeugen: "
-            "uv run python scripts/prepare_iso27001_local_corpus.py <quelle> "
-            "(die Datei bleibt lokal und ist gitignored)."
-        )
+        return iso_targets_builtin(), None, []
     doc, sha = _load_pinned_json(path, None, "ISO-Korpus")
     return iso_targets_from_corpus(doc), sha, iso_corpus_texts(doc)
 
@@ -269,6 +282,6 @@ __all__ = [
     "ENISA_NIS2_CATALOG_PATH", "ENISA_NIS2_CATALOG_SHA256", "NIS2_ID_PREFIX", "NIS2_SECTION",
     "SECTION_CLAUSE", "SECTION_ANNEX_A", "sha256_file", "c5_targets_from_catalog",
     "load_c5_2026_targets", "nis2_targets_from_catalog", "load_enisa_nis2_targets",
-    "iso_targets_from_corpus", "iso_corpus_texts", "load_iso27001_2022_targets", "corpus_line",
+    "iso_targets_from_corpus", "iso_targets_builtin", "iso_corpus_texts", "load_iso27001_2022_targets", "corpus_line",
     "targets_sha256", "iso_unit", "Path",
 ]

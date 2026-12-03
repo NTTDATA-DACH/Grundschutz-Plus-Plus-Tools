@@ -171,6 +171,31 @@ ED23_SPEC = MappingTargetSpec(
     ),
 )
 
+CHECK_STATUSES = ("bestaetigt", "ungeprueft")
+
+UNCHECKED_DESCRIPTION = (
+    "Automatisch erzeugte Zuordnung der Grundschutz++-Controls zu {ziel}. Bidirektionale "
+    "Kandidatensuche durch ein Sprachmodell (GS++-seitig und zielseitig, Prop matching-direction; "
+    "„beide“ = von beiden Seiten unabhängig gefunden). OHNE vollständige Zweitprüfung "
+    "veröffentlicht: Prop check-status nennt je Paar „bestaetigt“ (vom Prüfmodell bestätigt) oder "
+    "„ungeprueft“; vom Prüfmodell abgelehnte Paare und ungeprüfte Paare, die nur zielseitig gefunden "
+    "wurden, sind nicht enthalten. In der geprüften Stichprobe bestätigte das Prüfmodell rund 70 % "
+    "der beidseitig und rund 30 % der nur GS++-seitig gefundenen Paare. Die Relation ist für "
+    "alle Paare pauschal intersects-with (inhaltliche Überschneidung), eine genauere "
+    "Relationsbestimmung hat nicht stattgefunden. Jede ID ist gegen beide Kataloge validiert. "
+    "Orientierungshilfe, kein geprüfter Konformitätsnachweis."
+)
+
+QUICK_DESCRIPTION = (
+    "Automatisch erzeugte Zuordnung der Grundschutz++-Controls zu {ziel}. Bidirektionale "
+    "Kandidatensuche durch ein Sprachmodell (GS++-seitig und zielseitig, Prop matching-direction), "
+    "danach Schnellprüfung jedes Kandidaten mit Bestimmung der Relation in einem Schritt durch "
+    "dasselbe Modell mit eigenem Prüfauftrag; nur bestätigte Paare sind enthalten (Prop "
+    "check-status). Kandidaten, die nur zielseitig gefunden wurden, sind nicht enthalten. Jede ID "
+    "ist gegen beide Kataloge validiert. relationship beschreibt das GS++-Control relativ zum "
+    "Ziel-Kriterium. Orientierungshilfe, kein geprüfter Konformitätsnachweis."
+)
+
 _STANDARD_DESCRIPTION = (
     "Automatisch erzeugte Zuordnung der Grundschutz++-Controls zu {ziel}. Bidirektionale "
     "Kandidatensuche (GS++-seitig und zielseitig, Prop matching-direction), unabhängige "
@@ -189,8 +214,8 @@ STANDARD_SPECS: Dict[str, MappingTargetSpec] = {
         description=_STANDARD_DESCRIPTION.format(
             ziel="den 30 normativen Unterklauseln 4.1–10.2 und den 93 Annex-A-Controls A.5.1–A.8.34 "
                  "von ISO/IEC 27001:2022"
-        ) + " Enthält keinen Normwortlaut: Labels sind eigene deutsche Themenbezeichnungen, "
-            "Begründungen sind gegen den lokalen Normtext auf wörtliche Übernahmen geprüft.",
+        ) + " Enthält keinen Normwortlaut: Labels sind eigene deutsche Themenbezeichnungen; die "
+            "Annex-A-Controls entsprechen den Controls 5.1–8.34 von ISO/IEC 27002:2022.",
         target_title="ISO/IEC 27001:2022, Information security management systems — Requirements (mit Annex A)",
         output_filename="gpp_iso27001_2022_mapping.json",
         check_iso_leak=True,
@@ -303,6 +328,11 @@ def to_standard_mapping_collection(
             "props": [{"name": "matching-direction", "ns": GPP_ENHANCEMENT_PROPS_NS, "value": direction}],
             "remarks": begruendung,
         })
+        if pair.get("check_status"):
+            if pair["check_status"] not in CHECK_STATUSES:
+                raise ValueError(f"{gpp_id} → {target_id}: unzulässiger check-status {pair['check_status']!r}")
+            maps[-1]["props"].append(
+                {"name": "check-status", "ns": GPP_ENHANCEMENT_PROPS_NS, "value": pair["check_status"]})
 
     def resource(role: str, title: str, href: str, sha256: Optional[str]) -> Dict[str, Any]:
         rlink: Dict[str, Any] = {"href": href}

@@ -105,8 +105,14 @@ def test_iso_corpus_must_be_complete_and_unambiguous():
     bare[4] = {**bare[4], "id": "5.1", "section": None}   # clause 5.1 without its section
     with pytest.raises(ValueError, match="ambiguous"):
         tc.iso_targets_from_corpus({"units": bare})
-    with pytest.raises(FileNotFoundError, match="prepare_iso27001_local_corpus"):
-        tc.load_iso27001_2022_targets("/nonexistent/corpus.json")
+
+
+def test_iso_without_local_corpus_uses_own_descriptions():
+    targets, sha, texts = tc.load_iso27001_2022_targets("/nonexistent/corpus.json")
+    assert len(targets) == 123 and sha is None and texts == []
+    assert [t.id for t in targets][:1] == ["4.1"] and targets[-1].id == "A.8.34"
+    assert all(len(t.statement) > 40 for t in targets)
+    assert sum(t.section == "annex-a" for t in targets) == 93
 
 
 # ── local ISO importer ────────────────────────────────────────────────────────────────────

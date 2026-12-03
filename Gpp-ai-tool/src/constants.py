@@ -184,7 +184,7 @@ STANDARD_MAPPING_CHECK_CHUNK = int(os.environ.get("STANDARD_MAPPING_CHECK_CHUNK"
 # compares them with the self-pins of the GS++-oscal-app. A new catalog is committed first,
 # then pinned here; the release self-pin moves both together with the app.
 C5_CATALOG_PIN_COMMIT = "1880842a9bb07ce5d47cdda929aa31f713bc2cbf"
-ENISA_NIS2_CATALOG_PIN_COMMIT = ""
+ENISA_NIS2_CATALOG_PIN_COMMIT = "8f53b428966873cfc3376009899ed680a1b8d792"
 STANDARD_CATALOG_PIN_COMMITS = {"c5": C5_CATALOG_PIN_COMMIT, "enisa-nis2": ENISA_NIS2_CATALOG_PIN_COMMIT}
 # How many ED2023 Anforderungen stage_prozessbausteine sends per request. The whole G++
 # catalog is the (cached) grounding corpus, so the chunk only bounds the *output* size and

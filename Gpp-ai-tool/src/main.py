@@ -57,6 +57,11 @@ async def main() -> None:
         help="stage_standard_mapping: metadata version/last-modified date (YYYY-MM-DD, default today). "
              "Same date + same run directory = byte-identical output.",
     )
+    parser.add_argument(
+        "--check", choices=["full", "quick", "none"], default="full",
+        help="stage_standard_mapping: full = judge model checks, then relations (expensive); "
+             "quick = one cheap worker pass for verdict and relation; none = maker candidates as they are.",
+    )
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be >= 1")
@@ -87,7 +92,7 @@ async def main() -> None:
             logger.info(f"Starting OSCAL generation pipeline for stage: {args.stage}...")
             if args.stage == "stage_standard_mapping":
                 await stage_standard_mapping.run_stage_standard_mapping(
-                    args.target, limit=args.limit, fresh=args.fresh, version_date=args.version_date,
+                    args.target, limit=args.limit, fresh=args.fresh, version_date=args.version_date, check_mode=args.check,
                 )
             elif args.stage == "stage_gpp":
                 stage_gpp.run_stage_gpp()

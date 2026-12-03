@@ -44,6 +44,7 @@ writes its export into the run directory, never over the published file.
 from __future__ import annotations
 
 import asyncio
+import dataclasses
 import datetime
 import hashlib
 import json
@@ -73,6 +74,8 @@ from utils.oscal_mapping import (
     RELATIONSHIPS,
     STANDARD_SPECS,
     MappingTargetSpec,
+    QUICK_DESCRIPTION,
+    UNCHECKED_DESCRIPTION,
     to_standard_mapping_collection,
 )
 from utils.target_catalogs import (
@@ -269,6 +272,51 @@ RELATION_SCHEMA: Dict[str, Any] = {
         "required": ["nr", "relationship", "begruendung"],
     }}},
     "required": ["paare"],
+}
+
+
+# Quick check (--check quick): verdict and relation in one cheap worker call. Deliberately not
+# part of PROMPT_VERSION — its units carry QUICK_CHECK_VERSION in their key instead, so adding or
+# changing it never invalidates the maker results of a run directory.
+CHECK_MODES = ("full", "quick", "none")
+QUICK_CHECK_VERSION = "q1"
+QUICK_CHECK_PAIRS = 12
+QUICK_STATEMENT_CHARS = 900
+QUICK_CHECK_SYSTEM = """Du prüfst vorgeschlagene Zuordnungen zwischen Controls des BSI Grundschutz++ (GS++) und
+Kriterien von {ziel}. Die Anfrage enthält ein oder mehrere GS++-Controls (je mit ===) und darunter
+nummerierte Kandidaten [K1], [K2], ...; jeder Kandidat nennt, zu welchem Control er gehört.
+
+Urteil je Kandidat:
+- "bestaetigt": Control und Ziel-Kriterium haben denselben Regelungsgegenstand; es lässt sich eine
+  konkrete Pflicht oder Maßnahme benennen, die in BEIDEN Texten steht (ganz oder teilweise).
+- "abgelehnt": bloße Themennähe oder gemeinsames Schlagwort, anderes Objekt, andere Phase (planen /
+  umsetzen / überprüfen) ohne gemeinsame Pflicht, oder allgemeine Rahmenpflicht gegenüber spezieller
+  Einzelmaßnahme ohne inhaltliche Deckung. Im Zweifel "abgelehnt".
+
+relationship (nur bei "bestaetigt" von Bedeutung, sonst "intersects-with" eintragen) beschreibt das
+GS++-Control relativ zum Ziel-Kriterium:
+- "equivalent-to": gleiche Pflichten, gleicher Umfang.   - "equal-to": zusätzlich sachlich gleicher Wortlaut.
+- "superset-of": das GS++-Control verlangt alles, was das Ziel-Kriterium verlangt, und mehr.
+- "subset-of": das Ziel-Kriterium verlangt alles, was das GS++-Control verlangt, und mehr.
+- "intersects-with": beide decken sich in einem Teil, und jede Seite hat etwas, das die andere nicht hat.
+
+begruendung: EIN kurzer deutscher Satz (höchstens 30 Wörter) in eigenen Worten: was sich deckt bzw. woran
+es scheitert. Korrektes Deutsch mit Umlauten und ß.{iso_regel}
+
+Formales: genau ein Eintrag je Kandidat, adressiert über seine Nummer (K1 -> nr 1, ...)."""
+QUICK_CHECK_SCHEMA: Dict[str, Any] = {
+    "type": "object",
+    "properties": {"urteile": {"type": "array", "items": {
+        "type": "object",
+        "properties": {
+            "nr": {"type": "integer"},
+            "urteil": {"type": "string", "enum": ["bestaetigt", "abgelehnt"]},
+            "relationship": {"type": "string", "enum": list(RELATIONSHIPS)},
+            "begruendung": {"type": "string"},
+        },
+        "required": ["nr", "urteil", "relationship", "begruendung"],
+    }}},
+    "required": ["urteile"],
 }
 
 
@@ -615,6 +663,7 @@ async def run_target_mapping(
     target_file_sha256: Optional[str] = None,
     iso_corpus_texts: Optional[List[str]] = None,
     href: Optional[str] = None,
+    check_mode: str = "full",
 ) -> RunResult:
     """Runs the three passes for one target standard and writes the OSCAL export.
 
@@ -641,7 +690,8 @@ async def run_target_mapping(
     valid_gpp = {cid.casefold(): cid for cid in gpp}
     leak_index = build_leak_index(iso_corpus_texts or []) if spec.check_iso_leak else set()
     if spec.check_iso_leak and not leak_index:
-        raise ValueError("ISO-Modus ohne lokalen Korpus für den Leak-Guard — Abbruch")
+        logger.info(f"[{target_key}] kein lokaler Normtext: Zielkorpus sind die eigenen Beschreibungen, "
+                    "der Leak-Guard hat nichts zu vergleichen.")
 
     client_box: List[Any] = []
     calls = {"n": 0}
@@ -741,6 +791,133 @@ async def run_target_mapping(
     for gpp_id, cands in candidates.items():
         for chunk in _chunks(cands, STANDARD_MAPPING_CHECK_CHUNK):
             check_units.append((gpp_id, chunk, _unit_key("check", gpp_id, [c["target_id"] for c in chunk])))
+
+    if check_mode != "full":
+        # --- "none": maker candidates as they are. "quick": one cheap worker pass that gives
+        # verdict and relation together. Verdicts an earlier (aborted) judge run already paid
+        # for are used in both modes: rejected and doubtful pairs stay out, confirmed ones stay in.
+        known: Dict[Tuple[str, str], str] = {}
+        for gpp_id, _chunk, key in check_units:
+            for verdict in (stores["checker"].done.get(key) or {}).get("urteile", []):
+                known[(gpp_id, verdict["target_id"])] = verdict["urteil"]
+        tally_u: Dict[str, int] = {}
+
+        def count(name: str) -> None:
+            tally_u[name] = tally_u.get(name, 0) + 1
+
+        eligible: List[Tuple[str, Dict[str, Any]]] = []
+        for gpp_id, cands in candidates.items():
+            for cand in cands:
+                verdict = known.get((gpp_id, cand["target_id"]))
+                if not cand["maker_notes"]:
+                    count("ohne_begruendung")
+                elif verdict in ("abgelehnt", "unsicher"):
+                    count(f"judge_{verdict}")
+                elif verdict is None and cand["direction"] == "ziel-seitig":
+                    # Measured on the judged part of the C5 and NIS2 runs: the judge confirmed about
+                    # 70 % of the pairs found from both sides, 30 % of the GS++-side-only ones and
+                    # 10 % of the target-side-only ones. The last group is left out unless confirmed.
+                    count("nur_zielseitig_ausgelassen")
+                else:
+                    eligible.append((gpp_id, cand))
+
+        quick: Dict[Tuple[str, str], Dict[str, Any]] = {}
+        if check_mode == "quick":
+            store_q = UnitStore(run_dir / "quick_check.jsonl")
+            groups: List[List[Tuple[str, Dict[str, Any]]]] = [[]]
+            for gpp_id, cand in eligible:  # whole controls per call, about QUICK_CHECK_PAIRS pairs
+                if len(groups[-1]) >= QUICK_CHECK_PAIRS and groups[-1][-1][0] != gpp_id:
+                    groups.append([])
+                groups[-1].append((gpp_id, cand))
+            units_q = [(g, _unit_key("quick", QUICK_CHECK_VERSION, [(c, x["target_id"]) for c, x in g]))
+                       for g in groups if g]
+            quick_system = QUICK_CHECK_SYSTEM.format(
+                ziel=TARGET_NAMES[target_key], iso_regel=ISO_RULE_RELATION if target_key == "iso27001" else "")
+
+            async def quick_check(item: Tuple[List[Tuple[str, Dict[str, Any]]], str]) -> None:
+                group, key = item
+
+                async def work() -> None:
+                    parts: List[str] = []
+                    last = None
+                    for n, (gpp_id, cand) in enumerate(group, start=1):
+                        if gpp_id != last:
+                            parts.append("=== " + control_block(gpp_id, gpp[gpp_id]))
+                            last = gpp_id
+                        target = by_target[cand["target_id"]]
+                        parts.append(f"[K{n}] zu {gpp_id}: {target.display_id} | {target.label}\n"
+                                     f"{_clip(target.statement, QUICK_STATEMENT_CHARS)}")
+                    calls["n"] += 1
+                    response = await client().generate_validated_json_response(
+                        "\n\n".join(parts), QUICK_CHECK_SCHEMA, f"{target_key}-q-{group[0][0]}-n{len(group)}",
+                        system_instruction=quick_system, role="worker", thinking="low",
+                    )
+                    rows = _numbered(response, "urteile", len(group))
+                    await store_q.put(key, {"urteile": [
+                        {"control_id": gpp_id, "target_id": cand["target_id"], "urteil": row.get("urteil"),
+                         "relationship": row.get("relationship"), "begruendung": str(row.get("begruendung", "")).strip()}
+                        for (gpp_id, cand), row in zip(group, rows)]})
+
+                await guarded("quick_check", f"{group[0][0]}..{group[-1][0]}", work)
+
+            pending_q = [u for u in units_q if u[1] not in store_q.done]
+            logger.info(f"[{target_key}] Schnellprüfung (worker, thinking low): {len(pending_q)} von "
+                        f"{len(units_q)} Einheiten offen, {len(eligible)} Paare.")
+            await run_pool(pending_q, quick_check, pool)
+            if failures:
+                finish(False, False, None, {})
+                raise IncompleteRunError(f"{target_key}: {len(failures)} Schnellprüf-Einheiten offen; erneut starten.")
+            for _group, key in units_q:
+                for row in store_q.done[key]["urteile"]:
+                    quick[(row["control_id"], row["target_id"])] = row
+
+        pairs_u: List[Dict[str, Any]] = []
+        for gpp_id, cand in eligible:
+            judged = known.get((gpp_id, cand["target_id"]))  # "bestaetigt" or None here
+            row = quick.get((gpp_id, cand["target_id"]))
+            relationship, remark, status = "intersects-with", cand["maker_notes"][0], judged or "ungeprueft"
+            if row is not None:
+                accepted = row["urteil"] == "bestaetigt" and row["relationship"] in RELATIONSHIPS
+                if not accepted and not judged:
+                    count("schnellpruefung_abgelehnt")
+                    continue
+                status = "bestaetigt"
+                if accepted:
+                    relationship, remark = row["relationship"], row["begruendung"] or remark
+            if spec.check_iso_leak and leak_index and find_verbatim_leak(remark, leak_index):
+                count("leak_guard_zurueckgehalten")
+                continue
+            count(f"veroeffentlicht_{status}")
+            target = by_target[cand["target_id"]]
+            pairs_u.append({"gpp_id": gpp_id, "target_id": target.id, "label": target.label,
+                            "section": target.section, "relationship": relationship,
+                            "direction": cand["direction"], "begruendung": remark, "check_status": status})
+        ziel = spec.description.split(" zu ", 1)[1].split(". Bidirektionale", 1)[0]
+        description = (QUICK_DESCRIPTION if check_mode == "quick" else UNCHECKED_DESCRIPTION).format(ziel=ziel)
+        if target_key == "iso27001":
+            description += (" Enthält keinen Normwortlaut: Labels sind eigene deutsche Themenbezeichnungen; die "
+                            "Annex-A-Controls entsprechen den Controls 5.1–8.34 von ISO/IEC 27002:2022.")
+            if not leak_index:
+                description += (" Verglichen wurde auf ISO-Seite gegen eigene Kurzbeschreibungen der Klauseln "
+                                "und Controls, nicht gegen den Normtext.")
+        document = to_standard_mapping_collection(
+            dataclasses.replace(spec, description=description), pairs_u,
+            version_date=version_date, target_href=href or target_href(target_key, allow_unpinned=bool(limit)),
+            source_sha256=gpp_sha256, target_sha256=target_file_sha256,
+        )
+        out = (run_dir / f"smoke_export_limit{limit}.json" if limit
+               else Path(output_path) if output_path else Path(SDT_HELPER_OUTPUT_DIR) / spec.output_filename)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        _write_json(out, document)
+        counts = {
+            "gpp_controls": len(gpp_ids), "target_controls": len(target_ids), "kandidatenpaare": n_candidates,
+            "verworfene_ids": n_discarded, **dict(sorted(tally_u.items())),
+            "veroeffentlicht": len(pairs_u), "pruefung": check_mode,
+            "gpp_controls_mit_mapping": len({p["gpp_id"] for p in pairs_u}),
+            "ziel_kriterien_mit_mapping": len({p["target_id"] for p in pairs_u}),
+        }
+        logger.info(f"[{target_key}] fertig (Prüfung: {check_mode}): {counts} -> {out}")
+        return finish(True, not limit, out, counts)
 
     async def check(item: Tuple[str, List[Dict[str, Any]], str]) -> None:
         gpp_id, chunk, key = item
@@ -846,7 +1023,7 @@ async def run_target_mapping(
         "target": target_key, "hinweis": "Nicht veröffentlichte Paare zur manuellen Fachprüfung.", "paare": review,
     })
 
-    if spec.check_iso_leak:
+    if spec.check_iso_leak and leak_index:
         assert_no_verbatim_iso_leak(
             [(p["gpp_id"], f, p[k]) for p in pairs
              for f, k in (("remarks", "begruendung"), ("props.label", "label"), ("props.target-section", "section"))],
@@ -903,6 +1080,7 @@ def _review_row(gpp_id: str, gpp: Dict[str, Dict[str, str]], by_target: Dict[str
 
 async def run_stage_standard_mapping(
     target: str = "all", *, limit: Optional[int] = None, fresh: bool = False, version_date: Optional[str] = None,
+    check_mode: str = "full",
 ) -> List[RunResult]:
     """CLI entry: `--stage stage_standard_mapping --target {iso27001,c5,enisa-nis2,all}`."""
     keys = list(TARGET_KEYS) if target == "all" else [target]
@@ -926,6 +1104,7 @@ async def run_stage_standard_mapping(
             results.append(await run_target_mapping(
                 key, gpp=gpp, targets=targets, target_corpus_sha=corpus_sha, limit=limit, fresh=fresh,
                 version_date=version_date, target_file_sha256=file_sha, iso_corpus_texts=iso_texts,
+                check_mode=check_mode,
             ))
         except IncompleteRunError as e:
             logger.error(str(e))

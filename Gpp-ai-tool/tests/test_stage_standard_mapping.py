@@ -419,3 +419,78 @@ def test_real_catalog_sizes_give_the_expected_call_counts():
     nis2, _ = tc.load_enisa_nis2_targets()
     assert -(-len(nis2) // 5) == 33            # pass 1b for NIS2
     assert -(-123 // 5) == 25                  # pass 1b for ISO
+
+
+# ── cheap modes: --check none / --check quick ─────────────────────────────────────────────
+
+class QuickClient(ScriptedClient):
+    """Adds the quick-check call: rejects every pair whose target id is in `reject`."""
+
+    def __init__(self, reject=(), **kw):
+        super().__init__(**kw)
+        self.reject = set(reject)
+
+    async def generate_validated_json_response(self, prompt, json_schema, request_context_log="", **kw):
+        if "-q-" not in request_context_log:
+            return await super().generate_validated_json_response(prompt, json_schema, request_context_log, **kw)
+        self.calls.append({"label": request_context_log, "role": kw.get("role"), "thinking": kw.get("thinking"),
+                           "system": kw.get("system_instruction"), "prompt": prompt})
+        targets = [t.lower() for t in re.findall(r"^\[K\d+\] zu \S+: (\S+) \|", prompt, re.M)]
+        response = {"urteile": [
+            {"nr": n, "urteil": "abgelehnt" if t in self.reject else "bestaetigt",
+             "relationship": "intersects-with" if t in self.reject else "subset-of",
+             "begruendung": "Schnellprüfung: Kernpflicht geprüft."} for n, t in enumerate(targets, start=1)]}
+        validate(instance=response, schema=json_schema)
+        return response
+
+
+async def test_check_none_publishes_maker_pairs_without_any_judge_call(tmp_path):
+    client = ScriptedClient()
+    result = await _run(tmp_path, client, check_mode="none")
+    assert result.published and {c["role"] for c in client.calls} == {"worker"}
+    doc, maps = _maps(result.output_path)
+    assert validate_oscal(str(result.output_path), MAPPING_SCHEMA)
+    assert maps and {m["relationship"] for m in maps} == {"intersects-with"}
+    assert {_prop(m["props"], "check-status") for m in maps} == {"ungeprueft"}
+    # a pair found only from the target side is left out while unverified
+    assert "ziel-seitig" not in {_prop(m["props"], "matching-direction") for m in maps}
+    assert result.counts["pruefung"] == "none"
+    assert "OHNE vollständige Zweitprüfung" in json.dumps(doc, ensure_ascii=False)
+
+
+async def test_check_quick_is_one_cheap_worker_pass_and_resumes_without_calls(tmp_path):
+    first = await _run(tmp_path, ScriptedClient(), check_mode="none")
+    _, unchecked = _maps(first.output_path)
+    rejected = unchecked[0]["targets"][0]["id-ref"]
+
+    client = QuickClient(reject=[rejected])
+    result = await _run(tmp_path, client, check_mode="quick")
+    quick_calls = [c for c in client.calls if "-q-" in c["label"]]
+    assert quick_calls and len(quick_calls) == len(client.calls)        # maker results were reused
+    assert {(c["role"], c["thinking"]) for c in quick_calls} == {("worker", "low")}
+    doc, maps = _maps(result.output_path)
+    assert validate_oscal(str(result.output_path), MAPPING_SCHEMA)
+    assert rejected not in {m["targets"][0]["id-ref"] for m in maps if m["sources"] == unchecked[0]["sources"]}
+    assert maps and {m["relationship"] for m in maps} == {"subset-of"}
+    assert {_prop(m["props"], "check-status") for m in maps} == {"bestaetigt"}
+    assert all(m["remarks"].startswith("Schnellprüfung") for m in maps)
+
+    again = QuickClient(reject=[rejected])
+    await _run(tmp_path, again, check_mode="quick")
+    assert again.calls == []
+
+
+async def test_check_quick_failure_publishes_nothing(tmp_path):
+    client = QuickClient(fail_on=lambda label: False)
+    await _run(tmp_path, ScriptedClient(), check_mode="none", output_path=tmp_path / "other.json")
+
+    class Failing(QuickClient):
+        async def generate_validated_json_response(self, prompt, json_schema, request_context_log="", **kw):
+            if "-q-" in request_context_log:
+                raise RuntimeError("503 (scripted)")
+            return await super().generate_validated_json_response(prompt, json_schema, request_context_log, **kw)
+
+    with pytest.raises(stage.IncompleteRunError):
+        await _run(tmp_path, Failing(), check_mode="quick")
+    assert not (tmp_path / "out" / "gpp_c5_2026_mapping.json").exists()
+    assert client.calls == []
