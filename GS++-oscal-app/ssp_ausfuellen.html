@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSP ausfüllen / Grundschutzcheck v1.7.6</title>
+    <title>SSP ausfüllen / Grundschutzcheck v1.7.7</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -942,7 +942,7 @@
     // CONFIG & STATE
     // ============================================================
     // Build-Version der App (nicht zu verwechseln mit dem Session-Format `_v`).
-    const BUILD_VERSION = 'v1.7.6';
+    const BUILD_VERSION = 'v1.7.7';
 
     // --- G++-Katalog-Pin (Handbuch 3.13/3.14, Katalogarbeit-Skill Grundregel 8) ---
     // Gleiche Werte wie Gpp-ai-tool/src/constants.py und die gepinnten Repo-Profile.
@@ -1495,6 +1495,15 @@ Controls (ID · Titel · Anforderung · Stufen):
         if(d.wsFilesArr) {
             d.wsFilesArr.forEach(([k, v]) => workspaceFiles.set(k, v));
         }
+        /* Aktuelle Kataloge (insb. Custom Catalogs) und Profile aus dem Set nachziehen,
+           damit neu angelegte oder umbenannte Custom Controls im wiederhergestellten
+           Editor-Arbeitsstand niemals ohne Titel/Statement bleiben. */
+        if (typeof gppArtefacts !== 'undefined') {
+            try {
+                const refs = (await gppArtefacts.all()).filter(r => r.kind === 'catalog' || r.kind === 'profile');
+                refs.forEach(r => { if (r.filename && r.data) workspaceFiles.set(r.filename, r.data); });
+            } catch (e) { /* Set-Zugriff optional */ }
+        }
         L.info(`Session wiederhergestellt: ${sspFileName} · ${workspaceFiles.size} Workspace-Datei(en) · KI-Cache für ${Object.keys(aiCache).length} Control(s).`);
         await processWorkspace();
     }
@@ -1702,6 +1711,13 @@ Controls (ID · Titel · Anforderung · Stufen):
 
             progress('Hauptkatalog', 3, PHASES);
             await processMainCatalog(ssp);
+            extractEmbeddedCatalogs(ssp);
+            /* Alle im Workspace liegenden Custom-/Zusatzkataloge ergänzend einlesen,
+               damit Custom Controls auch dann ihren Titel und ihr Statement behalten,
+               wenn nur der SSP ohne aufgelöstes Import-Profil geöffnet wurde. */
+            workspaceFiles.forEach((doc) => {
+                if (doc && doc.catalog) processCatalogData(doc.catalog);
+            });
             L.debug(`Katalog nach Import-Profil: ${catalogControlMap.size} Controls, ${catalogParamMap.size} Parameter, ${profileModifications.setParams.size} set-parameters, ${profileModifications.alters.size} alters.`);
 
             progress('Risikodaten', 4, PHASES);
@@ -1749,7 +1765,10 @@ Controls (ID · Titel · Anforderung · Stufen):
             if (rl?.href) {
                 const pinHash = (rl.hashes || []).find(h => h.algorithm === 'SHA-256')?.value || null;
                 L.debug(`back-matter ${href} → ${rl.href}${pinHash ? ` (Pin SHA-256 ${pinHash.slice(0, 12)}…)` : ' (ohne Pin)'}`);
-                return loadReferencedResource(rl.href, rootDoc, pinHash);
+                const resolvedViaRlink = await loadReferencedResource(rl.href, rootDoc, pinHash);
+                if (resolvedViaRlink) return resolvedViaRlink;
+                /* Schwesterdatei fehlt lokal (z. B. Einzeldatei-Import ohne Custom_Catalog.json):
+                   Fallback auf ein zusätzlich mitgeführtes base64-Abbild derselben Resource. */
             }
             const b64 = res?.base64?.value || res?.attachments?.[0]?.base64?.value;
             if (b64) {
@@ -1913,15 +1932,15 @@ Controls (ID · Titel · Anforderung · Stufen):
     }
 
     function extractEmbeddedCatalogs(p) {
-        (p["back-matter"]?.resources || []).forEach(r => {
-            if (r.rlinks?.some(rl => rl["media-type"] === "application/oscal.catalog+json")) {
-                const b64 = r.base64 || r.attachments?.[0]?.base64;
-                if (b64?.value) {
-                    try {
-                        const json = JSON.parse(base64DecodeUnicode(b64.value));
-                        if (json.catalog) processCatalogData(json.catalog);
-                    } catch (e) {}
-                }
+        (p?.["back-matter"]?.resources || []).forEach(r => {
+            const b64 = r.base64 || r.attachments?.[0]?.base64;
+            const isCatalog = r.rlinks?.some(rl => rl["media-type"] === "application/oscal.catalog+json")
+                || b64?.["media-type"] === "application/oscal.catalog+json";
+            if (isCatalog && b64?.value) {
+                try {
+                    const json = JSON.parse(base64DecodeUnicode(b64.value));
+                    if (json?.catalog) processCatalogData(json.catalog);
+                } catch (e) {}
             }
         });
     }

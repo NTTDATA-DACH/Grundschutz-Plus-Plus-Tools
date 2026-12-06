@@ -1,4 +1,4 @@
-/* ==GPP-AGENT-START== v1.0.0
+/* ==GPP-AGENT-START== v1.0.1
    In-Browser-Katalogarbeit-Agent fuer die GS++-oscal-app.
 
    Was diese Datei tut:
@@ -33,7 +33,7 @@
   "use strict";
   if (typeof window === "undefined" || window.gppAgent) return;
 
-  const GPP_AGENT_VERSION = "1.0.0";
+  const GPP_AGENT_VERSION = "1.0.1";
   const GPP_AGENT_TOOL_ID = "gpp-agent";
   const EM_DASH = "\u2014";
 
@@ -441,6 +441,7 @@
       const st = gppCatalogIndex.current();
       const raw = String(text == null ? "" : text);
       const findings = [];
+      const extraMap = opts.extraControls instanceof Map ? opts.extraControls : new Map();
 
       /* Stilpruefung (Em-Dash) laeuft auch ohne geladenen Katalog */
       const emCount = raw.split(EM_DASH).length - 1;
@@ -452,7 +453,7 @@
         return { ok: findings.length === 0, catalogLoaded: false, citedIds: [], findings };
       }
 
-      const validIds = new Set([...st.controls.keys(), ...st.groups.keys()]);
+      const validIds = new Set([...st.controls.keys(), ...st.groups.keys(), ...extraMap.keys()]);
       const escapedPrefixes = st.prefixes.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
       const citedSet = new Set();
 
@@ -489,7 +490,7 @@
       while ((qm = quoteRe.exec(raw)) !== null) {
         const quote = qm[1];
         const cid = qm[2];
-        const ctl = st.controls.get(cid);
+        const ctl = st.controls.get(cid) || extraMap.get(cid);
         if (!ctl) {
           findings.push(`Blockzitat verweist auf unbekannte ID: ${cid}`);
           continue;
@@ -608,7 +609,50 @@
       .slice(0, maxLen);
   }
 
-  const ALLOWED_INSPECT_KINDS = new Set(["ssp", "profile", "ap", "ar", "poam", "report"]);
+  const ALLOWED_INSPECT_KINDS = new Set(["catalog", "ssp", "profile", "ap", "ar", "poam", "report"]);
+
+  async function loadActiveSetCustomControls() {
+    const out = new Map();
+    if (typeof gppArtefacts === "undefined") return out;
+    try {
+      const recs = (await gppArtefacts.all()).filter(r => r.kind === "catalog" && r.data && r.data.catalog);
+      for (const rec of recs) {
+        const visitCtl = (c, groupTitle) => {
+          if (!c || !c.id) return;
+          const stmt = (c.parts || []).find(p => p && p.name === "statement");
+          const guid = (c.parts || []).filter(p => p && p.name === "guidance").map(p => p.prose || "").filter(Boolean).join("\n\n");
+          const altId = ((c.props || []).find(p => p && p.name === "alt-identifier") || {}).value || "";
+          const mv = ((stmt && stmt.props || []).find(p => p && p.name === "modal_verb") || (c.props || []).find(p => p && p.name === "modal_verb") || {}).value || "";
+          const prose = String((stmt && stmt.prose) || "");
+          out.set(String(c.id), {
+            id: String(c.id),
+            title: String(c.title || c.id),
+            practice: "CUSTOM",
+            groupPath: [groupTitle || "Custom Catalog"],
+            altId: String(altId),
+            modalVerb: String(mv),
+            prose,
+            substitutedProse: prose,
+            guidance: guid,
+            documentation: "",
+            params: {},
+            sourceArtefactId: rec.id,
+            sourceFilename: rec.filename || "",
+            isCustomControl: true,
+          });
+          (c.controls || []).forEach(sub => visitCtl(sub, groupTitle));
+        };
+        (rec.data.catalog.controls || []).forEach(c => visitCtl(c, rec.title));
+        const visitGrp = g => {
+          if (!g) return;
+          (g.controls || []).forEach(c => visitCtl(c, g.title || rec.title));
+          (g.groups || []).forEach(visitGrp);
+        };
+        (rec.data.catalog.groups || []).forEach(visitGrp);
+      }
+    } catch (e) { /* Set-Zugriff optional */ }
+    return out;
+  }
   const VALID_SSP_STATES = new Set(["implemented", "partial", "planned", "not-implemented", "alternative", "not-applicable"]);
   const VALID_AR_STATUSES = new Set(["satisfied", "not-satisfied"]);
   const VALID_POAM_STATUSES = new Set(["open", "in-progress", "closed", "deviation-requested", "deviation-approved", "risk-accepted"]);
@@ -666,9 +710,32 @@
       },
       async execute(args) {
         const st = await gppCatalogIndex.ensure();
-        const ctl = gppCatalogIndex.resolveControl(args.control_id);
+        let ctl = gppCatalogIndex.resolveControl(args.control_id);
         if (!ctl) {
-          return { ok: false, error: `Control "${args.control_id}" existiert im gepinnten Katalog (${st.commit.slice(0, 8)}) nicht.` };
+          const customMap = await loadActiveSetCustomControls();
+          const q = String(args.control_id || "").trim();
+          ctl = customMap.get(q)
+            || [...customMap.values()].find(c => c.id.toLowerCase() === q.toLowerCase() || (c.altId && c.altId.toLowerCase() === q.toLowerCase()))
+            || null;
+          if (ctl) {
+            return wrapUntrusted({
+              ok: true,
+              source: "custom-catalog",
+              isCustomControl: true,
+              sourceFilename: ctl.sourceFilename,
+              control: {
+                id: ctl.id,
+                title: ctl.title,
+                practice: ctl.practice,
+                groupPath: ctl.groupPath,
+                altIdentifierUuid: ctl.altId || null,
+                modalVerb: ctl.modalVerb || null,
+                statementVerbatim: ctl.substitutedProse,
+                guidanceNonNormative: ctl.guidance || null,
+              }
+            });
+          }
+          return { ok: false, error: `Control "${args.control_id}" existiert weder im gepinnten Grundschutz++-Katalog (${st.commit.slice(0, 8)}) noch in einem Custom Catalog des aktiven Sets.` };
         }
         let mappings = {};
         if (args.include_mappings !== false && typeof gppMappings !== "undefined") {
@@ -848,11 +915,11 @@
     {
       name: "inspect_artefact",
       mode: "read",
-      description: "Untersucht ein OSCAL-Artefakt des aktiven Sets (ssp, profile, ap, ar, poam, report) gezielt nach Control-ID, Komponente oder Status, ohne das gesamte Rohdokument zu laden. Prueft zugleich das Back-Matter-Pinning (Grundregel 8).",
+      description: "Untersucht ein OSCAL-Artefakt des aktiven Sets (catalog, ssp, profile, ap, ar, poam, report) gezielt nach Control-ID, Komponente oder Status, ohne das gesamte Rohdokument zu laden. Prueft zugleich das Back-Matter-Pinning (Grundregel 8).",
       parameters: {
         type: "object",
         properties: {
-          kind: { type: "string", enum: ["ssp", "profile", "ap", "ar", "poam", "report"], description: "Dokumenttyp im aktiven Set." },
+          kind: { type: "string", enum: ["catalog", "ssp", "profile", "ap", "ar", "poam", "report"], description: "Dokumenttyp im aktiven Set." },
           artefact_id: { type: "string", description: "Optionale konkrete Artefakt-ID (bei mehreren Profilen oder Berichten)." },
           control_id: { type: "string", description: "Optionaler Filter auf eine Control-ID (Teilwort oder exakt)." },
           component_query: { type: "string", description: "Optionaler Filter auf Komponententitel oder UUID." },
@@ -877,6 +944,41 @@
         const compQ = String(args.component_query || "").trim().toLowerCase();
         const stQ = String(args.status_filter || "").trim().toLowerCase();
         const d = rec.data;
+
+        if (d.catalog) {
+          const cat = d.catalog;
+          const ctls = [];
+          const walkCtl = (c, grpTitle) => {
+            if (!c || !c.id) return;
+            if (!cidQ || String(c.id).toLowerCase().includes(cidQ) || String(c.title || "").toLowerCase().includes(cidQ)) {
+              const stmt = (c.parts || []).find(p => p && p.name === "statement");
+              ctls.push({
+                id: c.id,
+                title: c.title || "",
+                group: grpTitle || null,
+                statement: String((stmt && stmt.prose) || "").slice(0, 500),
+                altIdentifierUuid: ((c.props || []).find(p => p && p.name === "alt-identifier") || {}).value || null,
+              });
+            }
+            (c.controls || []).forEach(sub => walkCtl(sub, grpTitle));
+          };
+          (cat.controls || []).forEach(c => walkCtl(c, null));
+          const walkGrp = g => {
+            if (!g) return;
+            (g.controls || []).forEach(c => walkCtl(c, g.title || g.id));
+            (g.groups || []).forEach(walkGrp);
+          };
+          (cat.groups || []).forEach(walkGrp);
+          return wrapUntrusted({
+            ok: true,
+            artefactId: rec.id,
+            sha256: rec.sha256,
+            filename: rec.filename,
+            title: cat.metadata?.title || rec.title,
+            totalControls: ctls.length,
+            controls: ctls.slice(0, limit),
+          });
+        }
 
         if (d["system-security-plan"]) {
           const ssp = d["system-security-plan"];
@@ -1024,7 +1126,8 @@
       },
       async execute(args) {
         await gppCatalogIndex.ensure();
-        return gppCatalogVerifier.verifyText(args.markdown, { practice: args.practice || "" });
+        const extraControls = await loadActiveSetCustomControls();
+        return gppCatalogVerifier.verifyText(args.markdown, { practice: args.practice || "", extraControls });
       }
     },
     {

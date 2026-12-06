@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSCAL POA&M Generator v2.8</title>
+    <title>OSCAL POA&M Generator v2.9</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -587,7 +587,7 @@ gppCollapsibleLog({consoleEl:document.querySelector('.logbox'),
   headEl:document.querySelector('.logbox .log-tools'),toolId:GPP_TOOL_ID});
 /* Kein Speichermenü mehr: das POA&M wird fortlaufend aus den Items erzeugt
    und als Einzelstück ins aktive Set gelegt (Live-Sync weiter unten). */
-const BUILD='v2.8';
+const BUILD='v2.9';
 const P={arFilename:'',sspHref:'',sysName:'',catalog:new Map(),findings:[],observations:[],risks:[],items:[],meta:{title:'',version:'1.0.0',desc:''},responsible:{name:'',role:'system-owner',email:''}};
 // --- G++-Katalog-Pin (Handbuch 3.13/3.14, Katalogarbeit-Skill Grundregel 8) ---
 // Gleiche Werte wie Gpp-ai-tool/src/constants.py und die gepinnten Repo-Profile.
@@ -743,13 +743,38 @@ document.addEventListener('DOMContentLoaded',()=>{
     initPrompts();loadAICfg();loadCatalog().then(()=>adoptFromSet()).finally(()=>{if(_poamBootResolve)_poamBootResolve()})});
 
 // CATALOG
+function indexPoamCatalogObj(catObj, overwrite = true) {
+    if (!catObj) return 0;
+    let added = 0;
+    function idx(it) {
+        if (!it) return;
+        it.forEach(i => {
+            if (i.id && (i.parts || i.title || i.class) && (overwrite || !P.catalog.has(i.id))) {
+                let pr = '';
+                if (i.parts) {
+                    const p = i.parts.find(p => p.name === 'statement' || p.prose);
+                    if (p && p.prose) pr = p.prose;
+                }
+                if (i.title || pr) {
+                    P.catalog.set(i.id, { title: i.title || '', prose: pr });
+                    added++;
+                }
+            }
+            if (i.controls) idx(i.controls);
+            if (i.groups) idx(i.groups);
+        });
+    }
+    idx(catObj.controls);
+    idx(catObj.groups);
+    return added;
+}
 async function loadCatalog(){const cs=document.getElementById('cat-status');const t0=performance.now();
     l.info('Katalog wird geladen (gepinnter G++-Stand)…');startProgress('Katalog');
     try{const r=await fetch(CATALOG_URL);const buf=await r.arrayBuffer();
     l.debug(`Katalog geladen: ${(buf.byteLength/1024).toFixed(0)} kB in ${Math.round(performance.now()-t0)} ms`);
     const hash=await sha256Hex(buf);if(hash!==GPP_CATALOG_PIN_SHA256){cs.textContent='Katalog-Fehler: Pin-Verletzung (SHA-256 weicht ab)';throw new Error(`Pin-Verletzung: ${hash.slice(0,12)}… statt ${GPP_CATALOG_PIN_SHA256.slice(0,12)}…`)}
     l.ok(`Katalog-Pin geprüft: SHA-256 stimmt (${hash.slice(0,12)}…)`);
-    const d=JSON.parse(new TextDecoder().decode(buf));function idx(it){if(!it)return;it.forEach(i=>{if(i.id){let pr='';if(i.parts){const p=i.parts.find(p=>p.name==='statement'||p.prose);if(p&&p.prose)pr=p.prose}P.catalog.set(i.id,{title:i.title||'',prose:pr})}if(i.controls)idx(i.controls);if(i.groups)idx(i.groups)})}idx(d.catalog.groups);cs.className="px-2 py-1 rounded text-[10px] font-semibold bg-emerald-900/50 text-emerald-400 border border-emerald-700 flex items-center";cs.innerHTML=`✓ ${P.catalog.size} Controls`;
+    const d=JSON.parse(new TextDecoder().decode(buf));indexPoamCatalogObj(d.catalog, true);cs.className="px-2 py-1 rounded text-[10px] font-semibold bg-emerald-900/50 text-emerald-400 border border-emerald-700 flex items-center";cs.innerHTML=`✓ ${P.catalog.size} Controls`;
     l.ok(`Katalog indiziert: ${P.catalog.size} Controls in ${Math.round(performance.now()-t0)} ms`);endProgress(true,'Katalog bereit')}
     catch(e){cs.textContent='Katalog-Fehler';l.err(`Katalog konnte nicht geladen werden: ${shortErr(e.message)}`);endProgress(false,'Katalog-Fehler')}}
 function ct(cid){return P.catalog.get(cid)||{title:'',prose:''}}
@@ -871,6 +896,14 @@ async function adoptFromSet(){
             localStorage.removeItem('oscal_poam_v2')}
     }catch(e){}
     try{
+        /* Custom Catalogs und Zusatzkataloge aus dem aktiven Set vorab in P.catalog
+           indizieren, damit Custom Controls in Befunden und Maßnahmen ihren Titel zeigen. */
+        const allRecs = await gppArtefacts.all();
+        let customAdded = 0;
+        allRecs.filter(r => r.kind === 'catalog' && r.data?.catalog).forEach(r => {
+            customAdded += indexPoamCatalogObj(r.data.catalog, false);
+        });
+        if (customAdded) l.debug(`${customAdded} Custom-/Zusatz-Control(s) aus dem Set in den Katalog-Index übernommen`);
         const rows=await gppArtefacts.list();
         const ws=rows.find(r=>r.kind==='workspace'&&r.tool===GPP_TOOL_ID);
         const arRow=rows.find(r=>r.kind==='ar');   // rows sind nach updatedAt sortiert

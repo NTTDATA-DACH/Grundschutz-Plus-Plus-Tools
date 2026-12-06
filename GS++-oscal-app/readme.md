@@ -198,14 +198,14 @@ Das Tool überführt ungelöste Mängel in einen verbindlichen Maßnahmenplan, d
 * Importiere Muster-Assets aus der GitHub-Bibliothek, wodurch die App deren Anforderungen automatisch extrahiert.
 * **ED23-Bausteine (Baustein-Profile):** Das Dropdown listet die Profile aus `ED23-Baustein-profile/DE` (Selbst-Pin). Einträge mit „NG“ sind nutzergenerierte Bausteine von NTT DATA, nicht Teil des BSI-Kompendiums. Ein Profil mit NG-Controls lädt den NG-Ergänzungskatalog relativ zur Profil-URL und prüft seinen SHA-256 fail closed; die NG-Controls erscheinen im Tailoring mit NG-Badge und verschwinden mit dem letzten Zielobjekt, das sie trägt. Lokal hochgeladene Profile können den relativen Katalog nicht nachladen (Hinweis im Log).
 
-### 4. Tailoring (Anpassung)
+### 4. Tailoring (Anpassung & Custom Catalog)
 * Nutze den Button "⚙️ Modify", um Parameter-Werte innerhalb der Controls zu definieren.
 * Ergänze eigene Texte am Anfang oder Ende der Original-Anforderungen, um lokale Besonderheiten abzubilden.
-* Füge zusätzliche Control-IDs bei Bedarf manuell hinzu.
+* Füge zusätzliche Katalog-Control-IDs bei Bedarf manuell hinzu oder lege über **„+ Eigenes Control (Custom Catalog)"** organisationseigene Controls an: Neue Controls werden OSCAL-1.2.2-konform in einem eigenständigen **Custom Catalog** (`*_Custom_Catalog.json`, `kind: "catalog"`) mit Titel, Statement, `alt-identifier`-UUID und optionaler Guidance definiert, per SHA-256 gepinnt im Profil (`merge.combine.method: "use-first"`) sowie im SSP referenziert und behalten ihren Namen durchgängig in allen Folgewerkzeugen (Grundschutzcheck, Prüfung AP/AR, POA&M, Validator, Katalogarbeit-Assistent).
 
 ### 5. Risikoanalyse durchführen
 * Erstelle Risiko-Einträge und ordne diese entweder dem gesamten System oder spezifischen Assets zu.
-* Verknüpfe mitigierende Maßnahmen aus dem Katalog oder erstelle eigene "Custom Controls".
+* Verknüpfe mitigierende Maßnahmen aus dem Katalog oder definiere neue Maßnahmen im **Custom Catalog** der Blaupause.
 * Oder starte die **KI-Risikoanalyse** (BSI 200-3): Sie nutzt SSP-Beschreibung, Assets und Katalog als Kontext, priorisiert Assets mit erhöhtem Schutzbedarf und schlägt Risiken mit passenden mitigierenden Controls vor — fehlt die SSP-Beschreibung, wird sie zuerst generiert.
 
 ### 6. OSCAL-Paket exportieren

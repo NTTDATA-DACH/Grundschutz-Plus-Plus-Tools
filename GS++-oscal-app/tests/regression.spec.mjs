@@ -1637,6 +1637,239 @@ test('#19 Security- & Code-Review-Härtung (S1-S4, C1-C7): Stored-XSS-Schutz, Se
   expect(pageErrors).toEqual([]);
 });
 
+test('#20 ERRATA E-001: Custom Controls erzeugen OSCAL-konformen Custom Catalog (SHA-256-gepinnt, 0 Schema-/Regel-Fehler) und behalten ihren Namen in allen Folgewerkzeugen', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', err => pageErrors.push(String(err)));
+
+  const mockBaseCatalogObj = {
+    catalog: {
+      uuid: '11111111-2222-4333-8444-555555555555',
+      metadata: {
+        title: 'BSI Grundschutz++ Test-Katalog',
+        version: '2026-10-22',
+        'last-modified': '2026-10-22T00:00:00Z',
+        'oscal-version': '1.2.2',
+      },
+      groups: [
+        {
+          id: 'GC',
+          title: 'Governance und Compliance',
+          controls: [
+            {
+              id: 'GC.1.1',
+              title: 'Aufbau eines ISMS',
+              props: [{ name: 'alt-identifier', value: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee' }],
+              parts: [{ id: 'GC.1.1_smt', name: 'statement', props: [{ name: 'modal_verb', value: 'MUSS' }], prose: 'Die Institution MUSS ein ISMS betreiben.' }],
+            },
+          ],
+        },
+      ],
+    },
+  };
+  const mockBaseCatalogText = JSON.stringify(mockBaseCatalogObj, null, 2);
+  const mockBaseCatalogSha = sha256(mockBaseCatalogText);
+
+  const mockMethodikProfileText = JSON.stringify({
+    profile: {
+      uuid: '22222222-3333-4444-8555-666666666666',
+      metadata: { title: 'Methodik Standard', version: '1.0', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
+      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
+    },
+  });
+
+  // Nur fuer den deterministischen Offline-Basis-Katalog den gepinnten Release-SHA-256 liefern;
+  // alle anderen SHA-256-Pruefungen (insb. Custom Catalog, Profil, SSP) rechnen echt ueber SubtleCrypto!
+  await page.addInitScript(({ fixtureSha, pinnedSha }) => {
+    const origDigest = crypto.subtle.digest.bind(crypto.subtle);
+    const pinnedBytes = new Uint8Array(pinnedSha.match(/.{2}/g).map(h => parseInt(h, 16))).buffer;
+    crypto.subtle.digest = async (algo, data) => {
+      const real = await origDigest(algo, data);
+      const hex = Array.from(new Uint8Array(real)).map(b => b.toString(16).padStart(2, '0')).join('');
+      return hex === fixtureSha ? pinnedBytes.slice(0) : real;
+    };
+  }, {
+    fixtureSha: mockBaseCatalogSha,
+    pinnedSha: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a',
+  });
+
+  await page.route('**/*', (route) => {
+    const url = route.request().url();
+    if (url.startsWith('http://127.0.0.1:') || url.startsWith('http://localhost:') || url.startsWith('data:') || url.startsWith('blob:')) {
+      return route.continue();
+    }
+    if (url.includes('Grundschutz%2B%2B-resolved_catalog.json')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: mockBaseCatalogText });
+    }
+    if (url.includes('methodik_process_profile')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: mockMethodikProfileText });
+    }
+    if (url.includes('api.github.com/repos/') && url.includes('/git/trees/')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ tree: [] }) });
+    }
+    return route.fulfill({ status: 404, contentType: 'application/json', body: '{}' });
+  });
+
+  // 1. SSP-Generator starten und Basis-Katalog laden
+  await page.goto('/ssp_generator.html');
+  await page.waitForFunction(() => typeof bpState !== 'undefined' && bpState.controlsIndex.has('GC.1.1') && bpState.methodik.controls.has('GC.1.1'));
+
+  const genStep = await page.evaluate(async () => {
+    bpState.metadata.title = 'Testverbund';
+    document.getElementById('bp-title').value = 'Testverbund';
+
+    // Kollision mit bestehendem BSI-Katalog-Control MUSS abgewiesen werden (Grundregel 9)
+    const collision = upsertCustomControl({ id: 'GC.1.1', title: 'Kollision', statement: 'Darf nicht klappen' });
+
+    // Manuelle Eingabe einer unbekannten ID strandet NICHT mehr namenlos, sondern oeffnet den Custom-Catalog-Modal-Dialog!
+    navigateToSection('sec-tailoring');
+    const inp = document.getElementById('manual-control-input');
+    inp.value = 'ORG.42.1';
+    window.addManualControl();
+    const modalOpenedForUnknown = !document.getElementById('search-modal').classList.contains('hidden')
+      && document.getElementById('custom-control-id').value === 'ORG.42.1'
+      && !bpState.manualControls.has('ORG.42.1');
+
+    // Titel, Statement & Guidance im Custom-Catalog-Dialog ausfuellen und speichern
+    document.getElementById('custom-control-title').value = 'Mandantentrennung im Sondernetz';
+    document.getElementById('custom-control-statement').value = 'Die Institution MUSS eine strikte Mandantentrennung im Sondernetz technisch durchsetzen.';
+    document.getElementById('custom-control-guidance').value = 'Prüfung der VLAN- und Firewall-Regelwerke.';
+    document.getElementById('add-custom-control-button').click();
+
+    const tailoredHtml = document.getElementById('tailored-list').innerHTML;
+
+    // Risiko anlegen und wieder loeschen: darf das manuelle Custom Control NICHT mehr wegraeumen (cleanupCustomControls-Fix!)
+    window.addNewRisk();
+    const riskUuid = bpState.riskData[0].uuid;
+    window.deleteRisk(riskUuid);
+    const survivedRiskDelete = bpState.customControls.has('ORG.42.1');
+
+    // Live-Sync ins Artefakt-Set ausfuehren
+    await syncBlueprint();
+    const allArts = await gppArtefacts.all();
+    const catArt = allArts.find(r => r.kind === 'catalog' && r.tool === 'ssp_generator');
+    const profArt = allArts.find(r => r.kind === 'profile' && r.tool === 'ssp_generator');
+    const sspArt = allArts.find(r => r.kind === 'ssp' && r.tool === 'ssp_generator');
+
+    return {
+      collisionError: collision.error || '',
+      modalOpenedForUnknown,
+      tailoredShowsTitle: tailoredHtml.includes('Mandantentrennung im Sondernetz'),
+      tailoredShowsMissingFallback: tailoredHtml.includes('Titel nicht im Basis-Katalog'),
+      survivedRiskDelete,
+      catFilename: catArt?.filename,
+      catSha256: catArt?.sha256,
+      catControl: catArt?.data?.catalog?.groups?.[0]?.controls?.[0] || null,
+      profMerge: profArt?.data?.profile?.merge || null,
+      profImports: profArt?.data?.profile?.imports || [],
+      profBackMatter: profArt?.data?.profile?.['back-matter']?.resources || [],
+      sspBackMatter: sspArt?.data?.['system-security-plan']?.['back-matter']?.resources || [],
+      sspCustomReq: (sspArt?.data?.['system-security-plan']?.['control-implementation']?.['implemented-requirements'] || [])
+        .find(r => r['control-id'] === 'ORG.42.1') || null,
+    };
+  });
+
+  expect(genStep.collisionError).toContain('existiert bereits');
+  expect(genStep.modalOpenedForUnknown).toBe(true);
+  expect(genStep.tailoredShowsTitle).toBe(true);
+  expect(genStep.tailoredShowsMissingFallback).toBe(false);
+  expect(genStep.survivedRiskDelete).toBe(true);
+  expect(genStep.catFilename).toBe('Testverbund_Custom_Catalog.json');
+  expect(genStep.catControl.id).toBe('ORG.42.1');
+  expect(genStep.catControl.title).toBe('Mandantentrennung im Sondernetz');
+  expect(genStep.catControl.props.some(p => p.name === 'alt-identifier' && p.value.length > 10)).toBe(true);
+  expect(genStep.profMerge).toEqual({ combine: { method: 'use-first' }, 'as-is': true });
+
+  // ORG.42.1 steht NUR im Custom-Catalog-Import, NICHT im Basis-Katalog-Import!
+  expect(genStep.profImports).toHaveLength(2);
+  expect(genStep.profImports[0]['include-controls'][0]['with-ids']).toEqual(['GC.1.1']);
+  expect(genStep.profImports[1]['include-controls'][0]['with-ids']).toEqual(['ORG.42.1']);
+
+  // SHA-256-Pin in Profil UND SSP stimmt exakt mit dem gespeicherten Custom-Catalog-Artefakt ueberein!
+  const profCustomRes = genStep.profBackMatter.find(r => r.rlinks?.[0]?.href === 'Testverbund_Custom_Catalog.json');
+  expect(profCustomRes.rlinks[0].hashes[0]).toEqual({ algorithm: 'SHA-256', value: genStep.catSha256 });
+  const sspCustomRes = genStep.sspBackMatter.find(r => r.rlinks?.[0]?.href === 'Testverbund_Custom_Catalog.json');
+  expect(sspCustomRes.rlinks[0].hashes[0]).toEqual({ algorithm: 'SHA-256', value: genStep.catSha256 });
+  expect(genStep.sspCustomReq.links.some(l => l.rel === 'catalog' && l.href === `#${sspCustomRes.uuid}`)).toBe(true);
+
+  // 2. OSCAL Schema & Deterministic Rules Validator ("Alle Artefakte pruefen"): 0 Schema-Fehler, 0 Regel-Fehler, 0 Warnungen!
+  await page.goto('/oscal-schema-validator.html');
+  const valTotals = await page.evaluate(async (baseCat) => {
+    state.refDocs.push({ label: 'BSI-Basis', index: extractSourceIndex(baseCat) });
+    await runSetBatch();
+    const rep = await gppArtefacts.latest('report');
+    return rep.data;
+  }, mockBaseCatalogObj);
+  expect(valTotals.artefacts.map(a => a.model).sort()).toEqual(['catalog', 'profile', 'ssp']);
+  expect(valTotals.totals, JSON.stringify(valTotals.artefacts, null, 2)).toEqual({ schema: 0, errors: 0, warnings: 0 });
+
+  // 3. SSP ausfuellen / Grundschutzcheck zeigt den Namen & das Statement des Custom Controls
+  await page.goto('/ssp_ausfuellen.html');
+  await page.waitForFunction(() => window.__sspBootReady);
+  await page.evaluate(() => window.__sspBootReady);
+  const editorTitle = await page.evaluate(() => {
+    const c = catalogControlMap.get('ORG.42.1');
+    const riskBtn = [...document.querySelectorAll('button[data-uuid]')].find(b => b.textContent.includes('Risikoanalyse Controls'));
+    if (riskBtn) riskBtn.click();
+    const implText = document.getElementById('impl-area')?.textContent || '';
+    return {
+      title: c?.title || '',
+      domHasTitle: implText.includes('Mandantentrennung im Sondernetz'),
+      domHasUnknown: implText.includes('Unbekanntes Control'),
+    };
+  });
+  expect(editorTitle).toEqual({ title: 'Mandantentrennung im Sondernetz', domHasTitle: true, domHasUnknown: false });
+
+  // 4. Pruefung AP/AR zeigt den Namen des Custom Controls und erzeugt ein AR mit not-satisfied auf ORG.42.1
+  await page.goto('/pruefung_ap_ar.html');
+  await page.waitForFunction(() => typeof S !== 'undefined' && S.allCids.has('ORG.42.1'));
+  const pruefungTitle = await page.evaluate(async () => {
+    const info = catInfo('ORG.42.1');
+    const compUuid = [...S.compGroups.entries()].find(([, m]) => m.has('ORG.42.1'))[0];
+    window.setF('ORG.42.1', compUuid, 'status', 'not-satisfied');
+    window.setF('ORG.42.1', compUuid, 'remarks', 'VLAN-Trennung fehlt noch');
+    const built = buildAR();
+    await gppArtefacts.save({ stage: 'assess', kind: 'ar', title: 'Test-AR', filename: 'Testverbund_AR.json', tool: 'pruefung_ap_ar', data: built.doc });
+    return info;
+  });
+  expect(pruefungTitle.title).toBe('Mandantentrennung im Sondernetz');
+  expect(pruefungTitle.prose).toContain('Mandantentrennung im Sondernetz technisch durchsetzen');
+
+  // 5. POA&M Generator zeigt den Namen des Custom Controls
+  await page.goto('/abarbeiten_POAM_generator.html');
+  await page.waitForFunction(() => typeof P !== 'undefined' && P.items.some(it => it.controlId === 'ORG.42.1'));
+  const poamTitle = await page.evaluate(() => ct('ORG.42.1'));
+  expect(poamTitle.title).toBe('Mandantentrennung im Sondernetz');
+
+  // 6. Katalogarbeit-Assistent loest ORG.42.1 ueber den Custom Catalog des aktiven Sets auf & inspect_artefact kennt kind="catalog"
+  await page.goto('/index.html');
+  const agentLookup = await page.evaluate(async (baseCat) => {
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    const ctl = await gppAgent.tools.find(t => t.name === 'get_control').execute({ control_id: 'ORG.42.1' });
+    const catInspect = await gppAgent.tools.find(t => t.name === 'inspect_artefact').execute({ kind: 'catalog' });
+    const ver = await gppAgent.tools.find(t => t.name === 'verify_markdown').execute({
+      markdown: '> „Die Institution MUSS eine strikte Mandantentrennung im Sondernetz technisch durchsetzen.“ (ORG.42.1)',
+    });
+    return { ctl, catInspect, ver };
+  }, mockBaseCatalogObj);
+  expect(agentLookup.ctl.data.isCustomControl).toBe(true);
+  expect(agentLookup.ctl.data.control.title).toBe('Mandantentrennung im Sondernetz');
+  expect(agentLookup.catInspect.data.totalControls).toBe(1);
+  expect(agentLookup.ver.ok).toBe(true);
+
+  // 7. Re-Import im SSP-Generator & sauberes Aufraeumen des Custom-Catalog-Artefakts beim Entfernen des letzten Custom Controls
+  await page.goto('/ssp_generator.html');
+  await page.waitForFunction(() => typeof bpState !== 'undefined' && bpState.customControls.has('ORG.42.1'));
+  const cleanupCheck = await page.evaluate(async () => {
+    const restoredTitle = bpState.customControls.get('ORG.42.1')?.title;
+    window.removeControl(encodeURIComponent('ORG.42.1'), encodeURIComponent('custom-catalog'));
+    await syncBlueprint();
+    const remainingCatalogs = (await gppArtefacts.all()).filter(r => r.kind === 'catalog' && r.tool === 'ssp_generator');
+    return { restoredTitle, remainingCatalogsCount: remainingCatalogs.length };
+  });
+  expect(cleanupCheck).toEqual({ restoredTitle: 'Mandantentrennung im Sondernetz', remainingCatalogsCount: 0 });
+  expect(pageErrors).toEqual([]);
+});
+
 
 
 

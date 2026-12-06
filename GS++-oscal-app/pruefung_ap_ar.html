@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSCAL Assessment Plan & Results Generator v9 (build 9.7.4 — Backends Gemini | OpenRouter, editierbare Prompts, Structured Outputs)</title>
+    <title>OSCAL Assessment Plan & Results Generator v9 (build 9.7.5 — Backends Gemini | OpenRouter, editierbare Prompts, Structured Outputs)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -406,7 +406,7 @@ textarea.inp{min-height:80px;line-height:1.55}
         <span class="sub">OSCAL AP &amp; AR — SSP → Prüfung → Assessment Plan + Results</span>
     </div>
     <div class="topbar-meta">
-        <span class="pill">build 9.7.4</span>
+        <span class="pill">build 9.7.5</span>
         <span id="cat-status" class="pill">Katalog wird geladen …</span>
         <span id="ssp-status" class="pill">Kein SSP</span>
         <span id="comp-status" class="pill hidden"></span>
@@ -719,7 +719,7 @@ let _pruefungBootResolve=null;
 const _pruefungBootReady=new Promise(r=>{_pruefungBootResolve=r});
 document.addEventListener('DOMContentLoaded',()=>{
     initSplitter();
-    L.info('OSCAL AP & AR — build 9.7.4 gestartet');
+    L.info('OSCAL AP & AR — build 9.7.5 gestartet');
     L.debug('Bei CORS-Fehlern: Ordner mit `python -m http.server` bedienen und über http://localhost:8000/ öffnen.');
     initPrompts();
     loadAICfg();
@@ -733,6 +733,33 @@ document.addEventListener('DOMContentLoaded',()=>{
 // ============================================================
 // CATALOG
 // ============================================================
+function indexAssessmentCatalogObj(catObj, overwrite = true) {
+    if (!catObj) return 0;
+    let added = 0;
+    function idx(items) {
+        if (!items) return;
+        items.forEach(i => {
+            if (i.id && (i.parts || i.title || i.class) && (overwrite || !S.catalog.has(i.id))) {
+                let prose = '';
+                if (i.parts) {
+                    const p = i.parts.find(p => p.name === 'statement' || p.prose);
+                    if (p && p.prose) prose = p.prose;
+                }
+                const secLvl = (i.props || []).find(p => p.name === 'sec_level')?.value || '';
+                const ctrlClass = i.class || '';
+                if (i.title || prose) {
+                    S.catalog.set(i.id, { title: i.title || '', prose, secLevel: secLvl, ctrlClass });
+                    added++;
+                }
+            }
+            if (i.controls) idx(i.controls);
+            if (i.groups) idx(i.groups);
+        });
+    }
+    idx(catObj.controls);
+    idx(catObj.groups);
+    return added;
+}
 async function loadCatalog(){
     const cs=document.getElementById('cat-status');
     const t0=performance.now();
@@ -747,14 +774,7 @@ async function loadCatalog(){
         if(hash!==GPP_CATALOG_PIN_SHA256){setPill('cat-status','err','Katalog: Pin-Verletzung');L.err(`Katalog-Pin verletzt: SHA-256 ${hash.slice(0,12)}… statt ${GPP_CATALOG_PIN_SHA256.slice(0,12)}…`);hideProgress();throw new Error(`Pin-Verletzung: ${hash.slice(0,12)}… statt ${GPP_CATALOG_PIN_SHA256.slice(0,12)}…`)}
         L.ok(`Katalog-Pin verifiziert (SHA-256 ${hash.slice(0,12)}…)`);
         const d=JSON.parse(new TextDecoder().decode(buf));
-        function idx(items){if(!items)return;items.forEach(i=>{
-            if(i.id){let prose='';if(i.parts){const p=i.parts.find(p=>p.name==='statement'||p.prose);if(p&&p.prose)prose=p.prose}
-                const secLvl=(i.props||[]).find(p=>p.name==='sec_level')?.value||'';
-                const ctrlClass=i.class||'';
-                S.catalog.set(i.id,{title:i.title||'',prose,secLevel:secLvl,ctrlClass})}
-            if(i.controls)idx(i.controls);if(i.groups)idx(i.groups);
-        })}
-        idx(d.catalog.groups);
+        indexAssessmentCatalogObj(d.catalog, true);
         setPill('cat-status','ok',`◉ Katalog: ${S.catalog.size} Controls`);
         showProgress('Katalog laden',1,1);
         L.ok(`Katalog indiziert: ${S.catalog.size} Controls in ${Math.round(performance.now()-t0)} ms`);
@@ -1123,11 +1143,17 @@ async function hydrateFromAR(arDocOverride){
     }catch(e){L.warn('AR-Rückübernahme fehlgeschlagen: '+e.message);return 0}
 }
 
-// Kataloge/Profile des Sets als local://-Auflösung bereitstellen
+// Kataloge/Profile des Sets als local://-Auflösung bereitstellen + Custom Catalogs in S.catalog indizieren
 async function adoptDefsFromSet(){
     const defs=(await gppArtefacts.all()).filter(r=>r.kind==='catalog'||r.kind==='profile');
-    defs.forEach(r=>S.localDefs.set(r.filename,r.data));
-    if(defs.length)L.debug(`${defs.length} Katalog/Profil-Artefakt(e) aus dem Set als Referenz bereit`);
+    let customAdded = 0;
+    defs.forEach(r=>{
+        S.localDefs.set(r.filename,r.data);
+        if(r.kind==='catalog'&&r.data?.catalog){
+            customAdded += indexAssessmentCatalogObj(r.data.catalog, false);
+        }
+    });
+    if(defs.length)L.debug(`${defs.length} Katalog/Profil-Artefakt(e) aus dem Set als Referenz bereit${customAdded ? ` (${customAdded} Custom-Control(s) indiziert)` : ''}`);
 }
 // Einmalige Übernahme des alten tool-eigenen Autosaves
 function migrateLegacyAutosave(){
@@ -1155,6 +1181,13 @@ window.addEventListener('storage',e=>{
 // ============================================================
 async function initSSP(){
     const ssp=S.ssp,sn=ssp['system-characteristics']?.['system-name']||'System';
+    /* Eingebettete Custom Catalogs aus SSP-back-matter ergänzend indizieren (für Einzeldatei-Import ohne Set). */
+    (ssp['back-matter']?.resources||[]).forEach(r=>{
+        const b64=r.base64||r.attachments?.[0]?.base64;
+        if(b64?.['media-type']==='application/oscal.catalog+json'&&b64.value){
+            try{const parsed=JSON.parse(base64DecodeUnicode(b64.value)||'null');if(parsed?.catalog)indexAssessmentCatalogObj(parsed.catalog,false);}catch(e){}
+        }
+    });
     S.meta.title=`${sn} - Assessment Plan`;S.setParams=ssp['control-implementation']?.['set-parameters']||[];
     S.compMeta.clear();S.compGroups.clear();S.allCids.clear();S.excluded.clear();S.methods.clear();S.findings.clear();
 

@@ -524,7 +524,7 @@ if (typeof gppCfg === "undefined" || typeof GPP_CORE_VERSION === "undefined" || 
     'statt einzelner Dateien. Liegt sie vor, ist es ein alter Stand aus dem Browser-Cache: einmal mit Strg+F5 neu laden.</p></div>';
   throw new Error("gpp-core.js missing");
 }
-const APP_VERSION = "1.11.3";
+const APP_VERSION = "1.11.4";
 const GPP_TOOL_ID = "oscal-schema-validator";
 gppCollapsibleLog({ consoleEl: document.getElementById("logbar"),
   headEl: document.querySelector("#logbar .lh"), toolId: GPP_TOOL_ID });
@@ -550,7 +550,24 @@ const OSCAL_MODELS = [
   { id: "poam",               root: "plan-of-action-and-milestones",    label: "POA&M" },
 ];
 let EMBEDDED = {};
-try { EMBEDDED = JSON.parse($("oscal-schemas").textContent); } catch (e) { console.error("embedded schemas broken", e); }
+try {
+  EMBEDDED = JSON.parse($("oscal-schemas").textContent);
+  /* NIST OSCAL 1.2.2 JSON-Schema-Defekt D37 (Handbuch Anhang D / profilaufloesung.md):
+     Das aus dem Metaschema generierte JSON-Schema vergisst auf profile.merge.combine das
+     im Metaschema definierte Attribut @method ("use-first" | "merge" | "keep") bei
+     additionalProperties:false. Profile mit mehr als einem Import MUESSEN laut Grundregel 9
+     merge.combine.method setzen — hier wird das Schema auf den Metaschema-Stand gehoben. */
+  const mergeDef = EMBEDDED.profile?.definitions?.["oscal-profile-oscal-profile:merge"];
+  if (Array.isArray(mergeDef?.anyOf)) {
+    mergeDef.anyOf.forEach(branch => {
+      if (branch?.properties?.combine) {
+        branch.properties.combine.properties = {
+          method: { type: "string", enum: ["use-first", "merge", "keep"] }
+        };
+      }
+    });
+  }
+} catch (e) { console.error("embedded schemas broken", e); }
 
 /* ================= error categories (single source of truth) ================= */
 const CATS = {
