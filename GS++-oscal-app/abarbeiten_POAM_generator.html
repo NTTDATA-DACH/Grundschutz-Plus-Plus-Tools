@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSCAL POA&M Generator v2.7</title>
+    <title>OSCAL POA&M Generator v2.9</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="gpp-core.css?v=4.1">
+    <link rel="stylesheet" href="gpp-core.css?v=4.4">
     <script>/* Farbschema vor dem ersten Rendern (gpp-core.js laedt erst am Ende): Wert aus localStorage, Vorgabe dunkel, "system" = kein Attribut */try{var _t=localStorage.getItem("gpp:cfg:ui:theme")||"dark";if(_t!=="system")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
     <style>
 /* ==========================================================================
@@ -573,7 +573,7 @@ input[type=date].inp{color-scheme:dark}
 
 </div><!-- /app -->
 
-<script src="gpp-core.js?v=4.3"></script>
+<script src="gpp-core.js?v=4.4"></script>
 <script>
 if(typeof gppCfg==='undefined'||typeof GPP_CORE_VERSION==='undefined'||Number(GPP_CORE_VERSION)<2){
     document.body.innerHTML='<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">'+
@@ -587,7 +587,7 @@ gppCollapsibleLog({consoleEl:document.querySelector('.logbox'),
   headEl:document.querySelector('.logbox .log-tools'),toolId:GPP_TOOL_ID});
 /* Kein Speichermenü mehr: das POA&M wird fortlaufend aus den Items erzeugt
    und als Einzelstück ins aktive Set gelegt (Live-Sync weiter unten). */
-const BUILD='v2.7';
+const BUILD='v2.9';
 const P={arFilename:'',sspHref:'',sysName:'',catalog:new Map(),findings:[],observations:[],risks:[],items:[],meta:{title:'',version:'1.0.0',desc:''},responsible:{name:'',role:'system-owner',email:''}};
 // --- G++-Katalog-Pin (Handbuch 3.13/3.14, Katalogarbeit-Skill Grundregel 8) ---
 // Gleiche Werte wie Gpp-ai-tool/src/constants.py und die gepinnten Repo-Profile.
@@ -604,8 +604,8 @@ function pinnedCatalogResource(){return{uuid:GPP_CATALOG_RESOURCE_UUID,title:`Gr
 // er scheitert ausserhalb einer Artifact-Umgebung an CORS. Anthropic-Modelle bleiben
 // über OpenRouter erreichbar — ein Key, erlaubtes Browser-CORS, gleiche Modelle.
 const BACKENDS={gemini:{label:'Gemini'},openrouter:{label:'OpenRouter'}};
-const GEMINI_MODELS=[{id:'gemini-3.6-flash',label:'3.6 Flash (Standard)'},{id:'gemini-3.5-flash',label:'3.5 Flash'},{id:'gemini-3.5-flash-lite',label:'3.5 Flash Lite'},{id:'gemini-3.1-pro-preview',label:'3.1 Pro (kostenpflichtig)'}];
-const DEFAULT_GEMINI_MODEL='gemini-3.6-flash';
+const GEMINI_MODELS=(typeof GPP_GEMINI_MODELS!=='undefined')?GPP_GEMINI_MODELS:[{id:'gemini-4-hydrogen',label:'4 Hydrogen (Standard)'},{id:'gemini-4-neon',label:'4 Neon (Judge)'},{id:'gemini-4-carbon',label:'4 Carbon (Reasoning)'},{id:'gemini-3.8-flash',label:'3.8 Flash'},{id:'gemini-3.6-flash',label:'3.6 Flash'},{id:'gemini-3.5-flash-lite',label:'3.5 Flash Lite'}];
+const DEFAULT_GEMINI_MODEL=(typeof GPP_DEFAULT_GEMINI_MODEL!=='undefined')?GPP_DEFAULT_GEMINI_MODEL:'gemini-4-hydrogen';
 const GEMINI_URL=m=>`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
 const OR_CHAT_URL='https://openrouter.ai/api/v1/chat/completions';
 const OR_MODELS_URL='https://openrouter.ai/api/v1/models';
@@ -731,6 +731,8 @@ function initSplitter(){
 }
 
 // INIT
+let _poamBootResolve=null;
+const _poamBootReady=new Promise(r=>{_poamBootResolve=r});
 document.addEventListener('DOMContentLoaded',()=>{
     const bv=document.getElementById('build-ver');if(bv)bv.textContent=BUILD;
     document.title=`OSCAL POA&M Generator ${BUILD}`;
@@ -738,16 +740,41 @@ document.addEventListener('DOMContentLoaded',()=>{
     l.info(`OSCAL POA&M Generator ${BUILD} gestartet`);
     l.debug(`Katalog-Pin: commit ${GPP_CATALOG_PIN_COMMIT.slice(0,12)}… · SHA-256 ${GPP_CATALOG_PIN_SHA256.slice(0,12)}…`);
     if(location.protocol==='file:')l.warn('Aufruf über file:// — bei CORS-Fehlern das Verzeichnis mit "python -m http.server" ausliefern.');
-    initPrompts();loadAICfg();loadCatalog().then(()=>adoptFromSet())});
+    initPrompts();loadAICfg();loadCatalog().then(()=>adoptFromSet()).finally(()=>{if(_poamBootResolve)_poamBootResolve()})});
 
 // CATALOG
+function indexPoamCatalogObj(catObj, overwrite = true) {
+    if (!catObj) return 0;
+    let added = 0;
+    function idx(it) {
+        if (!it) return;
+        it.forEach(i => {
+            if (i.id && (i.parts || i.title || i.class) && (overwrite || !P.catalog.has(i.id))) {
+                let pr = '';
+                if (i.parts) {
+                    const p = i.parts.find(p => p.name === 'statement' || p.prose);
+                    if (p && p.prose) pr = p.prose;
+                }
+                if (i.title || pr) {
+                    P.catalog.set(i.id, { title: i.title || '', prose: pr });
+                    added++;
+                }
+            }
+            if (i.controls) idx(i.controls);
+            if (i.groups) idx(i.groups);
+        });
+    }
+    idx(catObj.controls);
+    idx(catObj.groups);
+    return added;
+}
 async function loadCatalog(){const cs=document.getElementById('cat-status');const t0=performance.now();
     l.info('Katalog wird geladen (gepinnter G++-Stand)…');startProgress('Katalog');
     try{const r=await fetch(CATALOG_URL);const buf=await r.arrayBuffer();
     l.debug(`Katalog geladen: ${(buf.byteLength/1024).toFixed(0)} kB in ${Math.round(performance.now()-t0)} ms`);
     const hash=await sha256Hex(buf);if(hash!==GPP_CATALOG_PIN_SHA256){cs.textContent='Katalog-Fehler: Pin-Verletzung (SHA-256 weicht ab)';throw new Error(`Pin-Verletzung: ${hash.slice(0,12)}… statt ${GPP_CATALOG_PIN_SHA256.slice(0,12)}…`)}
     l.ok(`Katalog-Pin geprüft: SHA-256 stimmt (${hash.slice(0,12)}…)`);
-    const d=JSON.parse(new TextDecoder().decode(buf));function idx(it){if(!it)return;it.forEach(i=>{if(i.id){let pr='';if(i.parts){const p=i.parts.find(p=>p.name==='statement'||p.prose);if(p&&p.prose)pr=p.prose}P.catalog.set(i.id,{title:i.title||'',prose:pr})}if(i.controls)idx(i.controls);if(i.groups)idx(i.groups)})}idx(d.catalog.groups);cs.className="px-2 py-1 rounded text-[10px] font-semibold bg-emerald-900/50 text-emerald-400 border border-emerald-700 flex items-center";cs.innerHTML=`✓ ${P.catalog.size} Controls`;
+    const d=JSON.parse(new TextDecoder().decode(buf));indexPoamCatalogObj(d.catalog, true);cs.className="px-2 py-1 rounded text-[10px] font-semibold bg-emerald-900/50 text-emerald-400 border border-emerald-700 flex items-center";cs.innerHTML=`✓ ${P.catalog.size} Controls`;
     l.ok(`Katalog indiziert: ${P.catalog.size} Controls in ${Math.round(performance.now()-t0)} ms`);endProgress(true,'Katalog bereit')}
     catch(e){cs.textContent='Katalog-Fehler';l.err(`Katalog konnte nicht geladen werden: ${shortErr(e.message)}`);endProgress(false,'Katalog-Fehler')}}
 function ct(cid){return P.catalog.get(cid)||{title:'',prose:''}}
@@ -869,6 +896,14 @@ async function adoptFromSet(){
             localStorage.removeItem('oscal_poam_v2')}
     }catch(e){}
     try{
+        /* Custom Catalogs und Zusatzkataloge aus dem aktiven Set vorab in P.catalog
+           indizieren, damit Custom Controls in Befunden und Maßnahmen ihren Titel zeigen. */
+        const allRecs = await gppArtefacts.all();
+        let customAdded = 0;
+        allRecs.filter(r => r.kind === 'catalog' && r.data?.catalog).forEach(r => {
+            customAdded += indexPoamCatalogObj(r.data.catalog, false);
+        });
+        if (customAdded) l.debug(`${customAdded} Custom-/Zusatz-Control(s) aus dem Set in den Katalog-Index übernommen`);
         const rows=await gppArtefacts.list();
         const ws=rows.find(r=>r.kind==='workspace'&&r.tool===GPP_TOOL_ID);
         const arRow=rows.find(r=>r.kind==='ar');   // rows sind nach updatedAt sortiert
@@ -1093,18 +1128,19 @@ function extractJson(text){
 // auf Gemini 3.x deprecated bzw. unsupported, künftige Modelle antworten darauf mit HTTP 400.
 // Gilt für beide Backends gleichermassen.
 async function geminiOnce(ai,prompt,schema){
-    const body={contents:[{role:'user',parts:[{text:prompt}]}]};
-    if(schema)body.generationConfig={responseMimeType:'application/json',responseJsonSchema:schema};
+    const body={
+        contents:[{role:'user',parts:[{text:prompt}]}],
+        generationConfig:{
+            maxOutputTokens:gppAi.maxOutputForModel(ai.m),
+            thinkingConfig:{thinkingLevel:gppAi.thinkingForModel(ai.m)},
+            ...(schema?{responseMimeType:'application/json',responseJsonSchema:schema}:{})
+        }
+    };
     l.debug(`→ Gemini · ${ai.m} · generateContent${schema?' · responseJsonSchema':''}`);
-    const r=await fetch(GEMINI_URL(ai.m),{
-        method:'POST',
-        headers:{'Content-Type':'application/json','x-goog-api-key':ai.k},   // Key im Header, nie als Query-Parameter in der URL
-        body:JSON.stringify(body)});
-    const d=await r.json().catch(()=>({}));
-    if(d.error)throw new Error(shortErr(d.error.message||JSON.stringify(d.error)));
-    if(!r.ok)throw new Error(shortErr(`HTTP ${r.status} — ${JSON.stringify(d)}`));
-    const txt=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('\n');
-    if(!txt)throw new Error(shortErr(`Leere Modell-Antwort${d.candidates?.[0]?.finishReason?` (finishReason: ${d.candidates[0].finishReason})`:''}`));
+    const hopRes=await gppAi._geminiRunHops(GEMINI_URL(ai.m),ai.k,body,0,'POA&M');
+    if(!hopRes.ok)throw new Error(shortErr(`HTTP ${hopRes.status} — ${hopRes.errorText}`));
+    const txt=hopRes.parts.filter(p=>p&&!p.thought&&p.text).map(p=>p.text).join('');
+    if(!txt)throw new Error(shortErr(`Leere Modell-Antwort${hopRes.candidate?.finishReason?` (finishReason: ${hopRes.candidate.finishReason})`:''}`));
     return txt;
 }
 // OpenAI-kompatibler Strict-Mode verlangt additionalProperties:false auf jedem Objekt-Knoten.
@@ -1321,7 +1357,7 @@ function renderItems(){
         const titleText=c.title||it.title;
         const compEnc=gppAttrArg(it.component||'');
 
-        h+=`<div class="poam-card bg-slate-900 border border-slate-700 rounded-xl prio-${it.priority} ${od?'overdue':''}" data-i="${i}" data-cid="${(it.controlId||'').toLowerCase()}" data-t="${esc(it.title).toLowerCase()}" data-pr="${it.priority}" data-st="${it.status}" data-od="${od?1:0}" data-comp="${compEnc}">
+        h+=`<div class="poam-card bg-slate-900 border border-slate-700 rounded-xl prio-${esc(it.priority)} ${od?'overdue':''}" data-i="${i}" data-cid="${esc((it.controlId||'').toLowerCase())}" data-t="${esc(it.title).toLowerCase()}" data-pr="${esc(it.priority)}" data-st="${esc(it.status)}" data-od="${od?1:0}" data-comp="${compEnc}">
             <div class="flex items-center gap-2 p-3 cursor-pointer flex-wrap" onclick="togI(${i})">
                 <span class="sb ${pm.c}">${pm.l}</span>
                 ${it.controlId?`<span class="font-mono font-bold text-white text-xs">${esc(it.controlId)}</span>`:''}
@@ -1330,7 +1366,7 @@ function renderItems(){
                 <span class="sb ${sm.c} ml-auto flex-shrink-0">${sm.l}</span>
                 ${od?'<span class="text-red-400 text-[10px] font-bold" title="Überfällig">◬</span>':''}
                 ${msT?`<span class="text-[10px] text-slate-500 font-mono">${msD}/${msT} MS</span>`:''}
-                ${it.deadline?`<span class="text-[10px] text-slate-500 font-mono">${it.deadline}</span>`:''}
+                ${it.deadline?`<span class="text-[10px] text-slate-500 font-mono">${esc(it.deadline)}</span>`:''}
                 <svg class="chev w-3.5 h-3.5 text-slate-500 flex-shrink-0 ${POAM_OPEN.has(i)?'open':''}" id="ich-${i}" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>
             </div>
             <div class="coll-content px-3 pb-3 ${POAM_OPEN.has(i)?'open':''}" id="ib-${i}">
@@ -1342,7 +1378,7 @@ function renderItems(){
                 <div class="grid grid-cols-2 md:grid-cols-5 gap-2 mb-3">
                     <div><label class="lbl">Priorität</label><select onchange="upd(${i},'priority',this.value);render()" class="inp text-xs">${['high','medium','low'].map(p=>`<option value="${p}" ${it.priority===p?'selected':''}>${PM[p].l}</option>`).join('')}</select></div>
                     <div><label class="lbl">Status</label><select onchange="upd(${i},'status',this.value);render()" class="inp text-xs">${Object.entries(SM).map(([k,v])=>`<option value="${k}" ${it.status===k?'selected':''}>${v.l}</option>`).join('')}</select></div>
-                    <div><label class="lbl">Frist</label><input type="date" value="${it.deadline}" onchange="upd(${i},'deadline',this.value);renderStats()" class="inp text-xs font-mono"></div>
+                    <div><label class="lbl">Frist</label><input type="date" value="${esc(it.deadline)}" onchange="upd(${i},'deadline',this.value);renderStats()" class="inp text-xs font-mono"></div>
                     <div><label class="lbl">Verantwortlich</label><input type="text" value="${esc(it.responsible)}" onchange="upd(${i},'responsible',this.value)" class="inp text-xs"></div>
                     <div><label class="lbl">Komponente</label><input type="text" value="${esc(it.component||'')}" onchange="upd(${i},'component',this.value);renderItems()" class="inp text-xs" placeholder="z.B. ISMS, App…"></div>
                 </div>
@@ -1501,6 +1537,69 @@ function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace
 function sn(){return(P.meta.title||P.sysName||'System').replace(/[^a-zA-Z0-9äöüÄÖÜß\-]/g,'_').replace(/_+/g,'_')}
 function dl(o,n){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json;charset=utf-8'}));a.download=n;document.body.appendChild(a);a.click();document.body.removeChild(a)}
 function setSt(id,ok,t){const e=document.getElementById(id);e.className=`px-2 py-1 rounded text-[10px] font-semibold ${ok?'bg-emerald-900/50 text-emerald-400 border border-emerald-700':'bg-slate-700 text-slate-400 border border-slate-600'} flex items-center`;e.innerHTML=`${ok?'✓':'⋯'} ${t}`}
+
+if(typeof gppAgentHost!=='undefined'){
+    gppAgentHost.register({
+        toolId:GPP_TOOL_ID,
+        ready:_poamBootReady,
+        getSnapshot(){
+            return{
+                toolId:GPP_TOOL_ID,
+                title:P.meta?.title||'',
+                itemsCount:P.items.length,
+                openItemsCount:P.items.filter(i=>i.status!=='closed').length,
+            };
+        },
+        filter(args={}){
+            const setEl=(id,val)=>{const el=document.getElementById(id);if(el&&val!==undefined)el.value=val||''};
+            if(args.reset){
+                ['flt-txt','flt-pr','flt-st','flt-comp'].forEach(id=>setEl(id,''));
+                const od=document.getElementById('flt-od');if(od)od.checked=false;
+            }else{
+                if(args.query!==undefined)setEl('flt-txt',args.query);
+                if(args.status!==undefined)setEl('flt-st',args.status);
+            }
+            window.flt();
+            return{toolId:GPP_TOOL_ID,matchedItems:filteredPoamItems().length};
+        },
+        navigate(args={}){
+            if(args.section&&typeof window.showSection==='function')window.showSection(args.section);
+            if(args.controlId){
+                if(typeof window.showSection==='function')window.showSection('items-area');
+                const txt=document.getElementById('flt-txt');
+                if(txt){txt.value=args.controlId;window.flt()}
+                return{found:filteredPoamItems().length>0,controlId:args.controlId};
+            }
+            return{ok:true};
+        },
+        async applyProposal({kind,payload}){
+            if(kind!=='poam')return{handled:false};
+            clearTimeout(_syncT);
+            let item=P.items.find(it=>it.controlId===payload.controlId&&(!payload.componentUuid||it.componentUuid===payload.componentUuid));
+            if(!item){
+                item=mkItem('','',payload.controlId,payload.title,payload.remediation,'',payload.componentUuid||'','','','');
+                P.items.push(item);
+            }
+            item.title=payload.title||item.title;
+            item.remediation=payload.remediation||'';
+            item.description=payload.remediation||item.description;
+            item.status=payload.status||'open';
+            item.priority=payload.priority||'medium';
+            if(payload.deadline)item.deadline=payload.deadline;
+            if(payload.responsible)item.responsible=payload.responsible;
+            render();
+            await gppArtefacts.save({stage:'remediate',kind:'workspace',title:'POA&M Arbeitsstand',filename:'poam-workspace.json',tool:GPP_TOOL_ID,data:JSON.parse(ser())});
+            const built=buildPOAM();
+            if(built){
+                await gppArtefacts.save({stage:'remediate',kind:'poam',tool:GPP_TOOL_ID,
+                    title:`${sn()} — POA&M`,filename:`${sn()}_POAM.json`,data:built.doc,meta:{controls:built.items}});
+                _poamFp=ser();
+            }
+            if(typeof gppWriteBlockedBanner==='function')gppWriteBlockedBanner.clear();
+            return{handled:true};
+        }
+    });
+}
 </script>
 </body>
 </html>

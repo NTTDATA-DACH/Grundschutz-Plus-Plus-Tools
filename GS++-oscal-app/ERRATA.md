@@ -1,0 +1,22 @@
+# ERRATA — GS++-oscal-app
+
+Chronologisches Fehlerregister nach Knuth-Klassifikation (`algorithm`, `data`, `forgotten`, `mismatch`, `surprise`, `blunder`). Jeder Eintrag benennt Symptom, Ursache, Klasse und den abdeckenden Regressionstest in `GS++-oscal-app/tests/regression.spec.mjs`.
+
+---
+
+## E-001 · Custom Controls ohne eigenen OSCAL Custom Catalog und fehlende Control-Titel
+
+- **Datum:** 2026-04-20
+- **Betroffene Versionen:** `ssp_generator.html` ≤ V5.17.1, `ssp_ausfuellen.html` ≤ v1.7.6, `pruefung_ap_ar.html` ≤ build 9.7.4, `abarbeiten_POAM_generator.html` ≤ v2.8, `oscal-schema-validator.html` ≤ 1.11.3
+- **Behoben in:** `ssp_generator.html` V5.18.0, `ssp_ausfuellen.html` v1.7.7, `pruefung_ap_ar.html` build 9.7.5, `abarbeiten_POAM_generator.html` v2.9, `oscal-schema-validator.html` 1.11.4, `gpp-agent.js` v1.0.1
+- **Klassen:** `mismatch` + `forgotten` + `surprise`
+- **Symptom:**
+  1. Im `ssp_generator.html` manuell eingegebene neue Control-IDs wurden ohne Titel/Statement direkt in `manualControls` übernommen, landeten im Basis-Katalog-Import (`with-ids` auf den BSI-Grundschutz++-Katalog, in dem sie nicht existieren) sowie als nackte `implemented-requirements` im SSP — ohne eigenen OSCAL Custom Catalog.
+  2. Selbst über den Risiko-Dialog angelegte `customControls` erzeugten kein eigenständiges `kind: "catalog"`-Artefakt im Set, fehlten im `back-matter` des SSP, wurden bei `cleanupCustomControls()` gelöscht, sobald ein Risiko editiert/entfernt wurde (selbst wenn KI-Analyse oder Tailoring sie nutzten), und zeigten im Tailoring nur `"Titel nicht im Basis-Katalog"`.
+  3. In den Folgewerkzeugen (`ssp_ausfuellen.html`, `pruefung_ap_ar.html`, `abarbeiten_POAM_generator.html`) fehlte bei Custom Controls der Name/Titel, weil `kind: "catalog"`-Artefakte des Sets nicht durchgängig in `catalogControlMap`, `S.catalog` bzw. `P.catalog` indiziert wurden.
+  4. Profile mit mehr als einem Import benötigten gemäß Grundregel 9 `merge: { combine: { method: "use-first" }, "as-is": true }`, woran das ungepatchte generierte NIST-OSCAL-1.2.2-JSON-Schema wegen Defekt D37 (`combine` ohne `method`-Property) scheiterte.
+- **Ursache:**
+  - `mismatch`: `ssp_generator.html` behandelte neue Controls teils als bloße ID-Strings in `manualControls` statt als Einträge eines eigenständigen OSCAL-1.2.2-Custom-Catalogs (`${safeName}_Custom_Catalog.json`, `kind: "catalog"`) mit SHA-256-gepinnter `back-matter`-Referenz in Profil und SSP (Grundregeln 8 & 9).
+  - `forgotten`: `adoptDefsFromSet()` in `pruefung_ap_ar.html`, `adoptFromSet()` in `abarbeiten_POAM_generator.html`, `restoreSession()` in `ssp_ausfuellen.html` und `renderTailoredList()` in `ssp_generator.html` lasen Control-Titel nur aus dem BSI-Basiskatalog statt zusätzlich aus den Custom Catalogs des Sets.
+  - `surprise`: Das offizielle generierte NIST-JSON-Schema für OSCAL 1.2.2 lässt `combine/@method` bei `additionalProperties: false` aus (bekannter Metaschema-Generator-Bug D37).
+- **Regressionstest:** `tests/regression.spec.mjs` — `20 · ERRATA E-001: Custom Controls erzeugen OSCAL-konformen Custom Catalog (SHA-256-gepinnt, 0 Schema-/Regel-Fehler) und behalten ihren Namen in allen Folgewerkzeugen`

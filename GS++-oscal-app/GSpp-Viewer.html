@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/15.0.0/marked.min.js" integrity="sha384-5S+6C4bM5PFDRwie5G8wVUoq/5EzdFEaE2bg7xLLhNiz4fjj7fsecAfOl8VzZ/co" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="gpp-core.css?v=4.1">
+    <link rel="stylesheet" href="gpp-core.css?v=4.4">
     <script>/* Farbschema vor dem ersten Rendern (gpp-core.js laedt erst am Ende): Wert aus localStorage, Vorgabe dunkel, "system" = kein Attribut */try{var _t=localStorage.getItem("gpp:cfg:ui:theme")||"dark";if(_t!=="system")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
     <style>
     /* Optionsliste zeichnet das OS — halbtransparente Flaechen greifen dort nicht */
@@ -667,7 +667,7 @@
         </div>
     </div>
 
-<script src="gpp-core.js?v=4.3"></script>
+<script src="gpp-core.js?v=4.4"></script>
     <script>
         if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 4.3) {
             document.body.innerHTML = '<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">' +
@@ -739,7 +739,7 @@
         };
 
         // Einzige Quelle der Build-Version. Titel und Topbar-Badge werden daraus gesetzt.
-        const BUILD_VERSION = "v9.13";
+        const BUILD_VERSION = "v9.14";
 
         const byId = id => document.getElementById(id);
 
@@ -1005,16 +1005,16 @@
             }
         }
 
-        // --- Modellauswahl -------------------------------------------------
-        // Nur lebende Gemini-3.x-Text-Modelle. Abgeschaltete Preview-IDs früherer
-        // Generationen sind hier bewusst nicht gelistet — sie liefern inzwischen 404.
-        const GEMINI_MODELS = [
-            { id: "gemini-3.6-flash",       label: "gemini-3.6-flash (Standard)" },
-            { id: "gemini-3.5-flash",       label: "gemini-3.5-flash" },
-            { id: "gemini-3.5-flash-lite",  label: "gemini-3.5-flash-lite (schnell, günstig)" },
-            { id: "gemini-3.1-pro-preview", label: "gemini-3.1-pro-preview (kostenpflichtig)" },
+        // --- Modellauswahl (zentral aus GPP_GEMINI_MODELS in gpp-core.js) ---
+        const GEMINI_MODELS = (typeof GPP_GEMINI_MODELS !== "undefined") ? GPP_GEMINI_MODELS : [
+            { id: "gemini-4-hydrogen",   label: "gemini-4-hydrogen (Standard · Free & Paid)" },
+            { id: "gemini-4-neon",       label: "gemini-4-neon (Judge / Prüfung · Paid)" },
+            { id: "gemini-4-carbon",     label: "gemini-4-carbon (Tiefstes Reasoning · Paid)" },
+            { id: "gemini-3.8-flash",    label: "gemini-3.8-flash (GA)" },
+            { id: "gemini-3.6-flash",    label: "gemini-3.6-flash (GA)" },
+            { id: "gemini-3.5-flash-lite", label: "gemini-3.5-flash-lite (schnell, günstig)" },
         ];
-        const DEFAULT_GEMINI_MODEL = "gemini-3.6-flash";
+        const DEFAULT_GEMINI_MODEL = (typeof GPP_DEFAULT_GEMINI_MODEL !== "undefined") ? GPP_DEFAULT_GEMINI_MODEL : "gemini-4-hydrogen";
         const MODEL_STORAGE_KEY = "gspp_gemini_model";
 
         function initModelSelect() {
@@ -1275,39 +1275,27 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
             L.info(`${label} → [Gemini] ${model} · Prompt ${(prompt.length / 1024).toFixed(1)}kb · System ${(systemPrompt.length / 1024).toFixed(1)}kb · Grounding ${grounding ? "an" : "aus"}`);
 
             const payload = {
-                contents: [{ role: "user", parts: [{ text: prompt }] }]
+                contents: [{ role: "user", parts: [{ text: prompt }] }],
+                generationConfig: {
+                    maxOutputTokens: gppAi.maxOutputForModel(model),
+                    thinkingConfig: { thinkingLevel: gppAi.thinkingForModel(model) },
+                },
             };
             if (grounding) payload.tools = [{ googleSearch: {} }];
-            // Thinking-Level aus der zentralen Konfiguration; "off"/Unbekanntes → kein thinkingConfig.
-            const thinking = (typeof gppCfg !== "undefined" ? gppCfg.get("ai:thinking") : "medium");
-            if (["minimal", "low", "medium", "high"].includes(thinking)) {
-                payload.generationConfig = { thinkingConfig: { thinkingLevel: thinking } };
-            }
 
             if (systemPrompt) {
                 payload.system_instruction = { parts: [{ text: systemPrompt }] };
             }
 
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': currentApiKey },
-                body: JSON.stringify(payload)
-            });
-
-            if (!res.ok) {
-                const raw = await res.text().catch(() => "");
-                let detail = raw;
-                try { detail = JSON.parse(raw).error?.message || raw; } catch (_) { /* kein JSON-Body */ }
-                console.error("API Fehler Details:", raw);
-                L.err(`${label} [Gemini] ${model} HTTP ${res.status} nach ${Math.round(performance.now() - t0)}ms — ${truncateError(detail || 'Unbekannt')}`);
-                const e = new Error(truncateError(`Status: ${res.status} - ${detail || 'Unbekannt'}`));
-                e.status = res.status;
+            const hopRes = await gppAi._geminiRunHops(url, currentApiKey, payload, 0, label);
+            if (!hopRes.ok) {
+                L.err(`${label} [Gemini] ${model} HTTP ${hopRes.status} nach ${Math.round(performance.now() - t0)}ms — ${truncateError(hopRes.errorText || 'Unbekannt')}`);
+                const e = new Error(truncateError(`Status: ${hopRes.status} - ${hopRes.errorText || 'Unbekannt'}`));
+                e.status = hopRes.status;
                 throw e;
             }
 
-            const json = await res.json();
-            const parts = json.candidates?.[0]?.content?.parts || [];
-            const text = parts.map(p => p.text || "").join("\n").trim();
+            const text = hopRes.parts.filter(p => p && !p.thought && p.text).map(p => p.text).join("").trim();
             L.ok(`${label} ← [Gemini] ${model} ${(text.length / 1024).toFixed(1)}kb in ${Math.round(performance.now() - t0)}ms`);
             return text || "Keine Antwort.";
         }
@@ -2308,6 +2296,72 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
             // Dateien (404) bleiben folgenlos; die Registerkarte meldet es beim Öffnen.
             gppMappings.prefetch();
         });
+
+        if (typeof gppAgentHost !== 'undefined') {
+            gppAgentHost.register({
+                toolId: GPP_TOOL_ID,
+                getSnapshot() {
+                    const visible = document.querySelectorAll('.control-card:not(.hidden)').length;
+                    return {
+                        toolId: GPP_TOOL_ID,
+                        loadedControls: loadedControlIds.size,
+                        visibleControls: visible,
+                        filters: {
+                            query: byId('searchInput')?.value || '',
+                            modal: byId('filterModal')?.value || 'all',
+                            sec: byId('filterSec')?.value || 'all',
+                            effort: byId('filterEffort')?.value || 'all',
+                            threat: byId('filterThreat')?.value || 'all',
+                            mapping: byId('filterMapping')?.value || 'all',
+                        }
+                    };
+                },
+                filter(args = {}) {
+                    const setSel = (id, val) => {
+                        const el = byId(id);
+                        if (!el || val == null) return;
+                        if (el.tagName === 'SELECT') {
+                            const opt = [...el.options].find(o => o.value.toLowerCase() === String(val).toLowerCase());
+                            if (opt) el.value = opt.value;
+                        } else {
+                            el.value = String(val);
+                        }
+                    };
+                    if (args.reset) {
+                        setSel('searchInput', '');
+                        ['filterClass', 'filterSec', 'filterEffort', 'filterModal', 'filterHandlung', 'filterTag', 'filterThreat', 'filterMapping'].forEach(id => setSel(id, 'all'));
+                    } else {
+                        if (args.query !== undefined) setSel('searchInput', args.query);
+                        if (args.modal_verb !== undefined) setSel('filterModal', args.modal_verb || 'all');
+                        if (args.sec_level !== undefined) setSel('filterSec', args.sec_level || 'all');
+                        if (args.effort_level !== undefined) setSel('filterEffort', args.effort_level || 'all');
+                        if (args.threat !== undefined) setSel('filterThreat', args.threat || 'all');
+                        if (args.mapping !== undefined) setSel('filterMapping', args.mapping || 'all');
+                    }
+                    applyFilters();
+                    const visible = document.querySelectorAll('.control-card:not(.hidden)').length;
+                    return { toolId: GPP_TOOL_ID, visibleControls: visible };
+                },
+                navigate(args = {}) {
+                    if (args.controlId) {
+                        const card = document.getElementById(args.controlId);
+                        if (!card) return { found: false, controlId: args.controlId };
+                        card.classList.remove('hidden');
+                        let p = card.parentElement;
+                        while (p && p !== document.body) {
+                            p.classList.remove('hidden', 'collapsed');
+                            if (p.tagName === 'DETAILS') p.open = true;
+                            p = p.parentElement;
+                        }
+                        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        card.classList.add('gpp-agent-flash');
+                        setTimeout(() => card.classList.remove('gpp-agent-flash'), 1800);
+                        return { found: true, controlId: args.controlId };
+                    }
+                    return { ok: true };
+                }
+            });
+        }
     </script>
 </body>
 </html>

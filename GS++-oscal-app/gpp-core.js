@@ -26,8 +26,10 @@
    v4: gppAi (KI-Aufrufe mit Schema, Pool, Chunking, Cache) und gppDocText
    (Text aus PDF/DOCX/…) — Generator und Editor haben keine eigene Kopie mehr.
    4.3: gppMappings (zentrale Multi-Standard-Mapping-Anzeige ED23, ISO 27001/2,
-   C5:2026, ENISA NIS2) — die vier Apps haben keine eigene ED23-Kopie mehr. */
-const GPP_CORE_VERSION = "4.3";
+   C5:2026, ENISA NIS2) — die vier Apps haben keine eigene ED23-Kopie mehr.
+   4.4: gppAi.chatWithTools (Tool-Schleife fuer Gemini, OpenRouter, OpenAI +
+   ReAct-Fallback) und gppAgentHost (postMessage-Bruecke fuer gpp-agent.js). */
+const GPP_CORE_VERSION = "4.4";
 const GPP_CFG_PREFIX = "gpp:cfg:";
 
 /* gpp-core.css gehoert seit Issue #40 zum Kern (Design-Tokens, Scrollbalken):
@@ -125,13 +127,40 @@ function gppListFilter(container, opts = {}) {
   return items.length;
 }
 
+/* ---------- Zentrale Gemini-4-Modellliste (Stand Dezember 2026) ----------
+   Eine Quelle der Wahrheit fuer config.html und alle Werkzeug-Shims.
+   gemini-4-argon ist abgekündigt (15.12.2026 Redirect auf Carbon) und bewusst
+   ausgeschlossen; gemini-3.5-flash und alte Previews ebenso. */
+const GPP_GEMINI_MODELS = [
+  { id: "gemini-4-hydrogen",   label: "gemini-4-hydrogen (Standard · Free & Paid · $1.50/$7.50)", xhigh: true,  longDecode: true },
+  { id: "gemini-4-neon",       label: "gemini-4-neon (Judge / Prüfung · Paid · $3/$15)",          xhigh: true,  longDecode: true },
+  { id: "gemini-4-carbon",     label: "gemini-4-carbon (Tiefstes Reasoning · Paid · $4/$20)",     xhigh: false, longDecode: true },
+  { id: "gemini-3.8-flash",    label: "gemini-3.8-flash (Vorgänger-Flash · GA)",                  xhigh: false, longDecode: false },
+  { id: "gemini-3.6-flash",    label: "gemini-3.6-flash (GA)",                                    xhigh: false, longDecode: false },
+  { id: "gemini-3.5-flash-lite", label: "gemini-3.5-flash-lite (Schnell / Günstig · GA)",         xhigh: false, longDecode: false },
+];
+const GPP_DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen";
+const GPP_RETIRED_GEMINI_MAP = {
+  "gemini-4-argon": "gemini-4-neon",
+  "gemini-3.7-flash": "gemini-3.8-flash",
+  "gemini-3.5-flash": "gemini-4-hydrogen",
+  "gemini-3.1-flash-lite": "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite-preview": "gemini-3.5-flash-lite",
+  "gemini-3-flash-preview": "gemini-4-hydrogen",
+  "gemini-3-pro-preview": "gemini-4-neon",
+  "gemini-3.1-pro-preview": "gemini-4-neon",
+  "gemini-2.5-pro": "gemini-4-hydrogen",
+  "gemini-2.5-flash": "gemini-4-hydrogen",
+  "gemini-2.0-flash": "gemini-4-hydrogen",
+};
+
 /* ---------- Konfiguration ---------- */
 const GPP_CFG_DEFAULTS = {
   "ai:backend": "gemini",
   // Farbschema aller Seiten: dark | light | system (Issue #40). Dunkel ist die
   // Vorgabe, weil die Sammlung so gebaut wurde und Umsteiger nichts merken sollen.
   "ui:theme": "dark",
-  "ai:model:gemini": "gemini-3.6-flash",
+  "ai:model:gemini": GPP_DEFAULT_GEMINI_MODEL,
   "ai:model:openrouter": "",
   // Dritter Weg: ein selbst betriebener OpenAI-kompatibler Endpoint
   // (vLLM, LM Studio, Ollama, LiteLLM, Azure-Proxy …).
@@ -139,6 +168,9 @@ const GPP_CFG_DEFAULTS = {
   "ai:base:openai": "",
   "ai:thinking": "medium",
   "ai:effort": "medium",
+  // Maximales kombiniertes Thinking+Output-Budget (Gemini 4: synchron 65536,
+  // Long Decode ueber continuationToken-Hops bis 1048576 abzgl. Input).
+  "ai:maxoutput": "65536",
   "ai:grounding": "0",
   "ai:checker:backend": "same",
   "ai:checker:model": "",
@@ -203,6 +235,22 @@ function _gppMigrateLegacySecrets() {
   } catch (e) { /* kein Storage */ }
   return migrated;
 }
+
+function _gppMigrateLegacyAiSettings() {
+  try {
+    const mKey = GPP_CFG_PREFIX + "ai:model:gemini";
+    const curModel = localStorage.getItem(mKey);
+    if (curModel && GPP_RETIRED_GEMINI_MAP[curModel]) {
+      localStorage.setItem(mKey, GPP_RETIRED_GEMINI_MAP[curModel]);
+    }
+    /* Gemini 4 lehnt thinkingLevel="minimal" mit HTTP 400 ab -> auf "low" heben. */
+    const tKey = GPP_CFG_PREFIX + "ai:thinking";
+    if (localStorage.getItem(tKey) === "minimal") {
+      localStorage.setItem(tKey, "low");
+    }
+  } catch (e) { /* kein Storage */ }
+}
+_gppMigrateLegacyAiSettings();
 
 const gppCfg = {
   _migratedSecretsCount: _gppMigrateLegacySecrets(),
@@ -2550,9 +2598,11 @@ function gppConfigBanner(targetEl, opts = {}) {
    (Vorgabe ai:thinking), title (X-Title bei OpenRouter), context:false
    unterdrueckt den Unternehmenskontext aus config.html. */
 const GPP_AI_LABELS = { gemini: "Google Gemini", openrouter: "OpenRouter", openai: "OpenAI-kompatibel" };
-const GPP_AI_THINKING = ["minimal", "low", "medium", "high"];
-/* Gemini kennt thinkingConfig.thinkingLevel, die Chat-Completions-Form nur reasoning.effort. */
-const GPP_AI_EFFORT = { minimal: "low", low: "low", medium: "medium", high: "high" };
+const GPP_AI_THINKING = ["low", "medium", "high", "xhigh"];
+/* Gemini kennt thinkingConfig.thinkingLevel (Gemini 4: low/medium/high, plus xhigh auf
+   Hydrogen & Neon; "minimal" liefert auf Gemini 4 HTTP 400!), Chat-Completions reasoning.effort. */
+const GPP_AI_EFFORT = { minimal: "low", low: "low", medium: "medium", high: "high", xhigh: "xhigh" };
+const GPP_GEMINI_HOP_TIMEOUT_MS = 1200000; /* 20 min pro Hop fuer Long Decode laut Google-Doku */
 const GPP_AI_CANCELLED = "Abgebrochen (Benutzerabbruch).";
 const GPP_NUL = String.fromCharCode(0);
 
@@ -2583,8 +2633,30 @@ const gppAi = {
     return t;
   },
   thinking(opts = {}) {
-    const v = opts.thinking || gppCfg.get("ai:thinking");
-    return GPP_AI_THINKING.includes(v) ? v : "medium";
+    const raw = String(opts.thinking || gppCfg.get("ai:thinking") || "medium").toLowerCase();
+    if (raw === "minimal" || raw === "off") return "low";
+    if (raw === "max") return "xhigh";
+    return GPP_AI_THINKING.includes(raw) ? raw : "medium";
+  },
+  /* Modell-sicheres Thinking-Level: xhigh existiert nur auf gemini-4-hydrogen
+     und gemini-4-neon; auf Carbon und Gemini 3.x wird auf high geklemmt. */
+  thinkingForModel(model, opts = {}) {
+    const lvl = this.thinking(opts);
+    const m = String(model || "").toLowerCase();
+    if (lvl === "xhigh" && m !== "gemini-4-hydrogen" && m !== "gemini-4-neon") return "high";
+    return lvl;
+  },
+  /* Kombiniertes Thinking+Output-Limit: Gemini 4 unterstuetzt bis 1048576 Tokens
+     ueber Long Decode (continuationToken-Hops), Gemini 3.x maximal 65536.
+     Auf gemini-4-carbon hat ein nicht-streamender REST-Einzelaufruf ein 32768-Cap
+     und verlangt fuer >32768 den Long-Decode-Bereich (>65536). */
+  maxOutputForModel(model, opts = {}) {
+    const raw = opts.maxOutputTokens != null ? Number(opts.maxOutputTokens) : gppCfg.getNum("ai:maxoutput", 65536);
+    const wanted = Number.isFinite(raw) ? Math.max(32768, Math.min(1048576, Math.round(raw))) : 65536;
+    const m = String(model || "").toLowerCase();
+    if (!m.startsWith("gemini-4-")) return Math.min(wanted, 65536);
+    if (m.startsWith("gemini-4-carbon") && wanted > 32768 && wanted <= 65536) return 131072;
+    return wanted;
   },
   retries(opts = {}) {
     const n = opts.retries != null ? Number(opts.retries) : gppCfg.getNum("run:retries", 2);
@@ -2670,46 +2742,103 @@ const gppAi = {
     if (typeof this.onUsage === "function") { try { this.onUsage(usage, label, ms); } catch (e) { console.warn(e); } }
   },
 
-  /* Gemini nativ. Thinking-Tokens zaehlen in maxOutputTokens mit — ein knappes
-     Budget wird vom Reasoning aufgebraucht und schneidet das JSON ab
-     (MAX_TOKENS). Structured Output: responseJsonSchema ist die dokumentierte
-     Form, responseSchema der Fallback aelterer Endpunkte. Ohne Schema faellt
-     ein 400 auf thinkingConfig auf einen Aufruf ohne generationConfig zurueck
-     (aeltere Modelle kennen thinkingLevel nicht). */
+  /* Gemeinsame Gemini-REST-Ausfuehrung inklusive Long-Decode-Schleife
+     (Option 2 der offiziellen Google-Doku: solange finishReason === "CONTINUATION"
+     und candidate.continuationToken gesetzt sind, wird exakt derselbe Request-Body
+     zuzueglich top-level continuationToken erneut gesendet; leere Text-Hops waehrend
+     reiner Thinking-Phasen sind normaler Fortschritt). */
+  async _geminiRunHops(url, key, baseBody, retries, label) {
+    const allParts = [];
+    const sum = { input: 0, initialInput: 0, output: 0, thoughts: 0, cacheRead: 0, hops: 0 };
+    let contToken = "";
+    let lastCandidate = null;
+    let lastData = null;
+    const tStart = performance.now();
+
+    while (true) {
+      if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
+      const hopBody = contToken ? { ...baseBody, continuationToken: contToken } : baseBody;
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), GPP_GEMINI_HOP_TIMEOUT_MS) : null;
+      let res;
+      try {
+        res = await this._fetchWithRetry(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify(hopBody),
+          ...(ctrl ? { signal: ctrl.signal } : {}),
+        }, retries, sum.hops ? `${label} Hop ${sum.hops + 1}` : label);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+      if (!res.ok) return { ok: false, status: res.status, errorText: await this.errorText(res) };
+
+      const data = await res.json();
+      lastData = data;
+      const um = data.usageMetadata || {};
+      if (sum.hops === 0) sum.initialInput = um.promptTokenCount || 0;
+      sum.hops++;
+      sum.input += um.promptTokenCount || 0;
+      sum.output += (um.candidatesTokenCount || 0) + (um.thoughtsTokenCount || 0);
+      sum.thoughts += um.thoughtsTokenCount || 0;
+      sum.cacheRead += um.cachedContentTokenCount || 0;
+
+      const candidate = data.candidates?.[0];
+      if (!candidate) {
+        throw new Error(`Gemini hat keinen Antwortkandidaten geliefert (${data.promptFeedback?.blockReason || "keine Antwort"}).`);
+      }
+      lastCandidate = candidate;
+      if (Array.isArray(candidate.content?.parts)) {
+        allParts.push(...candidate.content.parts);
+      }
+      const nextToken = candidate.continuationToken || "";
+      if (candidate.finishReason === "CONTINUATION" && nextToken) {
+        contToken = nextToken;
+        this.log("info", `${label}: Long-Decode Hop ${sum.hops} abgeschlossen (${sum.output} Tokens bisher) · setze fort …`);
+        continue;
+      }
+      if (candidate.finishReason === "CONTINUATION" && !nextToken) {
+        this.log("warn", `${label}: finishReason=CONTINUATION ohne continuationToken erhalten.`);
+      }
+      break;
+    }
+
+    return {
+      ok: true,
+      parts: allParts,
+      candidate: lastCandidate,
+      data: lastData,
+      usage: sum,
+      ms: performance.now() - tStart,
+    };
+  },
+
+  /* Gemini nativ inkl. Long Decode bis 1M Tokens und Thought-Filterung (!p.thought). */
   async _gemini(t, system, prompt, opts, label) {
-    const thinking = { thinkingConfig: { thinkingLevel: this.thinking(opts) } };
+    const lvl = this.thinkingForModel(t.model, opts);
+    const maxOut = this.maxOutputForModel(t.model, opts);
+    const thinking = { thinkingConfig: { thinkingLevel: lvl } };
     const attempts = opts.schema
-      ? [{ maxOutputTokens: 65536, ...thinking, responseMimeType: "application/json", responseJsonSchema: opts.schema },
-         { maxOutputTokens: 65536, ...thinking, responseMimeType: "application/json", responseSchema: opts.schema }]
-      : [thinking, null];
+      ? [{ maxOutputTokens: maxOut, ...thinking, responseMimeType: "application/json", responseJsonSchema: opts.schema },
+         { maxOutputTokens: maxOut, ...thinking, responseMimeType: "application/json", responseSchema: opts.schema }]
+      : [{ maxOutputTokens: maxOut, ...thinking }, { maxOutputTokens: Math.min(maxOut, 65536) }];
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(t.model)}:generateContent`;
     let lastError = "";
     for (let i = 0; i < attempts.length; i++) {
       const body = { contents: [{ role: "user", parts: [{ text: prompt }] }] };
       if (system) body.system_instruction = { parts: [{ text: system }] };
       if (attempts[i]) body.generationConfig = attempts[i];
-      const t0 = performance.now();
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(t.model)}:generateContent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": t.key },
-        body: JSON.stringify(body),
-      });
-      if (response.ok) {
-        const data = await response.json();
-        const um = data.usageMetadata || {};
-        this._usage({
-          input: um.promptTokenCount || 0,
-          output: (um.candidatesTokenCount || 0) + (um.thoughtsTokenCount || 0),
-          thoughts: um.thoughtsTokenCount || 0,
-          cacheRead: um.cachedContentTokenCount || 0,
-        }, label, performance.now() - t0);
-        const candidate = data.candidates?.[0];
-        if (!candidate) throw new Error(`Gemini hat keinen Antwortkandidaten geliefert (${data.promptFeedback?.blockReason || "keine Antwort"}).`);
-        if (candidate.finishReason === "MAX_TOKENS") throw new Error("Gemini-Ausgabe wurde wegen des Token-Limits abgeschnitten.");
-        const text = (candidate.content?.parts || []).map(p => p.text || "").join(opts.schema ? "" : "\n");
+      const hopRes = await this._geminiRunHops(url, t.key, body, 0, label);
+      if (hopRes.ok) {
+        this._usage(hopRes.usage, label, hopRes.ms);
+        if (hopRes.candidate.finishReason === "MAX_TOKENS") {
+          throw new Error(`Gemini-Ausgabe wurde am Token-Limit (${maxOut}) abgeschnitten — in config.html unter Max. Output-Tokens erhöhen.`);
+        }
+        const text = hopRes.parts.filter(p => p && !p.thought && p.text).map(p => p.text).join("");
         return opts.schema ? this.parseJson(text) : text;
       }
-      lastError = await this.errorText(response);
-      if (response.status !== 400 || i === attempts.length - 1) throw new Error(`Gemini API (${response.status}): ${lastError}`);
+      lastError = hopRes.errorText;
+      if (hopRes.status !== 400 || i === attempts.length - 1) throw new Error(`Gemini API (${hopRes.status}): ${lastError}`);
       this.log("warn", `${label}: Anfrage-Variante ${i + 1} abgelehnt (400) — versuche Variante ${i + 2}`);
     }
     throw new Error(`Gemini API: ${lastError || "unbekannter Fehler"}`);
@@ -2772,6 +2901,327 @@ const gppAi = {
     throw new Error(`${this.label(t.backend)} API: ${lastError || "unbekannter Fehler"}`);
   },
 
+  /* Mehrrunden-Chat mit Werkzeugaufrufen (Browser-MCP fuer gpp-agent.js).
+     Unterstuetzt:
+       1. Gemini nativ: tools[{functionDeclarations}] + Erhalt aller model-parts
+          inkl. thoughtSignature ueber Runden hinweg; KEIN Google-Search-Grounding
+          (bricht functionDeclarations mit HTTP 400 und unterlaeuft Katalog-Pins).
+       2. OpenRouter & eigener OpenAI-Endpoint: tools[{type:"function"}] + role:"tool".
+       3. Automatischer JSON-ReAct-Fallback, falls ein lokaler OpenAI-Endpoint
+          das tools-Feld mit HTTP 400 ablehnt.
+     Transiente Fehler (429, 5xx, Netzwerk) werden bis run:retries (max. 5) mit
+     Backoff wiederholt; permanente Fehler (401/403/404) werfen sofort. */
+  _isTransientStatus(status) {
+    return status === 408 || status === 429 || (status >= 500 && status <= 599);
+  },
+  async _fetchWithRetry(url, init, retries, label) {
+    const f = this._fetch || fetch;
+    let attempt = 0;
+    while (true) {
+      if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
+      let response;
+      try {
+        response = await f(url, init);
+      } catch (netErr) {
+        if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
+        attempt++;
+        if (attempt > retries) throw new Error(`Netzwerkfehler (${label}): ${this.truncate(netErr && netErr.message || netErr)}`);
+        const wait = 500 * Math.pow(2, attempt - 1);
+        this.log("warn", `${label}: Netzwerkfehler (${attempt}/${retries}) · neuer Versuch in ${wait} ms`);
+        await new Promise(r => setTimeout(r, wait));
+        continue;
+      }
+      if (!this._isTransientStatus(response.status) || attempt >= retries) return response;
+      attempt++;
+      const wait = 500 * Math.pow(2, attempt - 1);
+      this.log("warn", `${label}: HTTP ${response.status} (${attempt}/${retries}) · neuer Versuch in ${wait} ms`);
+      await new Promise(r => setTimeout(r, wait));
+    }
+  },
+  async _runToolBatch(calls, toolMap, ctx, onToolCall, round) {
+    const out = new Array(calls.length);
+    const execOne = async (call, idx) => {
+      const def = toolMap.get(call.name);
+      const t0 = performance.now();
+      if (onToolCall) {
+        try { onToolCall({ phase: "start", round, index: idx, name: call.name, mode: def ? def.mode : "unknown", args: call.args }); } catch (e) {}
+      }
+      let result;
+      if (!def) {
+        result = { ok: false, error: `Unbekanntes Werkzeug "${call.name}". Verfügbar: ${[...toolMap.keys()].join(", ")}` };
+      } else {
+        try {
+          result = await def.execute(call.args || {}, ctx);
+        } catch (e) {
+          this.log("warn", `Tool ${call.name} fehlgeschlagen: ${e && e.message || e}`);
+          result = { ok: false, error: String((e && e.message) || e) };
+        }
+      }
+      const ms = Math.round(performance.now() - t0);
+      if (onToolCall) {
+        try { onToolCall({ phase: "done", round, index: idx, name: call.name, mode: def ? def.mode : "unknown", args: call.args, result, ms }); } catch (e) {}
+      }
+      out[idx] = { id: call.id, name: call.name, output: (result && typeof result === "object") ? result : { result } };
+    };
+    /* Lese- und Vorschlags-Tools laufen parallel; UI-Steuerung (Navigation vor
+       Filter) laeuft strikt in Aufrufreihenfolge. */
+    const nonUi = [], ui = [];
+    calls.forEach((c, i) => {
+      const def = toolMap.get(c.name);
+      if (def && def.mode === "ui") ui.push([c, i]);
+      else nonUi.push([c, i]);
+    });
+    if (nonUi.length) await Promise.all(nonUi.map(([c, i]) => execOne(c, i)));
+    for (const [c, i] of ui) await execOne(c, i);
+    return out;
+  },
+  async chatWithTools(system, history, tools = [], opts = {}) {
+    const t = this.check(this.target(opts));
+    const retries = this.retries(opts);
+    const maxRounds = Math.max(1, Math.min(Number(opts.maxRounds) || 6, 10));
+    const label = opts.label || "Assistent";
+    const sys = opts.context === false ? String(system || "") : gppWithContext(system);
+    const toolMap = new Map((tools || []).map(tl => [tl.name, tl]));
+    const totals = { calls: 0, input: 0, output: 0, thoughts: 0, cacheRead: 0, ms: 0, toolCalls: 0, mode: t.backend };
+    const addUsage = (u, dt) => {
+      totals.calls++;
+      totals.input += u.input || 0;
+      totals.output += u.output || 0;
+      totals.thoughts += u.thoughts || 0;
+      totals.cacheRead += u.cacheRead || 0;
+      totals.ms += Math.round(dt || 0);
+      this._usage(u, label, dt);
+    };
+    const normHistory = (history || []).map(m => ({
+      role: m.role === "assistant" ? "assistant" : "user",
+      content: String(m.content ?? ""),
+    }));
+
+    if (t.backend === "gemini") {
+      const contents = normHistory.map(m => ({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [{ text: m.content }],
+      }));
+      const gemDecls = tools.map(tl => ({
+        name: tl.name,
+        description: tl.description,
+        parameters: tl.parameters,
+      }));
+      let allowThinking = true;
+      const maxOut = this.maxOutputForModel(t.model, opts);
+      const lvl = this.thinkingForModel(t.model, opts);
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(t.model)}:generateContent`;
+      for (let round = 0; round <= maxRounds; round++) {
+        if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
+        const forceFinal = round === maxRounds || !gemDecls.length;
+        let reqContents = contents;
+        if (forceFinal && round === maxRounds && contents.length) {
+          const finalInstruction = { text: "Fasse die Antwort jetzt abschließend auf Basis der vorliegenden Werkzeugdaten zusammen, ohne weitere Werkzeuge aufzurufen." };
+          const last = contents[contents.length - 1];
+          /* Rollen-Alternierung wahren: endet contents bereits auf role:"user"
+             (durch functionResponse), wird der Text-Part an denselben Turn gehaengt
+             statt zwei aufeinanderfolgende user-Turns zu senden (HTTP 400). */
+          reqContents = last && last.role === "user"
+            ? contents.slice(0, -1).concat([{ role: "user", parts: (last.parts || []).concat([finalInstruction]) }])
+            : contents.concat([{ role: "user", parts: [finalInstruction] }]);
+        }
+        let hopRes = null;
+        for (let variant = 0; variant < (allowThinking ? 2 : 1); variant++) {
+          const useThink = allowThinking && variant === 0;
+          const body = {
+            contents: reqContents,
+            generationConfig: useThink
+              ? { maxOutputTokens: maxOut, thinkingConfig: { thinkingLevel: lvl } }
+              : { maxOutputTokens: Math.min(maxOut, 65536) },
+          };
+          if (sys) body.system_instruction = { parts: [{ text: sys }] };
+          /* WICHTIG fuer implizites Prefix-Caching & Protokolltreue: tools bleiben
+             auch auf forceFinal im Body, und mode:"NONE" unterbindet weitere Calls. */
+          if (gemDecls.length) {
+            body.tools = [{ functionDeclarations: gemDecls }];
+            if (forceFinal) body.toolConfig = { functionCallingConfig: { mode: "NONE" } };
+          }
+          hopRes = await this._geminiRunHops(url, t.key, body, retries, `${label} R${round + 1}`);
+          if (hopRes.ok) break;
+          if (hopRes.status === 400 && useThink) {
+            allowThinking = false;
+            this.log("warn", `${label}: thinkingConfig abgelehnt (400) · wiederhole ohne thinkingConfig`);
+            continue;
+          }
+          throw new Error(`Gemini API (${hopRes.status}): ${hopRes.errorText}`);
+        }
+        addUsage(hopRes.usage, hopRes.ms);
+        if (hopRes.candidate.finishReason === "MAX_TOKENS") {
+          throw new Error(`Gemini-Ausgabe wurde am Token-Limit (${maxOut}) abgeschnitten — in config.html unter Max. Output-Tokens erhöhen.`);
+        }
+        const parts = hopRes.parts;
+        const fCalls = !forceFinal ? parts.filter(p => p && p.functionCall) : [];
+        if (!fCalls.length) {
+          const text = parts.filter(p => p && !p.thought && p.text).map(p => p.text).join("");
+          return { text, usage: totals };
+        }
+        if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
+        totals.toolCalls += fCalls.length;
+        /* Alle Original-Parts (inkl. thoughtSignature bei Gemini 3/4) im model-Turn bewahren! */
+        contents.push({ role: "model", parts });
+        const batch = fCalls.map((p, idx) => ({
+          id: `gem-${round}-${idx}`,
+          name: p.functionCall.name,
+          args: p.functionCall.args || {},
+        }));
+        const results = await this._runToolBatch(batch, toolMap, opts.toolContext || {}, opts.onToolCall, round + 1);
+        contents.push({
+          role: "user",
+          parts: results.map(r => ({ functionResponse: { name: r.name, response: r.output } })),
+        });
+      }
+      throw new Error(`${label}: Maximale Werkzeugrunden (${maxRounds}) überschritten.`);
+    }
+
+    /* OpenRouter & eigener OpenAI-kompatibler Endpoint */
+    const url = t.backend === "openrouter" ? "https://openrouter.ai/api/v1/chat/completions" : `${t.baseUrl}/chat/completions`;
+    const headers = { "Content-Type": "application/json", "Authorization": `Bearer ${t.key}` };
+    if (t.backend === "openrouter") {
+      headers["X-Title"] = opts.title || (typeof document !== "undefined" && document.title) || "GS++ OSCAL Tools";
+      const ref = this.referer();
+      if (ref) headers["HTTP-Referer"] = ref;
+    }
+    const oaiTools = tools.map(tl => ({
+      type: "function",
+      function: { name: tl.name, description: tl.description, parameters: tl.parameters },
+    }));
+    const messages = [];
+    if (sys) messages.push({ role: "system", content: sys });
+    normHistory.forEach(m => messages.push({ role: m.role, content: m.content }));
+
+    for (let round = 0; round <= maxRounds; round++) {
+      if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
+      const forceFinal = round === maxRounds || !oaiTools.length;
+      const reqMsgs = forceFinal && round === maxRounds
+        ? messages.concat([{ role: "user", content: "Fasse die Antwort jetzt abschließend auf Basis der vorliegenden Werkzeugdaten zusammen." }])
+        : messages;
+      const body = { model: t.model, messages: reqMsgs };
+      /* Enthielt der Verlauf bereits tool_calls / role:"tool", verlangen OpenAI und
+         OpenRouter weiterhin body.tools im Request (sonst HTTP 400). tool_choice:"none"
+         unterbindet auf der Abschlussrunde weitere Tool-Aufrufe. */
+      if (oaiTools.length && (!forceFinal || round > 0)) {
+        body.tools = oaiTools;
+        body.tool_choice = forceFinal ? "none" : "auto";
+      }
+      if (t.backend === "openrouter") body.reasoning = { effort: GPP_AI_EFFORT[this.thinking(opts)] };
+      const t0 = performance.now();
+      const res = await this._fetchWithRetry(url, { method: "POST", headers, body: JSON.stringify(body) }, retries, `${label} R${round + 1}`);
+      const dt = performance.now() - t0;
+      if (!res.ok) {
+        const errMsg = await this.errorText(res);
+        if (res.status === 400 && !forceFinal && t.backend === "openai" && round === 0) {
+          this.log("warn", `${label}: Endpoint lehnt native tools ab (400) · Wechsel auf JSON-ReAct-Fallback`);
+          totals.mode = "openai-react";
+          return await this._chatReActFallback(t, sys, normHistory, tools, toolMap, opts, label, totals, addUsage);
+        }
+        throw new Error(`${this.label(t.backend)} API (${res.status}): ${errMsg}`);
+      }
+      const data = await res.json();
+      if (data.error) throw new Error(`${this.label(t.backend)} API: ${this.truncate(data.error.message || JSON.stringify(data.error))}`);
+      const usage = data.usage || {};
+      addUsage({
+        input: usage.prompt_tokens || 0,
+        output: usage.completion_tokens || 0,
+        thoughts: usage.completion_tokens_details?.reasoning_tokens || 0,
+        cacheRead: usage.prompt_tokens_details?.cached_tokens || 0,
+      }, dt);
+      const choice = data.choices?.[0];
+      if (!choice) throw new Error(`${this.label(t.backend)} hat keinen Antwortkandidaten geliefert.`);
+      if (choice.finish_reason === "length") throw new Error(`${this.label(t.backend)}-Ausgabe wurde wegen des Token-Limits abgeschnitten.`);
+      const msg = choice.message || {};
+      const tCalls = !forceFinal && Array.isArray(msg.tool_calls) ? msg.tool_calls : [];
+      if (!tCalls.length) {
+        return { text: String(msg.content ?? ""), usage: totals };
+      }
+      if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
+      totals.toolCalls += tCalls.length;
+      const assistantTurn = { role: "assistant", content: msg.content ?? null, tool_calls: tCalls };
+      if (msg.reasoning_details) assistantTurn.reasoning_details = msg.reasoning_details;
+      messages.push(assistantTurn);
+      const batch = tCalls.map((tc, idx) => {
+        let parsedArgs = {};
+        try { parsedArgs = tc.function?.arguments ? JSON.parse(tc.function.arguments) : {}; }
+        catch (e) { parsedArgs = { _raw: tc.function?.arguments || "" }; }
+        return { id: tc.id || `tc-${round}-${idx}`, name: tc.function?.name || "", args: parsedArgs };
+      });
+      const results = await this._runToolBatch(batch, toolMap, opts.toolContext || {}, opts.onToolCall, round + 1);
+      results.forEach(r => {
+        messages.push({ role: "tool", tool_call_id: r.id, content: JSON.stringify(r.output) });
+      });
+    }
+    throw new Error(`${label}: Maximale Werkzeugrunden (${maxRounds}) überschritten.`);
+  },
+  async _chatReActFallback(t, sys, normHistory, tools, toolMap, opts, label, totals, addUsage) {
+    const reactSchema = {
+      type: "object",
+      properties: {
+        action: { type: "string", enum: ["call_tool", "final_answer"] },
+        tool_name: { type: "string" },
+        tool_args_json: { type: "string" },
+        answer_markdown: { type: "string" },
+      },
+      required: ["action", "tool_name", "tool_args_json", "answer_markdown"],
+      additionalProperties: false,
+    };
+    const cat = tools.map(tl => `- ${tl.name}: ${tl.description} | Schema: ${JSON.stringify(tl.parameters)}`).join("\n");
+    const reactSys = `${sys}\n\nAntworte strikt als JSON {action, tool_name, tool_args_json, answer_markdown}. Fuer einen Werkzeugaufruf setze action="call_tool", tool_name und tool_args_json (JSON-Objekt als String). Fuer die Endantwort setze action="final_answer" und answer_markdown.\nVerfuegbare Werkzeuge:\n${cat}`;
+    let transcript = normHistory.map(m => `[${m.role.toUpperCase()}]\n${m.content}`).join("\n\n");
+    const maxRounds = Math.max(1, Math.min(Number(opts.maxRounds) || 6, 10));
+    const retries = this.retries(opts);
+    const url = `${t.baseUrl}/chat/completions`;
+    const headers = { "Content-Type": "application/json", "Authorization": `Bearer ${t.key}` };
+
+    for (let round = 0; round <= maxRounds; round++) {
+      if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
+      const promptText = round === maxRounds
+        ? `${transcript}\n\n[SYSTEM]\nKeine weiteren Werkzeugaufrufe: setze jetzt zwingend action="final_answer" und schreibe die Antwort in answer_markdown.`
+        : transcript;
+      let step = null;
+      const variants = [true, false];
+      for (let v = 0; v < variants.length; v++) {
+        const body = { model: t.model, messages: [{ role: "system", content: reactSys }, { role: "user", content: promptText }] };
+        if (variants[v]) body.response_format = { type: "json_schema", json_schema: { name: "gpp_result", strict: true, schema: reactSchema } };
+        const t0 = performance.now();
+        const res = await this._fetchWithRetry(url, { method: "POST", headers, body: JSON.stringify(body) }, retries, `${label} ReAct R${round + 1}`);
+        const dt = performance.now() - t0;
+        if (!res.ok) {
+          const errMsg = await this.errorText(res);
+          if (variants[v] && res.status === 400 && v < variants.length - 1) continue;
+          throw new Error(`${this.label(t.backend)} API (${res.status}): ${errMsg}`);
+        }
+        const data = await res.json();
+        if (data.error) throw new Error(`${this.label(t.backend)} API: ${this.truncate(data.error.message || JSON.stringify(data.error))}`);
+        const usage = data.usage || {};
+        if (addUsage) {
+          addUsage({
+            input: usage.prompt_tokens || 0,
+            output: usage.completion_tokens || 0,
+            thoughts: usage.completion_tokens_details?.reasoning_tokens || 0,
+            cacheRead: usage.prompt_tokens_details?.cached_tokens || 0,
+          }, dt);
+        }
+        const rawText = String(data.choices?.[0]?.message?.content ?? "");
+        step = this.parseJson(rawText);
+        break;
+      }
+      if (!step || step.action === "final_answer" || round === maxRounds) {
+        return { text: String((step && step.answer_markdown) || ""), usage: totals };
+      }
+      if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
+      let args = {};
+      try { args = step.tool_args_json ? JSON.parse(step.tool_args_json) : {}; } catch (e) {}
+      totals.toolCalls++;
+      const res = await this._runToolBatch([{ id: `react-${round}`, name: step.tool_name, args }], toolMap, opts.toolContext || {}, opts.onToolCall, round + 1);
+      transcript += `\n\n[TOOL_CALL ${step.tool_name}]\n${JSON.stringify(args)}\n[TOOL_RESULT ${step.tool_name}]\n${JSON.stringify(res[0].output)}`;
+    }
+    return { text: "", usage: totals };
+  },
+
   /* Text nach Zeichen zerlegen, moeglichst an Absatz- oder Zeilengrenzen
      (nicht vor 65 % der Zielgroesse). Vorgabe: run:chunkchars. */
   chunk(text, maxChars) {
@@ -2802,24 +3252,32 @@ const gppAi = {
   },
 
   /* Fuehrt tasks (Array von () => Promise) mit hoechstens limit gleichzeitig
-     aus. onProgress(done, total) nach jeder Aufloesung. Nach einem Abbruch
-     werden keine neuen Tasks gestartet; sie enden als { cancelled: true },
-     Fehler als { error }. */
-  async pool(tasks, limit, onProgress) {
+     aus. Warm-then-Fan-out fuer implizites Prefix-Caching (Gemini 4: 95 % Rabatt
+     ab 4.096 Tokens): bei >1 Task und >1 Worker laeuft Element 0 zuerst allein
+     durch und waermt den KV-Prefix-Cache, bevor der parallele Pool oeffnet. */
+  async pool(tasks, limit, onProgress, opts = {}) {
+    if (!tasks.length) return [];
     const results = new Array(tasks.length);
     let done = 0, next = 0;
     const workerCount = Math.max(1, Math.min(Number(limit) || 1, tasks.length));
-    const workers = Array.from({ length: workerCount }, async () => {
+    const runItem = async (index) => {
+      if (this.cancel.requested) {
+        results[index] = { cancelled: true };
+      } else {
+        try { results[index] = await tasks[index](); }
+        catch (e) { results[index] = { error: e }; }
+      }
+      done++;
+      if (onProgress) onProgress(done, tasks.length);
+    };
+    if (tasks.length > 1 && workerCount > 1 && opts.warmFirst !== false) {
+      next = 1;
+      await runItem(0);
+    }
+    const workers = Array.from({ length: Math.min(workerCount, tasks.length - next) }, async () => {
       while (next < tasks.length) {
         const index = next++;
-        if (this.cancel.requested) {
-          results[index] = { cancelled: true };
-        } else {
-          try { results[index] = await tasks[index](); }
-          catch (e) { results[index] = { error: e }; }
-        }
-        done++;
-        if (onProgress) onProgress(done, tasks.length);
+        await runItem(index);
       }
     });
     await Promise.all(workers);
@@ -3563,4 +4021,241 @@ const gppMappings = {
     }
   },
 };
+
+/* ---------- gppAgentHost: postMessage-RPC fuer den Katalogarbeit-Agenten ----------
+   Unter file:// vergibt der Browser jedem Dokument einen opaken Origin "null",
+   und Top-Level-const/let der Werkzeuge haengen nicht an window. Deshalb meldet
+   jedes Werkzeug einen schlanken Host-Adapter an; index.html spricht mit dem
+   eingebetteten #app-frame (name="gpp-embedded-frame") ausschliesslich per
+   postMessage und zufaelligem 128-Bit-Sitzungstoken, im Standalone-Betrieb direkt
+   im selben Prozess. */
+const gppAgentHost = (() => {
+  const ALLOWED_METHODS = new Set(["getSnapshot", "filter", "navigate", "applyProposal"]);
+  const isEmbedded = typeof window !== "undefined" && window.parent && window.parent !== window && window.name === "gpp-embedded-frame";
+  let localAdapter = null;
+  let frameEl = null;
+  let parentToken = "";
+  let childAcceptedToken = "";
+  let childStorageVerified = false;
+  let childReadyToolId = "";
+  let frameNavigating = false;
+  const pending = new Map();
+  const readyWaiters = [];
+  let seq = 0;
+
+  function makeToken() {
+    try {
+      const existing = sessionStorage.getItem(GPP_CFG_PREFIX + "agent:rpc");
+      if (existing && /^[0-9a-f]{32,}$/i.test(existing)) return existing;
+    } catch (e) {}
+    const bytes = new Uint8Array(16);
+    if (typeof crypto !== "undefined" && crypto.getRandomValues) crypto.getRandomValues(bytes);
+    else for (let i = 0; i < 16; i++) bytes[i] = (Math.random() * 256) | 0;
+    const tok = Array.from(bytes).map(b => b.toString(16).padStart(2, "0")).join("");
+    try { sessionStorage.setItem(GPP_CFG_PREFIX + "agent:rpc", tok); } catch (e) {}
+    return tok;
+  }
+  function writeLocalProof(tok) {
+    try {
+      localStorage.setItem(GPP_CFG_PREFIX + "agent:rpc-proof", JSON.stringify({ token: tok, ts: Date.now() }));
+    } catch (e) {}
+  }
+  function verifyTokenSharedStorage(candidateToken) {
+    if (!candidateToken || typeof candidateToken !== "string" || candidateToken.length < 32) return false;
+    try {
+      if (sessionStorage.getItem(GPP_CFG_PREFIX + "agent:rpc") === candidateToken) return true;
+    } catch (e) {}
+    try {
+      const raw = localStorage.getItem(GPP_CFG_PREFIX + "agent:rpc-proof");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.token === candidateToken && Math.abs(Date.now() - Number(parsed.ts || 0)) < 120000) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function targetOrigin() {
+    if (typeof location === "undefined") return "*";
+    return (location.protocol === "http:" || location.protocol === "https:") && location.origin && location.origin !== "null"
+      ? location.origin
+      : "*";
+  }
+  function sameOriginOk(ev) {
+    if (typeof location === "undefined") return true;
+    if (location.protocol === "http:" || location.protocol === "https:") return ev.origin === location.origin;
+    if (location.protocol === "file:") return ev.origin === "null";
+    return false;
+  }
+  function sendHello() {
+    if (!frameEl || !frameEl.contentWindow) return;
+    if (!parentToken) parentToken = makeToken();
+    writeLocalProof(parentToken);
+    try {
+      frameEl.contentWindow.postMessage({ _gppAgent: "hello", token: parentToken }, targetOrigin());
+    } catch (e) {}
+  }
+  function emitChildReady() {
+    if (!isEmbedded || !childAcceptedToken || !localAdapter) return;
+    Promise.resolve(localAdapter.ready).catch(() => {}).then(() => {
+      try {
+        window.parent.postMessage({ _gppAgent: "ready", token: childAcceptedToken, toolId: localAdapter.toolId || "" }, targetOrigin());
+      } catch (e) {}
+    });
+  }
+
+  if (typeof window !== "undefined") {
+    window.addEventListener("message", async ev => {
+      const d = ev && ev.data;
+      if (!d || typeof d !== "object" || !d._gppAgent) return;
+      if (!sameOriginOk(ev)) return;
+
+      if (isEmbedded) {
+        if (ev.source !== window.parent) return;
+        if (d._gppAgent === "hello" && typeof d.token === "string" && d.token.length >= 32) {
+          const sharedOk = verifyTokenSharedStorage(d.token);
+          /* Unter http(s): ist sharedOk immer true (gleiche Tab-sessionStorage);
+             unter file:// erlaubt nur ein nachgewiesener gemeinsamer Storage Schreiboperationen. */
+          if ((location.protocol === "http:" || location.protocol === "https:") && !sharedOk) return;
+          childAcceptedToken = d.token;
+          childStorageVerified = sharedOk;
+          emitChildReady();
+          return;
+        }
+        if (d._gppAgent === "req") {
+          if (!childAcceptedToken || d.token !== childAcceptedToken) return;
+          const reply = payload => {
+            try { window.parent.postMessage({ _gppAgent: "res", token: childAcceptedToken, reqId: d.reqId, ...payload }, targetOrigin()); } catch (e) {}
+          };
+          if (!ALLOWED_METHODS.has(d.method) || !localAdapter || !Object.prototype.hasOwnProperty.call(localAdapter, d.method) || typeof localAdapter[d.method] !== "function") {
+            reply({ ok: false, error: `Methode "${d.method}" wird von ${localAdapter ? localAdapter.toolId : "dieser Ansicht"} nicht angeboten.` });
+            return;
+          }
+          if (d.method === "applyProposal" && !childStorageVerified) {
+            /* Falls Browser (z. B. strikte file://-Partitionierung) keinen gemeinsamen
+               Storage zwischen Eltern- und Kind-Frame belegen kann, uebernimmt der
+               Offline-Pfad im Elternfenster (nach dessen clickEvent.isTrusted-Pruefung). */
+            reply({ ok: true, result: { handled: false } });
+            return;
+          }
+          try {
+            if (localAdapter.ready) await localAdapter.ready;
+            const result = await localAdapter[d.method](d.args || {});
+            reply({ ok: true, result });
+          } catch (e) {
+            reply({ ok: false, error: String((e && e.message) || e) });
+          }
+        }
+        return;
+      }
+
+      /* Elternfenster (index.html) */
+      if (!frameEl || ev.source !== frameEl.contentWindow) return;
+      if (d._gppAgent === "boot") {
+        sendHello();
+        return;
+      }
+      if (!parentToken || d.token !== parentToken) return;
+      if (d._gppAgent === "ready") {
+        childReadyToolId = String(d.toolId || "");
+        frameNavigating = false;
+        const waiters = readyWaiters.splice(0, readyWaiters.length);
+        waiters.forEach(w => w.resolve(childReadyToolId));
+      } else if (d._gppAgent === "res" && pending.has(d.reqId)) {
+        const entry = pending.get(d.reqId);
+        pending.delete(d.reqId);
+        clearTimeout(entry.timer);
+        if (d.ok) entry.resolve(d.result);
+        else entry.reject(new Error(d.error || "Unbekannter Werkzeugfehler"));
+      }
+    });
+  }
+
+  const api = {
+    isEmbedded,
+    register(adapter) {
+      localAdapter = adapter || null;
+      if (isEmbedded && localAdapter) {
+        if (childAcceptedToken) emitChildReady();
+        else {
+          try { window.parent.postMessage({ _gppAgent: "boot", toolId: localAdapter.toolId || "" }, targetOrigin()); } catch (e) {}
+        }
+      }
+      return localAdapter;
+    },
+    local() { return localAdapter; },
+    notifyNavigating() {
+      childReadyToolId = "";
+      frameNavigating = true;
+    },
+    isNavigating() { return frameNavigating; },
+    attachFrame(iframe) {
+      frameEl = iframe;
+      if (!parentToken) parentToken = makeToken();
+      if (frameEl) {
+        frameEl.addEventListener("load", () => {
+          sendHello();
+        });
+        sendHello();
+      }
+    },
+    activeToolId() {
+      if (frameEl) return childReadyToolId;
+      return localAdapter ? (localAdapter.toolId || "") : "";
+    },
+    async resolveActiveToolId(timeoutMs = 3500) {
+      if (!frameEl) return localAdapter ? (localAdapter.toolId || "") : "";
+      if (childReadyToolId && !frameNavigating) return childReadyToolId;
+      return await this.waitFrameReady(timeoutMs);
+    },
+    waitFrameReady(timeoutMs = 4500) {
+      if (!frameEl) return Promise.resolve(localAdapter ? (localAdapter.toolId || "") : "");
+      sendHello();
+      if (childReadyToolId && !frameNavigating) return Promise.resolve(childReadyToolId);
+      return new Promise(resolve => {
+        const timer = setTimeout(() => { frameNavigating = false; resolve(childReadyToolId || ""); }, timeoutMs);
+        readyWaiters.push({ resolve: id => { clearTimeout(timer); resolve(id); } });
+      });
+    },
+    async call(method, args = {}, timeoutMs = 6000) {
+      if (!frameEl) {
+        if (!localAdapter || typeof localAdapter[method] !== "function") {
+          throw new Error(`Kein aktives Werkzeug mit Methode "${method}".`);
+        }
+        if (localAdapter.ready) await localAdapter.ready;
+        return await localAdapter[method](args);
+      }
+      await this.waitFrameReady(3500);
+      if (!frameEl.contentWindow) throw new Error("Eingebettetes Werkzeug ist nicht geladen.");
+      const reqId = ++seq;
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          pending.delete(reqId);
+          reject(new Error(`Zeitüberschreitung bei Werkzeugaufruf "${method}".`));
+        }, timeoutMs);
+        pending.set(reqId, { resolve, reject, timer });
+        sendHello();
+        frameEl.contentWindow.postMessage({ _gppAgent: "req", token: parentToken, reqId, method, args }, targetOrigin());
+      });
+    },
+  };
+  if (typeof window !== "undefined") window.gppAgentHost = api;
+  return api;
+})();
+
+/* Katalogarbeit-Agent in Hauptfenstern nachladen (index.html und Standalone-Tools).
+   Im eingebetteten #app-frame bleibt die Seitenleiste stumm, damit keine zweite
+   Schublade innerhalb des iframes erscheint. */
+if (typeof document !== "undefined" && typeof window !== "undefined" && !gppAgentHost.isEmbedded && !window.GPP_NO_AGENT) {
+  const _bootAgentScript = () => {
+    if (document.getElementById("gpp-agent-script") || window.gppAgent) return;
+    const s = document.createElement("script");
+    s.id = "gpp-agent-script";
+    s.src = `gpp-agent.js?v=${GPP_CORE_VERSION}`;
+    s.defer = true;
+    s.onerror = () => console.warn("gpp-agent.js konnte nicht geladen werden — Katalogarbeit-Assistent deaktiviert.");
+    document.head.appendChild(s);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", _bootAgentScript);
+  else _bootAgentScript();
+}
 /* ==GPP-CORE-END== */

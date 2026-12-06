@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSP-Generator / Editor – OSCAL Blaupausen &amp; Risikoanalyse V5.17.1</title>
+    <title>SSP-Generator / Editor – OSCAL Blaupausen &amp; Risikoanalyse V5.18.0</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="gpp-core.css?v=4.1">
+    <link rel="stylesheet" href="gpp-core.css?v=4.4">
     <script>/* Farbschema vor dem ersten Rendern (gpp-core.js laedt erst am Ende): Wert aus localStorage, Vorgabe dunkel, "system" = kein Attribut */try{var _t=localStorage.getItem("gpp:cfg:ui:theme")||"dark";if(_t!=="system")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
     <style>
     /* Optionsliste zeichnet das OS — halbtransparente Flaechen greifen dort nicht */
@@ -628,7 +628,7 @@
 
         <div class="topbar-actions">
             <div id="catalog-status" class="pill"><span class="dot animate-pulse"></span>Lade Basis-Katalog…</div>
-            <div class="pill pill-quiet">BUILD V5.17.1</div>
+            <div class="pill pill-quiet">BUILD V5.18.0</div>
         </div>
 
         <div class="progress-track"><div id="ai-doc-progress-bar" class="progress-fill"></div></div>
@@ -677,15 +677,15 @@
                 <input id="ai-doc-chunksize" type="number" value="28000">
                 <input id="ai-doc-retries" type="number" value="2">
                 <select id="ai-doc-thinking">
-                    <option value="minimal">minimal</option>
                     <option value="low">low</option>
                     <option value="medium" selected>medium</option>
                     <option value="high">high</option>
+                    <option value="xhigh">xhigh</option>
                 </select>
             </div>
         </div>
 
-        <div class="rail-foot">BUILD V5.18.4</div>
+        <div class="rail-foot">BUILD V5.18.5</div>
     </aside>
 
     <div id="rail-splitter" class="splitter" title="Rail-Breite ziehen"></div>
@@ -824,22 +824,22 @@
         </div>
     </div>
 
-    <!-- Modal 2: Risk Control Search & Custom -->
+    <!-- Modal 2: Risk Control Search & Custom Catalog Editor -->
     <div id="search-modal" class="hidden fixed inset-0 backdrop-blur-sm overflow-y-auto h-full w-full z-[95] flex items-center justify-center">
         <div class="modal-container relative mx-auto p-6 w-full max-w-3xl">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-semibold text-white">Mitigierendes Control hinzufügen</h3>
+                <h3 id="search-modal-title" class="text-lg font-semibold text-white">Mitigierendes Control hinzufügen</h3>
                 <button id="close-search-modal-button" class="text-slate-400 hover:text-white text-2xl font-bold">&times;</button>
             </div>
 
-            <div class="border-b mb-4">
+            <div id="search-modal-tabs" class="border-b mb-4">
                 <nav class="-mb-px flex space-x-8" aria-label="Tabs">
                     <button id="tab-search"
                         class="tab-button border-emerald-500 text-emerald-400 py-3 px-1 border-b-2 font-medium text-sm transition-colors"
                         data-target="tab-content-search">Katalog-Suche</button>
                     <button id="tab-custom"
                         class="tab-button border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-600 py-3 px-1 border-b-2 font-medium text-sm transition-colors"
-                        data-target="tab-content-custom">Benutzerdefiniert</button>
+                        data-target="tab-content-custom">Custom Catalog (Neu)</button>
                 </nav>
             </div>
 
@@ -850,27 +850,34 @@
             </div>
 
             <div id="tab-content-custom" class="tab-content hidden space-y-4">
+                <p class="text-xs text-slate-400 bg-slate-900/70 border border-slate-700 rounded-lg px-3 py-2">
+                    Neue Controls werden OSCAL-konform in einem eigenen <strong>Custom Catalog</strong> der Blaupause definiert, per SHA-256 gepinnt im Profil importiert und im SSP referenziert (Grundregeln 8 &amp; 9).
+                </p>
                 <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-1">Control ID (z.B. CUSTOM.1)</label>
-                    <input type="text" id="custom-control-id" class="block w-full rounded-lg sm:text-sm px-4 py-2">
+                    <label class="block text-sm font-medium text-slate-300 mb-1">Control ID (z.B. ORG.1.1 oder CUSTOM.1)</label>
+                    <input type="text" id="custom-control-id" class="block w-full rounded-lg sm:text-sm px-4 py-2 font-mono">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-1">Titel</label>
-                    <input type="text" id="custom-control-title" class="block w-full rounded-lg sm:text-sm px-4 py-2">
+                    <label class="block text-sm font-medium text-slate-300 mb-1">Titel (Name des Controls)</label>
+                    <input type="text" id="custom-control-title" placeholder="Prägnanter Titel des Controls..." class="block w-full rounded-lg sm:text-sm px-4 py-2">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-slate-300 mb-1">Statement (Anforderungstext)</label>
-                    <textarea id="custom-control-statement" rows="4" class="block w-full rounded-lg sm:text-sm px-4 py-2"></textarea>
+                    <label class="block text-sm font-medium text-slate-300 mb-1">Statement (normativer Anforderungstext, z.B. mit MUSS / SOLLTE)</label>
+                    <textarea id="custom-control-statement" rows="4" placeholder="Die Institution MUSS ..." class="block w-full rounded-lg sm:text-sm px-4 py-2"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-1">Guidance / Umsetzungshinweis (optional, nicht normativ)</label>
+                    <textarea id="custom-control-guidance" rows="2" placeholder="Optionale Hinweise zur Umsetzung oder Prüfung..." class="block w-full rounded-lg sm:text-sm px-4 py-2"></textarea>
                 </div>
                 <button id="add-custom-control-button"
-                    class="w-full bg-emerald-600 font-medium py-2 px-4 rounded-lg transition duration-150 mt-2">
-                    Custom Control erstellen &amp; zuweisen
+                    class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-2 px-4 rounded-lg transition duration-150 mt-2">
+                    Im Custom Catalog speichern &amp; zuweisen
                 </button>
             </div>
         </div>
     </div>
 
-<script src="gpp-core.js?v=4.3"></script>
+<script src="gpp-core.js?v=4.4"></script>
     <script>
         if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 4.3) {
             document.body.innerHTML = '<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">' +
@@ -1157,11 +1164,11 @@
         // Seitenmarken und Nachtraegen je Quell-ID (Plan Stufe 1).
         const AI_EXTRACTION_CACHE_VERSION = '5';
         const AI_MAX_CHUNKS = 50;
-        const GENERATOR_VERSION = 'V5.17.1';
+        const GENERATOR_VERSION = 'V5.18.0';
         // Laufzeit-Einstellungen (in der UI änderbar, Persistenz in localStorage)
         const AI_RUN_DEFAULTS = { concurrency: 4, chunkSize: 28000, retries: 2, thinkingLevel: 'medium' };
         const AI_RUN_SETTINGS_KEY = 'ssp-generator-ai-run-settings';
-        const AI_THINKING_LEVELS = ['minimal', 'low', 'medium', 'high'];
+        const AI_THINKING_LEVELS = ['low', 'medium', 'high', 'xhigh'];
         // Feste Vokabulare (Plan S1.11): Was das Werkzeug rechnen kann, raet das
         // Modell nicht. "nicht angegeben", "unbekannt" und "unbewertet" sind
         // erlaubte Antworten, damit das Schema nichts erzwingt, was das Dokument
@@ -1543,6 +1550,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             altIdIndex: new Map(), // alt-identifier (UUID) -> G++ Control-ID, für das Mapping der SdT-Komponenten
             riskData: [],
             customControls: new Map(),
+            customCatalogUuid: crypto.randomUUID(),
             aiDocuments: new Map(),
             aiAnalysis: null,
             aiAnalysisApplied: false,
@@ -1611,12 +1619,16 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                        Titel, Zusatzkataloge (imports[1..]) und Anpassungen kämen
                        aus dem falschen Dokument. */
                     const profArt = await gppArtefacts.latest('profile', undefined, GPP_TOOL_ID);
+                    const customCatArt = await gppArtefacts.latest('catalog', undefined, GPP_TOOL_ID);
+                    if (profArt) _profArtId = profArt.id;
+                    if (customCatArt) _customCatArtId = customCatArt.id;
                     const ssp = sspArt?.data?.['system-security-plan'] || null;
                     const prof = profArt?.data?.profile || null;
-                    if (ssp || prof) {
-                        await importFromSSPAndProfile(ssp, prof);
+                    const customCat = customCatArt?.data?.catalog || null;
+                    if (ssp || prof || customCat) {
+                        await importFromSSPAndProfile(ssp, prof, customCat);
                         _genFp = _genInputs();
-                        aiLog('ok', `Arbeitsstand aus dem Set übernommen (${ssp ? 'SSP' : ''}${ssp && prof ? ' + ' : ''}${prof ? 'Profil' : ''}) — Änderungen fließen automatisch zurück.`);
+                        aiLog('ok', `Arbeitsstand aus dem Set übernommen (${[ssp && 'SSP', prof && 'Profil', customCat && 'Custom Catalog'].filter(Boolean).join(' + ')}) — Änderungen fließen automatisch zurück.`);
                     }
                 }
             } catch (e) { aiLog('warn', 'Set-Übernahme fehlgeschlagen: ' + (e && e.message || e)); }
@@ -1849,19 +1861,21 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
         // OpenRouter-Slugs stehen hier nur als Startvorschlag; maßgeblich ist der
         // Live-Katalog aus /api/v1/models (siehe refreshOpenRouterCatalog).
         const AI_DOCUMENT_MODELS = {
-            gemini: [
-                { id: 'gemini-3.6-flash', label: 'Gemini 3.6 Flash (Standard)' },
-                { id: 'gemini-3.5-flash', label: 'Gemini 3.5 Flash' },
-                { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash Lite (schnell/günstig)' },
-                { id: 'gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro Preview (kostenpflichtig)' }
+            gemini: (typeof GPP_GEMINI_MODELS !== 'undefined') ? GPP_GEMINI_MODELS : [
+                { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen (Standard)' },
+                { id: 'gemini-4-neon', label: 'Gemini 4 Neon (Judge / Prüfung)' },
+                { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon (Tiefstes Reasoning)' },
+                { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash' },
+                { id: 'gemini-3.6-flash', label: 'Gemini 3.6 Flash' },
+                { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash Lite (schnell/günstig)' }
             ],
             openrouter: [
                 { id: 'anthropic/claude-sonnet-5', label: 'Anthropic Claude Sonnet 5 (Vorschlag)' },
                 { id: 'anthropic/claude-opus-5', label: 'Anthropic Claude Opus 5 (Vorschlag)' },
-                { id: 'google/gemini-3.6-flash', label: 'Google Gemini 3.6 Flash (Vorschlag)' }
+                { id: 'google/gemini-4-hydrogen', label: 'Google Gemini 4 Hydrogen (Vorschlag)' }
             ]
         };
-        const AI_DEFAULT_MODEL = 'gemini-3.6-flash';
+        const AI_DEFAULT_MODEL = (typeof GPP_DEFAULT_GEMINI_MODEL !== 'undefined') ? GPP_DEFAULT_GEMINI_MODEL : 'gemini-4-hydrogen';
 
         // --- BACKENDS: Gemini (nativ), OpenRouter (Multi-Vendor) und ein eigener
         // OpenAI-kompatibler Endpoint (vLLM, Ollama, LiteLLM …). Die Aufrufe selbst
@@ -3829,15 +3843,21 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             const covered = collectCoveredControlIds();
             normalized.controls.forEach(control => {
                 if (control.coveredBy || covered.has(control.controlId)) return;
-                bpState.manualControls.add(control.controlId);
-                bpState.aiImportedControlIds.add(control.controlId);
-                if (!bpState.controlsIndex.has(control.controlId)) {
-                    bpState.customControls.set(control.controlId, {
+                const canonicalCatalogId = findCanonicalCatalogId(control.controlId);
+                if (canonicalCatalogId) {
+                    bpState.manualControls.add(canonicalCatalogId);
+                    bpState.aiImportedControlIds.add(canonicalCatalogId);
+                } else {
+                    const up = upsertCustomControl({
                         id: control.controlId,
-                        title: control.title,
-                        statement: control.description,
-                        aiGenerated: true
+                        title: control.title || control.controlId,
+                        statement: control.description || control.title || '',
+                        aiGenerated: true,
+                        source: 'ai'
                     });
+                    const cid = up.id || control.controlId;
+                    bpState.manualControls.add(cid);
+                    bpState.aiImportedControlIds.add(cid);
                 }
             });
             bpState.aiAnalysis = normalized;
@@ -4245,10 +4265,10 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             if ((!sel && !selAsset) || typeof gppArtefacts === 'undefined') return;
             let rows = [];
             try { rows = await gppArtefacts.list(); } catch (e) { return; }
-            /* Das eigene Blaupausen-Profil liegt durch das Live-Set immer mit im
-               Arbeitsstand — es sich selbst als Katalog oder Zielobjekt anzubieten
-               wäre zirkulär, deshalb bleibt es draußen. */
-            const fremd = rows.filter(r => !(r.kind === 'profile' && r.tool === GPP_TOOL_ID));
+            /* Das eigene Blaupausen-Profil und der eigene Custom Catalog liegen durch das
+               Live-Set immer mit im Arbeitsstand — sie sich selbst als Fremdkatalog oder
+               Zielobjekt anzubieten wäre zirkulär, deshalb bleiben sie draußen. */
+            const fremd = rows.filter(r => !(r.tool === GPP_TOOL_ID && (r.kind === 'profile' || r.kind === 'catalog')));
             const fill = (el, list, leer, leerText) => {
                 if (!el) return;
                 const prev = el.value;
@@ -5522,12 +5542,111 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             refreshRiskUI();
         }
 
+        // --- CUSTOM CATALOG HELPERS (OSCAL 1.2.2 · Grundregeln 6, 8, 9) ---
+        function detectCustomModalverb(text) {
+            const s = String(text || '');
+            if (/\bDARF\s+NICHT\b|\bDÜRFEN\s+NICHT\b/.test(s)) return 'DARF NICHT';
+            if (/\bSOLLTE\s+NICHT\b|\bSOLLTEN\s+NICHT\b/.test(s)) return 'SOLLTE NICHT';
+            if (/\bMUSS\b|\bMÜSSEN\b/.test(s)) return 'MUSS';
+            if (/\bSOLLTE\b|\bSOLLTEN\b/.test(s)) return 'SOLLTE';
+            if (/\bKANN\b|\bKÖNNEN\b|\bDARF\b|\bDÜRFEN\b/.test(s)) return 'KANN';
+            return '';
+        }
+
+        function normalizeCustomControlId(rawId) {
+            let id = String(rawId || '').trim().replace(/[^A-Za-z0-9ÄÖÜäöüß._\-]/g, '-');
+            if (id && !/^[A-Za-zÄÖÜäöüß_]/.test(id)) id = '_' + id;
+            return id;
+        }
+
+        function findCanonicalCatalogId(rawId) {
+            const q = String(rawId || '').trim();
+            if (!q) return null;
+            if (bpState.controlsIndex.has(q)) return q;
+            const upper = q.toUpperCase();
+            if (bpState.controlsIndex.has(upper)) return upper;
+            for (const k of bpState.controlsIndex.keys()) {
+                if (k.toLowerCase() === q.toLowerCase()) return k;
+            }
+            return null;
+        }
+
+        function findCanonicalCustomId(rawId) {
+            const q = String(rawId || '').trim();
+            if (!q) return null;
+            if (bpState.customControls.has(q)) return q;
+            for (const k of bpState.customControls.keys()) {
+                if (k.toLowerCase() === q.toLowerCase()) return k;
+            }
+            return null;
+        }
+
+        function upsertCustomControl({ id, title, statement, guidance = '', modalverb = '', altIdentifierUuid = '', aiGenerated = false, source = 'custom', prevId = '' }) {
+            const normId = normalizeCustomControlId(id);
+            if (!normId) return { error: 'Bitte eine gültige Control-ID angeben.' };
+            const catalogCollision = findCanonicalCatalogId(normId);
+            if (catalogCollision) {
+                return { error: `Die Control-ID „${catalogCollision}" existiert bereits im geladenen Katalog. Bestehende Katalog-Controls bitte direkt hinzufügen und per „Modify" anpassen statt im Custom Catalog doppelt anzulegen (Grundregel 9).` };
+            }
+            const cleanPrev = prevId ? String(prevId).trim() : '';
+            const prevEntry = (cleanPrev && bpState.customControls.get(cleanPrev)) || bpState.customControls.get(normId) || null;
+            if (cleanPrev && cleanPrev !== normId && bpState.customControls.has(normId)) {
+                return { error: `Ein Custom Control mit der ID „${normId}" existiert bereits im Custom Catalog.` };
+            }
+            const cleanTitle = String(title || '').trim() || normId;
+            const cleanStmt = String(statement || '').trim();
+            const cleanGuidance = String(guidance || '').trim();
+            const entry = {
+                id: normId,
+                title: cleanTitle,
+                statement: cleanStmt,
+                guidance: cleanGuidance,
+                modalverb: modalverb || detectCustomModalverb(cleanStmt) || prevEntry?.modalverb || '',
+                altIdentifierUuid: altIdentifierUuid || prevEntry?.altIdentifierUuid || crypto.randomUUID(),
+                aiGenerated: Boolean(aiGenerated || prevEntry?.aiGenerated),
+                source: source || prevEntry?.source || 'custom'
+            };
+            if (cleanPrev && cleanPrev !== normId) {
+                bpState.customControls.delete(cleanPrev);
+                if (bpState.manualControls.delete(cleanPrev)) bpState.manualControls.add(normId);
+                if (bpState.aiImportedControlIds.delete(cleanPrev)) bpState.aiImportedControlIds.add(normId);
+                bpState.components.forEach(c => { if (c.controls.delete(cleanPrev)) c.controls.add(normId); });
+                bpState.riskData.forEach(r => r.mitigatingControls.forEach(mc => { if (mc.id === cleanPrev) mc.id = normId; }));
+                for (const [k, v] of Array.from(bpState.modifications.entries())) {
+                    const [src, cid] = k.split('||');
+                    if (cid === cleanPrev) {
+                        bpState.modifications.delete(k);
+                        bpState.modifications.set(`${src}||${normId}`, v);
+                    }
+                }
+            }
+            bpState.customControls.set(normId, entry);
+            return { ok: true, id: normId, entry };
+        }
+
+        function resolveTailoringControlInfo(cid) {
+            const catInfo = bpState.controlsIndex.get(cid);
+            if (catInfo) return catInfo;
+            const cc = bpState.customControls.get(cid);
+            if (!cc) return null;
+            return {
+                title: cc.title || cc.id,
+                text: cc.statement || '',
+                guidance: cc.guidance || '',
+                modalverb: cc.modalverb || detectCustomModalverb(cc.statement),
+                isCustom: true,
+                altIdentifierUuid: cc.altIdentifierUuid || '',
+                params: []
+            };
+        }
+
         // --- SECTION 3: TAILORING (Profile & Components) ---
         function renderTailoringHTML() {
             return `
-                <div class="flex flex-col md:flex-row gap-4 mb-4">
-                    <input type="text" id="manual-control-input" class="flex-1 px-4 py-2 bg-slate-900 border border-slate-600 rounded-lg text-sm text-white font-mono placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Zusätzliche Control ID manuell anfügen (z.B. SYS.1.1.A1)">
-                    <button onclick="addManualControl()" class="px-6 py-2 bg-slate-700 text-white font-medium rounded-lg hover:bg-slate-600 transition-colors text-sm shadow-md">Hinzufügen</button>
+                <div class="flex flex-col md:flex-row gap-3 mb-4">
+                    <input type="text" id="manual-control-input" class="flex-1 px-4 py-2 bg-slate-900 border border-slate-600 rounded-lg text-sm text-white font-mono placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Katalog-Control-ID anfügen (z.B. GC.1.1) oder neue ID für Custom Catalog eingeben">
+                    <button type="button" onclick="addManualControl()" class="px-5 py-2 bg-slate-700 text-white font-medium rounded-lg hover:bg-slate-600 transition-colors text-sm shadow-md">Hinzufügen</button>
+                    <button type="button" id="btn-new-custom-control" onclick="openCustomControlModal({ target: 'manual' })" class="px-5 py-2 bg-teal-700 text-white font-medium rounded-lg hover:bg-teal-600 transition-colors text-sm shadow-md">+ Eigenes Control (Custom Catalog)</button>
                 </div>
                 <div class="mb-4">
                     <input type="text" id="tailoring-search-input" oninput="queueTailoringSearch(this.value)" class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-white focus:ring-2 focus:ring-emerald-500 outline-none placeholder-slate-500" placeholder="⌕ Nach Control-ID oder Titel suchen...">
@@ -5556,21 +5675,29 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             bpState.catalogs.slice(1).forEach(catalog => catalog.kind === 'mindeststandard'
                 ? add(catalog.id, `Mindeststandard: ${catalog.name}`, 'Mindeststandard', '<span class="px-2 py-0.5 rounded bg-amber-900 text-amber-300 text-[10px] font-bold">§ MST</span>', catalog.controls)
                 : add(catalog.id, `Katalog: ${catalog.name}`, 'Katalog', '<span class="px-2 py-0.5 rounded bg-cyan-900 text-cyan-300 text-[10px] font-bold">▣ KATALOG</span>', catalog.controls));
+            add('custom-catalog', 'Custom Catalog (Eigene Controls)', 'Custom Catalog', '<span class="px-2 py-0.5 rounded bg-teal-900 text-teal-300 text-[10px] font-bold">✦ CUSTOM</span>', new Set(bpState.customControls.keys()), false);
             add('manual', 'Manuell im Profil (Global)', 'Manuell', '<span class="px-2 py-0.5 rounded bg-slate-700 text-slate-300 text-[10px] font-bold">✎ MANUELL</span>', bpState.manualControls, true);
             return sources;
         }
 
         window.addManualControl = function () {
             const inp = document.getElementById('manual-control-input');
-            const cid = inp.value.trim().toUpperCase();
-            if (!cid) return;
-            bpState.manualControls.add(cid);
+            const raw = (inp?.value || '').trim();
+            if (!raw) return;
+            const knownCatId = findCanonicalCatalogId(raw);
+            const knownCustomId = findCanonicalCustomId(raw);
+            if (knownCatId || knownCustomId) {
+                const cid = knownCatId || knownCustomId;
+                bpState.manualControls.add(cid);
+                inp.value = '';
+                selectTailoringSource('manual');
+                scheduleLiveSync();
+                return;
+            }
+            /* Nicht im Basis-/Zusatzkatalog vorhanden: Kein verwaistes Control ohne Titel im
+               SSP anlegen, sondern direkt den Custom-Catalog-Dialog öffnen (Grundregel 9). */
             inp.value = '';
-            /* Auf die Manuell-Quelle umschalten: Die Liste zeigt immer nur die
-               ausgewaehlte Quelle. Ohne den Wechsel landet das neue Control in
-               einer Ansicht, die gerade nicht sichtbar ist — der Klick auf
-               „Hinzufuegen" sieht dann wie ein Fehlschlag aus. */
-            selectTailoringSource('manual');
+            openCustomControlModal({ id: raw.toUpperCase(), target: 'manual' });
         }
 
         window.queueTailoringSearch = function (term) {
@@ -5639,24 +5766,21 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 `;
 
                 filteredControls.forEach(cid => {
-                    const info = bpState.controlsIndex.get(cid);
+                    const info = resolveTailoringControlInfo(cid);
                     const modKey = `${source.id}||${cid}`;
                     const rk = `${source.id}-${cid}`.replace(/[^a-zA-Z0-9]/g, '-');
                     const mods = bpState.modifications.get(modKey) || [];
                     const isMuss = info?.modalverb?.toUpperCase() === 'MUSS';
+                    const isLockedMuss = !info?.isCustom && isMuss;
 
                     let badges = mods.length > 0 ? `<span class="bg-blue-900/50 text-blue-300 border border-blue-700 text-[10px] px-2 py-0.5 rounded font-bold ml-2">${mods.length} Anpassungen</span>` : '';
+                    if (info?.isCustom) badges += `<span class="bg-teal-900/50 text-teal-300 border border-teal-700 text-[10px] px-2 py-0.5 rounded font-bold ml-1" title="Im eigenen OSCAL Custom Catalog dieser Blaupause definiert">✦ CUSTOM CATALOG</span>`;
                     if (info?.mst?.size) badges += `<span class="bg-amber-900/50 text-amber-300 border border-amber-700 text-[10px] px-2 py-0.5 rounded font-bold ml-1" title="durch Mindeststandard verändert: ${escapeHTML([...info.mst].join(', '))}">§ ${escapeHTML([...info.mst].join(', '))}</span>`;
                     if (info?.mstNew) badges += `<span class="bg-amber-900/50 text-amber-200 border border-amber-700 text-[10px] px-2 py-0.5 rounded font-bold ml-1">neu aus ${escapeHTML(info.mstNew)}</span>`;
                     if (info?.ngNew) badges += ngBadge('ml-1', `Control des NG-Ergänzungskatalogs (nutzergeneriert, NTT DATA) zu Anforderung ${info.ed23Anforderung || '?'} des Bausteins ${info.ngNew}`);
                     if (isMuss) badges += `<span class="bg-red-900/50 text-red-300 border border-red-700 text-[10px] px-2 py-0.5 rounded font-bold ml-1">MUSS</span>`;
 
-                    // Hier wurde die Änderung vorgenommen: Hinzufügen des info.text (Statement) unter dem Titel
-                    // Mit line-clamp-2 und title-Attribut, um UI sauber zu halten, aber kompletten Text per Hover anzubieten.
                     const safeTextForTitle = info?.text ? escapeHTML(info.text) : '';
-                    // Argumente für die inline-Handler: dieselbe Kodierung wie in der
-                    // Quellen-Navigation, damit ein Asset namens Server "Prod" oder
-                    // Klaus' Laptop das Attribut nicht sprengt. Entschlüsselt wird im Handler.
                     const argCid = gppAttrArg(cid);
                     const argSourceId = gppAttrArg(source.id);
                     const argSourceTitle = gppAttrArg(source.title);
@@ -5675,9 +5799,10 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                                 ${info?.ngNew ? `<div class="text-[11px] text-fuchsia-200/80 mt-1">NG-Ergänzung zu ${escapeHTML(info.ed23Anforderung || info.ngNew)} — nutzergeneriert, nicht vom BSI</div>` : ''}
                             </div>
                             <div class="flex items-center gap-2 flex-shrink-0 opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity">
+                                ${info?.isCustom ? `<button type="button" onclick="openCustomControlModal({ editId: '${argCid}' })" class="px-3 py-1.5 bg-teal-900/70 text-teal-200 hover:bg-teal-800 border border-teal-700 rounded text-xs font-bold transition-colors" title="Titel &amp; Statement im Custom Catalog bearbeiten">✎ Definition</button>` : ''}
                                 <button onclick="openModifyModal('${argCid}', '${argSourceId}', '${argSourceTitle}')" class="px-3 py-1.5 bg-slate-700 text-blue-300 hover:bg-slate-600 rounded text-xs font-bold transition-colors">✎ Modify</button>
-                                ${isMuss
-                            ? `<button disabled class="px-3 py-1.5 bg-slate-800/50 text-slate-600 border border-slate-700 rounded text-xs font-bold cursor-not-allowed" title="MUSS-Anforderung kann nicht entfernt werden">◼</button>`
+                                ${isLockedMuss
+                            ? `<button disabled class="px-3 py-1.5 bg-slate-800/50 text-slate-600 border border-slate-700 rounded text-xs font-bold cursor-not-allowed" title="MUSS-Anforderung des BSI-Katalogs kann nicht entfernt werden">◼</button>`
                             : `<button onclick="removeControl('${argCid}', '${argSourceId}')" class="px-3 py-1.5 bg-slate-800 text-red-400 hover:bg-slate-700 border border-slate-700 rounded text-xs font-bold transition-colors">✕</button>`
                         }
                             </div>
@@ -5695,7 +5820,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 source,
                 controls: Array.from(source.controls).sort().filter(cid => {
                     if (!term) return true;
-                    const info = bpState.controlsIndex.get(cid);
+                    const info = resolveTailoringControlInfo(cid);
                     return cid.toLowerCase().includes(term) || (info?.title || '').toLowerCase().includes(term) || (info?.text || '').toLowerCase().includes(term);
                 })
             })).filter(group => group.controls.length);
@@ -5718,11 +5843,22 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
         window.removeControl = function (cid, sourceId) {
             // Argumente kommen kodiert aus dem inline-Handler (siehe gppAttrArg).
             cid = decodeURIComponent(cid); sourceId = decodeURIComponent(sourceId);
-            const info = bpState.controlsIndex.get(cid);
-            if (info?.modalverb?.toUpperCase() === 'MUSS') return;
+            const catInfo = bpState.controlsIndex.get(cid);
+            if (catInfo?.modalverb?.toUpperCase() === 'MUSS') return;
 
-            if (sourceId === 'manual') {
+            if (sourceId === 'custom-catalog') {
                 bpState.manualControls.delete(cid);
+                bpState.aiImportedControlIds.delete(cid);
+                bpState.components.forEach(c => c.controls.delete(cid));
+                bpState.riskData.forEach(r => {
+                    r.mitigatingControls = r.mitigatingControls.filter(mc => mc.id !== cid);
+                });
+                bpState.customControls.delete(cid);
+                refreshRiskUI();
+            } else if (sourceId === 'manual') {
+                bpState.manualControls.delete(cid);
+                bpState.aiImportedControlIds.delete(cid);
+                cleanupCustomControls();
             } else if (sourceId === bpState.methodik.uuid) {
                 bpState.methodik.controls.delete(cid);
             } else {
@@ -5736,11 +5872,13 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 }
                 if (!found) {
                     const comp = bpState.components.find(c => c.id === sourceId);
-                    if (comp) comp.controls.delete(cid);
+                    if (comp) { comp.controls.delete(cid); found = true; }
                 }
+                cleanupCustomControls();
             }
             bpState.modifications.delete(`${sourceId}||${cid}`);
             renderTailoredList(document.getElementById('tailoring-search-input')?.value || '');
+            scheduleLiveSync();
         }
 
         // --- MODIFY MODAL LOGIC ---
@@ -5753,9 +5891,10 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             document.getElementById('m-control-id').textContent = cid;
             document.getElementById('m-context-name').textContent = sourceName;
 
-            const info = bpState.controlsIndex.get(cid);
+            const info = resolveTailoringControlInfo(cid);
             document.getElementById('m-catalog-title').textContent = info?.title || "Details unbekannt";
             document.getElementById('m-catalog-prose').textContent = (info?.text || "Kein Text verfügbar.")
+                + (info?.isCustom ? `\n\n[Definiert im eigenen Custom Catalog dieser Blaupause]` : '')
                 + (info?.mst?.size ? `\n\n[verändert durch Mindeststandard ${[...info.mst].join(', ')}]` : '')
                 + (info?.mstErgaenzungen || []).map(x => `\n\nErgänzung ${x.by}: ${x.prose}`).join('')
                 + (info?.ngNew ? `\n\n[NG: Control des NG-Ergänzungskatalogs zu ${info.ed23Anforderung || info.ngNew}, nutzergeneriert (NTT DATA), nicht vom BSI]` : '');
@@ -6073,7 +6212,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
 
             if (risk.targetComponent !== newTarget) {
                 risk.mitigatingControls.forEach(c => {
-                    if (c.source === 'catalog') {
+                    if (c.source === 'catalog' || c.source === 'custom') {
                         if (risk.targetComponent === 'global') bpState.manualControls.delete(c.id);
                         else {
                             const oldC = bpState.components.find(comp => comp.id === risk.targetComponent);
@@ -6104,19 +6243,26 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
 
         function cleanupCustomControls() {
             const usedCustom = new Set();
+            bpState.manualControls.forEach(cid => { if (bpState.customControls.has(cid)) usedCustom.add(cid); });
+            bpState.aiImportedControlIds.forEach(cid => { if (bpState.customControls.has(cid)) usedCustom.add(cid); });
+            bpState.components.forEach(comp => comp.controls.forEach(cid => { if (bpState.customControls.has(cid)) usedCustom.add(cid); }));
             bpState.riskData.forEach(r => r.mitigatingControls.forEach(c => {
-                if (c.source === 'custom') usedCustom.add(c.id);
+                if (c.source === 'custom' || bpState.customControls.has(c.id)) usedCustom.add(c.id);
             }));
-            for (let key of bpState.customControls.keys()) {
+            for (const key of Array.from(bpState.customControls.keys())) {
                 if (!usedCustom.has(key)) bpState.customControls.delete(key);
             }
+        }
+
+        function isControlUsedByOtherRisksOnTarget(cid, targetComponent, excludeRiskUuid) {
+            return bpState.riskData.some(r => r.uuid !== excludeRiskUuid && r.targetComponent === targetComponent && r.mitigatingControls.some(mc => mc.id === cid));
         }
 
         window.deleteRisk = function (uuid) {
             const risk = bpState.riskData.find(r => r.uuid === uuid);
             if (risk) {
                 risk.mitigatingControls.forEach(c => {
-                    if (c.source === 'catalog') {
+                    if ((c.source === 'catalog' || c.source === 'custom') && !isControlUsedByOtherRisksOnTarget(c.id, risk.targetComponent, uuid)) {
                         if (risk.targetComponent === 'global') bpState.manualControls.delete(c.id);
                         else {
                             const comp = bpState.components.find(comp => comp.id === risk.targetComponent);
@@ -6129,34 +6275,77 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             cleanupCustomControls();
             refreshRiskUI();
             renderTailoredList();
+            scheduleLiveSync();
         }
 
         window.removeControlFromRisk = function (uuid, idx) {
             const risk = bpState.riskData.find(r => r.uuid === uuid);
             if (risk) {
                 const removedControl = risk.mitigatingControls.splice(idx, 1)[0];
-                if (removedControl.source === 'catalog') {
+                if (removedControl && (removedControl.source === 'catalog' || removedControl.source === 'custom') && !isControlUsedByOtherRisksOnTarget(removedControl.id, risk.targetComponent, uuid)) {
                     if (risk.targetComponent === 'global') {
                         bpState.manualControls.delete(removedControl.id);
                     } else {
                         const comp = bpState.components.find(c => c.id === risk.targetComponent);
                         if (comp) comp.controls.delete(removedControl.id);
                     }
-                    renderTailoredList();
                 }
             }
             cleanupCustomControls();
+            renderTailoredList();
             refreshRiskUI();
+            scheduleLiveSync();
         }
 
-        // --- RISK MODAL (SEARCH & CUSTOM) ---
+        let currentCustomModalState = { mode: 'risk', editId: '', target: 'risk' };
+
+        // --- RISK & CUSTOM CATALOG MODAL ---
         window.openRiskSearchModal = function (uuid) {
             currentRiskUuidForSearch = uuid;
+            currentCustomModalState = { mode: 'risk', editId: '', target: 'risk' };
+            const titleEl = document.getElementById('search-modal-title');
+            if (titleEl) titleEl.textContent = 'Mitigierendes Control hinzufügen';
+            const tabsEl = document.getElementById('search-modal-tabs');
+            if (tabsEl) tabsEl.classList.remove('hidden');
+            const submitBtn = document.getElementById('add-custom-control-button');
+            if (submitBtn) submitBtn.textContent = 'Im Custom Catalog speichern & Risiko zuweisen';
+            document.getElementById('custom-control-id').value = '';
+            document.getElementById('custom-control-title').value = '';
+            document.getElementById('custom-control-statement').value = '';
+            const guidEl = document.getElementById('custom-control-guidance');
+            if (guidEl) guidEl.value = '';
             document.getElementById('search-modal').classList.remove('hidden');
             document.getElementById('tab-search').click();
             document.getElementById('catalog-search-input').value = '';
             handleRiskCatalogSearch('');
         }
+
+        window.openCustomControlModal = function ({ id = '', editId = '', target = 'manual' } = {}) {
+            currentRiskUuidForSearch = null;
+            const decodedEditId = editId ? decodeURIComponent(editId) : '';
+            const existing = decodedEditId ? bpState.customControls.get(decodedEditId) : null;
+            currentCustomModalState = { mode: existing ? 'edit' : 'tailoring', editId: existing ? existing.id : '', target };
+            const titleEl = document.getElementById('search-modal-title');
+            if (titleEl) titleEl.textContent = existing ? `Custom Control „${existing.id}" im Custom Catalog bearbeiten` : 'Neues Control im Custom Catalog definieren';
+            const tabsEl = document.getElementById('search-modal-tabs');
+            if (tabsEl) tabsEl.classList.add('hidden');
+            document.querySelectorAll('#search-modal .tab-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById('tab-content-custom').classList.remove('hidden');
+            const submitBtn = document.getElementById('add-custom-control-button');
+            if (submitBtn) submitBtn.textContent = existing ? 'Änderungen im Custom Catalog speichern' : 'Im Custom Catalog speichern & aufnehmen';
+            document.getElementById('custom-control-id').value = existing ? existing.id : String(id || '');
+            document.getElementById('custom-control-title').value = existing ? (existing.title || '') : '';
+            document.getElementById('custom-control-statement').value = existing ? (existing.statement || '') : '';
+            const guidEl = document.getElementById('custom-control-guidance');
+            if (guidEl) guidEl.value = existing ? (existing.guidance || '') : '';
+            document.getElementById('search-modal').classList.remove('hidden');
+            setTimeout(() => {
+                const focusTarget = existing
+                    ? document.getElementById('custom-control-title')
+                    : (id ? document.getElementById('custom-control-title') : document.getElementById('custom-control-id'));
+                focusTarget?.focus();
+            }, 30);
+        };
 
         document.getElementById('close-search-modal-button').addEventListener('click', () => {
             document.getElementById('search-modal').classList.add('hidden');
@@ -6177,17 +6366,41 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             });
 
             document.getElementById('add-custom-control-button').addEventListener('click', () => {
-                let id = document.getElementById('custom-control-id').value.trim();
+                const rawId = document.getElementById('custom-control-id').value.trim();
                 const title = document.getElementById('custom-control-title').value.trim();
                 const stmt = document.getElementById('custom-control-statement').value.trim();
-                if (!id || !title || !stmt) return alert("Alle Felder ausfüllen.");
-                // TokenDatatype: keine Leer-/Sonderzeichen, Beginn mit Buchstabe oder _
-                id = id.replace(/[^A-Za-z0-9ÄÖÜäöüß._\-]/g, '-');
-                if (!/^[A-Za-zÄÖÜäöüß_]/.test(id)) id = '_' + id;
+                const guidance = (document.getElementById('custom-control-guidance')?.value || '').trim();
+                if (!rawId || !title || !stmt) return alert("Bitte Control-ID, Titel und Statement ausfüllen.");
 
-                bpState.customControls.set(id, { id, title, statement: stmt, source: 'custom' });
-                addControlToRisk({ id, source: 'custom' });
-                document.getElementById('search-modal').classList.add('hidden');
+                const res = upsertCustomControl({
+                    id: rawId,
+                    title,
+                    statement: stmt,
+                    guidance,
+                    source: 'custom',
+                    prevId: currentCustomModalState.mode === 'edit' ? currentCustomModalState.editId : ''
+                });
+                if (res.error) return alert(res.error);
+
+                if (currentCustomModalState.mode === 'risk' && currentRiskUuidForSearch) {
+                    addControlToRisk({ id: res.id, source: 'custom' });
+                } else {
+                    if (currentCustomModalState.mode !== 'edit') {
+                        if (currentCustomModalState.target && currentCustomModalState.target !== 'manual') {
+                            const comp = bpState.components.find(c => c.id === currentCustomModalState.target);
+                            if (comp) comp.controls.add(res.id);
+                            else bpState.manualControls.add(res.id);
+                        } else {
+                            bpState.manualControls.add(res.id);
+                        }
+                        selectTailoringSource('custom-catalog');
+                    } else {
+                        renderTailoredList(document.getElementById('tailoring-search-input')?.value || '');
+                        refreshRiskUI();
+                    }
+                    document.getElementById('search-modal').classList.add('hidden');
+                    scheduleLiveSync();
+                }
             });
         }
 
@@ -6200,24 +6413,31 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             const resultsDiv = document.getElementById('catalog-search-results');
             const results = [];
 
+            for (const [id, data] of bpState.customControls.entries()) {
+                if (query.length === 0 || id.toLowerCase().includes(query) || (data.title || '').toLowerCase().includes(query)) {
+                    results.push({ id, title: data.title || id, source: 'custom' });
+                }
+            }
             for (const [id, data] of bpState.controlsIndex.entries()) {
                 if (query.length === 0 || id.toLowerCase().includes(query) || data.title.toLowerCase().includes(query)) {
-                    results.push({ id, title: data.title });
+                    results.push({ id, title: data.title, source: 'catalog' });
                 }
             }
 
-            results.sort((a, b) => a.id.localeCompare(b.id));
+            results.sort((a, b) => (a.source === b.source ? a.id.localeCompare(b.id) : (a.source === 'custom' ? -1 : 1)));
             const limit = results.slice(0, 100);
 
-            resultsDiv.innerHTML = limit.length === 0 ? '<p class="text-slate-500 text-sm p-3">Keine gefunden.</p>' : limit.map(r => `
-                <div class="search-result-item p-3 rounded-lg cursor-pointer flex justify-between items-center border-b border-slate-700 last:border-0" onclick="addControlToRisk({id:'${r.id}', source:'catalog'})">
+            resultsDiv.innerHTML = limit.length === 0 ? '<p class="text-slate-500 text-sm p-3">Keine gefunden.</p>' : limit.map(r => {
+                const argId = gppAttrArg(r.id);
+                return `
+                <div class="search-result-item p-3 rounded-lg cursor-pointer flex justify-between items-center border-b border-slate-700 last:border-0" onclick="addControlToRisk({id:decodeURIComponent('${argId}'), source:'${r.source}'})">
                     <div>
-                        <p class="font-bold text-white font-mono text-sm">${r.id}</p>
-                        <p class="text-xs text-slate-400 mt-0.5">${r.title}</p>
+                        <p class="font-bold text-white font-mono text-sm">${escapeHTML(r.id)} ${r.source === 'custom' ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-teal-900/70 text-teal-300 text-[10px]">✦ CUSTOM</span>' : ''}</p>
+                        <p class="text-xs text-slate-400 mt-0.5">${escapeHTML(r.title)}</p>
                     </div>
                     <span class="text-emerald-400 font-bold px-2">+</span>
-                </div>
-            `).join('');
+                </div>`;
+            }).join('');
         }
 
         window.addControlToRisk = function (controlData) {
@@ -6227,7 +6447,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
 
             risk.mitigatingControls.push(controlData);
 
-            if (controlData.source === 'catalog') {
+            if (controlData.source === 'catalog' || controlData.source === 'custom') {
                 if (risk.targetComponent === 'global') {
                     bpState.manualControls.add(controlData.id);
                 } else {
@@ -6239,11 +6459,12 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
 
             document.getElementById('search-modal').classList.add('hidden');
             refreshRiskUI();
+            scheduleLiveSync();
         }
 
         // --- SECTION 5: EXPORTS (OSCAL GENERATION) ---
 
-        // --- SSP / PROFILE IMPORT (open existing and continue working on it) ---
+        // --- SSP / PROFILE / CUSTOM CATALOG IMPORT (open existing and continue working on it) ---
         window.handleSSPFileLoad = async function (event) {
             const files = Array.from(event.target.files || []);
             event.target.value = ''; // allow re-selecting same file later
@@ -6251,7 +6472,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
 
             toggleLoader(true, 'Lese Dateien...');
             try {
-                let ssp = null, profile = null;
+                let ssp = null, profile = null, customCatalog = null;
                 for (const f of files) {
                     const txt = await f.text();
                     // strip BOM if present
@@ -6259,10 +6480,12 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     const data = JSON.parse(clean);
                     if (data['system-security-plan']) ssp = data['system-security-plan'];
                     else if (data.profile) profile = data.profile;
-                    else throw new Error(`Datei ${f.name} ist weder SSP noch Profile.`);
+                    else if (data.catalog) customCatalog = data.catalog;
+                    else throw new Error(`Datei ${f.name} ist weder SSP, Profile noch Custom Catalog.`);
                 }
-                if (!ssp && !profile) throw new Error('Keine gültige SSP- oder Profile-Datei gefunden.');
-                await importFromSSPAndProfile(ssp, profile);
+                if (!ssp && !profile && !customCatalog) throw new Error('Keine gültige SSP-, Profile- oder Custom-Catalog-Datei gefunden.');
+                await importFromSSPAndProfile(ssp, profile, customCatalog);
+                scheduleLiveSync();
                 alert('Import erfolgreich. Du kannst jetzt weiterarbeiten und neu generieren.');
             } catch (e) {
                 console.error(e);
@@ -6280,7 +6503,51 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             } catch { return ''; }
         }
 
-        async function importFromSSPAndProfile(ssp, profile) {
+        function ingestCustomCatalogObject(catObj, { addToManual = false } = {}) {
+            if (!catObj || typeof catObj !== 'object') return 0;
+            if (catObj.uuid) bpState.customCatalogUuid = catObj.uuid;
+            let count = 0;
+            const visitControl = (cc) => {
+                if (!cc || !cc.id) return;
+                const stmtPart = (cc.parts || []).find(p => p && p.name === 'statement');
+                const guidPart = (cc.parts || []).find(p => p && p.name === 'guidance');
+                const altProp = (cc.props || []).find(p => p && p.name === 'alt-identifier');
+                const modalProp = (stmtPart?.props || []).find(p => p && p.name === 'modal_verb')
+                    || (cc.props || []).find(p => p && p.name === 'modal_verb');
+                const res = upsertCustomControl({
+                    id: cc.id,
+                    title: cc.title || cc.id,
+                    statement: stmtPart?.prose || '',
+                    guidance: guidPart?.prose || '',
+                    modalverb: modalProp?.value || '',
+                    altIdentifierUuid: altProp?.value || '',
+                    source: 'custom'
+                });
+                if (res.ok) {
+                    count++;
+                    if (addToManual) bpState.manualControls.add(res.id);
+                }
+                (cc.controls || []).forEach(visitControl);
+            };
+            (catObj.controls || []).forEach(visitControl);
+            const visitGroup = (g) => {
+                if (!g) return;
+                (g.controls || []).forEach(visitControl);
+                (g.groups || []).forEach(visitGroup);
+            };
+            (catObj.groups || []).forEach(visitGroup);
+            return count;
+        }
+
+        function isCustomCatalogResource(res, href) {
+            if (!res && !href) return false;
+            if ((res?.props || []).some(p => p && p.name === 'catalog-role' && p.value === 'custom-catalog')) return true;
+            if (res?.base64?.['media-type'] === 'application/oscal.catalog+json') return true;
+            const h = String(href || res?.rlinks?.[0]?.href || '');
+            return /_Custom_Catalog\.json$/i.test(h) || /^custom-controls-catalog\.json$/i.test(h);
+        }
+
+        async function importFromSSPAndProfile(ssp, profile, customCatalog = null) {
             // Reset mutable parts of state (keep base catalog + its index)
             const baseCatalog = bpState.catalogs[0];
             bpState.catalogs = [baseCatalog];
@@ -6302,6 +6569,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             bpState.components = [];
             bpState.riskData = [];
             bpState.customControls = new Map();
+            bpState.customCatalogUuid = customCatalog?.uuid || crypto.randomUUID();
             bpState.aiAnalysis = null;
             bpState.aiAnalysisApplied = false;
             bpState.aiImportedControlIds = new Set();
@@ -6309,9 +6577,9 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             bpState.aiImportedPraktikUrls = new Set();
 
             // --- Metadata ---
-            const srcMeta = (ssp && ssp.metadata) || (profile && profile.metadata) || {};
+            const srcMeta = (ssp && ssp.metadata) || (profile && profile.metadata) || (customCatalog && customCatalog.metadata) || {};
             let title = srcMeta.title || '';
-            title = title.replace(/\s*-\s*(Muster-SSP|Profil)\s*$/i, '').trim();
+            title = title.replace(/\s*(?:[-–]\s*)?(Muster-SSP|Profil|Custom Catalog.*|Eigene Controls.*)$/i, '').trim();
             bpState.metadata.title = title;
             bpState.metadata.version = srcMeta.version || '1.0.0';
             bpState.metadata.description = srcMeta.remarks || '';
@@ -6319,22 +6587,30 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             const vInp = document.getElementById('bp-version'); if (vInp) vInp.value = bpState.metadata.version;
             const dInp = document.getElementById('bp-description'); if (dInp) dInp.value = bpState.metadata.description;
 
-            // --- Additional catalogs ---
-            // Preferred source: profile.imports (skip first = base). Fallback: SSP system-characteristics props.
-            // Fragment-hrefs (Pin-Muster) werden über die back-matter des Profils auf
-            // die reale Katalog-URL aufgelöst.
+            // --- Additional catalogs (externe Kataloge/Mindeststandards; Custom Catalog wird separat eingelesen) ---
             const resolveProfileHref = (h) => {
-                if (!h || !h.startsWith('#')) return h;
+                if (!h) return null;
+                if (!h.startsWith('#')) return isCustomCatalogResource(null, h) ? null : h;
                 const res = (((profile || {})['back-matter'] || {}).resources || []).find(r => r.uuid === h.slice(1));
+                if (isCustomCatalogResource(res, res?.rlinks?.[0]?.href)) return null;
                 return res?.rlinks?.[0]?.href || null;
+            };
+            const resolveSspCatalogPropHref = (val) => {
+                if (!val) return null;
+                if (val.startsWith('#')) {
+                    const res = (((ssp || {})['back-matter'] || {}).resources || []).find(r => r.uuid === val.slice(1));
+                    if (!res || isCustomCatalogResource(res, res?.rlinks?.[0]?.href)) return null;
+                    return res?.rlinks?.[0]?.href || null;
+                }
+                return isCustomCatalogResource(null, val) ? null : val;
             };
             let additionalHrefs = [];
             if (profile && Array.isArray(profile.imports)) {
                 additionalHrefs = profile.imports.slice(1).map(i => resolveProfileHref(i.href)).filter(Boolean);
             } else if (ssp) {
                 const chars = ssp['system-characteristics'] || {};
-                (chars.props || []).forEach(p => { if (p.name === 'referenced-catalog' && p.value) additionalHrefs.push(p.value); });
-                (srcMeta.props || []).forEach(p => { if (p.name === 'source-catalog' && p.value) additionalHrefs.push(p.value); });
+                (chars.props || []).forEach(p => { const h = p.name === 'referenced-catalog' ? resolveSspCatalogPropHref(p.value) : null; if (h) additionalHrefs.push(h); });
+                (srcMeta.props || []).forEach(p => { const h = p.name === 'source-catalog' ? resolveSspCatalogPropHref(p.value) : null; if (h) additionalHrefs.push(h); });
             }
             additionalHrefs = Array.from(new Set(additionalHrefs));
 
@@ -6525,13 +6801,23 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                             const decoded = base64DecodeUnicode(b.value);
                             const parsed = JSON.parse(decoded);
                             const filename = b.filename || '';
-                            if (filename === 'ai-document-analysis.json' || (parsed.schemaVersion && Array.isArray(parsed.controls) && Array.isArray(parsed.assets))) {
+                            if (parsed?.catalog) {
+                                ingestCustomCatalogObject(parsed.catalog, { addToManual: !ssp });
+                            } else if (filename === 'ai-document-analysis.json' || (parsed.schemaVersion && Array.isArray(parsed.controls) && Array.isArray(parsed.assets))) {
                                 importedAIAnalysis = parsed;
                             } else if (Array.isArray(parsed.risks)) {
                                 bpState.riskData = parsed.risks;
                             }
                         } catch (e) { console.warn('Risk-Attachment konnte nicht dekodiert werden', e); }
                     });
+                });
+                // Außerdem eingebettete Custom Catalogs mit media-type application/oscal.catalog+json im SSP-back-matter berücksichtigen
+                resources.forEach(r => {
+                    if (r.base64?.['media-type'] !== 'application/oscal.catalog+json' || !r.base64.value) return;
+                    try {
+                        const cat = JSON.parse(base64DecodeUnicode(r.base64.value));
+                        if (cat?.catalog) ingestCustomCatalogObject(cat.catalog, { addToManual: false });
+                    } catch (e) { console.warn('SSP-Custom-Catalog konnte nicht gelesen werden', e); }
                 });
                 if (importedAIAnalysis) {
                     try {
@@ -6548,37 +6834,31 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 }
             }
 
-            // --- Profile-specific data: modifications + custom controls + risk fallback ---
+            // --- Custom Catalog (aus Set / Datei) + Profile-spezifische Daten ---
+            if (customCatalog) {
+                ingestCustomCatalogObject(customCatalog, { addToManual: !ssp });
+            }
             if (profile) {
-                // Custom controls (inserted)
-                // Neues Format: Custom Controls als eingebetteter Katalog in back-matter
-                // (modify.inserts ist kein valides OSCAL und wird nur noch gelesen).
+                // Custom controls aus back-matter (groups[].controls und top-level controls)
                 (profile['back-matter']?.resources || []).forEach(r => {
                     if (r.base64?.['media-type'] !== 'application/oscal.catalog+json' || !r.base64.value) return;
                     try {
                         const cat = JSON.parse(base64DecodeUnicode(r.base64.value));
-                        (cat.catalog?.controls || []).forEach(cc => {
-                            const statementPart = (cc.parts || []).find(p => p.name === 'statement');
-                            bpState.customControls.set(cc.id, {
-                                id: cc.id,
-                                title: cc.title || cc.id,
-                                statement: statementPart?.prose || ''
-                            });
-                            bpState.manualControls.add(cc.id);
-                        });
+                        if (cat?.catalog) ingestCustomCatalogObject(cat.catalog, { addToManual: !ssp });
                     } catch (e) { console.warn('Eingebetteter Custom-Katalog konnte nicht gelesen werden', e); }
                 });
+                // Legacy-Altformat: modify.inserts (nur lesen, wird nicht mehr geschrieben)
                 const inserts = profile.modify?.inserts || [];
                 inserts.forEach(ins => {
                     (ins.controls || []).forEach(cc => {
                         const statementPart = (cc.parts || []).find(p => p.name === 'statement');
-                        bpState.customControls.set(cc.id, {
+                        upsertCustomControl({
                             id: cc.id,
                             title: cc.title || cc.id,
-                            statement: statementPart?.prose || ''
+                            statement: statementPart?.prose || '',
+                            source: 'custom'
                         });
-                        // Custom controls live in manualControls of the profile
-                        bpState.manualControls.add(cc.id);
+                        if (!ssp) bpState.manualControls.add(cc.id);
                     });
                 });
 
@@ -6684,7 +6964,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
         // Profil und SSP als Artefakte ins aktive Set. Der Fingerabdruck läuft
         // über den GESAMTEN bpState — das Ergebnis trägt bei jedem Zusammenbau
         // frische UUIDs/Zeitstempel und wäre als Vergleichsbasis unbrauchbar.
-        let _genFp = '', _genT = null, _profArtId = '';
+        let _genFp = '', _genT = null, _profArtId = '', _customCatArtId = '';
         const _genInputs = () => JSON.stringify(bpState, (k, v) => v instanceof Map ? [...v.entries()] : v instanceof Set ? [...v] : v);
 
         /* Editor-Texte in den frisch generierten SSP übernehmen: gleiche
@@ -6771,15 +7051,89 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             return carried;
         }
 
+        function buildCustomCatalog(t, ts = new Date().toISOString()) {
+            if (bpState.customControls.size === 0) return null;
+            if (!bpState.customCatalogUuid) bpState.customCatalogUuid = crypto.randomUUID();
+            const controls = Array.from(bpState.customControls.values())
+                .sort((a, b) => a.id.localeCompare(b.id))
+                .map(c => {
+                    const altUuid = c.altIdentifierUuid || (c.altIdentifierUuid = crypto.randomUUID());
+                    const mv = c.modalverb || detectCustomModalverb(c.statement);
+                    const props = [
+                        { name: 'alt-identifier', value: altUuid },
+                        ...(mv ? [{ name: 'modal_verb', value: mv }] : [])
+                    ];
+                    const parts = [{
+                        id: `${c.id}_smt`,
+                        name: 'statement',
+                        prose: c.statement || c.title || c.id,
+                        ...(mv ? { props: [{ name: 'modal_verb', value: mv }] } : {})
+                    }];
+                    if (c.guidance) {
+                        parts.push({ id: `${c.id}_gdn`, name: 'guidance', prose: c.guidance });
+                    }
+                    return {
+                        id: c.id,
+                        class: 'custom',
+                        title: c.title || c.id,
+                        props,
+                        parts
+                    };
+                });
+            return {
+                catalog: {
+                    uuid: bpState.customCatalogUuid,
+                    metadata: {
+                        title: `${t} - Custom Catalog`,
+                        published: ts,
+                        'last-modified': ts,
+                        version: bpState.metadata.version || '1.0.0',
+                        'oscal-version': '1.2.2',
+                        props: gppReleaseManifest.backMatterProps(),
+                        remarks: `Organisationseigene Controls der Blaupause '${t}', die über den BSI-Grundschutz++-Anwenderkatalog hinausgehen.`
+                    },
+                    groups: [{
+                        id: 'CUSTOM',
+                        class: 'custom',
+                        title: 'Organisationseigene Controls (Custom Catalog)',
+                        controls
+                    }]
+                }
+            };
+        }
+
         async function syncBlueprint() {
             if (typeof gppArtefacts === 'undefined' || !bpState.catalogs.length) return;
             const fp = _genInputs();
             if (fp === _genFp) return;
             const t = bpState.metadata.title || "Blaupause";
-            const profileData = generateProfile(t, true);
-            if (!profileData) { _genFp = fp; return; }   // nichts ausgewählt → nichts zu schreiben
             const safeName = t.replace(/\s+/g, '_');
+            const ts = new Date().toISOString();
+            const customCatFileName = `${safeName}_Custom_Catalog.json`;
+            const customCatData = buildCustomCatalog(t, ts);
+            let customCatSha256 = '';
+            if (customCatData) {
+                const catBytes = new TextEncoder().encode(JSON.stringify(customCatData, null, 2));
+                customCatSha256 = await sha256Hex(catBytes);
+            }
+            const customCatOpts = customCatData ? { customCatalog: customCatData, customCatFileName, customCatSha256 } : null;
+            const profileData = generateProfile(t, true, customCatOpts);
+            if (!profileData) { _genFp = fp; return; }   // nichts ausgewählt → nichts zu schreiben
             try {
+                if (customCatData) {
+                    const savedCat = await gppArtefacts.save({
+                        stage: 'model', kind: 'catalog', tool: GPP_TOOL_ID,
+                        title: `${t} — Custom Catalog`, filename: customCatFileName, data: customCatData,
+                        meta: { controls: bpState.customControls.size, role: 'custom-catalog' },
+                    });
+                    if (_customCatArtId && savedCat && savedCat.id !== _customCatArtId) {
+                        await gppArtefacts.remove(_customCatArtId).catch(() => {});
+                    }
+                    if (savedCat) _customCatArtId = savedCat.id;
+                } else if (_customCatArtId) {
+                    await gppArtefacts.remove(_customCatArtId).catch(() => {});
+                    _customCatArtId = '';
+                }
                 const savedProf = await gppArtefacts.save({
                     stage: 'model', kind: 'profile', tool: GPP_TOOL_ID,
                     title: `${t} — OSCAL-Profil`, filename: `${safeName}_Profile.json`, data: profileData,
@@ -6791,7 +7145,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     await gppArtefacts.remove(_profArtId).catch(() => {});
                 }
                 if (savedProf) _profArtId = savedProf.id;
-                await syncGeneratedSSP(t, safeName, profileData);
+                await syncGeneratedSSP(t, safeName, profileData, customCatOpts);
                 _genFp = fp;
             } catch (e) {
                 aiLog('warn', 'Blaupause nicht ins Set geschrieben: ' + e.message);
@@ -6805,22 +7159,28 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
         window.addEventListener('pagehide', () => { clearTimeout(_genT); syncBlueprint().catch(() => {}); });
         document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(_genT); syncBlueprint().catch(() => {}); } });
 
-        async function syncGeneratedSSP(t, safeName, profileData) {
+        async function syncGeneratedSSP(t, safeName, profileData, customCatOpts = null) {
                 // Pin des Schwester-Profils: SHA-256 über exakt die Bytes der eben
                 // heruntergeladenen Profildatei (inkl. BOM, identische Serialisierung),
                 // damit der Hash im SSP die Datei nachprüfbar festnagelt.
                 const profileBytes = new TextEncoder().encode("\uFEFF" + JSON.stringify(profileData, null, 2));
                 const profileHash = await sha256Hex(profileBytes);
-                const sspData = generateSSP(t, profileData.profile.uuid, `${safeName}_Profile.json`, profileHash);
+                const sspData = generateSSP(t, profileData.profile.uuid, `${safeName}_Profile.json`, profileHash, customCatOpts);
                 const prev = await gppArtefacts.latest('ssp');
                 const carried = mergeEditorWork(sspData['system-security-plan'], prev?.data?.['system-security-plan'] || null);
                 const reqs = sspData['system-security-plan']?.['control-implementation']?.['implemented-requirements'] || [];
                 await gppArtefacts.save({
                     stage: 'model', kind: 'ssp', tool: GPP_TOOL_ID,
                     title: `${t} — SSP`, filename: `${safeName}_SSP.json`, data: sspData,
-                    meta: { controls: reqs.length, profile: `${safeName}_Profile.json`, profileSha256: profileHash },
+                    meta: {
+                        controls: reqs.length,
+                        customControls: bpState.customControls.size,
+                        profile: `${safeName}_Profile.json`,
+                        profileSha256: profileHash,
+                        ...(customCatOpts ? { customCatalog: customCatOpts.customCatFileName, customCatalogSha256: customCatOpts.customCatSha256 } : {})
+                    },
                 });
-                aiLog('ok', `Blaupause ins Set geschrieben: Profil + SSP mit ${reqs.length} Controls${carried ? ` (${carried} Editor-Einträge übernommen)` : ''} — Editor und Prüfung lesen automatisch mit.`);
+                aiLog('ok', `Blaupause ins Set geschrieben: ${customCatOpts ? `Custom Catalog (${bpState.customControls.size}) + ` : ''}Profil + SSP mit ${reqs.length} Controls${carried ? ` (${carried} Editor-Einträge übernommen)` : ''} — Editor und Prüfung lesen automatisch mit.`);
             if (typeof gppWriteBlockedBanner === 'function') gppWriteBlockedBanner.clear();
         }
 
@@ -6829,7 +7189,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             return btoa(utf8Bytes);
         }
 
-        function generateProfile(t, quiet) {
+        function generateProfile(t, quiet, customCatOpts = null) {
             const ts = new Date().toISOString();
             const setParams = [], altersMap = new Map();
             const profileMetadataProps = [];
@@ -6902,13 +7262,12 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                         remarks: bpState.metadata.description
                     },
                     imports: orderedCatalogs.map(catalog => ({ href: `#${catalog.resourceUuid}` })),
-                    ...((mstCatalogs.length || ngCatalog) ? { merge: { combine: { method: 'use-first' } } } : {}),
                     "back-matter": { resources: [...catalogResources] }
                 }
             };
 
             // Custom Controls gehören nicht in den Basis-Import (sie existieren nicht im
-            // G++-Katalog) — sie bekommen unten einen eigenen Import auf den eingebetteten Katalog.
+            // G++-Katalog) — sie bekommen unten einen eigenen Import auf den Custom Catalog.
             // Controls aus Ergänzungskatalogen der Mindeststandards ebenso wenig: die kommen
             // über das Mindeststandard-Profil.
             const mstNewIds = new Set(mstCatalogs.flatMap(c => [...(c.erg?.controls || [])]));
@@ -6916,12 +7275,20 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             const ngIds = new Set();
             bpState.components.forEach(c => (c.ngControls || new Set()).forEach(cid => { if (c.controls.has(cid)) ngIds.add(cid); }));
             [...bpState.manualControls].filter(isNgControlId).forEach(cid => ngIds.add(cid));
+            const baseCatalogSet = bpState.catalogs[0]?.controls || new Set();
+            const isBaseCatalogControl = cid => baseCatalogSet.size === 0
+                ? (!bpState.customControls.has(cid) && !mstNewIds.has(cid) && !isNgControlId(cid))
+                : baseCatalogSet.has(cid);
             const baseImportReqIds = new Set([
-                ...[...bpState.manualControls].filter(cid => !bpState.customControls.has(cid) && !mstNewIds.has(cid) && !isNgControlId(cid)),
+                ...[...bpState.manualControls].filter(cid => isBaseCatalogControl(cid) && !bpState.customControls.has(cid) && !mstNewIds.has(cid) && !isNgControlId(cid)),
                 ...bpState.methodik.controls
             ]);
-            bpState.praktiken.forEach(p => p.controls.forEach(cid => baseImportReqIds.add(cid)));
-            bpState.components.forEach(c => c.controls.forEach(cid => { if (!mstNewIds.has(cid) && !isNgControlId(cid)) baseImportReqIds.add(cid); }));
+            bpState.praktiken.forEach(p => p.controls.forEach(cid => { if (isBaseCatalogControl(cid)) baseImportReqIds.add(cid); }));
+            bpState.components.forEach(c => c.controls.forEach(cid => {
+                if (!bpState.customControls.has(cid) && !mstNewIds.has(cid) && !isNgControlId(cid) && isBaseCatalogControl(cid)) {
+                    baseImportReqIds.add(cid);
+                }
+            }));
 
             orderedCatalogs.forEach((catalog, index) => {
                 const imp = profile.profile.imports[index];
@@ -6934,28 +7301,31 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 }
             });
 
-            // Custom Controls: modify.inserts existiert im OSCAL-Profilschema nicht
-            // (modify kennt nur set-parameters und alters). Eigene Controls werden als
-            // eingebetteter Mini-Katalog in back-matter mitgeliefert und über einen
-            // eigenen Import selektiert.
+            // Custom Controls (Grundregeln 8 & 9): Eigene Controls werden in einem vollwertigen
+            // OSCAL-1.2.2-Custom-Catalog (${safeName}_Custom_Catalog.json) geführt, als eigenes
+            // Set-Artefakt gespeichert und über eine SHA-256-gepinnte back-matter-Resource
+            // (plus base64-Abbild für Einzeldatei-Portabilität) im Profil importiert.
             if (bpState.customControls.size > 0) {
                 const customCatResUuid = crypto.randomUUID();
-                const customCatalog = {
-                    catalog: {
-                        uuid: crypto.randomUUID(),
-                        metadata: { title: `${t} – Eigene Controls`, "last-modified": ts, version: bpState.metadata.version, "oscal-version": "1.2.2" },
-                        controls: Array.from(bpState.customControls.values()).map(c => ({
-                            id: c.id,
-                            title: c.title,
-                            parts: [{ id: `${c.id}_stm`, name: "statement", prose: c.statement }]
-                        }))
-                    }
-                };
+                const safeName = (t || 'Blaupause').replace(/\s+/g, '_');
+                const customCatFileName = customCatOpts?.customCatFileName || `${safeName}_Custom_Catalog.json`;
+                const customCatalog = customCatOpts?.customCatalog || buildCustomCatalog(t, ts);
+                const customCatSha256 = customCatOpts?.customCatSha256 || '';
                 profile.profile["back-matter"].resources.push({
                     uuid: customCatResUuid,
-                    title: "Eigene Controls (eingebetteter Katalog)",
-                    description: "Im Generator angelegte Custom Controls als eingebetteter OSCAL-Katalog.",
-                    base64: { filename: "custom-controls-catalog.json", "media-type": "application/oscal.catalog+json", value: base64EncodeUnicode(JSON.stringify(customCatalog)) }
+                    title: `${t} – Custom Catalog (${customCatFileName})`,
+                    description: "Organisationseigener OSCAL-Katalog (Custom Catalog) für neue Controls dieser Blaupause — Schwesterdatei dieses Profils im Artefakt-Set.",
+                    props: [{ name: 'catalog-role', ns: OSCAL_NAMESPACES.sourceCatalog, value: 'custom-catalog' }],
+                    rlinks: [{
+                        href: customCatFileName,
+                        "media-type": "application/oscal.catalog+json",
+                        ...(customCatSha256 ? { hashes: [{ algorithm: "SHA-256", value: customCatSha256 }] } : {})
+                    }],
+                    base64: {
+                        filename: customCatFileName,
+                        "media-type": "application/oscal.catalog+json",
+                        value: base64EncodeUnicode(JSON.stringify(customCatalog))
+                    }
                 });
                 profile.profile.imports.push({
                     href: `#${customCatResUuid}`,
@@ -6975,6 +7345,11 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             if (profile.profile.imports.length === 0) {
                 if (!quiet) alert("Keine Controls ausgewählt — es kann kein gültiges OSCAL-Profil erzeugt werden (imports wäre leer).");
                 return null;
+            }
+            // Grundregel 9 + OSCAL 1.2.2 Schema: Bei mehr als einem Import MUSS merge.combine.method
+            // gesetzt sein (use-first) samt Strukturdirektive (as-is: true).
+            if (profile.profile.imports.length > 1) {
+                profile.profile.merge = { combine: { method: 'use-first' }, 'as-is': true };
             }
 
             bpState.catalogs.slice(1).forEach(catalog => {
@@ -7045,9 +7420,10 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             return props;
         }
 
-        function generateSSP(t, profileUuid, profileFileName, profileSha256) {
+        function generateSSP(t, profileUuid, profileFileName, profileSha256, customCatOpts = null) {
             const sysUuid = crypto.randomUUID();
             const riskCompUuid = crypto.randomUUID();
+            const customCatSspResUuid = bpState.customControls.size > 0 ? crypto.randomUUID() : null;
             const additionalCatalogs = bpState.catalogs.slice(1);
             const aiAnalysis = bpState.aiAnalysisApplied ? bpState.aiAnalysis : null;
             // Maßnahmen unter ihrer effektiven Control-ID gruppieren: durch Assets/Profile
@@ -7438,8 +7814,10 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
 
             const sspReqIds = new Set([
                 ...bpState.manualControls,
+                ...Array.from(bpState.customControls.keys()),
                 ...Array.from(riskControlTargets.keys())
             ]);
+            bpState.components.forEach(c => c.controls.forEach(cid => { if (bpState.customControls.has(cid)) sspReqIds.add(cid); }));
             bpState.praktiken.forEach(p => p.controls.forEach(cid => sspReqIds.add(cid)));
             additionalCatalogs.forEach(catalog => (catalog.controls || new Set()).forEach(cid => sspReqIds.add(cid)));
             aiControlMap.forEach((_control, cid) => sspReqIds.add(cid));
@@ -7478,13 +7856,23 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     byComps.push(entry);
                 };
 
+                const componentCustomTargets = bpState.components.filter(c => c.controls.has(cid) && bpState.customControls.has(cid));
+                if (componentCustomTargets.length) {
+                    componentCustomTargets.forEach(comp => addByComp(comp.id, `Organisationseigenes Control (${bpState.customControls.get(cid)?.title || cid}) für Asset '${comp.name}'.`, {
+                        'implementation-status': { state: 'planned', remarks: 'Noch keine Umsetzungsbeschreibung erfasst — im weiteren SSP-Lebenszyklus zu ergänzen.' }
+                    }));
+                }
                 if (riskControlTargets.has(cid)) {
                     riskControlTargets.get(cid).forEach(targetUuid => {
-                        addByComp(targetUuid, bpState.customControls.has(cid) ? "Benutzerdefiniertes Risiko-Control." : "Katalog-Control zur Risikomitigierung."
+                        addByComp(targetUuid, bpState.customControls.has(cid)
+                            ? `Organisationseigenes Risiko-Control (${bpState.customControls.get(cid)?.title || cid}).`
+                            : "Katalog-Control zur Risikomitigierung."
                         );
                     });
-                } else if (bpState.manualControls.has(cid) && !aiControlMap.has(cid)) {
-                    addByComp(riskCompUuid, "Manuell hinzugefügte Maßnahme.");
+                } else if ((bpState.manualControls.has(cid) || bpState.customControls.has(cid)) && !aiControlMap.has(cid) && !componentCustomTargets.length) {
+                    addByComp(riskCompUuid, bpState.customControls.has(cid)
+                        ? `Organisationseigenes Control (${bpState.customControls.get(cid)?.title || cid}) aus dem Custom Catalog.`
+                        : "Manuell hinzugefügte Maßnahme.");
                 }
 
                 // Issue #29: Diese beiden Pfade tragen nur die Herkunft ein, keine Umsetzung.
@@ -7584,6 +7972,16 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 if (aiAnalysisResourceUuid && aiControl) {
                     requirement.links = [{ href: `#${aiAnalysisResourceUuid}`, rel: 'source' }];
                 }
+                if (bpState.customControls.has(cid) && customCatSspResUuid) {
+                    const cc = bpState.customControls.get(cid);
+                    requirement.props = [...(requirement.props || []), {
+                        name: 'herkunft',
+                        ns: OSCAL_NAMESPACES.sourceCatalog,
+                        value: 'custom-catalog',
+                        remarks: `Organisationseigenes Control „${cc?.title || cid}" aus dem Custom Catalog dieser Blaupause.`
+                    }];
+                    requirement.links = [...(requirement.links || []), { href: `#${customCatSspResUuid}`, rel: 'catalog' }];
+                }
                 if (isNgControlId(cid)) {
                     const info = bpState.controlsIndex.get(cid);
                     requirement.props = [...(requirement.props || []), {
@@ -7653,6 +8051,16 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 value: catalog.href,
                 remarks: `${index === 0 ? 'Basis-Katalog' : 'Zusätzlicher Katalog'}: ${catalog.name || 'OSCAL Katalog'}`
             })).filter(p => p.value);
+            if (customCatSspResUuid) {
+                const safeName = (t || 'Blaupause').replace(/\s+/g, '_');
+                const cFile = customCatOpts?.customCatFileName || `${safeName}_Custom_Catalog.json`;
+                metadataProps.push({
+                    name: 'source-catalog',
+                    ns: OSCAL_NAMESPACES.sourceProfile,
+                    value: `#${customCatSspResUuid}`,
+                    remarks: `Custom Catalog (Eigene Controls): ${cFile}`
+                });
+            }
             if (aiAnalysisResourceUuid) metadataProps.push({
                 name: 'ai-document-analysis',
                 ns: OSCAL_NAMESPACES.aiDocumentAnalysis,
@@ -7702,6 +8110,16 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 value: catalog.href,
                 remarks: catalog.kind === 'mindeststandard' ? `Mindeststandard ${catalog.name} (OSCAL-Profil des Mindeststandards)` : catalog.kind === 'ng-ergaenzung' ? 'NG-Ergänzungskatalog der ED23-Baustein-Profile (nutzergenerierte Controls, NTT DATA)' : (catalog.name || 'Zusätzlicher OSCAL Katalog')
             }));
+            if (customCatSspResUuid) {
+                const safeName = (t || 'Blaupause').replace(/\s+/g, '_');
+                const cFile = customCatOpts?.customCatFileName || `${safeName}_Custom_Catalog.json`;
+                characteristicProps.push({
+                    name: 'referenced-catalog',
+                    ns: OSCAL_NAMESPACES.sourceCatalog,
+                    value: `#${customCatSspResUuid}`,
+                    remarks: `Custom Catalog (organisationseigene Controls): ${cFile}`
+                });
+            }
             bpState.catalogs.filter(c => c.kind === 'mindeststandard').forEach(catalog => characteristicProps.push({
                 name: 'mindeststandard', ns: MST_NS, value: catalog.name,
                 remarks: `Der Informationsverbund unterliegt dem Mindeststandard ${catalog.title || catalog.name} des BSI (§ 44 Abs. 1 Satz 1 BSIG).`
@@ -7767,6 +8185,30 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     }]
                 });
             });
+            if (customCatSspResUuid) {
+                const safeName = (t || 'Blaupause').replace(/\s+/g, '_');
+                const customCatFileName = customCatOpts?.customCatFileName || `${safeName}_Custom_Catalog.json`;
+                const customCatalog = customCatOpts?.customCatalog || buildCustomCatalog(t, nowIso);
+                const customCatSha256 = customCatOpts?.customCatSha256 || '';
+                backMatterResources.push({
+                    uuid: customCatSspResUuid,
+                    title: `${t} – Custom Catalog (${customCatFileName})`,
+                    description: 'Organisationseigener OSCAL-Katalog (Custom Catalog) mit allen neu definierten Controls dieser Blaupause — Schwesterdatei im Artefakt-Set.',
+                    props: [{ name: 'catalog-role', ns: OSCAL_NAMESPACES.sourceCatalog, value: 'custom-catalog' }],
+                    rlinks: [{
+                        href: customCatFileName,
+                        'media-type': 'application/oscal.catalog+json',
+                        ...(customCatSha256 ? { hashes: [{ algorithm: 'SHA-256', value: customCatSha256 }] } : {})
+                    }],
+                    ...(customCatalog ? {
+                        base64: {
+                            filename: customCatFileName,
+                            'media-type': 'application/oscal.catalog+json',
+                            value: base64EncodeUnicode(JSON.stringify(customCatalog))
+                        }
+                    } : {})
+                });
+            }
             // Jede Quell-CDef der Zielobjekte bekommt eine gepinnte Resource
             // (rlink + SHA-256, Grundregel 8); Komponenten-Links und die rel="source"-Links
             // der by-components zeigen als Fragment hierauf.
@@ -7988,6 +8430,39 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             a.download = filename;
             document.body.appendChild(a);
             a.click(); document.body.removeChild(a); URL.revokeObjectURL(a.href);
+        }
+
+        if (typeof gppAgentHost !== 'undefined') {
+            gppAgentHost.register({
+                toolId: GPP_TOOL_ID,
+                getSnapshot() {
+                    return {
+                        toolId: GPP_TOOL_ID,
+                        title: bpState.metadata?.title || '',
+                        componentsCount: bpState.components.length,
+                        risksCount: bpState.riskData.length,
+                        manualControlsCount: bpState.manualControls.size,
+                        customControlsCount: bpState.customControls.size,
+                    };
+                },
+                filter(args = {}) {
+                    const q = args.reset ? '' : String(args.query || '');
+                    const inp = document.getElementById('tailoring-search-input');
+                    if (inp) inp.value = q;
+                    if (typeof navigateToSection === 'function' && q) navigateToSection('sec-tailoring');
+                    renderTailoredList(q);
+                    return { toolId: GPP_TOOL_ID, query: q };
+                },
+                navigate(args = {}) {
+                    if (args.section && typeof navigateToSection === 'function') navigateToSection(args.section);
+                    if (args.controlId) {
+                        if (typeof navigateToSection === 'function') navigateToSection('sec-tailoring');
+                        renderTailoredList(args.controlId);
+                        return { found: true, controlId: args.controlId };
+                    }
+                    return { ok: true };
+                }
+            });
         }
     </script>
 </body>

@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSCAL Assessment Plan & Results Generator v9 (build 9.7.3 — Backends Gemini | OpenRouter, editierbare Prompts, Structured Outputs)</title>
+    <title>OSCAL Assessment Plan & Results Generator v9 (build 9.7.5 — Backends Gemini | OpenRouter, editierbare Prompts, Structured Outputs)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/15.0.0/marked.min.js" integrity="sha384-5S+6C4bM5PFDRwie5G8wVUoq/5EzdFEaE2bg7xLLhNiz4fjj7fsecAfOl8VzZ/co" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="gpp-core.css?v=4.1">
+    <link rel="stylesheet" href="gpp-core.css?v=4.4">
     <script>/* Farbschema vor dem ersten Rendern (gpp-core.js laedt erst am Ende): Wert aus localStorage, Vorgabe dunkel, "system" = kein Attribut */try{var _t=localStorage.getItem("gpp:cfg:ui:theme")||"dark";if(_t!=="system")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
     <style>
     /* Optionsliste zeichnet das OS — halbtransparente Flaechen greifen dort nicht */
@@ -406,7 +406,7 @@ textarea.inp{min-height:80px;line-height:1.55}
         <span class="sub">OSCAL AP &amp; AR — SSP → Prüfung → Assessment Plan + Results</span>
     </div>
     <div class="topbar-meta">
-        <span class="pill">build 9.7.3</span>
+        <span class="pill">build 9.7.5</span>
         <span id="cat-status" class="pill">Katalog wird geladen …</span>
         <span id="ssp-status" class="pill">Kein SSP</span>
         <span id="comp-status" class="pill hidden"></span>
@@ -544,7 +544,7 @@ textarea.inp{min-height:80px;line-height:1.55}
   </section>
 </div>
 
-<script src="gpp-core.js?v=4.3"></script>
+<script src="gpp-core.js?v=4.4"></script>
 <script>
 if(typeof gppCfg==='undefined'||typeof GPP_CORE_VERSION==='undefined'||Number(GPP_CORE_VERSION)<4.3){
     document.body.innerHTML='<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">'+
@@ -677,13 +677,15 @@ function pinnedCatalogResource(){return{uuid:GPP_CATALOG_RESOURCE_UUID,title:`Gr
 const BACKEND_LABEL={gemini:'Gemini',openrouter:'OpenRouter'};
 // Nur lebende Modell-IDs. Erster Eintrag = Default (wird vorausgewählt).
 // OpenRouter bekommt bewusst KEINE fest verdrahtete Liste — sein Katalog wird live geladen.
-const GEMINI_DEFAULT_MODEL='gemini-3.6-flash';
+const GEMINI_DEFAULT_MODEL=(typeof GPP_DEFAULT_GEMINI_MODEL!=='undefined')?GPP_DEFAULT_GEMINI_MODEL:'gemini-4-hydrogen';
 const MODELS={
-    gemini:[
-        {id:GEMINI_DEFAULT_MODEL,label:'Gemini 3.6 Flash (Default)'},
-        {id:'gemini-3.5-flash',label:'Gemini 3.5 Flash'},
-        {id:'gemini-3.5-flash-lite',label:'Gemini 3.5 Flash Lite (schnell/günstig)'},
-        {id:'gemini-3.1-pro-preview',label:'Gemini 3.1 Pro Preview (kostenpflichtig)'}
+    gemini:(typeof GPP_GEMINI_MODELS!=='undefined')?GPP_GEMINI_MODELS:[
+        {id:'gemini-4-hydrogen',label:'Gemini 4 Hydrogen (Default)'},
+        {id:'gemini-4-neon',label:'Gemini 4 Neon (Judge / Prüfung)'},
+        {id:'gemini-4-carbon',label:'Gemini 4 Carbon (Tiefstes Reasoning)'},
+        {id:'gemini-3.8-flash',label:'Gemini 3.8 Flash'},
+        {id:'gemini-3.6-flash',label:'Gemini 3.6 Flash'},
+        {id:'gemini-3.5-flash-lite',label:'Gemini 3.5 Flash Lite (schnell/günstig)'}
     ]
 };
 // Eine einzige Farbquelle für Status-Badges UND Charts: STM[status].b.
@@ -713,9 +715,11 @@ const METHOD_COL={EXAMINE:'oklch(0.70 0.15 240)',INTERVIEW:'oklch(0.80 0.15 80)'
 // ============================================================
 // INIT
 // ============================================================
+let _pruefungBootResolve=null;
+const _pruefungBootReady=new Promise(r=>{_pruefungBootResolve=r});
 document.addEventListener('DOMContentLoaded',()=>{
     initSplitter();
-    L.info('OSCAL AP & AR — build 9.7.3 gestartet');
+    L.info('OSCAL AP & AR — build 9.7.5 gestartet');
     L.debug('Bei CORS-Fehlern: Ordner mit `python -m http.server` bedienen und über http://localhost:8000/ öffnen.');
     initPrompts();
     loadAICfg();
@@ -723,12 +727,39 @@ document.addEventListener('DOMContentLoaded',()=>{
     gppMappings.onLog=(level,text)=>(L[level]||L.info)(text);
     gppMappings.prefetch();
     // Katalog zuerst — die Set-Übernahme (initSSP) braucht den Control-Index.
-    loadCatalog().then(bootFromSet);
+    loadCatalog().then(bootFromSet).finally(()=>{if(_pruefungBootResolve)_pruefungBootResolve()});
 });
 
 // ============================================================
 // CATALOG
 // ============================================================
+function indexAssessmentCatalogObj(catObj, overwrite = true) {
+    if (!catObj) return 0;
+    let added = 0;
+    function idx(items) {
+        if (!items) return;
+        items.forEach(i => {
+            if (i.id && (i.parts || i.title || i.class) && (overwrite || !S.catalog.has(i.id))) {
+                let prose = '';
+                if (i.parts) {
+                    const p = i.parts.find(p => p.name === 'statement' || p.prose);
+                    if (p && p.prose) prose = p.prose;
+                }
+                const secLvl = (i.props || []).find(p => p.name === 'sec_level')?.value || '';
+                const ctrlClass = i.class || '';
+                if (i.title || prose) {
+                    S.catalog.set(i.id, { title: i.title || '', prose, secLevel: secLvl, ctrlClass });
+                    added++;
+                }
+            }
+            if (i.controls) idx(i.controls);
+            if (i.groups) idx(i.groups);
+        });
+    }
+    idx(catObj.controls);
+    idx(catObj.groups);
+    return added;
+}
 async function loadCatalog(){
     const cs=document.getElementById('cat-status');
     const t0=performance.now();
@@ -743,14 +774,7 @@ async function loadCatalog(){
         if(hash!==GPP_CATALOG_PIN_SHA256){setPill('cat-status','err','Katalog: Pin-Verletzung');L.err(`Katalog-Pin verletzt: SHA-256 ${hash.slice(0,12)}… statt ${GPP_CATALOG_PIN_SHA256.slice(0,12)}…`);hideProgress();throw new Error(`Pin-Verletzung: ${hash.slice(0,12)}… statt ${GPP_CATALOG_PIN_SHA256.slice(0,12)}…`)}
         L.ok(`Katalog-Pin verifiziert (SHA-256 ${hash.slice(0,12)}…)`);
         const d=JSON.parse(new TextDecoder().decode(buf));
-        function idx(items){if(!items)return;items.forEach(i=>{
-            if(i.id){let prose='';if(i.parts){const p=i.parts.find(p=>p.name==='statement'||p.prose);if(p&&p.prose)prose=p.prose}
-                const secLvl=(i.props||[]).find(p=>p.name==='sec_level')?.value||'';
-                const ctrlClass=i.class||'';
-                S.catalog.set(i.id,{title:i.title||'',prose,secLevel:secLvl,ctrlClass})}
-            if(i.controls)idx(i.controls);if(i.groups)idx(i.groups);
-        })}
-        idx(d.catalog.groups);
+        indexAssessmentCatalogObj(d.catalog, true);
         setPill('cat-status','ok',`◉ Katalog: ${S.catalog.size} Controls`);
         showProgress('Katalog laden',1,1);
         L.ok(`Katalog indiziert: ${S.catalog.size} Controls in ${Math.round(performance.now()-t0)} ms`);
@@ -1119,11 +1143,17 @@ async function hydrateFromAR(arDocOverride){
     }catch(e){L.warn('AR-Rückübernahme fehlgeschlagen: '+e.message);return 0}
 }
 
-// Kataloge/Profile des Sets als local://-Auflösung bereitstellen
+// Kataloge/Profile des Sets als local://-Auflösung bereitstellen + Custom Catalogs in S.catalog indizieren
 async function adoptDefsFromSet(){
     const defs=(await gppArtefacts.all()).filter(r=>r.kind==='catalog'||r.kind==='profile');
-    defs.forEach(r=>S.localDefs.set(r.filename,r.data));
-    if(defs.length)L.debug(`${defs.length} Katalog/Profil-Artefakt(e) aus dem Set als Referenz bereit`);
+    let customAdded = 0;
+    defs.forEach(r=>{
+        S.localDefs.set(r.filename,r.data);
+        if(r.kind==='catalog'&&r.data?.catalog){
+            customAdded += indexAssessmentCatalogObj(r.data.catalog, false);
+        }
+    });
+    if(defs.length)L.debug(`${defs.length} Katalog/Profil-Artefakt(e) aus dem Set als Referenz bereit${customAdded ? ` (${customAdded} Custom-Control(s) indiziert)` : ''}`);
 }
 // Einmalige Übernahme des alten tool-eigenen Autosaves
 function migrateLegacyAutosave(){
@@ -1151,6 +1181,13 @@ window.addEventListener('storage',e=>{
 // ============================================================
 async function initSSP(){
     const ssp=S.ssp,sn=ssp['system-characteristics']?.['system-name']||'System';
+    /* Eingebettete Custom Catalogs aus SSP-back-matter ergänzend indizieren (für Einzeldatei-Import ohne Set). */
+    (ssp['back-matter']?.resources||[]).forEach(r=>{
+        const b64=r.base64||r.attachments?.[0]?.base64;
+        if(b64?.['media-type']==='application/oscal.catalog+json'&&b64.value){
+            try{const parsed=JSON.parse(base64DecodeUnicode(b64.value)||'null');if(parsed?.catalog)indexAssessmentCatalogObj(parsed.catalog,false);}catch(e){}
+        }
+    });
     S.meta.title=`${sn} - Assessment Plan`;S.setParams=ssp['control-implementation']?.['set-parameters']||[];
     S.compMeta.clear();S.compGroups.clear();S.allCids.clear();S.excluded.clear();S.methods.clear();S.findings.clear();
 
@@ -1473,16 +1510,18 @@ const ASSESS_SCHEMA={
 // candidateCount) im Body — auf Gemini 3.x sind sie deprecated bzw. werden abgelehnt.
 // API-Key als Header, niemals ?key= in der URL.
 async function geminiOnce(ai,prompt,schema){
-    const body={contents:[{role:'user',parts:[{text:prompt}]}]};
-    if(schema)body.generationConfig={responseMimeType:'application/json',responseJsonSchema:schema};
-    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(ai.m)}:generateContent`,{
-        method:'POST',
-        headers:{'Content-Type':'application/json','x-goog-api-key':ai.k},
-        body:JSON.stringify(body)
-    });
-    const d=await r.json();
-    if(d.error)throw new Error(shortErr(d.error.message||`HTTP ${r.status} ${r.statusText}`));
-    return (d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('\n');
+    const body={
+        contents:[{role:'user',parts:[{text:prompt}]}],
+        generationConfig:{
+            maxOutputTokens:gppAi.maxOutputForModel(ai.m),
+            thinkingConfig:{thinkingLevel:gppAi.thinkingForModel(ai.m)},
+            ...(schema?{responseMimeType:'application/json',responseJsonSchema:schema}:{})
+        }
+    };
+    const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(ai.m)}:generateContent`;
+    const hopRes=await gppAi._geminiRunHops(url,ai.k,body,0,'Prüfung');
+    if(!hopRes.ok)throw new Error(shortErr(`HTTP ${hopRes.status} — ${hopRes.errorText}`));
+    return hopRes.parts.filter(p=>p&&!p.thought&&p.text).map(p=>p.text).join('');
 }
 
 // Ein einzelner OpenRouter-Aufruf (OpenAI-kompatible Chat Completions).
@@ -1887,7 +1926,7 @@ function renderControls(){
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
                         <div><span class="text-slate-500">Status:</span> <span class="sb" style="${sm.st}">${sm.l}</span></div>
                         ${info.user?`<div><span class="text-slate-500">Bearbeiter:</span> <span class="text-white font-semibold">${esc(info.user)}</span></div>`:''}
-                        ${info.date?`<div><span class="text-slate-500">Datum:</span> <span class="text-white">${info.date}</span></div>`:''}
+                        ${info.date?`<div><span class="text-slate-500">Datum:</span> <span class="text-white">${esc(info.date)}</span></div>`:''}
                         ${hasStmtId?`<div><span class="text-slate-500">Reifegrad:</span> <span class="text-cyan-300 font-mono font-bold">${esc(info.stmtId)}</span></div>`:''}
                     </div>
                     ${info.desc?`<div class="mt-1.5 text-xs text-emerald-200/80 italic border-t border-emerald-800/30 pt-1.5">◇ „${esc(info.desc)}“</div>`:''}
@@ -2252,6 +2291,83 @@ function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace
 function sn(){return(S.meta.title||'System').replace(/[^a-zA-Z0-9äöüÄÖÜß\-]/g,'_').replace(/_+/g,'_')}
 function dl(o,n){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json;charset=utf-8'}));a.download=n;document.body.appendChild(a);a.click();document.body.removeChild(a)}
 function setSt(id,ok,txt){setPill(id,ok?'ok':'warn',`${ok?'◉':'◐'} ${esc(txt)}`)}
+
+if(typeof gppAgentHost!=='undefined'){
+    gppAgentHost.register({
+        toolId:GPP_TOOL_ID,
+        ready:_pruefungBootReady,
+        getSnapshot(){
+            return{
+                toolId:GPP_TOOL_ID,
+                title:S.meta?.title||'',
+                scopedControls:S.allCids.size,
+                ratedControls:typeof countScopedRated==='function'?countScopedRated():S.findings.size,
+                components:[...S.compMeta.entries()].map(([uuid,m])=>({uuid,title:m.title})),
+            };
+        },
+        filter(args={}){
+            const setEl=(id,val)=>{const el=document.getElementById(id);if(el&&val!==undefined)el.value=val||''};
+            if(args.reset){
+                ['cf','flt-modal','flt-class','flt-sec','flt-status'].forEach(id=>setEl(id,''));
+            }else{
+                if(args.query!==undefined)setEl('cf',args.query);
+                if(args.modal_verb!==undefined)setEl('flt-modal',args.modal_verb==='SOLLTE'?'SOLL':args.modal_verb);
+                if(args.sec_level!==undefined)setEl('flt-sec',args.sec_level);
+                if(args.status!==undefined)setEl('flt-status',args.status);
+            }
+            _fltApply();
+            if(typeof showSection==='function'&&apView.section!=='ctrl-area')showSection('ctrl-area');
+            return{toolId:GPP_TOOL_ID,filterText:document.getElementById('cf')?.value||''};
+        },
+        navigate(args={}){
+            if(args.section&&typeof showSection==='function')showSection(args.section);
+            if(args.controlId){
+                if(typeof showSection==='function')showSection('ctrl-area');
+                const cf=document.getElementById('cf');
+                if(cf){cf.value=args.controlId;_fltApply()}
+                const row=document.querySelector(`.ctrl-row[data-cid="${CSS.escape(args.controlId)}"]`);
+                if(row){
+                    row.scrollIntoView({behavior:'smooth',block:'center'});
+                    row.classList.add('gpp-agent-flash');
+                    setTimeout(()=>row.classList.remove('gpp-agent-flash'),1800);
+                    return{found:true,controlId:args.controlId};
+                }
+                return{found:false,controlId:args.controlId};
+            }
+            return{ok:true};
+        },
+        async applyProposal({kind,payload}){
+            if(kind!=='ar'||!S.allCids.size)return{handled:false};
+            const cid=payload.controlId;
+            if(!S.allCids.has(cid)||S.excluded.has(cid))return{handled:false};
+            let cuuid=payload.componentUuid||'__none';
+            if(!S.compGroups.get(cuuid)?.has(cid)){
+                if(S.compGroups.get('__none')?.has(cid))cuuid='__none';
+                else return{handled:false};
+            }
+            clearTimeout(_syncT);
+            window.setF(cid,cuuid,'status',payload.status);
+            window.setF(cid,cuuid,'remarks',payload.remarks||'');
+            if(payload.observation)window.setF(cid,cuuid,'observation',payload.observation);
+            document.querySelectorAll(`.ctrl-row[data-cid="${CSS.escape(cid)}"][data-cuuid="${CSS.escape(cuuid)}"] textarea`).forEach(ta=>{
+                if(ta.id.startsWith('f-r-'))ta.value=payload.remarks||'';
+                if(payload.observation&&ta.id.startsWith('f-o-'))ta.value=payload.observation;
+            });
+            const j=ser();
+            await gppArtefacts.save({stage:'assess',kind:'workspace',title:'Prüfung Arbeitsstand',
+                filename:'pruefung-workspace.json',tool:GPP_TOOL_ID,data:JSON.parse(j)});
+            _autoSaved=j;
+            const built=buildAR();
+            if(built){
+                await gppArtefacts.save({stage:'assess',kind:'ar',tool:GPP_TOOL_ID,
+                    title:`${sn()} — Assessment Results`,filename:`${sn()}_AR.json`,data:built.doc,meta:{controls:built.controls}});
+                _arFp=_arInputs();
+            }
+            if(typeof gppWriteBlockedBanner==='function')gppWriteBlockedBanner.clear();
+            return{handled:true};
+        }
+    });
+}
 </script>
 </body>
 </html>
