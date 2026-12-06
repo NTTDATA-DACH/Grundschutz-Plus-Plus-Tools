@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grundschutz++ OSCAL Tools · v1.7</title>
+  <title>Grundschutz++ OSCAL Tools · v1.9</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="gpp-core.css?v=4.1">
+  <link rel="stylesheet" href="gpp-core.css?v=4.4">
   <script>/* Farbschema vor dem ersten Rendern (gpp-core.js laedt erst am Ende): Wert aus localStorage, Vorgabe dunkel, "system" = kein Attribut */try{var _t=localStorage.getItem("gpp:cfg:ui:theme")||"dark";if(_t!=="system")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
   <style>
     select,option{background-color:var(--bg-deep);color:var(--text-primary)}
@@ -215,6 +215,7 @@
     <span class="build-pill" id="build-pill"></span>
     <div class="spacer"></div>
     <button class="btn" id="btn-artefacts" title="Alle erzeugten Artefakte ansehen und exportieren">◱ ARTEFAKTE <span id="art-total"></span></button>
+    <button class="btn" id="btn-agent" title="GS++ Katalogarbeit-Assistent ein-/ausblenden (Strg+Umschalt+K)">◈ ASSISTENT</button>
     <button class="btn" id="btn-help" title="Anleitung der Sammlung (readme), formatiert">? HILFE</button>
     <button class="btn" id="btn-handbuch" title="Grundschutz++ Handbuch mit Kapitelnavigation">▤ HANDBUCH</button>
     <button class="btn" id="btn-theme" title="Farbschema wechseln: Dunkel → Hell → System (gilt für alle Werkzeuge, auch in den Einstellungen)">◐ DUNKEL</button>
@@ -231,7 +232,7 @@
       <span>Lade App…</span>
       <span class="progress-track"><span class="progress-fill"></span></span>
     </div>
-    <iframe id="app-frame" title="App" src="about:blank"></iframe>
+    <iframe id="app-frame" name="gpp-embedded-frame" title="App" src="about:blank"></iframe>
 
     <section class="sheet" id="art-sheet" aria-label="Artefakte">
       <div class="sheet-head">
@@ -279,7 +280,7 @@
     </section>
   </div>
 
-  <script src="gpp-core.js?v=4.3"></script>
+  <script src="gpp-core.js?v=4.4"></script>
   <script>
     /* Keine Sperr-Pill in der Übersicht: Die Sperr-Verwaltung steht hier selbst
        (Artefakte-Fläche), und jedes eingebettete Werkzeug bringt seine eigene
@@ -306,7 +307,7 @@
     const CORE_OK = typeof gppArtefacts !== "undefined"
       && typeof GPP_CORE_VERSION !== "undefined" && Number(GPP_CORE_VERSION) >= 2;
 
-    const APP_VERSION = "1.8";
+    const APP_VERSION = "1.9";
     document.getElementById("build-pill").textContent = `build ${APP_VERSION}`;
     /* Kein schwebendes Speichermenü in der Übersicht: Sie bettet die Werkzeuge
        als iframe ein, und ein Dock im Elterndokument liegt pixelgenau über dem
@@ -349,6 +350,17 @@
 
     frame.addEventListener("load", () => {
       if (frame.src !== "about:blank") loading.classList.add("hidden");
+    });
+    if (typeof gppAgentHost !== "undefined") gppAgentHost.attachFrame(frame);
+    window.gppShellNavigate = (appId) => new Promise(resolve => {
+      closeSheet();
+      closeDoc();
+      const target = APPS.find(a => a.id === appId) || APPS[0];
+      const curFile = (frame.getAttribute("src") || "").split("?")[0].split("#")[0];
+      if (curFile === target.file) { resolve(target.id); return; }
+      const onLoaded = () => { frame.removeEventListener("load", onLoaded); resolve(target.id); };
+      frame.addEventListener("load", onLoaded);
+      select(target.id, true);
     });
 
     /* Farbschema (Issue #40): Kreis-Knopf Dunkel -> Hell -> System. Das

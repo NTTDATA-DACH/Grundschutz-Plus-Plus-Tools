@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="gpp-core.css?v=4.1">
+<link rel="stylesheet" href="gpp-core.css?v=4.4">
 <script>/* Farbschema vor dem ersten Rendern (gpp-core.js laedt erst am Ende): Wert aus localStorage, Vorgabe dunkel, "system" = kein Attribut */try{var _t=localStorage.getItem("gpp:cfg:ui:theme")||"dark";if(_t!=="system")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <style>
 :root {
@@ -608,7 +608,7 @@ select{color-scheme:dark}
 
 </div>
 
-<script src="gpp-core.js?v=4.3"></script>
+<script src="gpp-core.js?v=4.4"></script>
 <script>
 "use strict";
 if (typeof gppCfg === "undefined" || typeof GPP_CORE_VERSION === "undefined" || Number(GPP_CORE_VERSION) < 2) {
@@ -626,7 +626,7 @@ const GPP_TOOL_ID = "Baustein_2_Profile";
    Konstante; keine handgepflegten Versionsstrings mehr im File.
    ════════════════════════════════════════════════════════════════════════ */
 
-const APP_VERSION = "0.12.2";
+const APP_VERSION = "0.12.3";
 const APP_NAME     = "Baustein_2_Profile";
 
 // Fallback, wenn zentral kein Gemini-Modell gesetzt ist (config.html).
@@ -3592,6 +3592,84 @@ window.addEventListener("load", () => {
   l.info("auto-loading Control-Pools…");
   setTimeout(loadPools, 400);
 });
+
+if (typeof gppAgentHost !== "undefined") {
+  gppAgentHost.register({
+    toolId: GPP_TOOL_ID,
+    getSnapshot() {
+      return {
+        toolId: GPP_TOOL_ID,
+        bausteinId: state.baustein?.id || null,
+        profileName: state.profileName || null,
+        hasProfile: !!state.profileDef,
+        pipelineMode: state.pipelineMode || null,
+      };
+    },
+    filter(args = {}) {
+      const inp = document.getElementById("s3-search");
+      if (inp) {
+        inp.value = args.reset ? "" : String(args.query || "");
+        inp.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      return { toolId: GPP_TOOL_ID, query: inp ? inp.value : "" };
+    },
+    navigate(args = {}) {
+      if (args.controlId) {
+        const el = document.querySelector(`[data-cid="${CSS.escape(args.controlId)}"]`);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.classList.add("gpp-agent-flash");
+          setTimeout(() => el.classList.remove("gpp-agent-flash"), 1800);
+          return { found: true, controlId: args.controlId };
+        }
+        return { found: false, controlId: args.controlId };
+      }
+      return { ok: true };
+    },
+    async applyProposal({ kind, payload }) {
+      if (kind !== "profile" || !state.profileDef?.profile) return { handled: false };
+      const activeId = state.editArtId || s3.lastArtId || "";
+      if (payload.artefactId && activeId && payload.artefactId !== activeId) return { handled: false };
+      const prof = state.profileDef.profile;
+      if (!Array.isArray(prof.imports) || !prof.imports.length) return { handled: false };
+      if (!Array.isArray(prof.imports[0]["include-controls"]) || !prof.imports[0]["include-controls"].length) {
+        prof.imports[0]["include-controls"] = [{ "with-ids": [] }];
+      }
+      const list = prof.imports[0]["include-controls"][0]["with-ids"] || (prof.imports[0]["include-controls"][0]["with-ids"] = []);
+      if (payload.action === "include" && !list.includes(payload.controlId)) list.push(payload.controlId);
+      if (payload.action === "exclude") {
+        prof.imports[0]["include-controls"][0]["with-ids"] = list.filter(id => id !== payload.controlId);
+      }
+      if (payload.action === "set_param") {
+        if (!prof.modify) prof.modify = {};
+        if (!Array.isArray(prof.modify["set-parameters"])) prof.modify["set-parameters"] = [];
+        const sp = prof.modify["set-parameters"].find(x => x["param-id"] === payload.paramId);
+        if (sp) sp.values = [payload.paramValue];
+        else prof.modify["set-parameters"].push({ "param-id": payload.paramId, values: [payload.paramValue] });
+      }
+      if (payload.action === "add_guidance_part") {
+        if (!prof.modify) prof.modify = {};
+        if (!Array.isArray(prof.modify.alters)) prof.modify.alters = [];
+        let alt = prof.modify.alters.find(a => a["control-id"] === payload.controlId);
+        if (!alt) { alt = { "control-id": payload.controlId, adds: [] }; prof.modify.alters.push(alt); }
+        if (!Array.isArray(alt.adds)) alt.adds = [];
+        alt.adds.push({
+          position: "ending",
+          parts: [{
+            id: `${payload.controlId}_agent_note`,
+            name: "guidance",
+            ns: "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/agent-note",
+            prose: payload.prose,
+          }],
+        });
+      }
+      if (typeof renderS3Editor === "function") renderS3Editor();
+      if ($("s3-output")) $("s3-output").value = JSON.stringify(state.profileDef, null, 2);
+      await saveProfileToSet({ ask: false, quiet: true });
+      return { handled: true };
+    }
+  });
+}
 
 </script>
 </body>

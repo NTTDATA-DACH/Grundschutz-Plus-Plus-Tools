@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSCAL Assessment Plan & Results Generator v9 (build 9.7.3 — Backends Gemini | OpenRouter, editierbare Prompts, Structured Outputs)</title>
+    <title>OSCAL Assessment Plan & Results Generator v9 (build 9.7.4 — Backends Gemini | OpenRouter, editierbare Prompts, Structured Outputs)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/15.0.0/marked.min.js" integrity="sha384-5S+6C4bM5PFDRwie5G8wVUoq/5EzdFEaE2bg7xLLhNiz4fjj7fsecAfOl8VzZ/co" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="gpp-core.css?v=4.1">
+    <link rel="stylesheet" href="gpp-core.css?v=4.4">
     <script>/* Farbschema vor dem ersten Rendern (gpp-core.js laedt erst am Ende): Wert aus localStorage, Vorgabe dunkel, "system" = kein Attribut */try{var _t=localStorage.getItem("gpp:cfg:ui:theme")||"dark";if(_t!=="system")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
     <style>
     /* Optionsliste zeichnet das OS — halbtransparente Flaechen greifen dort nicht */
@@ -406,7 +406,7 @@ textarea.inp{min-height:80px;line-height:1.55}
         <span class="sub">OSCAL AP &amp; AR — SSP → Prüfung → Assessment Plan + Results</span>
     </div>
     <div class="topbar-meta">
-        <span class="pill">build 9.7.3</span>
+        <span class="pill">build 9.7.4</span>
         <span id="cat-status" class="pill">Katalog wird geladen …</span>
         <span id="ssp-status" class="pill">Kein SSP</span>
         <span id="comp-status" class="pill hidden"></span>
@@ -544,7 +544,7 @@ textarea.inp{min-height:80px;line-height:1.55}
   </section>
 </div>
 
-<script src="gpp-core.js?v=4.3"></script>
+<script src="gpp-core.js?v=4.4"></script>
 <script>
 if(typeof gppCfg==='undefined'||typeof GPP_CORE_VERSION==='undefined'||Number(GPP_CORE_VERSION)<4.3){
     document.body.innerHTML='<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">'+
@@ -715,7 +715,7 @@ const METHOD_COL={EXAMINE:'oklch(0.70 0.15 240)',INTERVIEW:'oklch(0.80 0.15 80)'
 // ============================================================
 document.addEventListener('DOMContentLoaded',()=>{
     initSplitter();
-    L.info('OSCAL AP & AR — build 9.7.3 gestartet');
+    L.info('OSCAL AP & AR — build 9.7.4 gestartet');
     L.debug('Bei CORS-Fehlern: Ordner mit `python -m http.server` bedienen und über http://localhost:8000/ öffnen.');
     initPrompts();
     loadAICfg();
@@ -2252,6 +2252,75 @@ function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace
 function sn(){return(S.meta.title||'System').replace(/[^a-zA-Z0-9äöüÄÖÜß\-]/g,'_').replace(/_+/g,'_')}
 function dl(o,n){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json;charset=utf-8'}));a.download=n;document.body.appendChild(a);a.click();document.body.removeChild(a)}
 function setSt(id,ok,txt){setPill(id,ok?'ok':'warn',`${ok?'◉':'◐'} ${esc(txt)}`)}
+
+if(typeof gppAgentHost!=='undefined'){
+    gppAgentHost.register({
+        toolId:GPP_TOOL_ID,
+        getSnapshot(){
+            return{
+                toolId:GPP_TOOL_ID,
+                title:S.meta?.title||'',
+                scopedControls:S.allCids.size,
+                ratedControls:typeof countScopedRated==='function'?countScopedRated():S.findings.size,
+                components:[...S.compMeta.entries()].map(([uuid,m])=>({uuid,title:m.title})),
+            };
+        },
+        filter(args={}){
+            const setEl=(id,val)=>{const el=document.getElementById(id);if(el&&val!==undefined)el.value=val||''};
+            if(args.reset){
+                ['cf','flt-modal','flt-class','flt-sec','flt-status'].forEach(id=>setEl(id,''));
+            }else{
+                if(args.query!==undefined)setEl('cf',args.query);
+                if(args.modal_verb!==undefined)setEl('flt-modal',args.modal_verb==='SOLLTE'?'SOLL':args.modal_verb);
+                if(args.sec_level!==undefined)setEl('flt-sec',args.sec_level);
+                if(args.status!==undefined)setEl('flt-status',args.status);
+            }
+            _fltApply();
+            if(typeof showSection==='function'&&apView.section!=='ctrl-area')showSection('ctrl-area');
+            return{toolId:GPP_TOOL_ID,filterText:document.getElementById('cf')?.value||''};
+        },
+        navigate(args={}){
+            if(args.section&&typeof showSection==='function')showSection(args.section);
+            if(args.controlId){
+                if(typeof showSection==='function')showSection('ctrl-area');
+                const cf=document.getElementById('cf');
+                if(cf){cf.value=args.controlId;_fltApply()}
+                const row=document.querySelector(`.ctrl-row[data-cid="${CSS.escape(args.controlId)}"]`);
+                if(row){
+                    row.scrollIntoView({behavior:'smooth',block:'center'});
+                    row.classList.add('gpp-agent-flash');
+                    setTimeout(()=>row.classList.remove('gpp-agent-flash'),1800);
+                    return{found:true,controlId:args.controlId};
+                }
+                return{found:false,controlId:args.controlId};
+            }
+            return{ok:true};
+        },
+        async applyProposal({kind,payload}){
+            if(kind!=='ar'||!S.allCids.size)return{handled:false};
+            clearTimeout(_syncT);
+            window.setF(payload.controlId,payload.componentUuid,'status',payload.status);
+            window.setF(payload.controlId,payload.componentUuid,'remarks',payload.remarks||'');
+            if(payload.observation)window.setF(payload.controlId,payload.componentUuid,'observation',payload.observation);
+            document.querySelectorAll(`.ctrl-row[data-cid="${CSS.escape(payload.controlId)}"][data-cuuid="${CSS.escape(payload.componentUuid)}"] textarea`).forEach(ta=>{
+                if(ta.id.startsWith('f-r-'))ta.value=payload.remarks||'';
+                if(payload.observation&&ta.id.startsWith('f-o-'))ta.value=payload.observation;
+            });
+            const j=ser();
+            await gppArtefacts.save({stage:'assess',kind:'workspace',title:'Prüfung Arbeitsstand',
+                filename:'pruefung-workspace.json',tool:GPP_TOOL_ID,data:JSON.parse(j)});
+            _autoSaved=j;
+            const built=buildAR();
+            if(built){
+                await gppArtefacts.save({stage:'assess',kind:'ar',tool:GPP_TOOL_ID,
+                    title:`${sn()} — Assessment Results`,filename:`${sn()}_AR.json`,data:built.doc,meta:{controls:built.controls}});
+                _arFp=_arInputs();
+            }
+            if(typeof gppWriteBlockedBanner==='function')gppWriteBlockedBanner.clear();
+            return{handled:true};
+        }
+    });
+}
 </script>
 </body>
 </html>

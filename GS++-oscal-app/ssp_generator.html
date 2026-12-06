@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="gpp-core.css?v=4.1">
+    <link rel="stylesheet" href="gpp-core.css?v=4.4">
     <script>/* Farbschema vor dem ersten Rendern (gpp-core.js laedt erst am Ende): Wert aus localStorage, Vorgabe dunkel, "system" = kein Attribut */try{var _t=localStorage.getItem("gpp:cfg:ui:theme")||"dark";if(_t!=="system")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
     <style>
     /* Optionsliste zeichnet das OS — halbtransparente Flaechen greifen dort nicht */
@@ -685,7 +685,7 @@
             </div>
         </div>
 
-        <div class="rail-foot">BUILD V5.18.4</div>
+        <div class="rail-foot">BUILD V5.18.5</div>
     </aside>
 
     <div id="rail-splitter" class="splitter" title="Rail-Breite ziehen"></div>
@@ -870,7 +870,7 @@
         </div>
     </div>
 
-<script src="gpp-core.js?v=4.3"></script>
+<script src="gpp-core.js?v=4.4"></script>
     <script>
         if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 4.3) {
             document.body.innerHTML = '<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">' +
@@ -7988,6 +7988,38 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             a.download = filename;
             document.body.appendChild(a);
             a.click(); document.body.removeChild(a); URL.revokeObjectURL(a.href);
+        }
+
+        if (typeof gppAgentHost !== 'undefined') {
+            gppAgentHost.register({
+                toolId: GPP_TOOL_ID,
+                getSnapshot() {
+                    return {
+                        toolId: GPP_TOOL_ID,
+                        title: bpState.metadata?.title || '',
+                        componentsCount: bpState.components.length,
+                        risksCount: bpState.riskData.length,
+                        manualControlsCount: bpState.manualControls.size,
+                    };
+                },
+                filter(args = {}) {
+                    const q = args.reset ? '' : String(args.query || '');
+                    const inp = document.getElementById('tailoring-search-input');
+                    if (inp) inp.value = q;
+                    if (typeof navigateToSection === 'function' && q) navigateToSection('sec-tailoring');
+                    renderTailoredList(q);
+                    return { toolId: GPP_TOOL_ID, query: q };
+                },
+                navigate(args = {}) {
+                    if (args.section && typeof navigateToSection === 'function') navigateToSection(args.section);
+                    if (args.controlId) {
+                        if (typeof navigateToSection === 'function') navigateToSection('sec-tailoring');
+                        renderTailoredList(args.controlId);
+                        return { found: true, controlId: args.controlId };
+                    }
+                    return { ok: true };
+                }
+            });
         }
     </script>
 </body>

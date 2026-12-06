@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSP ausfüllen / Grundschutzcheck v1.7.5</title>
+    <title>SSP ausfüllen / Grundschutzcheck v1.7.6</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/15.0.0/marked.min.js" integrity="sha384-5S+6C4bM5PFDRwie5G8wVUoq/5EzdFEaE2bg7xLLhNiz4fjj7fsecAfOl8VzZ/co" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="gpp-core.css?v=4.1">
+    <link rel="stylesheet" href="gpp-core.css?v=4.4">
     <script>/* Farbschema vor dem ersten Rendern (gpp-core.js laedt erst am Ende): Wert aus localStorage, Vorgabe dunkel, "system" = kein Attribut */try{var _t=localStorage.getItem("gpp:cfg:ui:theme")||"dark";if(_t!=="system")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
     <style>
     select,option{background-color:var(--bg-deep);color:var(--text-primary)}
@@ -815,7 +815,7 @@
     <div id="log-body" class="log-body cscroll"></div>
 </section>
 
-<script src="gpp-core.js?v=4.3"></script>
+<script src="gpp-core.js?v=4.4"></script>
 <script>
     if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 4.3) {
         document.body.innerHTML = '<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">' +
@@ -942,7 +942,7 @@
     // CONFIG & STATE
     // ============================================================
     // Build-Version der App (nicht zu verwechseln mit dem Session-Format `_v`).
-    const BUILD_VERSION = 'v1.7.5';
+    const BUILD_VERSION = 'v1.7.6';
 
     // --- G++-Katalog-Pin (Handbuch 3.13/3.14, Katalogarbeit-Skill Grundregel 8) ---
     // Gleiche Werte wie Gpp-ai-tool/src/constants.py und die gepinnten Repo-Profile.
@@ -3917,6 +3917,89 @@ Controls (ID · Titel · Anforderung · Stufen):
 
     /* Kein Export-Knopf für das SSP selbst: autoSave() schreibt es bei jeder
        Änderung ins Set; heruntergeladen wird in der Übersicht (index.html). */
+
+    if (typeof gppAgentHost !== 'undefined') {
+        gppAgentHost.register({
+            toolId: GPP_TOOL_ID,
+            getSnapshot() {
+                const ssp = sspData?.['system-security-plan'] || null;
+                return {
+                    toolId: GPP_TOOL_ID,
+                    hasSsp: !!ssp,
+                    title: ssp?.metadata?.title || '',
+                    components: (ssp?.['system-implementation']?.components || []).map(c => ({ uuid: c.uuid, title: c.title })),
+                    implementedRequirementsCount: (ssp?.['control-implementation']?.['implemented-requirements'] || []).length,
+                    search: document.getElementById('global-search')?.value || '',
+                };
+            },
+            filter(args = {}) {
+                const s = document.getElementById('global-search');
+                if (args.reset) {
+                    if (s) s.value = '';
+                    document.querySelectorAll('.flt-sel').forEach(sel => { sel.value = 'all'; });
+                } else {
+                    if (args.query !== undefined && s) s.value = String(args.query || '');
+                    const setFlt = (k, v) => {
+                        if (v === undefined) return;
+                        const sel = document.querySelector(`.flt-sel[data-filter="${k}"]`);
+                        if (sel) sel.value = v || 'all';
+                    };
+                    setFlt('status', args.status);
+                    setFlt('modal_verb', args.modal_verb);
+                    setFlt('sec_level', args.sec_level);
+                    setFlt('effort_level', args.effort_level);
+                }
+                if (typeof window.applyFilters === 'function') window.applyFilters(false);
+                return { toolId: GPP_TOOL_ID, query: s ? s.value : '' };
+            },
+            navigate(args = {}) {
+                if (args.controlId) {
+                    const s = document.getElementById('global-search');
+                    if (s) { s.value = args.controlId; if (typeof window.applyFilters === 'function') window.applyFilters(false); }
+                    const row = document.querySelector(`.ctrl-entry[data-cid="${CSS.escape(args.controlId)}"]`);
+                    if (row) {
+                        row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        row.classList.add('gpp-agent-flash');
+                        setTimeout(() => row.classList.remove('gpp-agent-flash'), 1800);
+                        return { found: true, controlId: args.controlId };
+                    }
+                    return { found: false, controlId: args.controlId };
+                }
+                return { ok: true };
+            },
+            async applyProposal({ kind, payload }) {
+                if (kind !== 'ssp' || !sspData?.['system-security-plan']) return { handled: false };
+                updateSSPFromDOM();
+                clearTimeout(autoSaveTimer);
+                const ssp = sspData['system-security-plan'];
+                if (!ssp['control-implementation']) ssp['control-implementation'] = { description: '', 'implemented-requirements': [] };
+                const ci = ssp['control-implementation'];
+                if (!Array.isArray(ci['implemented-requirements'])) ci['implemented-requirements'] = [];
+                applyControlValues(ci['implemented-requirements'], payload.controlId, payload.componentUuid, {
+                    state: payload.state,
+                    description: payload.description,
+                    name: payload.name || '',
+                    date: payload.date || '',
+                    statementId: payload.statementId || '',
+                });
+                pruneImplementedRequirements(ci);
+                ssp.metadata['last-modified'] = new Date().toISOString();
+                renderSSP(ssp);
+                await gppArtefacts.save({
+                    stage: 'implement', kind: 'workspace', title: 'Grundschutzcheck Arbeitsstand',
+                    filename: 'ssp-editor-workspace.json', tool: GPP_TOOL_ID, data: JSON.parse(ser()),
+                });
+                await gppArtefacts.save({
+                    stage: 'implement', kind: 'ssp', tool: GPP_TOOL_ID,
+                    title: ssp.metadata?.title || sspFileName,
+                    filename: sspFileName, data: sspData,
+                    meta: { controls: ci['implemented-requirements'].length },
+                });
+                if (typeof gppWriteBlockedBanner === 'function') gppWriteBlockedBanner.clear();
+                return { handled: true };
+            }
+        });
+    }
 
 </script>
 </body>

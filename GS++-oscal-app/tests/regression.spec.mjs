@@ -862,5 +862,431 @@ test('#14 Eine Mapping-Logik: alle vier Apps nutzen gppMappings, Quellen sind ge
   for (const id of ['ed23-anforderungen', 'iso27001-mapping', 'c5-mapping', 'enisa-nis2-mapping', 'c5-katalog', 'enisa-nis2-katalog']) {
     expect(cfg.rows, id).toContain(id);
   }
-  expect(cfg.core).toBe('4.3');
+  expect(cfg.core).toBe('4.4');
 });
+
+test('#15 Katalogarbeit-Agent: verify_kapitel-Torture-Suite, 0-Token-Direktbefehle & Live-Filter', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+  await mockMappingRoutes(page);
+  await openViewerWithMiniCatalog(page);
+
+  // Katalog mit Parametern, Modalverben und documentation-Props in den Agent-Index laden
+  const tortureRes = await page.evaluate(async () => {
+    gppAgent.catalogIndex.loadFromObject({
+      catalog: {
+        metadata: { title: 'GS++ Torture-Katalog', version: '2026-10-22' },
+        groups: [{
+          id: 'GC', title: 'Governance und Compliance',
+          controls: [
+            {
+              id: 'GC.1.1', title: 'Errichtung eines ISMS',
+              params: [{ id: 'p1', label: 'einem anerkannten Standard' }],
+              props: [
+                { name: 'alt-identifier', value: '11111111-2222-4333-8444-555555555555' },
+                { name: 'effort_level', value: '0' },
+                { name: 'sec_level', value: 'normal-SdT' },
+              ],
+              parts: [
+                { name: 'statement', props: [{ name: 'modal_verb', value: 'MUSS' }, { name: 'documentation', value: 'ISMS-Regelwerk' }], prose: 'Die Institution MUSS ein ISMS nach {{ insert: param, p1 }} betreiben.' },
+                { name: 'guidance', prose: 'Zyklus beachten.' },
+              ],
+            },
+            {
+              id: 'GC.1.2', title: 'Freigabe des ISMS',
+              props: [{ name: 'effort_level', value: '0' }, { name: 'sec_level', value: 'normal-SdT' }],
+              parts: [{ name: 'statement', props: [{ name: 'modal_verb', value: 'MUSS' }, { name: 'documentation', value: 'Managementbericht' }], prose: 'Die Leitung MUSS das ISMS freigeben.' }],
+            },
+            {
+              id: 'GC.2.1', title: 'Externer Kontext',
+              props: [{ name: 'effort_level', value: '2' }, { name: 'sec_level', value: 'normal-SdT' }],
+              parts: [{ name: 'statement', props: [{ name: 'modal_verb', value: 'SOLLTE' }], prose: 'Die Institution SOLLTE den externen Kontext analysieren.' }],
+            },
+          ],
+        }],
+      },
+    }, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'test', pinned: true });
+
+    const validMd = [
+      '| Control | Verbindlichkeit | Dokument |',
+      '|---|---|---|',
+      '| GC.1.1 | MUSS | ISMS-Regelwerk |',
+      '| GC.1.2 | MUSS | Managementbericht |',
+      '| GC.2.1 | SOLLTE | – |',
+      '',
+      '> \u201eDie Institution MUSS ein ISMS nach {{einem anerkannten Standard}} betreiben.\u201c (GC.1.1)',
+    ].join('\n');
+    const good = gppAgent.verifier.verifyText(validMd, { practice: 'GC' });
+
+    const invalidMd = [
+      '| Control | Verbindlichkeit | Dokument |',
+      '|---|---|---|',
+      '| GC.2.1 | MUSS | Falsches-Dokument |',
+      '| GC.99.1 | MUSS | – |',
+      '',
+      '> \u201eDie Institution SOLLTE ein ISMS betreiben.\u201c (GC.1.1)',
+      'Satz mit Geviertstrich \u2014 im Text.',
+    ].join('\n');
+    const bad = gppAgent.verifier.verifyText(invalidMd, { practice: 'GC' });
+    return { good, badCount: bad.findings.length, badFindings: bad.findings };
+  });
+
+  expect(tortureRes.good.ok).toBe(true);
+  // 6 Befunde: Em-Dash, GC.99.1 unbekannt, GC.1.2 fehlt in Praktik GC, Blockzitat GC.1.1 falsch, Modalverb GC.2.1 falsch, Dokument GC.2.1 falsch
+  expect(tortureRes.badCount).toBe(6);
+
+  // Standalone-Drawer ist auf GSpp-Viewer.html verfuegbar und loest /stats GC ohne API-Key in 0 Tokens
+  await page.locator('#gpp-agent-fab').click();
+  await expect(page.locator('#gpp-agent-drawer')).toHaveClass(/open/);
+  await page.fill('#gpp-agent-input', '/stats GC');
+  await page.locator('#gpp-agent-send').click();
+  await expect(page.locator('#gpp-agent-log')).toContainText('Praktik GC: Governance und Compliance (3 Controls)');
+  await expect(page.locator('#gpp-agent-log')).toContainText('deterministisch (0 Tokens)');
+
+  // Live-Filter ueber das UI-Werkzeug im Standalone-Explorer
+  const fltRes = await page.evaluate(() => gppAgent.tools.find(t => t.name === 'ui_filter').execute({ query: 'Zweites' }));
+  expect(fltRes).toEqual({ ok: true, toolId: 'GSpp-Viewer', visibleControls: 1 });
+  expect(pageErrors).toEqual([]);
+});
+
+test('#16 Katalogarbeit-Agent: Tool-Schleife (thoughtSignature), Freigabekarte (isTrusted + CAS + pagehide-Schutz), ReAct-Fallback & XSS', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+
+  const compA = '11111111-1111-4111-8111-111111111111';
+  const geminiRequests = [];
+  let geminiRound = 0;
+
+  await page.route('**/*', async (route) => {
+    const url = route.request().url();
+    if (url.startsWith('http://127.0.0.1:') || url.startsWith('http://localhost:') || url.startsWith('data:') || url.startsWith('blob:')) {
+      return route.continue();
+    }
+    if (url.includes('generativelanguage.googleapis.com')) {
+      const body = JSON.parse(route.request().postData() || '{}');
+      geminiRequests.push(body);
+      geminiRound++;
+      if (geminiRound === 1) {
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            usageMetadata: { promptTokenCount: 4800, candidatesTokenCount: 120, thoughtsTokenCount: 80, cachedContentTokenCount: 0 },
+            candidates: [{
+              finishReason: 'STOP',
+              content: {
+                role: 'model',
+                parts: [
+                  { thought: true, text: 'Prüfe Set, navigiere zum Editor und schlage Änderung vor.', thoughtSignature: 'sig-round-1-verified' },
+                  { functionCall: { name: 'ui_navigate', args: { app: 'sspedit', control_id: 'GC.1.1' } }, thoughtSignature: 'sig-call-nav' },
+                  {
+                    functionCall: {
+                      name: 'propose_ssp_implementation',
+                      args: {
+                        control_id: 'GC.1.1',
+                        component_uuid: compA,
+                        state: 'implemented',
+                        description: 'ISMS-Regelwerk durch Leitung am 01.11.2026 freigegeben.',
+                        implementing_user: 'ISB',
+                      },
+                    },
+                    thoughtSignature: 'sig-call-prop',
+                  },
+                ],
+              },
+            }],
+          }),
+        });
+      }
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          usageMetadata: { promptTokenCount: 5400, candidatesTokenCount: 95, thoughtsTokenCount: 40, cachedContentTokenCount: 4600 },
+          candidates: [{
+            finishReason: 'STOP',
+            content: {
+              role: 'model',
+              parts: [{
+                text: 'Ich habe den Umsetzungsvorschlag zu `GC.1.1` vorbereitet.\n\n<img src=x onerror="window.__xssAgent=1"><script>window.__xssAgent=2</script>[böse](javascript:window.__xssAgent=3)',
+              }],
+            },
+          }],
+        }),
+      });
+    }
+    if (url.includes('local-vllm.test/v1/chat/completions')) {
+      const body = JSON.parse(route.request().postData() || '{}');
+      if (body.tools) {
+        return route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: { message: 'tools not supported' } }) });
+      }
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          usage: { prompt_tokens: 900, completion_tokens: 60 },
+          choices: [{ finish_reason: 'stop', message: { content: JSON.stringify({ action: 'final_answer', tool_name: '', tool_args_json: '{}', answer_markdown: 'ReAct-Fallback für `GC.1.1` aktiv.' }) } }],
+        }),
+      });
+    }
+    return route.abort();
+  });
+
+  await page.goto('/index.html');
+  await page.waitForFunction(() => Boolean(window.gppAgent));
+
+  // SSP und Mini-Katalog vorbereiten + Gemini-Konfiguration setzen
+  const sampleSSP = {
+    'system-security-plan': {
+      uuid: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+      metadata: { title: 'Agent-Test-SSP', version: '1.0', 'last-modified': '2026-01-01T00:00:00Z', 'oscal-version': '1.2.2' },
+      'import-profile': { href: '#prof-1' },
+      'system-characteristics': {
+        'system-ids': [{ id: 'sys-1' }],
+        'system-name': 'Agent-System',
+        description: 'Test',
+        'security-sensitivity-level': 'normal',
+        'system-information': { 'information-types': [] },
+        status: { state: 'operational' },
+        'authorization-boundary': { description: 'Test' },
+      },
+      'system-implementation': {
+        users: [],
+        components: [{ uuid: compA, type: 'software', title: 'Kern-Anwendung', description: 'A', status: { state: 'operational' } }],
+      },
+      'control-implementation': {
+        description: 'Test',
+        'implemented-requirements': [{
+          uuid: '33333333-3333-4333-8333-333333333333',
+          'control-id': 'GC.1.1',
+          'by-components': [{
+            uuid: '44444444-4444-4444-8444-444444444444',
+            'component-uuid': compA,
+            description: 'Ursprünglicher Text',
+            'implementation-status': { state: 'planned' },
+          }],
+        }],
+      },
+    },
+  };
+
+  await page.evaluate(async (ssp) => {
+    await gppArtefacts.save({ stage: 'model', kind: 'ssp', title: 'Agent-Test-SSP', filename: 'agent-ssp.json', tool: 'ssp_generator', data: ssp });
+    gppCfg.set('ai:backend', 'gemini');
+    gppCfg.set('ai:key:gemini', 'AIza-mock-test-key');
+    gppCfg.set('ai:model:gemini', 'gemini-3.6-flash');
+    gppAgent.catalogIndex.loadFromObject({
+      catalog: {
+        metadata: { title: 'GS++ Test', version: '2026-10-22' },
+        groups: [{ id: 'GC', title: 'Governance', controls: [{ id: 'GC.1.1', title: 'ISMS', parts: [{ name: 'statement', props: [{ name: 'modal_verb', value: 'MUSS' }], prose: 'ISMS betreiben.' }] }] }],
+      },
+    }, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+  }, sampleSSP);
+
+  // Assistent über Kopfzeile öffnen und Anfrage absenden
+  await page.locator('#btn-agent').click();
+  await expect(page.locator('#gpp-agent-drawer')).toHaveClass(/open/);
+  await page.fill('#gpp-agent-input', 'Bitte dokumentiere GC.1.1 als umgesetzt im SSP.');
+  await page.locator('#gpp-agent-send').click();
+
+  // Warten auf Freigabekarte und verifizierte Antwort
+  await expect(page.locator('.gpp-agent-proposal')).toHaveCount(1);
+  await expect(page.locator('.gpp-agent-badge.ok')).toContainText('Katalog-geprüft (1 IDs)');
+
+  // 1. thoughtSignature wurde in Runde 2 unverändert im model-Turn mitgeschickt; kein Google-Grounding
+  expect(geminiRequests).toHaveLength(2);
+  const modelTurnInR2 = geminiRequests[1].contents.find(c => c.role === 'model');
+  expect(modelTurnInR2.parts[0].thoughtSignature).toBe('sig-round-1-verified');
+  expect(modelTurnInR2.parts[2].thoughtSignature).toBe('sig-call-prop');
+  expect(JSON.stringify(geminiRequests[0])).not.toContain('googleSearch');
+
+  // 2. XSS-Schutz: kein Script, kein Bild, kein javascript:-Href
+  expect(await page.evaluate(() => window.__xssAgent)).toBeUndefined();
+  await expect(page.locator('#gpp-agent-drawer img, #gpp-agent-drawer script')).toHaveCount(0);
+
+  // 3. Vor Freigabe ist IndexedDB unverändert ("Ursprünglicher Text")
+  const beforeApprove = await page.evaluate(async () => {
+    const rec = await gppArtefacts.latest('ssp');
+    return rec.data['system-security-plan']['control-implementation']['implemented-requirements'][0]['by-components'][0];
+  });
+  expect(beforeApprove.description).toBe('Ursprünglicher Text');
+  expect(beforeApprove['implementation-status'].state).toBe('planned');
+
+  // 4. Synthetischer JS-Klick (event.isTrusted === false) wird abgewiesen!
+  const syntheticBlocked = await page.evaluate(async () => {
+    document.querySelector('.gpp-agent-btn-ok').click();
+    await new Promise(r => setTimeout(r, 80));
+    const rec = await gppArtefacts.latest('ssp');
+    return {
+      cardText: document.querySelector('.gpp-agent-proposal').textContent,
+      desc: rec.data['system-security-plan']['control-implementation']['implemented-requirements'][0]['by-components'][0].description,
+    };
+  });
+  expect(syntheticBlocked.cardText).toContain('Sicherheitsblockade');
+  expect(syntheticBlocked.desc).toBe('Ursprünglicher Text');
+
+  // 5. Echter Benutzerklick (Playwright Trusted Click) schreibt über den Live-Adapter von ssp_ausfuellen.html
+  await page.locator('.gpp-agent-btn-ok').click();
+  await expect(page.locator('.gpp-agent-proposal')).toHaveClass(/applied/);
+  await expect(page.locator('.gpp-agent-proposal')).toContainText('direkt im offenen Werkzeug');
+
+  // 6. Tab-Wechsel zu pruefung_ap_ar.html löst pagehide/_flushNow in ssp_ausfuellen.html aus — Änderung MUSS bleiben!
+  await page.evaluate(() => window.gppShellNavigate('pruefung'));
+  const afterTabSwitch = await page.evaluate(async () => {
+    const rec = await gppArtefacts.latest('ssp');
+    return rec.data['system-security-plan']['control-implementation']['implemented-requirements'][0]['by-components'][0];
+  });
+  expect(afterTabSwitch.description).toBe('ISMS-Regelwerk durch Leitung am 01.11.2026 freigegeben.');
+  expect(afterTabSwitch['implementation-status'].state).toBe('implemented');
+
+  // 7. CAS-Konfliktprüfung: ändert sich das SSP vor dem Klick auf Übernehmen, bricht der Commit sicher ab
+  const casPropId = await page.evaluate(async (cuuid) => {
+    const res = await gppAgent.tools.find(t => t.name === 'propose_ssp_implementation').execute({
+      control_id: 'GC.1.1', component_uuid: cuuid, state: 'implemented', description: 'Veralteter Vorschlag',
+    });
+    const rec = await gppArtefacts.latest('ssp');
+    rec.data['system-security-plan'].metadata.version = '2.0-concurrent';
+    await gppArtefacts.save({ id: rec.id, stage: 'implement', kind: 'ssp', title: rec.title, filename: rec.filename, tool: 'other', data: rec.data });
+    let errMsg = '';
+    try {
+      await gppAgent.commitProposal(res.proposalId, { isTrusted: true });
+    } catch (e) { errMsg = e.message; }
+    return errMsg;
+  }, compA);
+  expect(casPropId).toContain('Konflikt: Das Zieldokument wurde seit Erstellung des Vorschlags verändert');
+
+  // 8. Automatischer ReAct-JSON-Fallback für OpenAI-kompatiblen Endpoint ohne native tools
+  await page.evaluate(() => {
+    gppCfg.set('ai:backend', 'openai');
+    gppCfg.set('ai:base:openai', 'https://local-vllm.test/v1');
+    gppCfg.set('ai:key:openai', 'sk-local');
+    gppCfg.set('ai:model:openai', 'qwen-local');
+  });
+  await page.fill('#gpp-agent-input', 'Test lokaler Endpoint');
+  await page.locator('#gpp-agent-send').click();
+  await expect(page.locator('#gpp-agent-log')).toContainText('ReAct-Fallback für GC.1.1 aktiv.');
+
+  expect(pageErrors).toEqual([]);
+});
+
+test('#17 Katalogarbeit-Agent: automatische Selbstkorrektur bei verify_kapitel-Befund, Methodik-Sperren & T3-Workspace-Sync', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+
+  let round = 0;
+  await page.route('**/*', async (route) => {
+    const url = route.request().url();
+    if (url.startsWith('http://127.0.0.1:') || url.startsWith('http://localhost:') || url.startsWith('data:') || url.startsWith('blob:')) {
+      return route.continue();
+    }
+    if (url.includes('generativelanguage.googleapis.com')) {
+      round++;
+      // Runde 1 liefert absichtlich eine halluzinierte Control-ID (GC.99.9) und einen Geviertstrich
+      if (round === 1) {
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            usageMetadata: { promptTokenCount: 4000, candidatesTokenCount: 60 },
+            candidates: [{ finishReason: 'STOP', content: { role: 'model', parts: [{ text: 'Siehe `GC.99.9` \u2014 erfundene Aussage.' }] } }],
+          }),
+        });
+      }
+      // Runde 2 (automatische Korrekturrunde) liefert sauberen, katalogkonformen Text
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          usageMetadata: { promptTokenCount: 4300, candidatesTokenCount: 55, cachedContentTokenCount: 3900 },
+          candidates: [{ finishReason: 'STOP', content: { role: 'model', parts: [{ text: 'Korrigierte Antwort mit gültiger ID `GC.1.1`.' }] } }],
+        }),
+      });
+    }
+    return route.abort();
+  });
+
+  await page.goto('/index.html');
+  await page.waitForFunction(() => Boolean(window.gppAgent));
+
+  const guardChecks = await page.evaluate(async () => {
+    gppCfg.set('ai:backend', 'gemini');
+    gppCfg.set('ai:key:gemini', 'AIza-mock');
+    gppCfg.set('ai:model:gemini', 'gemini-3.6-flash');
+    gppAgent.catalogIndex.loadFromObject({
+      catalog: {
+        metadata: { title: 'GS++ Guard-Test', version: '2026-10-22' },
+        groups: [{
+          id: 'GC', title: 'Governance',
+          controls: [
+            { id: 'GC.1.1', title: 'ISMS', parts: [{ name: 'statement', props: [{ name: 'modal_verb', value: 'MUSS' }], prose: 'ISMS betreiben.' }] },
+            { id: 'GC.1.2', title: 'Freigabe', parts: [{ name: 'statement', props: [{ name: 'modal_verb', value: 'MUSS' }], prose: 'Freigeben.' }] },
+          ],
+        }],
+      },
+    }, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+
+    // 1. Standard 300-1 Kap. 4.1.2: keine Risikoakzeptanz fuer MUSS im POA&M
+    const mussReject = await gppAgent.tools.find(t => t.name === 'propose_poam_item').execute({
+      control_id: 'GC.1.1', title: 'Unzulässige Ausnahme', remediation: 'Keine', status: 'risk-accepted', priority: 'high',
+    });
+
+    // 2. Grundregel 9: keine erfundenen Controls in einem OSCAL-Profil
+    const profReject = await gppAgent.tools.find(t => t.name === 'propose_profile_alter').execute({
+      action: 'include', control_id: 'CUSTOM.42',
+    });
+
+    // 3. T3-Invariante: Offline-AR-Commit synchronisiert bestehenden pruefung_ap_ar-Workspace
+    const compA = '11111111-1111-4111-8111-111111111111';
+    await gppArtefacts.save({
+      stage: 'model', kind: 'ssp', title: 'T3-SSP', filename: 't3-ssp.json', tool: 'test',
+      data: {
+        'system-security-plan': {
+          uuid: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+          metadata: { title: 'T3-SSP', version: '1.0', 'last-modified': '2026-01-01T00:00:00Z', 'oscal-version': '1.2.2' },
+          'import-profile': { href: '#p' },
+          'system-characteristics': { 'system-ids': [{ id: 's1' }], 'system-name': 'T3', description: 'T', 'security-sensitivity-level': 'normal', 'system-information': { 'information-types': [] }, status: { state: 'operational' }, 'authorization-boundary': { description: 'T' } },
+          'system-implementation': { users: [], components: [{ uuid: compA, type: 'software', title: 'App A', description: 'A', status: { state: 'operational' } }] },
+          'control-implementation': { description: 'T', 'implemented-requirements': [
+            { uuid: '22222222-2222-4222-8222-222222222222', 'control-id': 'GC.1.1', 'by-components': [{ uuid: '33333333-3333-4333-8333-333333333333', 'component-uuid': compA, description: 'A', 'implementation-status': { state: 'implemented' } }] },
+            { uuid: '44444444-4444-4444-8444-444444444444', 'control-id': 'GC.1.2', 'by-components': [{ uuid: '55555555-5555-4555-8555-555555555555', 'component-uuid': compA, description: 'B', 'implementation-status': { state: 'implemented' } }] },
+          ] },
+        },
+      },
+    });
+    // Vorhandener pruefung_ap_ar-Workspace mit bereits bewertetem GC.1.1
+    await gppArtefacts.save({
+      stage: 'assess', kind: 'workspace', title: 'Prüfung Arbeitsstand', filename: 'pruefung-workspace.json', tool: 'pruefung_ap_ar',
+      data: {
+        allCids: ['GC.1.1', 'GC.1.2'],
+        findings: [[`GC.1.1::${compA}`, { status: 'satisfied', observation: '', risk: '', remarks: 'Vorab bewertet' }]],
+      },
+    });
+    const stagedAr = await gppAgent.tools.find(t => t.name === 'propose_assessment_finding').execute({
+      control_id: 'GC.1.2', component_uuid: compA, status: 'not-satisfied', remarks: 'Offline per Freigabe eingetragen',
+    });
+    const committedAr = await gppAgent.commitProposal(stagedAr.proposalId, { isTrusted: true });
+    const updatedWs = await gppArtefacts.latest('workspace', undefined, 'pruefung_ap_ar');
+
+    // 4. Selbstkorrektur-Lauf ausloesen
+    const turn = await gppAgent.runAgentTurn('Erkläre GC.1.1 kurz.', []);
+
+    return { mussReject, profReject, committedAr, wsFindings: updatedWs.data.findings, turn };
+  });
+
+  expect(guardChecks.mussReject.ok).toBe(false);
+  expect(guardChecks.mussReject.error).toContain('MUSS-Anforderung GC.1.1');
+  expect(guardChecks.profReject.ok).toBe(false);
+  expect(guardChecks.profReject.error).toContain('Grundregel 9');
+  expect(guardChecks.committedAr.via).toBe('artefacts-ar');
+  expect(guardChecks.wsFindings).toHaveLength(2);
+  expect(guardChecks.wsFindings[1][0]).toBe('GC.1.2::11111111-1111-4111-8111-111111111111');
+  expect(guardChecks.wsFindings[1][1].status).toBe('not-satisfied');
+
+  // Selbstkorrektur hat exakt 2 Modellaufrufe gemacht und liefert die verifizierte Antwort
+  expect(round).toBe(2);
+  expect(guardChecks.turn.verification.ok).toBe(true);
+  expect(guardChecks.turn.text).toBe('Korrigierte Antwort mit gültiger ID `GC.1.1`.');
+  expect(pageErrors).toEqual([]);
+});
+
+

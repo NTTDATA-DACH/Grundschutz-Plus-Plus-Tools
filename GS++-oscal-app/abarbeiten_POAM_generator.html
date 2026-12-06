@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSCAL POA&M Generator v2.7</title>
+    <title>OSCAL POA&M Generator v2.8</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="gpp-core.css?v=4.1">
+    <link rel="stylesheet" href="gpp-core.css?v=4.4">
     <script>/* Farbschema vor dem ersten Rendern (gpp-core.js laedt erst am Ende): Wert aus localStorage, Vorgabe dunkel, "system" = kein Attribut */try{var _t=localStorage.getItem("gpp:cfg:ui:theme")||"dark";if(_t!=="system")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
     <style>
 /* ==========================================================================
@@ -573,7 +573,7 @@ input[type=date].inp{color-scheme:dark}
 
 </div><!-- /app -->
 
-<script src="gpp-core.js?v=4.3"></script>
+<script src="gpp-core.js?v=4.4"></script>
 <script>
 if(typeof gppCfg==='undefined'||typeof GPP_CORE_VERSION==='undefined'||Number(GPP_CORE_VERSION)<2){
     document.body.innerHTML='<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">'+
@@ -587,7 +587,7 @@ gppCollapsibleLog({consoleEl:document.querySelector('.logbox'),
   headEl:document.querySelector('.logbox .log-tools'),toolId:GPP_TOOL_ID});
 /* Kein Speichermenü mehr: das POA&M wird fortlaufend aus den Items erzeugt
    und als Einzelstück ins aktive Set gelegt (Live-Sync weiter unten). */
-const BUILD='v2.7';
+const BUILD='v2.8';
 const P={arFilename:'',sspHref:'',sysName:'',catalog:new Map(),findings:[],observations:[],risks:[],items:[],meta:{title:'',version:'1.0.0',desc:''},responsible:{name:'',role:'system-owner',email:''}};
 // --- G++-Katalog-Pin (Handbuch 3.13/3.14, Katalogarbeit-Skill Grundregel 8) ---
 // Gleiche Werte wie Gpp-ai-tool/src/constants.py und die gepinnten Repo-Profile.
@@ -1501,6 +1501,68 @@ function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace
 function sn(){return(P.meta.title||P.sysName||'System').replace(/[^a-zA-Z0-9äöüÄÖÜß\-]/g,'_').replace(/_+/g,'_')}
 function dl(o,n){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json;charset=utf-8'}));a.download=n;document.body.appendChild(a);a.click();document.body.removeChild(a)}
 function setSt(id,ok,t){const e=document.getElementById(id);e.className=`px-2 py-1 rounded text-[10px] font-semibold ${ok?'bg-emerald-900/50 text-emerald-400 border border-emerald-700':'bg-slate-700 text-slate-400 border border-slate-600'} flex items-center`;e.innerHTML=`${ok?'✓':'⋯'} ${t}`}
+
+if(typeof gppAgentHost!=='undefined'){
+    gppAgentHost.register({
+        toolId:GPP_TOOL_ID,
+        getSnapshot(){
+            return{
+                toolId:GPP_TOOL_ID,
+                title:P.meta?.title||'',
+                itemsCount:P.items.length,
+                openItemsCount:P.items.filter(i=>i.status!=='closed').length,
+            };
+        },
+        filter(args={}){
+            const setEl=(id,val)=>{const el=document.getElementById(id);if(el&&val!==undefined)el.value=val||''};
+            if(args.reset){
+                ['flt-txt','flt-pr','flt-st','flt-comp'].forEach(id=>setEl(id,''));
+                const od=document.getElementById('flt-od');if(od)od.checked=false;
+            }else{
+                if(args.query!==undefined)setEl('flt-txt',args.query);
+                if(args.status!==undefined)setEl('flt-st',args.status);
+            }
+            window.flt();
+            return{toolId:GPP_TOOL_ID,matchedItems:filteredPoamItems().length};
+        },
+        navigate(args={}){
+            if(args.section&&typeof window.showSection==='function')window.showSection(args.section);
+            if(args.controlId){
+                if(typeof window.showSection==='function')window.showSection('items-area');
+                const txt=document.getElementById('flt-txt');
+                if(txt){txt.value=args.controlId;window.flt()}
+                return{found:filteredPoamItems().length>0,controlId:args.controlId};
+            }
+            return{ok:true};
+        },
+        async applyProposal({kind,payload}){
+            if(kind!=='poam')return{handled:false};
+            clearTimeout(_syncT);
+            let item=P.items.find(it=>it.controlId===payload.controlId&&(!payload.componentUuid||it.componentUuid===payload.componentUuid));
+            if(!item){
+                item=mkItem('','',payload.controlId,payload.title,payload.remediation,'',payload.componentUuid||'','','','');
+                P.items.push(item);
+            }
+            item.title=payload.title||item.title;
+            item.remediation=payload.remediation||'';
+            item.description=payload.remediation||item.description;
+            item.status=payload.status||'open';
+            item.priority=payload.priority||'medium';
+            if(payload.deadline)item.deadline=payload.deadline;
+            if(payload.responsible)item.responsible=payload.responsible;
+            render();
+            await gppArtefacts.save({stage:'remediate',kind:'workspace',title:'POA&M Arbeitsstand',filename:'poam-workspace.json',tool:GPP_TOOL_ID,data:JSON.parse(ser())});
+            const built=buildPOAM();
+            if(built){
+                await gppArtefacts.save({stage:'remediate',kind:'poam',tool:GPP_TOOL_ID,
+                    title:`${sn()} — POA&M`,filename:`${sn()}_POAM.json`,data:built.doc,meta:{controls:built.items}});
+                _poamFp=ser();
+            }
+            if(typeof gppWriteBlockedBanner==='function')gppWriteBlockedBanner.clear();
+            return{handled:true};
+        }
+    });
+}
 </script>
 </body>
 </html>

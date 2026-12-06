@@ -1,6 +1,6 @@
 # Architektur- und Umsetzungsplan: In-Browser-Katalogarbeit-Agent für die GS++-oscal-app
 
-**Version 0.1** · Stand: 2026-12-06 · Branch: `christoph-puppe-work-gs-oscal-app-agent` · Zweck: Selbsttragende Architekturspezifikation für einen Chat-Assistenten in `GS++-oscal-app/`, der den Skill `skills/gs-plusplus-katalogarbeit.skill` (einschließlich BSI-Standard 300-1) umsetzt, Lese- und Filterfunktionen der Oberfläche als lokale Werkzeuge nutzt und Änderungen an OSCAL-Artefakten nach expliziter Freigabe speichert.
+**Version 1.0 (umgesetzt)** · Stand: 2026-12-06 · Branch: `christoph-puppe-work-gs-oscal-app-agent` · Zweck: Selbsttragende Architekturspezifikation für einen Chat-Assistenten in `GS++-oscal-app/`, der den Skill `skills/gs-plusplus-katalogarbeit.skill` (einschließlich BSI-Standard 300-1) umsetzt, Lese- und Filterfunktionen der Oberfläche als lokale Werkzeuge nutzt und Änderungen an OSCAL-Artefakten nach expliziter Freigabe speichert.
 
 ---
 
