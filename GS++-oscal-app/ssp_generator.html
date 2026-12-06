@@ -677,10 +677,10 @@
                 <input id="ai-doc-chunksize" type="number" value="28000">
                 <input id="ai-doc-retries" type="number" value="2">
                 <select id="ai-doc-thinking">
-                    <option value="minimal">minimal</option>
                     <option value="low">low</option>
                     <option value="medium" selected>medium</option>
                     <option value="high">high</option>
+                    <option value="xhigh">xhigh</option>
                 </select>
             </div>
         </div>
@@ -1161,7 +1161,7 @@
         // Laufzeit-Einstellungen (in der UI änderbar, Persistenz in localStorage)
         const AI_RUN_DEFAULTS = { concurrency: 4, chunkSize: 28000, retries: 2, thinkingLevel: 'medium' };
         const AI_RUN_SETTINGS_KEY = 'ssp-generator-ai-run-settings';
-        const AI_THINKING_LEVELS = ['minimal', 'low', 'medium', 'high'];
+        const AI_THINKING_LEVELS = ['low', 'medium', 'high', 'xhigh'];
         // Feste Vokabulare (Plan S1.11): Was das Werkzeug rechnen kann, raet das
         // Modell nicht. "nicht angegeben", "unbekannt" und "unbewertet" sind
         // erlaubte Antworten, damit das Schema nichts erzwingt, was das Dokument
@@ -1849,19 +1849,21 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
         // OpenRouter-Slugs stehen hier nur als Startvorschlag; maßgeblich ist der
         // Live-Katalog aus /api/v1/models (siehe refreshOpenRouterCatalog).
         const AI_DOCUMENT_MODELS = {
-            gemini: [
-                { id: 'gemini-3.6-flash', label: 'Gemini 3.6 Flash (Standard)' },
-                { id: 'gemini-3.5-flash', label: 'Gemini 3.5 Flash' },
-                { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash Lite (schnell/günstig)' },
-                { id: 'gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro Preview (kostenpflichtig)' }
+            gemini: (typeof GPP_GEMINI_MODELS !== 'undefined') ? GPP_GEMINI_MODELS : [
+                { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen (Standard)' },
+                { id: 'gemini-4-neon', label: 'Gemini 4 Neon (Judge / Prüfung)' },
+                { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon (Tiefstes Reasoning)' },
+                { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash' },
+                { id: 'gemini-3.6-flash', label: 'Gemini 3.6 Flash' },
+                { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash Lite (schnell/günstig)' }
             ],
             openrouter: [
                 { id: 'anthropic/claude-sonnet-5', label: 'Anthropic Claude Sonnet 5 (Vorschlag)' },
                 { id: 'anthropic/claude-opus-5', label: 'Anthropic Claude Opus 5 (Vorschlag)' },
-                { id: 'google/gemini-3.6-flash', label: 'Google Gemini 3.6 Flash (Vorschlag)' }
+                { id: 'google/gemini-4-hydrogen', label: 'Google Gemini 4 Hydrogen (Vorschlag)' }
             ]
         };
-        const AI_DEFAULT_MODEL = 'gemini-3.6-flash';
+        const AI_DEFAULT_MODEL = (typeof GPP_DEFAULT_GEMINI_MODEL !== 'undefined') ? GPP_DEFAULT_GEMINI_MODEL : 'gemini-4-hydrogen';
 
         // --- BACKENDS: Gemini (nativ), OpenRouter (Multi-Vendor) und ein eigener
         // OpenAI-kompatibler Endpoint (vLLM, Ollama, LiteLLM …). Die Aufrufe selbst

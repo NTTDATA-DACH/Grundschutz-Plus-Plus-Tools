@@ -1289,4 +1289,147 @@ test('#17 Katalogarbeit-Agent: automatische Selbstkorrektur bei verify_kapitel-B
   expect(pageErrors).toEqual([]);
 });
 
+test('#18 Gemini 4 Migration: Modelle, thinkingLevel (kein minimal, xhigh-Clamp), 1M Long-Decode-Continuation & Warm-then-Fan-out-Pool', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+
+  const hopBodies = [];
+  await page.route('**/*', async (route) => {
+    const url = route.request().url();
+    if (url.startsWith('http://127.0.0.1:') || url.startsWith('http://localhost:') || url.startsWith('data:') || url.startsWith('blob:')) {
+      return route.continue();
+    }
+    if (url.includes('generativelanguage.googleapis.com')) {
+      const body = JSON.parse(route.request().postData() || '{}');
+      hopBodies.push(body);
+      // Hop 1: reines Thinking (leerer Text) + CONTINUATION
+      if (!body.continuationToken) {
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            usageMetadata: { promptTokenCount: 5000, candidatesTokenCount: 0, thoughtsTokenCount: 32768, cachedContentTokenCount: 0 },
+            candidates: [{
+              finishReason: 'CONTINUATION',
+              continuationToken: 'tok-hop-1',
+              content: { role: 'model', parts: [{ text: '' }] },
+            }],
+          }),
+        });
+      }
+      // Hop 2: erster Textteil + CONTINUATION
+      if (body.continuationToken === 'tok-hop-1') {
+        return route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            usageMetadata: { promptTokenCount: 37768, candidatesTokenCount: 16000, thoughtsTokenCount: 16768, cachedContentTokenCount: 36000 },
+            candidates: [{
+              finishReason: 'CONTINUATION',
+              continuationToken: 'tok-hop-2',
+              content: { role: 'model', parts: [{ thought: true, text: 'Zwischengedanke' }, { text: 'Teil-1-' }] },
+            }],
+          }),
+        });
+      }
+      // Hop 3: Abschluss (STOP)
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          usageMetadata: { promptTokenCount: 70536, candidatesTokenCount: 4000, thoughtsTokenCount: 1000, cachedContentTokenCount: 68000 },
+          candidates: [{
+            finishReason: 'STOP',
+            content: { role: 'model', parts: [{ text: 'Teil-2-Fertig' }] },
+          }],
+        }),
+      });
+    }
+    return route.abort();
+  });
+
+  await page.goto('/config.html');
+  const cfgCheck = await page.evaluate(async () => {
+    // 1. Default-Modell ist gemini-4-hydrogen; alte IDs und minimal migrieren sauber
+    const options = [...document.querySelectorAll('#model-gemini option')].map(o => o.value);
+    const thinkingOptions = [...document.querySelectorAll('#thinking option')].map(o => o.value);
+    const maxOutOptions = [...document.querySelectorAll('#maxoutput option')].map(o => o.value);
+
+    localStorage.setItem('gpp:cfg:ai:model:gemini', 'gemini-4-argon');
+    localStorage.setItem('gpp:cfg:ai:thinking', 'minimal');
+    _gppMigrateLegacyAiSettings();
+    const migratedModel = gppCfg.get('ai:model:gemini');
+    const migratedThinking = gppCfg.get('ai:thinking');
+
+    // 2. Modell-spezifische Grenzen fuer thinkingLevel und maxOutputTokens
+    const limits = {
+      hydrogenXhigh: gppAi.thinkingForModel('gemini-4-hydrogen', { thinking: 'xhigh' }),
+      neonXhigh: gppAi.thinkingForModel('gemini-4-neon', { thinking: 'xhigh' }),
+      carbonXhighClamped: gppAi.thinkingForModel('gemini-4-carbon', { thinking: 'xhigh' }),
+      flash38XhighClamped: gppAi.thinkingForModel('gemini-3.8-flash', { thinking: 'xhigh' }),
+      hydrogen1M: gppAi.maxOutputForModel('gemini-4-hydrogen', { maxOutputTokens: 1000000 }),
+      carbonDefaultLifted: gppAi.maxOutputForModel('gemini-4-carbon', { maxOutputTokens: 65536 }),
+      flash38Capped: gppAi.maxOutputForModel('gemini-3.8-flash', { maxOutputTokens: 500000 }),
+    };
+
+    // 3. Long-Decode-Lauf ueber 3 Hops (inkl. leerem Thinking-Hop und Thought-Filterung)
+    gppCfg.set('ai:backend', 'gemini');
+    gppCfg.set('ai:key:gemini', 'AIza-long-decode');
+    gppCfg.set('ai:model:gemini', 'gemini-4-carbon');
+    gppCfg.set('ai:maxoutput', '262144');
+    gppCfg.set('ai:thinking', 'xhigh'); // muss auf Carbon automatisch als "high" rausgehen!
+    let capturedUsage = null;
+    gppAi.onUsage = u => { capturedUsage = u; };
+    const longText = await gppAi.call('System', 'Schreibe langen Beweis', { label: 'LongDecodeTest' });
+
+    // 4. Warm-then-Fan-out in gppAi.pool: Task 0 muss beendet sein, bevor Task 1..3 starten
+    const events = [];
+    await gppAi.pool([0, 1, 2, 3].map(i => async () => {
+      events.push(`start-${i}`);
+      await new Promise(r => setTimeout(r, i === 0 ? 40 : 15));
+      events.push(`end-${i}`);
+      return i;
+    }), 3);
+
+    return { options, thinkingOptions, maxOutOptions, migratedModel, migratedThinking, limits, longText, capturedUsage, events };
+  });
+
+  expect(cfgCheck.options).toEqual([
+    'gemini-4-hydrogen', 'gemini-4-neon', 'gemini-4-carbon',
+    'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite',
+  ]);
+  expect(cfgCheck.thinkingOptions).toEqual(['low', 'medium', 'high', 'xhigh']);
+  expect(cfgCheck.maxOutOptions).toContain('1000000');
+  expect(cfgCheck.migratedModel).toBe('gemini-4-neon');
+  expect(cfgCheck.migratedThinking).toBe('low');
+
+  expect(cfgCheck.limits).toEqual({
+    hydrogenXhigh: 'xhigh',
+    neonXhigh: 'xhigh',
+    carbonXhighClamped: 'high',
+    flash38XhighClamped: 'high',
+    hydrogen1M: 1000000,
+    carbonDefaultLifted: 131072,
+    flash38Capped: 65536,
+  });
+
+  // Alle 3 Hops haben identische contents & maxOutputTokens=262144 & thinkingLevel="high" gesendet
+  expect(hopBodies).toHaveLength(3);
+  expect(hopBodies[0].continuationToken).toBeUndefined();
+  expect(hopBodies[1].continuationToken).toBe('tok-hop-1');
+  expect(hopBodies[2].continuationToken).toBe('tok-hop-2');
+  expect(hopBodies[0].generationConfig).toEqual({ maxOutputTokens: 262144, thinkingConfig: { thinkingLevel: 'high' } });
+  expect(hopBodies[2].contents).toEqual(hopBodies[0].contents);
+  expect(cfgCheck.longText).toBe('Teil-1-Teil-2-Fertig');
+  expect(cfgCheck.capturedUsage.hops).toBe(3);
+  expect(cfgCheck.capturedUsage.initialInput).toBe(5000);
+  expect(cfgCheck.capturedUsage.cacheRead).toBe(104000);
+
+  // Warm-then-Fan-out: start-0 -> end-0 kommt strikt VOR start-1!
+  expect(cfgCheck.events[0]).toBe('start-0');
+  expect(cfgCheck.events[1]).toBe('end-0');
+  expect(pageErrors).toEqual([]);
+});
+
+
 

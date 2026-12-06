@@ -127,13 +127,40 @@ function gppListFilter(container, opts = {}) {
   return items.length;
 }
 
+/* ---------- Zentrale Gemini-4-Modellliste (Stand Dezember 2026) ----------
+   Eine Quelle der Wahrheit fuer config.html und alle Werkzeug-Shims.
+   gemini-4-argon ist abgekündigt (15.12.2026 Redirect auf Carbon) und bewusst
+   ausgeschlossen; gemini-3.5-flash und alte Previews ebenso. */
+const GPP_GEMINI_MODELS = [
+  { id: "gemini-4-hydrogen",   label: "gemini-4-hydrogen (Standard · Free & Paid · $1.50/$7.50)", xhigh: true,  longDecode: true },
+  { id: "gemini-4-neon",       label: "gemini-4-neon (Judge / Prüfung · Paid · $3/$15)",          xhigh: true,  longDecode: true },
+  { id: "gemini-4-carbon",     label: "gemini-4-carbon (Tiefstes Reasoning · Paid · $4/$20)",     xhigh: false, longDecode: true },
+  { id: "gemini-3.8-flash",    label: "gemini-3.8-flash (Vorgänger-Flash · GA)",                  xhigh: false, longDecode: false },
+  { id: "gemini-3.6-flash",    label: "gemini-3.6-flash (GA)",                                    xhigh: false, longDecode: false },
+  { id: "gemini-3.5-flash-lite", label: "gemini-3.5-flash-lite (Schnell / Günstig · GA)",         xhigh: false, longDecode: false },
+];
+const GPP_DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen";
+const GPP_RETIRED_GEMINI_MAP = {
+  "gemini-4-argon": "gemini-4-neon",
+  "gemini-3.7-flash": "gemini-3.8-flash",
+  "gemini-3.5-flash": "gemini-4-hydrogen",
+  "gemini-3.1-flash-lite": "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite-preview": "gemini-3.5-flash-lite",
+  "gemini-3-flash-preview": "gemini-4-hydrogen",
+  "gemini-3-pro-preview": "gemini-4-neon",
+  "gemini-3.1-pro-preview": "gemini-4-neon",
+  "gemini-2.5-pro": "gemini-4-hydrogen",
+  "gemini-2.5-flash": "gemini-4-hydrogen",
+  "gemini-2.0-flash": "gemini-4-hydrogen",
+};
+
 /* ---------- Konfiguration ---------- */
 const GPP_CFG_DEFAULTS = {
   "ai:backend": "gemini",
   // Farbschema aller Seiten: dark | light | system (Issue #40). Dunkel ist die
   // Vorgabe, weil die Sammlung so gebaut wurde und Umsteiger nichts merken sollen.
   "ui:theme": "dark",
-  "ai:model:gemini": "gemini-3.6-flash",
+  "ai:model:gemini": GPP_DEFAULT_GEMINI_MODEL,
   "ai:model:openrouter": "",
   // Dritter Weg: ein selbst betriebener OpenAI-kompatibler Endpoint
   // (vLLM, LM Studio, Ollama, LiteLLM, Azure-Proxy …).
@@ -141,6 +168,9 @@ const GPP_CFG_DEFAULTS = {
   "ai:base:openai": "",
   "ai:thinking": "medium",
   "ai:effort": "medium",
+  // Maximales kombiniertes Thinking+Output-Budget (Gemini 4: synchron 65536,
+  // Long Decode ueber continuationToken-Hops bis 1048576 abzgl. Input).
+  "ai:maxoutput": "65536",
   "ai:grounding": "0",
   "ai:checker:backend": "same",
   "ai:checker:model": "",
@@ -205,6 +235,22 @@ function _gppMigrateLegacySecrets() {
   } catch (e) { /* kein Storage */ }
   return migrated;
 }
+
+function _gppMigrateLegacyAiSettings() {
+  try {
+    const mKey = GPP_CFG_PREFIX + "ai:model:gemini";
+    const curModel = localStorage.getItem(mKey);
+    if (curModel && GPP_RETIRED_GEMINI_MAP[curModel]) {
+      localStorage.setItem(mKey, GPP_RETIRED_GEMINI_MAP[curModel]);
+    }
+    /* Gemini 4 lehnt thinkingLevel="minimal" mit HTTP 400 ab -> auf "low" heben. */
+    const tKey = GPP_CFG_PREFIX + "ai:thinking";
+    if (localStorage.getItem(tKey) === "minimal") {
+      localStorage.setItem(tKey, "low");
+    }
+  } catch (e) { /* kein Storage */ }
+}
+_gppMigrateLegacyAiSettings();
 
 const gppCfg = {
   _migratedSecretsCount: _gppMigrateLegacySecrets(),
@@ -2552,9 +2598,11 @@ function gppConfigBanner(targetEl, opts = {}) {
    (Vorgabe ai:thinking), title (X-Title bei OpenRouter), context:false
    unterdrueckt den Unternehmenskontext aus config.html. */
 const GPP_AI_LABELS = { gemini: "Google Gemini", openrouter: "OpenRouter", openai: "OpenAI-kompatibel" };
-const GPP_AI_THINKING = ["minimal", "low", "medium", "high"];
-/* Gemini kennt thinkingConfig.thinkingLevel, die Chat-Completions-Form nur reasoning.effort. */
-const GPP_AI_EFFORT = { minimal: "low", low: "low", medium: "medium", high: "high" };
+const GPP_AI_THINKING = ["low", "medium", "high", "xhigh"];
+/* Gemini kennt thinkingConfig.thinkingLevel (Gemini 4: low/medium/high, plus xhigh auf
+   Hydrogen & Neon; "minimal" liefert auf Gemini 4 HTTP 400!), Chat-Completions reasoning.effort. */
+const GPP_AI_EFFORT = { minimal: "low", low: "low", medium: "medium", high: "high", xhigh: "xhigh" };
+const GPP_GEMINI_HOP_TIMEOUT_MS = 1200000; /* 20 min pro Hop fuer Long Decode laut Google-Doku */
 const GPP_AI_CANCELLED = "Abgebrochen (Benutzerabbruch).";
 const GPP_NUL = String.fromCharCode(0);
 
@@ -2585,8 +2633,30 @@ const gppAi = {
     return t;
   },
   thinking(opts = {}) {
-    const v = opts.thinking || gppCfg.get("ai:thinking");
-    return GPP_AI_THINKING.includes(v) ? v : "medium";
+    const raw = String(opts.thinking || gppCfg.get("ai:thinking") || "medium").toLowerCase();
+    if (raw === "minimal" || raw === "off") return "low";
+    if (raw === "max") return "xhigh";
+    return GPP_AI_THINKING.includes(raw) ? raw : "medium";
+  },
+  /* Modell-sicheres Thinking-Level: xhigh existiert nur auf gemini-4-hydrogen
+     und gemini-4-neon; auf Carbon und Gemini 3.x wird auf high geklemmt. */
+  thinkingForModel(model, opts = {}) {
+    const lvl = this.thinking(opts);
+    const m = String(model || "").toLowerCase();
+    if (lvl === "xhigh" && m !== "gemini-4-hydrogen" && m !== "gemini-4-neon") return "high";
+    return lvl;
+  },
+  /* Kombiniertes Thinking+Output-Limit: Gemini 4 unterstuetzt bis 1048576 Tokens
+     ueber Long Decode (continuationToken-Hops), Gemini 3.x maximal 65536.
+     Auf gemini-4-carbon hat ein nicht-streamender REST-Einzelaufruf ein 32768-Cap
+     und verlangt fuer >32768 den Long-Decode-Bereich (>65536). */
+  maxOutputForModel(model, opts = {}) {
+    const raw = opts.maxOutputTokens != null ? Number(opts.maxOutputTokens) : gppCfg.getNum("ai:maxoutput", 65536);
+    const wanted = Number.isFinite(raw) ? Math.max(32768, Math.min(1048576, Math.round(raw))) : 65536;
+    const m = String(model || "").toLowerCase();
+    if (!m.startsWith("gemini-4-")) return Math.min(wanted, 65536);
+    if (m.startsWith("gemini-4-carbon") && wanted > 32768 && wanted <= 65536) return 131072;
+    return wanted;
   },
   retries(opts = {}) {
     const n = opts.retries != null ? Number(opts.retries) : gppCfg.getNum("run:retries", 2);
@@ -2672,46 +2742,103 @@ const gppAi = {
     if (typeof this.onUsage === "function") { try { this.onUsage(usage, label, ms); } catch (e) { console.warn(e); } }
   },
 
-  /* Gemini nativ. Thinking-Tokens zaehlen in maxOutputTokens mit — ein knappes
-     Budget wird vom Reasoning aufgebraucht und schneidet das JSON ab
-     (MAX_TOKENS). Structured Output: responseJsonSchema ist die dokumentierte
-     Form, responseSchema der Fallback aelterer Endpunkte. Ohne Schema faellt
-     ein 400 auf thinkingConfig auf einen Aufruf ohne generationConfig zurueck
-     (aeltere Modelle kennen thinkingLevel nicht). */
+  /* Gemeinsame Gemini-REST-Ausfuehrung inklusive Long-Decode-Schleife
+     (Option 2 der offiziellen Google-Doku: solange finishReason === "CONTINUATION"
+     und candidate.continuationToken gesetzt sind, wird exakt derselbe Request-Body
+     zuzueglich top-level continuationToken erneut gesendet; leere Text-Hops waehrend
+     reiner Thinking-Phasen sind normaler Fortschritt). */
+  async _geminiRunHops(url, key, baseBody, retries, label) {
+    const allParts = [];
+    const sum = { input: 0, initialInput: 0, output: 0, thoughts: 0, cacheRead: 0, hops: 0 };
+    let contToken = "";
+    let lastCandidate = null;
+    let lastData = null;
+    const tStart = performance.now();
+
+    while (true) {
+      if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
+      const hopBody = contToken ? { ...baseBody, continuationToken: contToken } : baseBody;
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), GPP_GEMINI_HOP_TIMEOUT_MS) : null;
+      let res;
+      try {
+        res = await this._fetchWithRetry(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify(hopBody),
+          ...(ctrl ? { signal: ctrl.signal } : {}),
+        }, retries, sum.hops ? `${label} Hop ${sum.hops + 1}` : label);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+      if (!res.ok) return { ok: false, status: res.status, errorText: await this.errorText(res) };
+
+      const data = await res.json();
+      lastData = data;
+      const um = data.usageMetadata || {};
+      if (sum.hops === 0) sum.initialInput = um.promptTokenCount || 0;
+      sum.hops++;
+      sum.input += um.promptTokenCount || 0;
+      sum.output += (um.candidatesTokenCount || 0) + (um.thoughtsTokenCount || 0);
+      sum.thoughts += um.thoughtsTokenCount || 0;
+      sum.cacheRead += um.cachedContentTokenCount || 0;
+
+      const candidate = data.candidates?.[0];
+      if (!candidate) {
+        throw new Error(`Gemini hat keinen Antwortkandidaten geliefert (${data.promptFeedback?.blockReason || "keine Antwort"}).`);
+      }
+      lastCandidate = candidate;
+      if (Array.isArray(candidate.content?.parts)) {
+        allParts.push(...candidate.content.parts);
+      }
+      const nextToken = candidate.continuationToken || "";
+      if (candidate.finishReason === "CONTINUATION" && nextToken) {
+        contToken = nextToken;
+        this.log("info", `${label}: Long-Decode Hop ${sum.hops} abgeschlossen (${sum.output} Tokens bisher) · setze fort …`);
+        continue;
+      }
+      if (candidate.finishReason === "CONTINUATION" && !nextToken) {
+        this.log("warn", `${label}: finishReason=CONTINUATION ohne continuationToken erhalten.`);
+      }
+      break;
+    }
+
+    return {
+      ok: true,
+      parts: allParts,
+      candidate: lastCandidate,
+      data: lastData,
+      usage: sum,
+      ms: performance.now() - tStart,
+    };
+  },
+
+  /* Gemini nativ inkl. Long Decode bis 1M Tokens und Thought-Filterung (!p.thought). */
   async _gemini(t, system, prompt, opts, label) {
-    const thinking = { thinkingConfig: { thinkingLevel: this.thinking(opts) } };
+    const lvl = this.thinkingForModel(t.model, opts);
+    const maxOut = this.maxOutputForModel(t.model, opts);
+    const thinking = { thinkingConfig: { thinkingLevel: lvl } };
     const attempts = opts.schema
-      ? [{ maxOutputTokens: 65536, ...thinking, responseMimeType: "application/json", responseJsonSchema: opts.schema },
-         { maxOutputTokens: 65536, ...thinking, responseMimeType: "application/json", responseSchema: opts.schema }]
-      : [thinking, null];
+      ? [{ maxOutputTokens: maxOut, ...thinking, responseMimeType: "application/json", responseJsonSchema: opts.schema },
+         { maxOutputTokens: maxOut, ...thinking, responseMimeType: "application/json", responseSchema: opts.schema }]
+      : [{ maxOutputTokens: maxOut, ...thinking }, { maxOutputTokens: Math.min(maxOut, 65536) }];
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(t.model)}:generateContent`;
     let lastError = "";
     for (let i = 0; i < attempts.length; i++) {
       const body = { contents: [{ role: "user", parts: [{ text: prompt }] }] };
       if (system) body.system_instruction = { parts: [{ text: system }] };
       if (attempts[i]) body.generationConfig = attempts[i];
-      const t0 = performance.now();
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(t.model)}:generateContent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": t.key },
-        body: JSON.stringify(body),
-      });
-      if (response.ok) {
-        const data = await response.json();
-        const um = data.usageMetadata || {};
-        this._usage({
-          input: um.promptTokenCount || 0,
-          output: (um.candidatesTokenCount || 0) + (um.thoughtsTokenCount || 0),
-          thoughts: um.thoughtsTokenCount || 0,
-          cacheRead: um.cachedContentTokenCount || 0,
-        }, label, performance.now() - t0);
-        const candidate = data.candidates?.[0];
-        if (!candidate) throw new Error(`Gemini hat keinen Antwortkandidaten geliefert (${data.promptFeedback?.blockReason || "keine Antwort"}).`);
-        if (candidate.finishReason === "MAX_TOKENS") throw new Error("Gemini-Ausgabe wurde wegen des Token-Limits abgeschnitten.");
-        const text = (candidate.content?.parts || []).map(p => p.text || "").join(opts.schema ? "" : "\n");
+      const hopRes = await this._geminiRunHops(url, t.key, body, 0, label);
+      if (hopRes.ok) {
+        this._usage(hopRes.usage, label, hopRes.ms);
+        if (hopRes.candidate.finishReason === "MAX_TOKENS") {
+          throw new Error(`Gemini-Ausgabe wurde am Token-Limit (${maxOut}) abgeschnitten — in config.html unter Max. Output-Tokens erhöhen.`);
+        }
+        const text = hopRes.parts.filter(p => p && !p.thought && p.text).map(p => p.text).join("");
         return opts.schema ? this.parseJson(text) : text;
       }
-      lastError = await this.errorText(response);
-      if (response.status !== 400 || i === attempts.length - 1) throw new Error(`Gemini API (${response.status}): ${lastError}`);
+      lastError = hopRes.errorText;
+      if (hopRes.status !== 400 || i === attempts.length - 1) throw new Error(`Gemini API (${hopRes.status}): ${lastError}`);
       this.log("warn", `${label}: Anfrage-Variante ${i + 1} abgelehnt (400) — versuche Variante ${i + 2}`);
     }
     throw new Error(`Gemini API: ${lastError || "unbekannter Fehler"}`);
@@ -2881,10 +3008,13 @@ const gppAi = {
         parameters: tl.parameters,
       }));
       let allowThinking = true;
+      const maxOut = this.maxOutputForModel(t.model, opts);
+      const lvl = this.thinkingForModel(t.model, opts);
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(t.model)}:generateContent`;
       for (let round = 0; round <= maxRounds; round++) {
         if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
         const forceFinal = round === maxRounds || !gemDecls.length;
-        let data = null, dt = 0;
+        let hopRes = null;
         for (let variant = 0; variant < (allowThinking ? 2 : 1); variant++) {
           const useThink = allowThinking && variant === 0;
           const body = {
@@ -2892,42 +3022,35 @@ const gppAi = {
               ? contents.concat([{ role: "user", parts: [{ text: "Fasse die Antwort jetzt abschließend auf Basis der vorliegenden Werkzeugdaten zusammen, ohne weitere Werkzeuge aufzurufen." }] }])
               : contents,
             generationConfig: useThink
-              ? { maxOutputTokens: 65536, thinkingConfig: { thinkingLevel: this.thinking(opts) } }
-              : { maxOutputTokens: 65536 },
+              ? { maxOutputTokens: maxOut, thinkingConfig: { thinkingLevel: lvl } }
+              : { maxOutputTokens: Math.min(maxOut, 65536) },
           };
           if (sys) body.system_instruction = { parts: [{ text: sys }] };
-          if (!forceFinal) body.tools = [{ functionDeclarations: gemDecls }];
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(t.model)}:generateContent`;
-          const t0 = performance.now();
-          const res = await this._fetchWithRetry(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "x-goog-api-key": t.key },
-            body: JSON.stringify(body),
-          }, retries, `${label} R${round + 1}`);
-          dt = performance.now() - t0;
-          if (res.ok) { data = await res.json(); break; }
-          const errMsg = await this.errorText(res);
-          if (res.status === 400 && useThink) {
+          /* WICHTIG fuer implizites Prefix-Caching auf Gemini 4: tools stehen im
+             serialisierten Prefix VOR system_instruction! Weglassen auf der letzten
+             Runde wuerde den gesamten Prefix-Cache brechen -> tools bleiben gesetzt,
+             functionCallingConfig mode NONE erzwingt die Abschlussantwort cache-stabil! */
+          if (gemDecls.length) {
+            body.tools = [{ functionDeclarations: gemDecls }];
+            if (forceFinal) body.toolConfig = { functionCallingConfig: { mode: "NONE" } };
+          }
+          hopRes = await this._geminiRunHops(url, t.key, body, retries, `${label} R${round + 1}`);
+          if (hopRes.ok) break;
+          if (hopRes.status === 400 && useThink) {
             allowThinking = false;
             this.log("warn", `${label}: thinkingConfig abgelehnt (400) · wiederhole ohne thinkingConfig`);
             continue;
           }
-          throw new Error(`Gemini API (${res.status}): ${errMsg}`);
+          throw new Error(`Gemini API (${hopRes.status}): ${hopRes.errorText}`);
         }
-        const um = (data && data.usageMetadata) || {};
-        addUsage({
-          input: um.promptTokenCount || 0,
-          output: (um.candidatesTokenCount || 0) + (um.thoughtsTokenCount || 0),
-          thoughts: um.thoughtsTokenCount || 0,
-          cacheRead: um.cachedContentTokenCount || 0,
-        }, dt);
-        const candidate = data && data.candidates && data.candidates[0];
-        if (!candidate) throw new Error(`Gemini hat keinen Antwortkandidaten geliefert (${data?.promptFeedback?.blockReason || "keine Antwort"}).`);
-        if (candidate.finishReason === "MAX_TOKENS") throw new Error("Gemini-Ausgabe wurde wegen des Token-Limits abgeschnitten.");
-        const parts = (candidate.content && candidate.content.parts) || [];
+        addUsage(hopRes.usage, hopRes.ms);
+        if (hopRes.candidate.finishReason === "MAX_TOKENS") {
+          throw new Error(`Gemini-Ausgabe wurde am Token-Limit (${maxOut}) abgeschnitten — in config.html unter Max. Output-Tokens erhöhen.`);
+        }
+        const parts = hopRes.parts;
         const fCalls = !forceFinal ? parts.filter(p => p && p.functionCall) : [];
         if (!fCalls.length) {
-          const text = parts.filter(p => p && !p.thought && typeof p.text === "string").map(p => p.text).join("\n");
+          const text = parts.filter(p => p && !p.thought && p.text).map(p => p.text).join("");
           return { text, usage: totals };
         }
         totals.toolCalls += fCalls.length;
@@ -3082,24 +3205,32 @@ const gppAi = {
   },
 
   /* Fuehrt tasks (Array von () => Promise) mit hoechstens limit gleichzeitig
-     aus. onProgress(done, total) nach jeder Aufloesung. Nach einem Abbruch
-     werden keine neuen Tasks gestartet; sie enden als { cancelled: true },
-     Fehler als { error }. */
-  async pool(tasks, limit, onProgress) {
+     aus. Warm-then-Fan-out fuer implizites Prefix-Caching (Gemini 4: 95 % Rabatt
+     ab 4.096 Tokens): bei >1 Task und >1 Worker laeuft Element 0 zuerst allein
+     durch und waermt den KV-Prefix-Cache, bevor der parallele Pool oeffnet. */
+  async pool(tasks, limit, onProgress, opts = {}) {
+    if (!tasks.length) return [];
     const results = new Array(tasks.length);
     let done = 0, next = 0;
     const workerCount = Math.max(1, Math.min(Number(limit) || 1, tasks.length));
-    const workers = Array.from({ length: workerCount }, async () => {
+    const runItem = async (index) => {
+      if (this.cancel.requested) {
+        results[index] = { cancelled: true };
+      } else {
+        try { results[index] = await tasks[index](); }
+        catch (e) { results[index] = { error: e }; }
+      }
+      done++;
+      if (onProgress) onProgress(done, tasks.length);
+    };
+    if (tasks.length > 1 && workerCount > 1 && opts.warmFirst !== false) {
+      next = 1;
+      await runItem(0);
+    }
+    const workers = Array.from({ length: Math.min(workerCount, tasks.length - next) }, async () => {
       while (next < tasks.length) {
         const index = next++;
-        if (this.cancel.requested) {
-          results[index] = { cancelled: true };
-        } else {
-          try { results[index] = await tasks[index](); }
-          catch (e) { results[index] = { error: e }; }
-        }
-        done++;
-        if (onProgress) onProgress(done, tasks.length);
+        await runItem(index);
       }
     });
     await Promise.all(workers);

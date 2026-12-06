@@ -343,12 +343,12 @@ select.inline-sel option { background: oklch(var(--shade)); }
           </div>
           <input type="password" id="api-key" autocomplete="off">
           <select id="model">
-            <option value="gemini-3.6-flash" selected>gemini-3.6-flash</option>
-            <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+            <option value="gemini-4-hydrogen" selected>gemini-4-hydrogen</option>
+            <option value="gemini-4-neon">gemini-4-neon</option>
+            <option value="gemini-4-carbon">gemini-4-carbon</option>
+            <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+            <option value="gemini-3.6-flash">gemini-3.6-flash</option>
             <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
-            <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option>
-            <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview</option>
-            <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
           </select>
 
           <input type="password" id="or-key" autocomplete="off">
@@ -360,10 +360,10 @@ select.inline-sel option { background: oklch(var(--shade)); }
           <input type="checkbox" id="or-healing">
           <input type="checkbox" id="or-reasoning">
           <select id="thinking">
-            <option value="minimal">minimal</option>
             <option value="low">low</option>
             <option value="medium" selected>medium</option>
             <option value="high">high</option>
+            <option value="xhigh">xhigh</option>
           </select>
           <input type="number" id="concurrency" value="4" min="1" max="10">
           <input type="number" id="chunksize" value="6" min="1" max="25">
@@ -1451,7 +1451,7 @@ function applyGppConfig() {
   const chk = (id, v) => { const el = $(id); if (el) el.checked = !!v; };
   set("api-key", gppCfg.get("ai:key:gemini"));
   set("or-key", gppCfg.get("ai:key:openrouter"));
-  set("model", gppCfg.get("ai:model:gemini") || "gemini-3.6-flash");
+  set("model", gppCfg.get("ai:model:gemini") || "gemini-4-hydrogen");
   set("or-model-custom", gppCfg.get("ai:model:openrouter"));
   set("thinking", gppCfg.get("ai:thinking"));
   set("checker-backend", gppCfg.get("ai:checker:backend"));
@@ -1652,7 +1652,10 @@ async function geminiOnce(prompt, responseSchema, model) {
   const grounding = $("grounding").checked;
   const body = {
     contents: [{ role: "user", parts: [{ text: prompt }] }],
-    generationConfig: { thinkingConfig: { thinkingLevel: $("thinking").value } },
+    generationConfig: {
+      maxOutputTokens: gppAi.maxOutputForModel(model),
+      thinkingConfig: { thinkingLevel: gppAi.thinkingForModel(model, { thinking: $("thinking").value }) },
+    },
   };
   if (grounding) {
     body.tools = [{ googleSearch: {} }];
@@ -1661,19 +1664,11 @@ async function geminiOnce(prompt, responseSchema, model) {
     body.generationConfig.responseMimeType = "application/json";
     body.generationConfig.responseJsonSchema = responseSchema;
   }
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) {
-    let msg = "HTTP " + res.status;
-    try { const j = await res.json(); msg += " — " + (j.error?.message || JSON.stringify(j)).slice(0, 400); } catch (e) {}
-    throw new Error(msg);
-  }
-  const data = await res.json();
-  const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("\n");
-  if (!text) throw new Error("Empty model response" + (data.candidates?.[0]?.finishReason ? " (finishReason: " + data.candidates[0].finishReason + ")" : ""));
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+  const hopRes = await gppAi._geminiRunHops(url, apiKey, body, 0, "Validator");
+  if (!hopRes.ok) throw new Error(`HTTP ${hopRes.status} — ${hopRes.errorText}`);
+  const text = hopRes.parts.filter(p => p && !p.thought && p.text).map(p => p.text).join("");
+  if (!text) throw new Error("Empty model response" + (hopRes.candidate?.finishReason ? " (finishReason: " + hopRes.candidate.finishReason + ")" : ""));
   return text;
 }
 
@@ -1682,7 +1677,7 @@ const OR_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions";
 const OR_MODELS_URL = "https://openrouter.ai/api/v1/models";
 const OR_CATALOG_KEY = "osv:or:catalog";
 const OR_CATALOG_TTL_MS = 24 * 60 * 60 * 1000;
-const OR_EFFORT = { minimal: "low", low: "low", medium: "medium", high: "high" };
+const OR_EFFORT = { minimal: "low", low: "low", medium: "medium", high: "high", xhigh: "xhigh" };
 let orCatalog = [];
 
 /* OpenAI strict json_schema mode demands additionalProperties:false and a complete

@@ -188,7 +188,7 @@ Der statische System-Prompt (destillierte Regeln aus `SKILL.md`, `quellenlage.md
 - **Typische Fachfrage mit 2 Werkzeugaufrufen** (`get_control` + `check_standard_300_1`, zusammen ~1.400 Tokens Tool-Ergebnis, ~600 Tokens Antwort):
   - Runde 1 (kalt): ~5.000 Input + ~250 Output/Thoughts.
   - Runde 2 (Prefix im Cache): ~4.800 gecacht + ~1.600 neu + ~700 Output/Thoughts.
-  - Kosten auf `gemini-3.6-flash` / `gemini-4-hydrogen`: ca. **0,008 bis 0,018 USD** je Anfrage; auf `gemini-4-neon`: ca. **0,02 bis 0,04 USD** je Anfrage; Dauer im Browser 2 bis 6 Sekunden.
+  - Kosten auf `gemini-4-hydrogen`: ca. **0,008 bis 0,018 USD** je Anfrage (95 Prozent Cache-Rabatt ab 4.096 Prefix-Tokens, im Free-Tier kostenfrei); auf `gemini-4-neon`: ca. **0,02 bis 0,04 USD** je Anfrage; Dauer im Browser 2 bis 6 Sekunden. Für tiefe Analysen unterstützt `gppAi._geminiRunHops` außerdem Long Decode bis 1.048.576 Tokens über `continuationToken`-Hops (20 Minuten Timeout je Hop).
 - Jede Chat-Nachricht zeigt in einer Fußzeile die real gemessenen Werte aus `usageMetadata` (`Tools`, `Input-Tokens`, `Cache-Quote %`, `Output-Tokens`, `Dauer ms`), damit Cache-Verluste sofort auffallen.
 
 ---

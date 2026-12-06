@@ -1005,16 +1005,16 @@
             }
         }
 
-        // --- Modellauswahl -------------------------------------------------
-        // Nur lebende Gemini-3.x-Text-Modelle. Abgeschaltete Preview-IDs früherer
-        // Generationen sind hier bewusst nicht gelistet — sie liefern inzwischen 404.
-        const GEMINI_MODELS = [
-            { id: "gemini-3.6-flash",       label: "gemini-3.6-flash (Standard)" },
-            { id: "gemini-3.5-flash",       label: "gemini-3.5-flash" },
-            { id: "gemini-3.5-flash-lite",  label: "gemini-3.5-flash-lite (schnell, günstig)" },
-            { id: "gemini-3.1-pro-preview", label: "gemini-3.1-pro-preview (kostenpflichtig)" },
+        // --- Modellauswahl (zentral aus GPP_GEMINI_MODELS in gpp-core.js) ---
+        const GEMINI_MODELS = (typeof GPP_GEMINI_MODELS !== "undefined") ? GPP_GEMINI_MODELS : [
+            { id: "gemini-4-hydrogen",   label: "gemini-4-hydrogen (Standard · Free & Paid)" },
+            { id: "gemini-4-neon",       label: "gemini-4-neon (Judge / Prüfung · Paid)" },
+            { id: "gemini-4-carbon",     label: "gemini-4-carbon (Tiefstes Reasoning · Paid)" },
+            { id: "gemini-3.8-flash",    label: "gemini-3.8-flash (GA)" },
+            { id: "gemini-3.6-flash",    label: "gemini-3.6-flash (GA)" },
+            { id: "gemini-3.5-flash-lite", label: "gemini-3.5-flash-lite (schnell, günstig)" },
         ];
-        const DEFAULT_GEMINI_MODEL = "gemini-3.6-flash";
+        const DEFAULT_GEMINI_MODEL = (typeof GPP_DEFAULT_GEMINI_MODEL !== "undefined") ? GPP_DEFAULT_GEMINI_MODEL : "gemini-4-hydrogen";
         const MODEL_STORAGE_KEY = "gspp_gemini_model";
 
         function initModelSelect() {
@@ -1275,39 +1275,27 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
             L.info(`${label} → [Gemini] ${model} · Prompt ${(prompt.length / 1024).toFixed(1)}kb · System ${(systemPrompt.length / 1024).toFixed(1)}kb · Grounding ${grounding ? "an" : "aus"}`);
 
             const payload = {
-                contents: [{ role: "user", parts: [{ text: prompt }] }]
+                contents: [{ role: "user", parts: [{ text: prompt }] }],
+                generationConfig: {
+                    maxOutputTokens: gppAi.maxOutputForModel(model),
+                    thinkingConfig: { thinkingLevel: gppAi.thinkingForModel(model) },
+                },
             };
             if (grounding) payload.tools = [{ googleSearch: {} }];
-            // Thinking-Level aus der zentralen Konfiguration; "off"/Unbekanntes → kein thinkingConfig.
-            const thinking = (typeof gppCfg !== "undefined" ? gppCfg.get("ai:thinking") : "medium");
-            if (["minimal", "low", "medium", "high"].includes(thinking)) {
-                payload.generationConfig = { thinkingConfig: { thinkingLevel: thinking } };
-            }
 
             if (systemPrompt) {
                 payload.system_instruction = { parts: [{ text: systemPrompt }] };
             }
 
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': currentApiKey },
-                body: JSON.stringify(payload)
-            });
-
-            if (!res.ok) {
-                const raw = await res.text().catch(() => "");
-                let detail = raw;
-                try { detail = JSON.parse(raw).error?.message || raw; } catch (_) { /* kein JSON-Body */ }
-                console.error("API Fehler Details:", raw);
-                L.err(`${label} [Gemini] ${model} HTTP ${res.status} nach ${Math.round(performance.now() - t0)}ms — ${truncateError(detail || 'Unbekannt')}`);
-                const e = new Error(truncateError(`Status: ${res.status} - ${detail || 'Unbekannt'}`));
-                e.status = res.status;
+            const hopRes = await gppAi._geminiRunHops(url, currentApiKey, payload, 0, label);
+            if (!hopRes.ok) {
+                L.err(`${label} [Gemini] ${model} HTTP ${hopRes.status} nach ${Math.round(performance.now() - t0)}ms — ${truncateError(hopRes.errorText || 'Unbekannt')}`);
+                const e = new Error(truncateError(`Status: ${hopRes.status} - ${hopRes.errorText || 'Unbekannt'}`));
+                e.status = hopRes.status;
                 throw e;
             }
 
-            const json = await res.json();
-            const parts = json.candidates?.[0]?.content?.parts || [];
-            const text = parts.map(p => p.text || "").join("\n").trim();
+            const text = hopRes.parts.filter(p => p && !p.thought && p.text).map(p => p.text).join("").trim();
             L.ok(`${label} ← [Gemini] ${model} ${(text.length / 1024).toFixed(1)}kb in ${Math.round(performance.now() - t0)}ms`);
             return text || "Keine Antwort.";
         }
