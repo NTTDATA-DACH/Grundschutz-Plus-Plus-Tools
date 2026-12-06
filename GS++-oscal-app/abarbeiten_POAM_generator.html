@@ -731,6 +731,8 @@ function initSplitter(){
 }
 
 // INIT
+let _poamBootResolve=null;
+const _poamBootReady=new Promise(r=>{_poamBootResolve=r});
 document.addEventListener('DOMContentLoaded',()=>{
     const bv=document.getElementById('build-ver');if(bv)bv.textContent=BUILD;
     document.title=`OSCAL POA&M Generator ${BUILD}`;
@@ -738,7 +740,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     l.info(`OSCAL POA&M Generator ${BUILD} gestartet`);
     l.debug(`Katalog-Pin: commit ${GPP_CATALOG_PIN_COMMIT.slice(0,12)}… · SHA-256 ${GPP_CATALOG_PIN_SHA256.slice(0,12)}…`);
     if(location.protocol==='file:')l.warn('Aufruf über file:// — bei CORS-Fehlern das Verzeichnis mit "python -m http.server" ausliefern.');
-    initPrompts();loadAICfg();loadCatalog().then(()=>adoptFromSet())});
+    initPrompts();loadAICfg();loadCatalog().then(()=>adoptFromSet()).finally(()=>{if(_poamBootResolve)_poamBootResolve()})});
 
 // CATALOG
 async function loadCatalog(){const cs=document.getElementById('cat-status');const t0=performance.now();
@@ -1322,7 +1324,7 @@ function renderItems(){
         const titleText=c.title||it.title;
         const compEnc=gppAttrArg(it.component||'');
 
-        h+=`<div class="poam-card bg-slate-900 border border-slate-700 rounded-xl prio-${it.priority} ${od?'overdue':''}" data-i="${i}" data-cid="${(it.controlId||'').toLowerCase()}" data-t="${esc(it.title).toLowerCase()}" data-pr="${it.priority}" data-st="${it.status}" data-od="${od?1:0}" data-comp="${compEnc}">
+        h+=`<div class="poam-card bg-slate-900 border border-slate-700 rounded-xl prio-${esc(it.priority)} ${od?'overdue':''}" data-i="${i}" data-cid="${esc((it.controlId||'').toLowerCase())}" data-t="${esc(it.title).toLowerCase()}" data-pr="${esc(it.priority)}" data-st="${esc(it.status)}" data-od="${od?1:0}" data-comp="${compEnc}">
             <div class="flex items-center gap-2 p-3 cursor-pointer flex-wrap" onclick="togI(${i})">
                 <span class="sb ${pm.c}">${pm.l}</span>
                 ${it.controlId?`<span class="font-mono font-bold text-white text-xs">${esc(it.controlId)}</span>`:''}
@@ -1331,7 +1333,7 @@ function renderItems(){
                 <span class="sb ${sm.c} ml-auto flex-shrink-0">${sm.l}</span>
                 ${od?'<span class="text-red-400 text-[10px] font-bold" title="Überfällig">◬</span>':''}
                 ${msT?`<span class="text-[10px] text-slate-500 font-mono">${msD}/${msT} MS</span>`:''}
-                ${it.deadline?`<span class="text-[10px] text-slate-500 font-mono">${it.deadline}</span>`:''}
+                ${it.deadline?`<span class="text-[10px] text-slate-500 font-mono">${esc(it.deadline)}</span>`:''}
                 <svg class="chev w-3.5 h-3.5 text-slate-500 flex-shrink-0 ${POAM_OPEN.has(i)?'open':''}" id="ich-${i}" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg>
             </div>
             <div class="coll-content px-3 pb-3 ${POAM_OPEN.has(i)?'open':''}" id="ib-${i}">
@@ -1343,7 +1345,7 @@ function renderItems(){
                 <div class="grid grid-cols-2 md:grid-cols-5 gap-2 mb-3">
                     <div><label class="lbl">Priorität</label><select onchange="upd(${i},'priority',this.value);render()" class="inp text-xs">${['high','medium','low'].map(p=>`<option value="${p}" ${it.priority===p?'selected':''}>${PM[p].l}</option>`).join('')}</select></div>
                     <div><label class="lbl">Status</label><select onchange="upd(${i},'status',this.value);render()" class="inp text-xs">${Object.entries(SM).map(([k,v])=>`<option value="${k}" ${it.status===k?'selected':''}>${v.l}</option>`).join('')}</select></div>
-                    <div><label class="lbl">Frist</label><input type="date" value="${it.deadline}" onchange="upd(${i},'deadline',this.value);renderStats()" class="inp text-xs font-mono"></div>
+                    <div><label class="lbl">Frist</label><input type="date" value="${esc(it.deadline)}" onchange="upd(${i},'deadline',this.value);renderStats()" class="inp text-xs font-mono"></div>
                     <div><label class="lbl">Verantwortlich</label><input type="text" value="${esc(it.responsible)}" onchange="upd(${i},'responsible',this.value)" class="inp text-xs"></div>
                     <div><label class="lbl">Komponente</label><input type="text" value="${esc(it.component||'')}" onchange="upd(${i},'component',this.value);renderItems()" class="inp text-xs" placeholder="z.B. ISMS, App…"></div>
                 </div>
@@ -1506,6 +1508,7 @@ function setSt(id,ok,t){const e=document.getElementById(id);e.className=`px-2 py
 if(typeof gppAgentHost!=='undefined'){
     gppAgentHost.register({
         toolId:GPP_TOOL_ID,
+        ready:_poamBootReady,
         getSnapshot(){
             return{
                 toolId:GPP_TOOL_ID,

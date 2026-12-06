@@ -3626,16 +3626,21 @@ if (typeof gppAgentHost !== "undefined") {
     async applyProposal({ kind, payload }) {
       if (kind !== "profile" || !state.profileDef?.profile) return { handled: false };
       const activeId = state.editArtId || s3.lastArtId || "";
-      if (payload.artefactId && activeId && payload.artefactId !== activeId) return { handled: false };
+      if (payload.artefactId && payload.artefactId !== activeId) return { handled: false };
       const prof = state.profileDef.profile;
       if (!Array.isArray(prof.imports) || !prof.imports.length) return { handled: false };
       if (!Array.isArray(prof.imports[0]["include-controls"]) || !prof.imports[0]["include-controls"].length) {
         prof.imports[0]["include-controls"] = [{ "with-ids": [] }];
       }
       const list = prof.imports[0]["include-controls"][0]["with-ids"] || (prof.imports[0]["include-controls"][0]["with-ids"] = []);
-      if (payload.action === "include" && !list.includes(payload.controlId)) list.push(payload.controlId);
+      if (payload.action === "include") {
+        if (!list.includes(payload.controlId)) list.push(payload.controlId);
+        if (typeof s3 !== "undefined" && s3.removed) s3.removed.delete(payload.controlId);
+      }
       if (payload.action === "exclude") {
-        prof.imports[0]["include-controls"][0]["with-ids"] = list.filter(id => id !== payload.controlId);
+        const filtered = list.filter(id => id !== payload.controlId);
+        if (!filtered.length) throw new Error("Das letzte Control eines Profil-Imports darf nicht entfernt werden (OSCAL minItems: 1).");
+        prof.imports[0]["include-controls"][0]["with-ids"] = filtered;
       }
       if (payload.action === "set_param") {
         if (!prof.modify) prof.modify = {};
@@ -3650,10 +3655,12 @@ if (typeof gppAgentHost !== "undefined") {
         let alt = prof.modify.alters.find(a => a["control-id"] === payload.controlId);
         if (!alt) { alt = { "control-id": payload.controlId, adds: [] }; prof.modify.alters.push(alt); }
         if (!Array.isArray(alt.adds)) alt.adds = [];
+        const partId = `${payload.controlId}_agent_note`;
+        alt.adds = alt.adds.filter(ad => !(ad.parts || []).some(pt => pt && pt.id === partId));
         alt.adds.push({
           position: "ending",
           parts: [{
-            id: `${payload.controlId}_agent_note`,
+            id: partId,
             name: "guidance",
             ns: "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/agent-note",
             prose: payload.prose,

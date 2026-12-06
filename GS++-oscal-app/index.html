@@ -338,6 +338,7 @@
         b.classList.toggle("active", on);
         if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
       });
+      if (typeof gppAgentHost !== "undefined") gppAgentHost.notifyNavigating();
       loading.classList.remove("hidden");
       frame.src = app.file;
       frame.title = app.desc;

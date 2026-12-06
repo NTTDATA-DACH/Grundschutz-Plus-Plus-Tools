@@ -715,6 +715,8 @@ const METHOD_COL={EXAMINE:'oklch(0.70 0.15 240)',INTERVIEW:'oklch(0.80 0.15 80)'
 // ============================================================
 // INIT
 // ============================================================
+let _pruefungBootResolve=null;
+const _pruefungBootReady=new Promise(r=>{_pruefungBootResolve=r});
 document.addEventListener('DOMContentLoaded',()=>{
     initSplitter();
     L.info('OSCAL AP & AR — build 9.7.4 gestartet');
@@ -725,7 +727,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     gppMappings.onLog=(level,text)=>(L[level]||L.info)(text);
     gppMappings.prefetch();
     // Katalog zuerst — die Set-Übernahme (initSSP) braucht den Control-Index.
-    loadCatalog().then(bootFromSet);
+    loadCatalog().then(bootFromSet).finally(()=>{if(_pruefungBootResolve)_pruefungBootResolve()});
 });
 
 // ============================================================
@@ -1891,7 +1893,7 @@ function renderControls(){
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
                         <div><span class="text-slate-500">Status:</span> <span class="sb" style="${sm.st}">${sm.l}</span></div>
                         ${info.user?`<div><span class="text-slate-500">Bearbeiter:</span> <span class="text-white font-semibold">${esc(info.user)}</span></div>`:''}
-                        ${info.date?`<div><span class="text-slate-500">Datum:</span> <span class="text-white">${info.date}</span></div>`:''}
+                        ${info.date?`<div><span class="text-slate-500">Datum:</span> <span class="text-white">${esc(info.date)}</span></div>`:''}
                         ${hasStmtId?`<div><span class="text-slate-500">Reifegrad:</span> <span class="text-cyan-300 font-mono font-bold">${esc(info.stmtId)}</span></div>`:''}
                     </div>
                     ${info.desc?`<div class="mt-1.5 text-xs text-emerald-200/80 italic border-t border-emerald-800/30 pt-1.5">◇ „${esc(info.desc)}“</div>`:''}
@@ -2260,6 +2262,7 @@ function setSt(id,ok,txt){setPill(id,ok?'ok':'warn',`${ok?'◉':'◐'} ${esc(txt
 if(typeof gppAgentHost!=='undefined'){
     gppAgentHost.register({
         toolId:GPP_TOOL_ID,
+        ready:_pruefungBootReady,
         getSnapshot(){
             return{
                 toolId:GPP_TOOL_ID,
@@ -2302,11 +2305,18 @@ if(typeof gppAgentHost!=='undefined'){
         },
         async applyProposal({kind,payload}){
             if(kind!=='ar'||!S.allCids.size)return{handled:false};
+            const cid=payload.controlId;
+            if(!S.allCids.has(cid)||S.excluded.has(cid))return{handled:false};
+            let cuuid=payload.componentUuid||'__none';
+            if(!S.compGroups.get(cuuid)?.has(cid)){
+                if(S.compGroups.get('__none')?.has(cid))cuuid='__none';
+                else return{handled:false};
+            }
             clearTimeout(_syncT);
-            window.setF(payload.controlId,payload.componentUuid,'status',payload.status);
-            window.setF(payload.controlId,payload.componentUuid,'remarks',payload.remarks||'');
-            if(payload.observation)window.setF(payload.controlId,payload.componentUuid,'observation',payload.observation);
-            document.querySelectorAll(`.ctrl-row[data-cid="${CSS.escape(payload.controlId)}"][data-cuuid="${CSS.escape(payload.componentUuid)}"] textarea`).forEach(ta=>{
+            window.setF(cid,cuuid,'status',payload.status);
+            window.setF(cid,cuuid,'remarks',payload.remarks||'');
+            if(payload.observation)window.setF(cid,cuuid,'observation',payload.observation);
+            document.querySelectorAll(`.ctrl-row[data-cid="${CSS.escape(cid)}"][data-cuuid="${CSS.escape(cuuid)}"] textarea`).forEach(ta=>{
                 if(ta.id.startsWith('f-r-'))ta.value=payload.remarks||'';
                 if(payload.observation&&ta.id.startsWith('f-o-'))ta.value=payload.observation;
             });

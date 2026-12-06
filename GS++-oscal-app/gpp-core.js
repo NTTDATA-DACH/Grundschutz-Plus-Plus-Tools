@@ -3014,22 +3014,29 @@ const gppAi = {
       for (let round = 0; round <= maxRounds; round++) {
         if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
         const forceFinal = round === maxRounds || !gemDecls.length;
+        let reqContents = contents;
+        if (forceFinal && round === maxRounds && contents.length) {
+          const finalInstruction = { text: "Fasse die Antwort jetzt abschließend auf Basis der vorliegenden Werkzeugdaten zusammen, ohne weitere Werkzeuge aufzurufen." };
+          const last = contents[contents.length - 1];
+          /* Rollen-Alternierung wahren: endet contents bereits auf role:"user"
+             (durch functionResponse), wird der Text-Part an denselben Turn gehaengt
+             statt zwei aufeinanderfolgende user-Turns zu senden (HTTP 400). */
+          reqContents = last && last.role === "user"
+            ? contents.slice(0, -1).concat([{ role: "user", parts: (last.parts || []).concat([finalInstruction]) }])
+            : contents.concat([{ role: "user", parts: [finalInstruction] }]);
+        }
         let hopRes = null;
         for (let variant = 0; variant < (allowThinking ? 2 : 1); variant++) {
           const useThink = allowThinking && variant === 0;
           const body = {
-            contents: forceFinal && round === maxRounds
-              ? contents.concat([{ role: "user", parts: [{ text: "Fasse die Antwort jetzt abschließend auf Basis der vorliegenden Werkzeugdaten zusammen, ohne weitere Werkzeuge aufzurufen." }] }])
-              : contents,
+            contents: reqContents,
             generationConfig: useThink
               ? { maxOutputTokens: maxOut, thinkingConfig: { thinkingLevel: lvl } }
               : { maxOutputTokens: Math.min(maxOut, 65536) },
           };
           if (sys) body.system_instruction = { parts: [{ text: sys }] };
-          /* WICHTIG fuer implizites Prefix-Caching auf Gemini 4: tools stehen im
-             serialisierten Prefix VOR system_instruction! Weglassen auf der letzten
-             Runde wuerde den gesamten Prefix-Cache brechen -> tools bleiben gesetzt,
-             functionCallingConfig mode NONE erzwingt die Abschlussantwort cache-stabil! */
+          /* WICHTIG fuer implizites Prefix-Caching & Protokolltreue: tools bleiben
+             auch auf forceFinal im Body, und mode:"NONE" unterbindet weitere Calls. */
           if (gemDecls.length) {
             body.tools = [{ functionDeclarations: gemDecls }];
             if (forceFinal) body.toolConfig = { functionCallingConfig: { mode: "NONE" } };
@@ -3053,6 +3060,7 @@ const gppAi = {
           const text = parts.filter(p => p && !p.thought && p.text).map(p => p.text).join("");
           return { text, usage: totals };
         }
+        if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
         totals.toolCalls += fCalls.length;
         /* Alle Original-Parts (inkl. thoughtSignature bei Gemini 3/4) im model-Turn bewahren! */
         contents.push({ role: "model", parts });
@@ -3093,7 +3101,13 @@ const gppAi = {
         ? messages.concat([{ role: "user", content: "Fasse die Antwort jetzt abschließend auf Basis der vorliegenden Werkzeugdaten zusammen." }])
         : messages;
       const body = { model: t.model, messages: reqMsgs };
-      if (!forceFinal) { body.tools = oaiTools; body.tool_choice = "auto"; }
+      /* Enthielt der Verlauf bereits tool_calls / role:"tool", verlangen OpenAI und
+         OpenRouter weiterhin body.tools im Request (sonst HTTP 400). tool_choice:"none"
+         unterbindet auf der Abschlussrunde weitere Tool-Aufrufe. */
+      if (oaiTools.length && (!forceFinal || round > 0)) {
+        body.tools = oaiTools;
+        body.tool_choice = forceFinal ? "none" : "auto";
+      }
       if (t.backend === "openrouter") body.reasoning = { effort: GPP_AI_EFFORT[this.thinking(opts)] };
       const t0 = performance.now();
       const res = await this._fetchWithRetry(url, { method: "POST", headers, body: JSON.stringify(body) }, retries, `${label} R${round + 1}`);
@@ -3103,7 +3117,7 @@ const gppAi = {
         if (res.status === 400 && !forceFinal && t.backend === "openai" && round === 0) {
           this.log("warn", `${label}: Endpoint lehnt native tools ab (400) · Wechsel auf JSON-ReAct-Fallback`);
           totals.mode = "openai-react";
-          return await this._chatReActFallback(t, sys, normHistory, tools, toolMap, opts, label, totals);
+          return await this._chatReActFallback(t, sys, normHistory, tools, toolMap, opts, label, totals, addUsage);
         }
         throw new Error(`${this.label(t.backend)} API (${res.status}): ${errMsg}`);
       }
@@ -3124,6 +3138,7 @@ const gppAi = {
       if (!tCalls.length) {
         return { text: String(msg.content ?? ""), usage: totals };
       }
+      if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
       totals.toolCalls += tCalls.length;
       const assistantTurn = { role: "assistant", content: msg.content ?? null, tool_calls: tCalls };
       if (msg.reasoning_details) assistantTurn.reasoning_details = msg.reasoning_details;
@@ -3141,7 +3156,7 @@ const gppAi = {
     }
     throw new Error(`${label}: Maximale Werkzeugrunden (${maxRounds}) überschritten.`);
   },
-  async _chatReActFallback(t, sys, normHistory, tools, toolMap, opts, label, totals) {
+  async _chatReActFallback(t, sys, normHistory, tools, toolMap, opts, label, totals, addUsage) {
     const reactSchema = {
       type: "object",
       properties: {
@@ -3157,15 +3172,47 @@ const gppAi = {
     const reactSys = `${sys}\n\nAntworte strikt als JSON {action, tool_name, tool_args_json, answer_markdown}. Fuer einen Werkzeugaufruf setze action="call_tool", tool_name und tool_args_json (JSON-Objekt als String). Fuer die Endantwort setze action="final_answer" und answer_markdown.\nVerfuegbare Werkzeuge:\n${cat}`;
     let transcript = normHistory.map(m => `[${m.role.toUpperCase()}]\n${m.content}`).join("\n\n");
     const maxRounds = Math.max(1, Math.min(Number(opts.maxRounds) || 6, 10));
+    const retries = this.retries(opts);
+    const url = `${t.baseUrl}/chat/completions`;
+    const headers = { "Content-Type": "application/json", "Authorization": `Bearer ${t.key}` };
+
     for (let round = 0; round <= maxRounds; round++) {
       if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
-      const t0 = performance.now();
-      const step = await this._chat(t, reactSys, transcript, { schema: reactSchema, thinking: opts.thinking }, `${label} ReAct R${round + 1}`);
-      totals.calls++;
-      totals.ms += Math.round(performance.now() - t0);
+      const promptText = round === maxRounds
+        ? `${transcript}\n\n[SYSTEM]\nKeine weiteren Werkzeugaufrufe: setze jetzt zwingend action="final_answer" und schreibe die Antwort in answer_markdown.`
+        : transcript;
+      let step = null;
+      const variants = [true, false];
+      for (let v = 0; v < variants.length; v++) {
+        const body = { model: t.model, messages: [{ role: "system", content: reactSys }, { role: "user", content: promptText }] };
+        if (variants[v]) body.response_format = { type: "json_schema", json_schema: { name: "gpp_result", strict: true, schema: reactSchema } };
+        const t0 = performance.now();
+        const res = await this._fetchWithRetry(url, { method: "POST", headers, body: JSON.stringify(body) }, retries, `${label} ReAct R${round + 1}`);
+        const dt = performance.now() - t0;
+        if (!res.ok) {
+          const errMsg = await this.errorText(res);
+          if (variants[v] && res.status === 400 && v < variants.length - 1) continue;
+          throw new Error(`${this.label(t.backend)} API (${res.status}): ${errMsg}`);
+        }
+        const data = await res.json();
+        if (data.error) throw new Error(`${this.label(t.backend)} API: ${this.truncate(data.error.message || JSON.stringify(data.error))}`);
+        const usage = data.usage || {};
+        if (addUsage) {
+          addUsage({
+            input: usage.prompt_tokens || 0,
+            output: usage.completion_tokens || 0,
+            thoughts: usage.completion_tokens_details?.reasoning_tokens || 0,
+            cacheRead: usage.prompt_tokens_details?.cached_tokens || 0,
+          }, dt);
+        }
+        const rawText = String(data.choices?.[0]?.message?.content ?? "");
+        step = this.parseJson(rawText);
+        break;
+      }
       if (!step || step.action === "final_answer" || round === maxRounds) {
         return { text: String((step && step.answer_markdown) || ""), usage: totals };
       }
+      if (this.cancel.requested) throw new Error(GPP_AI_CANCELLED);
       let args = {};
       try { args = step.tool_args_json ? JSON.parse(step.tool_args_json) : {}; } catch (e) {}
       totals.toolCalls++;
@@ -3983,12 +4030,15 @@ const gppMappings = {
    postMessage und zufaelligem 128-Bit-Sitzungstoken, im Standalone-Betrieb direkt
    im selben Prozess. */
 const gppAgentHost = (() => {
+  const ALLOWED_METHODS = new Set(["getSnapshot", "filter", "navigate", "applyProposal"]);
   const isEmbedded = typeof window !== "undefined" && window.parent && window.parent !== window && window.name === "gpp-embedded-frame";
   let localAdapter = null;
   let frameEl = null;
   let parentToken = "";
   let childAcceptedToken = "";
+  let childStorageVerified = false;
   let childReadyToolId = "";
+  let frameNavigating = false;
   const pending = new Map();
   const readyWaiters = [];
   let seq = 0;
@@ -3996,7 +4046,7 @@ const gppAgentHost = (() => {
   function makeToken() {
     try {
       const existing = sessionStorage.getItem(GPP_CFG_PREFIX + "agent:rpc");
-      if (existing && existing.length >= 32) return existing;
+      if (existing && /^[0-9a-f]{32,}$/i.test(existing)) return existing;
     } catch (e) {}
     const bytes = new Uint8Array(16);
     if (typeof crypto !== "undefined" && crypto.getRandomValues) crypto.getRandomValues(bytes);
@@ -4004,6 +4054,25 @@ const gppAgentHost = (() => {
     const tok = Array.from(bytes).map(b => b.toString(16).padStart(2, "0")).join("");
     try { sessionStorage.setItem(GPP_CFG_PREFIX + "agent:rpc", tok); } catch (e) {}
     return tok;
+  }
+  function writeLocalProof(tok) {
+    try {
+      localStorage.setItem(GPP_CFG_PREFIX + "agent:rpc-proof", JSON.stringify({ token: tok, ts: Date.now() }));
+    } catch (e) {}
+  }
+  function verifyTokenSharedStorage(candidateToken) {
+    if (!candidateToken || typeof candidateToken !== "string" || candidateToken.length < 32) return false;
+    try {
+      if (sessionStorage.getItem(GPP_CFG_PREFIX + "agent:rpc") === candidateToken) return true;
+    } catch (e) {}
+    try {
+      const raw = localStorage.getItem(GPP_CFG_PREFIX + "agent:rpc-proof");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.token === candidateToken && Math.abs(Date.now() - Number(parsed.ts || 0)) < 120000) return true;
+      }
+    } catch (e) {}
+    return false;
   }
   function targetOrigin() {
     if (typeof location === "undefined") return "*";
@@ -4014,14 +4083,24 @@ const gppAgentHost = (() => {
   function sameOriginOk(ev) {
     if (typeof location === "undefined") return true;
     if (location.protocol === "http:" || location.protocol === "https:") return ev.origin === location.origin;
-    return true;
+    if (location.protocol === "file:") return ev.origin === "null";
+    return false;
   }
   function sendHello() {
     if (!frameEl || !frameEl.contentWindow) return;
     if (!parentToken) parentToken = makeToken();
+    writeLocalProof(parentToken);
     try {
       frameEl.contentWindow.postMessage({ _gppAgent: "hello", token: parentToken }, targetOrigin());
     } catch (e) {}
+  }
+  function emitChildReady() {
+    if (!isEmbedded || !childAcceptedToken || !localAdapter) return;
+    Promise.resolve(localAdapter.ready).catch(() => {}).then(() => {
+      try {
+        window.parent.postMessage({ _gppAgent: "ready", token: childAcceptedToken, toolId: localAdapter.toolId || "" }, targetOrigin());
+      } catch (e) {}
+    });
   }
 
   if (typeof window !== "undefined") {
@@ -4032,13 +4111,14 @@ const gppAgentHost = (() => {
 
       if (isEmbedded) {
         if (ev.source !== window.parent) return;
-        if (d._gppAgent === "hello" && typeof d.token === "string" && d.token.length >= 16) {
+        if (d._gppAgent === "hello" && typeof d.token === "string" && d.token.length >= 32) {
+          const sharedOk = verifyTokenSharedStorage(d.token);
+          /* Unter http(s): ist sharedOk immer true (gleiche Tab-sessionStorage);
+             unter file:// erlaubt nur ein nachgewiesener gemeinsamer Storage Schreiboperationen. */
+          if ((location.protocol === "http:" || location.protocol === "https:") && !sharedOk) return;
           childAcceptedToken = d.token;
-          if (localAdapter) {
-            Promise.resolve(localAdapter.ready).catch(() => {}).then(() => {
-              window.parent.postMessage({ _gppAgent: "ready", token: childAcceptedToken, toolId: localAdapter.toolId || "" }, targetOrigin());
-            });
-          }
+          childStorageVerified = sharedOk;
+          emitChildReady();
           return;
         }
         if (d._gppAgent === "req") {
@@ -4046,8 +4126,15 @@ const gppAgentHost = (() => {
           const reply = payload => {
             try { window.parent.postMessage({ _gppAgent: "res", token: childAcceptedToken, reqId: d.reqId, ...payload }, targetOrigin()); } catch (e) {}
           };
-          if (!localAdapter || typeof localAdapter[d.method] !== "function") {
+          if (!ALLOWED_METHODS.has(d.method) || !localAdapter || !Object.prototype.hasOwnProperty.call(localAdapter, d.method) || typeof localAdapter[d.method] !== "function") {
             reply({ ok: false, error: `Methode "${d.method}" wird von ${localAdapter ? localAdapter.toolId : "dieser Ansicht"} nicht angeboten.` });
+            return;
+          }
+          if (d.method === "applyProposal" && !childStorageVerified) {
+            /* Falls Browser (z. B. strikte file://-Partitionierung) keinen gemeinsamen
+               Storage zwischen Eltern- und Kind-Frame belegen kann, uebernimmt der
+               Offline-Pfad im Elternfenster (nach dessen clickEvent.isTrusted-Pruefung). */
+            reply({ ok: true, result: { handled: false } });
             return;
           }
           try {
@@ -4063,9 +4150,14 @@ const gppAgentHost = (() => {
 
       /* Elternfenster (index.html) */
       if (!frameEl || ev.source !== frameEl.contentWindow) return;
+      if (d._gppAgent === "boot") {
+        sendHello();
+        return;
+      }
       if (!parentToken || d.token !== parentToken) return;
       if (d._gppAgent === "ready") {
         childReadyToolId = String(d.toolId || "");
+        frameNavigating = false;
         const waiters = readyWaiters.splice(0, readyWaiters.length);
         waiters.forEach(w => w.resolve(childReadyToolId));
       } else if (d._gppAgent === "res" && pending.has(d.reqId)) {
@@ -4082,20 +4174,25 @@ const gppAgentHost = (() => {
     isEmbedded,
     register(adapter) {
       localAdapter = adapter || null;
-      if (isEmbedded && childAcceptedToken && localAdapter) {
-        Promise.resolve(localAdapter.ready).catch(() => {}).then(() => {
-          try { window.parent.postMessage({ _gppAgent: "ready", token: childAcceptedToken, toolId: localAdapter.toolId || "" }, targetOrigin()); } catch (e) {}
-        });
+      if (isEmbedded && localAdapter) {
+        if (childAcceptedToken) emitChildReady();
+        else {
+          try { window.parent.postMessage({ _gppAgent: "boot", toolId: localAdapter.toolId || "" }, targetOrigin()); } catch (e) {}
+        }
       }
       return localAdapter;
     },
     local() { return localAdapter; },
+    notifyNavigating() {
+      childReadyToolId = "";
+      frameNavigating = true;
+    },
+    isNavigating() { return frameNavigating; },
     attachFrame(iframe) {
       frameEl = iframe;
       if (!parentToken) parentToken = makeToken();
       if (frameEl) {
         frameEl.addEventListener("load", () => {
-          childReadyToolId = "";
           sendHello();
         });
         sendHello();
@@ -4105,12 +4202,17 @@ const gppAgentHost = (() => {
       if (frameEl) return childReadyToolId;
       return localAdapter ? (localAdapter.toolId || "") : "";
     },
+    async resolveActiveToolId(timeoutMs = 3500) {
+      if (!frameEl) return localAdapter ? (localAdapter.toolId || "") : "";
+      if (childReadyToolId && !frameNavigating) return childReadyToolId;
+      return await this.waitFrameReady(timeoutMs);
+    },
     waitFrameReady(timeoutMs = 4500) {
       if (!frameEl) return Promise.resolve(localAdapter ? (localAdapter.toolId || "") : "");
       sendHello();
-      if (childReadyToolId) return Promise.resolve(childReadyToolId);
+      if (childReadyToolId && !frameNavigating) return Promise.resolve(childReadyToolId);
       return new Promise(resolve => {
-        const timer = setTimeout(() => resolve(""), timeoutMs);
+        const timer = setTimeout(() => { frameNavigating = false; resolve(childReadyToolId || ""); }, timeoutMs);
         readyWaiters.push({ resolve: id => { clearTimeout(timer); resolve(id); } });
       });
     },

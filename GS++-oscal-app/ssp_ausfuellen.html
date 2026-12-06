@@ -1092,7 +1092,9 @@ Controls (ID · Titel · Anforderung · Stufen):
         // Mappings (ED23, ISO 27001/2, C5:2026, ENISA NIS2): zentral in gpp-core.js, nicht blockierend.
         gppMappings.onLog = (level, text) => (L[level] || L.info)(text);
         gppMappings.prefetch();
-        bootFromSet();
+        let _sspBootResolve = null;
+        window.__sspBootReady = new Promise(r => { _sspBootResolve = r; });
+        bootFromSet().finally(() => { if (_sspBootResolve) _sspBootResolve(); });
 
         // Header Toggles
         document.querySelectorAll('.collapsible-header').forEach(header => {
@@ -2448,9 +2450,9 @@ Controls (ID · Titel · Anforderung · Stufen):
                 <div class="text-[9px] text-amber-400 uppercase font-bold mb-1">Vorlage aus BSI-Komponente${vorlage.name ? ` · ${escV(vorlage.name)}` : ''}</div>${escV(vorlage.text)}</div>`
             : '';
 
-        return `<div class="ctrl-entry border border-slate-700 bg-slate-800 rounded-lg p-3 shadow-sm" data-cid="${cid}" data-comp="${comp.uuid}" data-filter="${fStr}" data-search="${sStr}">
+        return `<div class="ctrl-entry border border-slate-700 bg-slate-800 rounded-lg p-3 shadow-sm" data-cid="${escV(cid)}" data-comp="${escV(comp.uuid)}" data-filter="${escV(fStr)}" data-search="${escV(sStr)}">
             <div class="flex justify-between items-start mb-2">
-                <h4 class="font-bold text-white text-sm"><span class="text-blue-400 font-mono mr-1">${cid}</span> ${title}</h4>
+                <h4 class="font-bold text-white text-sm"><span class="text-blue-400 font-mono mr-1">${escV(cid)}</span> ${title}</h4>
                 <select id="state-${rk}" onchange="updateStatus(this)" class="inp text-xs py-1 px-2 w-32 font-bold ${st==='implemented'?'text-emerald-400':st==='not-implemented'?'text-red-400':st==='not-applicable'?'text-slate-500':'text-amber-400'}">
                     <option value="" ${st===''?'selected':''}>Offen</option>
                     <option value="implemented" ${st==='implemented'?'selected':''}>Umgesetzt</option>
@@ -2472,7 +2474,7 @@ Controls (ID · Titel · Anforderung · Stufen):
             ${pTxtParsed ? `<div class="p-2.5 bg-slate-900/50 rounded border border-slate-600 text-xs text-slate-300 leading-relaxed mb-3">${pTxtParsed}${stmtPropsHtml}</div>` : ''}
 
             ${pRef.size > 0 ? `<div class="mb-3 p-2 bg-blue-900/10 border border-blue-900/30 rounded grid grid-cols-1 md:grid-cols-2 gap-2">
-                ${Array.from(pRef).map(pid => `<div><label class="block text-[9px] text-blue-400 uppercase font-bold">${catalogParamMap.get(pid)?.label||pid}</label><input type="text" data-param-id="${pid}" class="param-input inp text-xs py-1 px-2 w-full" value="${(pMap.get(pid)||(profileModifications.setParams.get(pid)||'')).replace(/"/g,'&quot;')}"></div>`).join('')}
+                ${Array.from(pRef).map(pid => `<div><label class="block text-[9px] text-blue-400 uppercase font-bold">${escV(catalogParamMap.get(pid)?.label||pid)}</label><input type="text" data-param-id="${escV(pid)}" class="param-input inp text-xs py-1 px-2 w-full" value="${escV(pMap.get(pid)||(profileModifications.setParams.get(pid)||''))}"></div>`).join('')}
             </div>` : ''}
 
             ${vorlageHtml}
@@ -2480,15 +2482,15 @@ Controls (ID · Titel · Anforderung · Stufen):
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
                 <div><label class="block text-[10px] text-slate-400 uppercase font-bold mb-0.5">Kommentar</label><textarea id="desc-${rk}" rows="2" class="inp text-xs w-full p-1.5">${escV(sReq?.description||'')}</textarea></div>
                 <div class="flex flex-col gap-2">
-                    <div><label class="block text-[10px] text-slate-400 uppercase font-bold mb-0.5">Bearbeiter</label><input type="text" id="name-${rk}" list="bearbeiter-liste" autocomplete="off" class="inp text-xs py-1 px-2 w-full" value="${sReqPropVal('implementing-user')}" title="Freitext; die Liste schlägt Namen vor, die im SSP schon stehen, und das angemeldete Konto"></div>
-                    <div><label class="block text-[10px] text-slate-400 uppercase font-bold mb-0.5">Datum</label><input type="date" id="date-${rk}" class="inp text-xs py-1 px-2 w-full" value="${sReqPropVal('implementation-date')}"></div>
+                    <div><label class="block text-[10px] text-slate-400 uppercase font-bold mb-0.5">Bearbeiter</label><input type="text" id="name-${rk}" list="bearbeiter-liste" autocomplete="off" class="inp text-xs py-1 px-2 w-full" value="${escV(sReqPropVal('implementing-user'))}" title="Freitext; die Liste schlägt Namen vor, die im SSP schon stehen, und das angemeldete Konto"></div>
+                    <div><label class="block text-[10px] text-slate-400 uppercase font-bold mb-0.5">Datum</label><input type="date" id="date-${rk}" class="inp text-xs py-1 px-2 w-full" value="${escV(sReqPropVal('implementation-date'))}"></div>
                 </div>
             </div>
             ${nachweisHtml}
             ${stmts.length ? `<div class="mb-3 space-y-1.5">
                 <label class="block text-[10px] text-slate-400 uppercase font-bold">Reifegrad (aus Profil)</label>
                 <label class="flex items-center gap-2 p-1.5 bg-slate-900/50 rounded border border-slate-700 cursor-pointer hover:bg-slate-800"><input type="radio" name="mat-${rk}" value="manual" ${!selId?'checked':''} class="form-radio text-emerald-500 h-3 w-3"><span class="text-xs text-slate-300">Manuell (kein Level gewählt)</span></label>
-                ${stmts.map(s => `<label class="flex items-center gap-2 p-1.5 bg-slate-900/50 rounded border border-slate-700 cursor-pointer hover:bg-slate-800"><input type="radio" name="mat-${rk}" value="${s['statement-id']||''}" ${selId===s['statement-id']?'checked':''} class="form-radio text-emerald-500 h-3 w-3"><div class="text-xs"><span class="font-bold text-emerald-400">${s.description||s['statement-id']||''}</span> <span class="text-slate-400">${s.statementText||s.props?.find(p => p && p.name==='statement')?.value||''}</span></div></label>`).join('')}
+                ${stmts.map(s => `<label class="flex items-center gap-2 p-1.5 bg-slate-900/50 rounded border border-slate-700 cursor-pointer hover:bg-slate-800"><input type="radio" name="mat-${rk}" value="${escV(s['statement-id']||'')}" ${selId===s['statement-id']?'checked':''} class="form-radio text-emerald-500 h-3 w-3"><div class="text-xs"><span class="font-bold text-emerald-400">${escV(s.description||s['statement-id']||'')}</span> <span class="text-slate-400">${escV(s.statementText||s.props?.find(p => p && p.name==='statement')?.value||'')}</span></div></label>`).join('')}
             </div>` : ''}
 
             <div class="border-t border-slate-700 pt-3 flex gap-2 flex-wrap items-center">
@@ -2534,6 +2536,7 @@ Controls (ID · Titel · Anforderung · Stufen):
         if (abfrageNeu) implementationView.limit = 120;
 
         const rerender = () => {
+            if (!implementationView.ssp) return;
             // Erst den Stand aus dem DOM einsammeln, dann neu zeichnen — nie umgekehrt.
             updateSSPFromDOM();
             const hatteFokus = document.activeElement === suchfeld;
@@ -3921,6 +3924,10 @@ Controls (ID · Titel · Anforderung · Stufen):
     if (typeof gppAgentHost !== 'undefined') {
         gppAgentHost.register({
             toolId: GPP_TOOL_ID,
+            ready: new Promise(r => {
+                if (document.readyState !== 'loading' && window.__sspBootReady) window.__sspBootReady.finally(r);
+                else document.addEventListener('DOMContentLoaded', () => Promise.resolve(window.__sspBootReady).finally(r));
+            }),
             getSnapshot() {
                 const ssp = sspData?.['system-security-plan'] || null;
                 return {
