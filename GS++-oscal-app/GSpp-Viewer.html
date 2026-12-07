@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/15.0.0/marked.min.js" integrity="sha384-5S+6C4bM5PFDRwie5G8wVUoq/5EzdFEaE2bg7xLLhNiz4fjj7fsecAfOl8VzZ/co" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="gpp-core.css?v=4.4">
+    <link rel="stylesheet" href="gpp-core.css?v=4.5">
     <script>/* Farbschema vor dem ersten Rendern (gpp-core.js laedt erst am Ende): Wert aus localStorage, Vorgabe dunkel, "system" = kein Attribut */try{var _t=localStorage.getItem("gpp:cfg:ui:theme")||"dark";if(_t!=="system")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
     <style>
     /* Optionsliste zeichnet das OS — halbtransparente Flaechen greifen dort nicht */
@@ -586,6 +586,13 @@
         <section class="rail-sec" id="sec-load">
             <span class="section-label"><span class="g">⤓</span>Katalog hinzufügen</span>
 
+            <div class="rail-note" id="setCatalogStatus">Kataloge aus dem aktiven Set werden geladen …</div>
+            <select id="setCatalogSelect" class="filter-select" aria-label="Katalog aus dem aktiven Set auswählen" onchange="updateSetCatalogLoadAvailability()" disabled>
+                <option value="">-- Katalog aus aktivem Set --</option>
+            </select>
+            <button type="button" class="btn-primary" id="loadSetCatalogBtn" onclick="loadCatalogFromSet()" disabled>▶ Katalog aus Set öffnen</button>
+
+            <div style="text-align:center; padding: 12px 0 8px; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.16em; color: var(--text-quiet);">EXTERNE KATALOGQUELLEN</div>
             <select id="quickSelect" class="filter-select" onchange="updateUrlFromSelect()" style="border-color: oklch(0.7 0.18 300 / 0.4);">
                 <option value="">-- Schnellauswahl --</option>
                 <option value="https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json">Anwenderkatalog (GS++, Pin dc44ea4fb581)</option>
@@ -667,7 +674,7 @@
         </div>
     </div>
 
-<script src="gpp-core.js?v=4.4"></script>
+<script src="gpp-core.js?v=4.5"></script>
     <script>
         if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 4.3) {
             document.body.innerHTML = '<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">' +
@@ -739,7 +746,7 @@
         };
 
         // Einzige Quelle der Build-Version. Titel und Topbar-Badge werden daraus gesetzt.
-        const BUILD_VERSION = "v9.14";
+        const BUILD_VERSION = "v9.15";
 
         const byId = id => document.getElementById(id);
 
@@ -937,6 +944,78 @@
             const input = document.getElementById('urlInput');
             if (select.value) {
                 input.value = select.value;
+            }
+        }
+
+        let setCatalogRefreshId = 0;
+
+        async function refreshSetCatalogOptions() {
+            const select = byId('setCatalogSelect');
+            const button = byId('loadSetCatalogBtn');
+            const status = byId('setCatalogStatus');
+            if (!select || !button || !status || typeof gppArtefacts === 'undefined') return;
+
+            const refreshId = ++setCatalogRefreshId;
+            const setName = gppArtefacts.activeSet();
+            select.disabled = true;
+            button.disabled = true;
+            select.replaceChildren(new Option('-- Katalog aus aktivem Set --', ''));
+            status.textContent = `Lade Kataloge aus dem Set „${setName}" …`;
+
+            try {
+                const rows = await gppArtefacts.list(setName);
+                if (refreshId !== setCatalogRefreshId || gppArtefacts.activeSet() !== setName) return;
+                const catalogs = rows.filter(row => row.kind === 'catalog');
+                for (const row of catalogs) {
+                    const label = row.title || row.filename || row.id;
+                    const detail = row.filename && row.filename !== label ? ` — ${row.filename}` : '';
+                    select.add(new Option(`${label}${detail}`, row.id));
+                }
+                status.textContent = catalogs.length
+                    ? `${catalogs.length} Katalog(e) im aktiven Set „${setName}" — einschließlich importierter externer Kataloge`
+                    : `Keine OSCAL-Kataloge im aktiven Set „${setName}"`;
+                select.disabled = catalogs.length === 0;
+                button.disabled = catalogs.length === 0 || !select.value;
+            } catch (error) {
+                if (refreshId !== setCatalogRefreshId) return;
+                status.textContent = `Kataloge aus dem aktiven Set konnten nicht gelesen werden: ${truncateError(error.message)}`;
+                L.err(status.textContent);
+            }
+        }
+
+        function updateSetCatalogLoadAvailability() {
+            const select = byId('setCatalogSelect');
+            const button = byId('loadSetCatalogBtn');
+            if (select && button) button.disabled = !select.value;
+        }
+
+        async function loadCatalogFromSet() {
+            const id = byId('setCatalogSelect').value;
+            if (!id) return;
+            try {
+                taskBegin('Katalog aus Set');
+                const record = await gppArtefacts.get(id);
+                if (!record || record.kind !== 'catalog' || gppSetOf(record) !== gppArtefacts.activeSet()) {
+                    throw new Error('Der Katalog ist nicht mehr im aktiven Set vorhanden.');
+                }
+                if (!record.data || !record.data.catalog || !record.data.catalog.metadata) {
+                    throw new Error('Das Artefakt enthält keinen gültigen OSCAL-Katalog.');
+                }
+                if (loadedCatalogSources.some(source => source.sha256 === record.sha256)) {
+                    L.warn(`Katalog „${record.title}" ist bereits geladen.`);
+                    taskEnd('Katalog bereits geladen', true);
+                    return;
+                }
+                processCatalog(record.data, {
+                    url: `set://${encodeURIComponent(gppSetOf(record))}/${encodeURIComponent(record.filename)}`,
+                    sha256: record.sha256,
+                    setArtifactId: record.id,
+                });
+                taskEnd('Katalog aus Set geladen', true);
+            } catch (error) {
+                L.err(`Katalog aus dem aktiven Set konnte nicht geladen werden: ${truncateError(error.message)}`);
+                taskEnd('Katalog Fehler', false);
+                alert('Fehler beim Laden des Katalogs aus dem aktiven Set: ' + error.message);
             }
         }
 
@@ -2258,6 +2337,8 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
             initSplitter();
             initRailNav();
             updateCatalogPill();
+            refreshSetCatalogOptions();
+            window.addEventListener('gpp:artefacts-changed', refreshSetCatalogOptions);
             L.info(`GS++ Explorer ${BUILD_VERSION} gestartet.`);
             L.debug(`Protokoll: ${location.protocol} — bei file:// kann die API-Anfrage (Gemini wie OpenRouter) an CORS scheitern (python -m http.server nutzen).`);
 
@@ -2274,7 +2355,10 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
             initPrompts();
             // Ab hier gilt die zentrale Konfiguration aus config.html.
             applyGppConfig(false);
-            window.addEventListener('storage', e => { if (e.key && e.key.startsWith('gpp:cfg:')) applyGppConfig(false); });
+            window.addEventListener('storage', e => {
+                if (e.key && e.key.startsWith('gpp:cfg:')) applyGppConfig(false);
+                if (e.key === 'gpp:cfg:artefacts:set' || e.key === 'gpp:cfg:artefacts:touch') refreshSetCatalogOptions();
+            });
             L.debug(`Aktives Backend: ${backendLabel()} · Modell: ${currentBackendModel()}`);
 
             // KI-Cache aus dem localStorage zurückholen — sonst gehen die

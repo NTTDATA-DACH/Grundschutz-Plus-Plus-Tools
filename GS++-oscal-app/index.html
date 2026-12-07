@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grundschutz++ OSCAL Tools · v1.9</title>
+  <title>Grundschutz++ OSCAL Tools · v1.10</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="gpp-core.css?v=4.4">
+  <link rel="stylesheet" href="gpp-core.css?v=4.5">
   <script>/* Farbschema vor dem ersten Rendern (gpp-core.js laedt erst am Ende): Wert aus localStorage, Vorgabe dunkel, "system" = kein Attribut */try{var _t=localStorage.getItem("gpp:cfg:ui:theme")||"dark";if(_t!=="system")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
   <style>
     select,option{background-color:var(--bg-deep);color:var(--text-primary)}
@@ -280,7 +280,7 @@
     </section>
   </div>
 
-  <script src="gpp-core.js?v=4.4"></script>
+  <script src="gpp-core.js?v=4.5"></script>
   <script>
     /* Keine Sperr-Pill in der Übersicht: Die Sperr-Verwaltung steht hier selbst
        (Artefakte-Fläche), und jedes eingebettete Werkzeug bringt seine eigene
@@ -307,7 +307,7 @@
     const CORE_OK = typeof gppArtefacts !== "undefined"
       && typeof GPP_CORE_VERSION !== "undefined" && Number(GPP_CORE_VERSION) >= 2;
 
-    const APP_VERSION = "1.9";
+    const APP_VERSION = "1.10";
     document.getElementById("build-pill").textContent = `build ${APP_VERSION}`;
     /* Kein schwebendes Speichermenü in der Übersicht: Sie bettet die Werkzeuge
        als iframe ein, und ein Dock im Elterndokument liegt pixelgenau über dem

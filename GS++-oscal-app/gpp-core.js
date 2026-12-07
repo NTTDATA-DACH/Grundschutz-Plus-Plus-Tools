@@ -28,9 +28,15 @@
    4.3: gppMappings (zentrale Multi-Standard-Mapping-Anzeige ED23, ISO 27001/2,
    C5:2026, ENISA NIS2) — die vier Apps haben keine eigene ED23-Kopie mehr.
    4.4: gppAi.chatWithTools (Tool-Schleife fuer Gemini, OpenRouter, OpenAI +
-   ReAct-Fallback) und gppAgentHost (postMessage-Bruecke fuer gpp-agent.js). */
-const GPP_CORE_VERSION = "4.4";
+   ReAct-Fallback) und gppAgentHost (postMessage-Bruecke fuer gpp-agent.js).
+   4.5: gppLoadLib("gpp-oscal-validate.js") / oscalValidate (Lazy-Load der
+   ausgelagerten 570-KB-OSCAL-1.2.2-Validierungsbibliothek unter https:// und
+   file:// ohne Boot-Overhead). */
+const GPP_CORE_VERSION = "4.5";
 const GPP_CFG_PREFIX = "gpp:cfg:";
+const _GPP_CORE_BASE_URL = (typeof document !== "undefined" && document.currentScript && document.currentScript.src)
+  ? document.currentScript.src.replace(/[^/?#]+(?:\?.*)?(?:#.*)?$/, "")
+  : "";
 
 /* gpp-core.css gehoert seit Issue #40 zum Kern (Design-Tokens, Scrollbalken):
    die Seiten tragen ihre Farben nicht mehr selbst. Fehlt das Stylesheet, ist
@@ -859,6 +865,7 @@ const gppArtefacts = {
       const legacy = await this.get(`${tool}:${filename}`);
       if (legacy && gppSetOf(legacy) === st) { key = legacy.id; existing = legacy; }
     }
+    const normalizedData = json !== undefined ? JSON.parse(json) : data;
     const rec = {
       id: key,
       set: st,
@@ -872,7 +879,7 @@ const gppArtefacts = {
       size: bytes.length,
       sha256: await gppSha256(bytes),
       meta: meta || {},
-      data,
+      data: normalizedData,
     };
     /* Inhaltlich unverändert → echtes No-op: kein Schreiben, kein DB-Push und
        keine Sperre nötig. Spart bei großen Dokumenten (SSP-Workspace ~400 kB)
@@ -3333,6 +3340,12 @@ const gppAi = {
    pageMarkers:true setzt vor jede PDF-Seite "[Seite n]", damit ein Modell
    Fundstellen nennen kann (Nachweis-Abgleich im Editor); der Generator laesst
    es aus, sonst aenderten sich seine Chunk-Cache-Schluessel. */
+const _GPP_OSCAL_VALIDATE_LIB = {
+  ready: () => typeof window !== "undefined" && !!window.gppOscalValidate,
+  src: () => _GPP_CORE_BASE_URL + "gpp-oscal-validate.js?v=" + GPP_CORE_VERSION,
+  local: true,
+};
+/* Externe CDN-Bibliotheken (jede MUSS integrity + SHA-384 fuer SRI tragen, Test #2). */
 const GPP_LIBS = {
   pdfjs: {
     ready: () => typeof window !== "undefined" && !!window.pdfjsLib,
@@ -3346,24 +3359,40 @@ const GPP_LIBS = {
     integrity: "sha384-/cXAMbzovUIKbBERjPmR3SnPTh8siWr5lsvFYj1Uq4XP0yaJUZJmsh0YXyGv5P0y",
   },
 };
+/* Lokale Lazy-Load-Module im selben App-Ordner (ohne crossOrigin="anonymous", damit file:// funktioniert). */
+const GPP_LOCAL_LIBS = {
+  oscalValidate: _GPP_OSCAL_VALIDATE_LIB,
+  "gpp-oscal-validate.js": _GPP_OSCAL_VALIDATE_LIB,
+};
 const _gppLibPending = new Map();
 function gppLoadLib(name) {
-  const lib = GPP_LIBS[name];
+  const lib = Object.prototype.hasOwnProperty.call(GPP_LOCAL_LIBS, name)
+    ? GPP_LOCAL_LIBS[name]
+    : (Object.prototype.hasOwnProperty.call(GPP_LIBS, name) ? GPP_LIBS[name] : null);
   if (!lib) return Promise.reject(new Error(`Unbekannte Bibliothek: ${name}`));
   if (lib.ready()) {
     if (!lib.done && lib.after) { lib.after(); lib.done = true; }
     return Promise.resolve();
   }
-  if (_gppLibPending.has(name)) return _gppLibPending.get(name);
+  const key = lib === _GPP_OSCAL_VALIDATE_LIB ? "oscalValidate" : name;
+  if (_gppLibPending.has(key)) return _gppLibPending.get(key);
+  const srcUrl = typeof lib.src === "function" ? lib.src() : lib.src;
   const p = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = lib.src; s.async = true;
-    if (lib.integrity) { s.integrity = lib.integrity; s.crossOrigin = "anonymous"; }
+    s.src = srcUrl; s.async = true;
+    /* Lokale Skripte im App-Ordner OHNE crossOrigin="anonymous" laden, damit
+       file:// (opaker "null"-Origin) nicht an CORS scheitert (F1). */
+    if (lib.integrity && !lib.local) { s.integrity = lib.integrity; s.crossOrigin = "anonymous"; }
     s.onload = () => { try { if (lib.after) lib.after(); lib.done = true; resolve(); } catch (e) { reject(e); } };
-    s.onerror = () => { _gppLibPending.delete(name); reject(new Error(`${name} konnte nicht vom CDN geladen werden (${lib.src}) — Netzwerk oder Adblocker prüfen.`)); };
+    s.onerror = () => {
+      _gppLibPending.delete(key);
+      reject(new Error(lib.local
+        ? `${name} konnte nicht geladen werden (${srcUrl}) — bitte prüfen, ob die Datei im App-Ordner liegt.`
+        : `${name} konnte nicht vom CDN geladen werden (${srcUrl}) — Netzwerk oder Adblocker prüfen.`));
+    };
     document.head.appendChild(s);
   });
-  _gppLibPending.set(name, p);
+  _gppLibPending.set(key, p);
   return p;
 }
 
@@ -4250,7 +4279,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined" && !gppAgen
     if (document.getElementById("gpp-agent-script") || window.gppAgent) return;
     const s = document.createElement("script");
     s.id = "gpp-agent-script";
-    s.src = `gpp-agent.js?v=${GPP_CORE_VERSION}`;
+    s.src = `${_GPP_CORE_BASE_URL}gpp-agent.js?v=${GPP_CORE_VERSION}`;
     s.defer = true;
     s.onerror = () => console.warn("gpp-agent.js konnte nicht geladen werden — Katalogarbeit-Assistent deaktiviert.");
     document.head.appendChild(s);

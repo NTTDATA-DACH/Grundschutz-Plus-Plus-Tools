@@ -862,7 +862,7 @@ test('#14 Eine Mapping-Logik: alle vier Apps nutzen gppMappings, Quellen sind ge
   for (const id of ['ed23-anforderungen', 'iso27001-mapping', 'c5-mapping', 'enisa-nis2-mapping', 'c5-katalog', 'enisa-nis2-katalog']) {
     expect(cfg.rows, id).toContain(id);
   }
-  expect(cfg.core).toBe('4.4');
+  expect(cfg.core).toBe('4.5');
 });
 
 test('#15 Katalogarbeit-Agent: verify_kapitel-Torture-Suite, 0-Token-Direktbefehle & Live-Filter', async ({ page }) => {
@@ -1870,6 +1870,708 @@ test('#20 ERRATA E-001: Custom Controls erzeugen OSCAL-konformen Custom Catalog 
   expect(pageErrors).toEqual([]);
 });
 
+test('#21 Viewer: Kataloge aus dem aktiven Set erscheinen in eigener Schnellauswahl und lassen sich laden', async ({ page }) => {
+  await blockExternal(page);
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+  await page.goto('/GSpp-Viewer.html');
+
+  await page.evaluate(async () => {
+    gppArtefacts.setActiveSet('viewer-catalog-test');
+    const makeCatalog = (uuid, title, controlId) => ({
+      catalog: {
+        uuid,
+        metadata: { title, version: '1.0', 'last-modified': '2026-12-06T00:00:00Z', 'oscal-version': '1.2.2' },
+        groups: [{
+          id: 'group-1',
+          title: 'Testgruppe',
+          controls: [{ id: controlId, title: 'Testanforderung', parts: [{ name: 'statement', prose: 'Eine Testanforderung.' }] }],
+        }],
+      },
+    });
+    await gppArtefacts.save({
+      stage: 'author', kind: 'catalog', tool: 'test', title: 'Eigener Custom Catalog',
+      filename: 'custom_catalog.json', data: makeCatalog('11111111-2222-4333-8444-555555555555', 'Eigener Custom Catalog', 'CUSTOM.1'),
+    });
+    await gppArtefacts.save({
+      stage: 'author', kind: 'catalog', tool: 'import', title: 'Extern importierter Katalog',
+      filename: 'external_catalog.json', meta: { sourceUrl: 'https://example.test/catalog.json' },
+      data: makeCatalog('22222222-3333-4444-8555-666666666666', 'Extern importierter Katalog', 'EXTERNAL.1'),
+    });
+  });
+
+  await expect(page.locator('#setCatalogStatus')).toContainText('2 Katalog(e)');
+  await expect(page.locator('#setCatalogSelect option')).toHaveCount(3);
+  await expect(page.locator('#setCatalogSelect')).toContainText('Eigener Custom Catalog');
+  await expect(page.locator('#setCatalogSelect')).toContainText('Extern importierter Katalog');
+  await page.selectOption('#setCatalogSelect', { label: 'Extern importierter Katalog — external_catalog.json' });
+  await page.locator('#loadSetCatalogBtn').click();
+  await expect(page.locator('.control-card')).toHaveCount(1);
+  await expect(page.locator('#catalogPill')).toContainText('1 Kataloge · 1 Controls');
+  await expect(page.locator('.control-card')).toHaveAttribute('id', 'EXTERNAL.1');
+
+  await page.evaluate(() => gppArtefacts.setActiveSet('viewer-catalog-empty'));
+  await expect(page.locator('#setCatalogStatus')).toContainText('Keine OSCAL-Kataloge');
+  await expect(page.locator('#setCatalogSelect')).toBeDisabled();
+  expect(pageErrors).toEqual([]);
+});
+
+test('#22 Agent P1: gpp-oscal-validate.js Lazy-Load (0 KB Boot), inspect_artefact (catalog/component/ap), validate_artefact (BOM-Toleranz & Cross-Set) & trace_control', async ({ page }) => {
+  await blockExternal(page);
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+
+  await page.goto('/index.html');
+  await page.waitForFunction(() => !!window.gppAgent);
+
+  // Invariante F1: Beim Boot von index.html darf das ~600 KB grosse gpp-oscal-validate.js NICHT vorab geladen sein!
+  const loadedAtBoot = await page.evaluate(() => Boolean(window.gppOscalValidate));
+  expect(loadedAtBoot).toBe(false);
+
+  const p1Res = await page.evaluate(async () => {
+    const baseCat = {
+      catalog: {
+        uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+        metadata: { title: 'BSI GS++', version: '2026-10', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
+        groups: [{
+          id: 'GC', title: 'Governance',
+          controls: [{
+            id: 'GC.1.1', title: 'Aufbau eines ISMS',
+            params: [{ id: 'gc.1.1-prm1', label: 'Zeitraum' }],
+            props: [{ name: 'alt-identifier', value: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee' }, { name: 'sec_level', value: 'normal-SdT' }],
+            parts: [{ id: 'GC.1.1_smt', name: 'statement', props: [{ name: 'modal_verb', value: 'MUSS' }], prose: 'Die Institution MUSS alle {{ insert: param, gc.1.1-prm1 }} ein ISMS pruefen.' }],
+          }],
+        }],
+      },
+    };
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+
+    // Fremdes Set fuer Cross-Set-Test anlegen
+    gppArtefacts.setActiveSet('foreign-p1');
+    await gppArtefacts.save({
+      stage: 'author', kind: 'catalog', tool: 'test', title: 'Geheimer Katalog', filename: 'secret.json',
+      data: baseCat,
+    });
+
+    gppArtefacts.setActiveSet('p1-test');
+    const ts = '2026-12-06T12:00:00Z';
+    const u = n => `${String(n).padStart(8, '0')}-1111-4222-8333-444444444444`;
+
+    // 1. Custom Catalog (mit props + params) & Component Definition & Profile & SSP (mit UTF-8-BOM-Pin F6!) & AP & AR
+    await gppArtefacts.save({
+      stage: 'model', kind: 'catalog', tool: 'ssp_generator', title: 'Test Custom Catalog', filename: 'Test_Custom_Catalog.json',
+      meta: { role: 'custom-catalog' },
+      data: {
+        catalog: {
+          uuid: u(10),
+          metadata: { title: 'Test Custom Catalog', 'last-modified': ts, version: '1.0.0', 'oscal-version': '1.2.2' },
+          groups: [{
+            id: 'CUSTOM', title: 'Eigene Controls',
+            controls: [{
+              id: 'ORG.1.1', title: 'Sondernetz-Firewall',
+              params: [{ id: 'org.1.1_prm1', label: 'Intervall', values: ['quartalsweise'] }],
+              props: [{ name: 'alt-identifier', value: u(11) }, { name: 'modal_verb', value: 'MUSS' }],
+              parts: [{ id: 'ORG.1.1_smt', name: 'statement', prose: 'Die Firewall MUSS aktiv sein.' }],
+            }],
+          }],
+        },
+      },
+    });
+
+    await gppArtefacts.save({
+      stage: 'author', kind: 'component', tool: 'import', title: 'Firewall-CDef', filename: 'Firewall_CDef.json',
+      data: {
+        'component-definition': {
+          uuid: u(20),
+          metadata: { title: 'Firewall-CDef', 'last-modified': ts, version: '1.0.0', 'oscal-version': '1.2.2' },
+          components: [{
+            uuid: u(21), type: 'software', title: 'Paketfilter', description: 'Regelwerk',
+            'control-implementations': [{
+              uuid: u(22), source: 'https://example.org/cat.json', description: 'Vorgabe',
+              'implemented-requirements': [{ uuid: u(23), 'control-id': 'GC.1.1', description: 'Umgesetzt.' }],
+            }],
+          }],
+        },
+      },
+    });
+
+    const profDoc = {
+      profile: {
+        uuid: u(30),
+        metadata: { title: 'P1-Profil', 'last-modified': ts, version: '1.0.0', 'oscal-version': '1.2.2' },
+        imports: [{ href: '#' + u(90), 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
+        'back-matter': {
+          resources: [{
+            uuid: u(90), title: 'BSI GS++',
+            rlinks: [{ href: gppReleaseManifest.active().catalog.url, hashes: [{ algorithm: 'SHA-256', value: gppReleaseManifest.active().catalog.sha256 }] }],
+          }],
+        },
+      },
+    };
+    await gppArtefacts.save({ stage: 'model', kind: 'profile', tool: 'ssp_generator', title: 'P1-Profil', filename: 'P1_Profile.json', data: profDoc });
+    const profBomSha = await gppSha256('\uFEFF' + JSON.stringify(profDoc, null, 2));
+
+    const sspDoc = {
+      'system-security-plan': {
+        uuid: u(40),
+        metadata: { title: 'P1-SSP', 'last-modified': ts, version: '1.0.0', 'oscal-version': '1.2.2' },
+        'import-profile': { href: '#' + u(91) },
+        'system-characteristics': {
+          'system-ids': [{ 'identifier-type': 'https://ietf.org/rfc/rfc4122', id: u(41) }],
+          'system-name': 'P1', description: 'Test',
+          'system-information': { 'information-types': [{ uuid: u(42), title: 'Info', description: 'Desc', 'confidentiality-impact': { base: 'normal' }, 'integrity-impact': { base: 'normal' }, 'availability-impact': { base: 'normal' } }] },
+          'security-impact-level': { 'security-objective-confidentiality': 'normal', 'security-objective-integrity': 'normal', 'security-objective-availability': 'normal' },
+          status: { state: 'operational' },
+          'authorization-boundary': { description: 'Boundary' },
+        },
+        'system-implementation': { components: [{ uuid: u(43), type: 'this-system', title: 'System: P1', description: 'Root', status: { state: 'operational' } }] },
+        'control-implementation': {
+          description: 'Impl',
+          'implemented-requirements': [{
+            uuid: u(44), 'control-id': 'GC.1.1',
+            'by-components': [{ uuid: u(45), 'component-uuid': u(43), description: 'Teilweise', 'implementation-status': { state: 'partial' } }],
+          }],
+        },
+        'back-matter': { resources: [{ uuid: u(91), title: 'Profil', rlinks: [{ href: 'P1_Profile.json', hashes: [{ algorithm: 'SHA-256', value: profBomSha }] }] }] },
+      },
+    };
+    const savedSsp = await gppArtefacts.save({ stage: 'model', kind: 'ssp', tool: 'ssp_generator', title: 'P1-SSP', filename: 'P1_SSP.json', data: sspDoc });
+
+    const apDoc = {
+      'assessment-plan': {
+        uuid: u(50),
+        metadata: { title: 'P1-AP', 'last-modified': ts, version: '1.0.0', 'oscal-version': '1.2.2' },
+        'import-ssp': { href: '#' + u(92) },
+        'assessment-assets': { 'assessment-platforms': [{ uuid: u(51), title: 'Pruefplattform' }] },
+        'reviewed-controls': { 'control-selections': [{ 'include-controls': [{ 'control-id': 'GC.1.1' }] }] },
+        'back-matter': { resources: [{ uuid: u(92), title: 'SSP', rlinks: [{ href: 'P1_SSP.json', hashes: [{ algorithm: 'SHA-256', value: savedSsp.sha256 }] }] }] },
+      },
+    };
+    const savedAp = await gppArtefacts.save({ stage: 'assess', kind: 'ap', tool: 'pruefung_ap_ar', title: 'P1-AP', filename: 'P1_AP.json', data: apDoc });
+
+    // AR mit 1 gueltigem not-satisfied-Befund auf GC.1.1 (ohne POA&M -> Trace-Luecke!) UND 1 absichtlich defekter component-uuid
+    await gppArtefacts.save({
+      stage: 'assess', kind: 'ar', tool: 'pruefung_ap_ar', title: 'P1-AR', filename: 'P1_AR.json',
+      data: {
+        'assessment-results': {
+          uuid: u(60),
+          metadata: { title: 'P1-AR', 'last-modified': ts, version: '1.0.0', 'oscal-version': '1.2.2' },
+          'import-ap': { href: '#' + u(93) },
+          results: [{
+            uuid: u(61), title: 'Lauf 1', description: 'Pruefung', start: ts,
+            'reviewed-controls': { 'control-selections': [{ 'include-controls': [{ 'control-id': 'GC.1.1' }] }] },
+            findings: [
+              {
+                uuid: u(62), title: 'GC.1.1 Befund', description: 'Leitlinie fehlt', remarks: 'Leitlinie fehlt',
+                props: [{ name: 'component-uuid', value: u(43) }, { name: 'component-title', value: 'System: P1' }],
+                target: { type: 'objective-id', 'target-id': 'GC.1.1', status: { state: 'not-satisfied' } },
+              },
+              {
+                uuid: u(63), title: 'Defekter Verweis', description: 'Verwaist',
+                props: [{ name: 'component-uuid', value: u(99) }],
+                target: { type: 'objective-id', 'target-id': 'GC.1.1', status: { state: 'satisfied' } },
+              },
+            ],
+          }],
+          'back-matter': { resources: [{ uuid: u(93), title: 'AP', rlinks: [{ href: 'P1_AP.json', hashes: [{ algorithm: 'SHA-256', value: savedAp.sha256 }] }] }] },
+        },
+      },
+    });
+
+    const tool = name => gppAgent.tools.find(t => t.name === name);
+    const wsCtx = await tool('get_workspace_context').execute({ include_all_sets: true });
+    const inspCat = await tool('inspect_artefact').execute({ kind: 'catalog' });
+    const inspComp = await tool('inspect_artefact').execute({ kind: 'component' });
+    const inspAp = await tool('inspect_artefact').execute({ kind: 'ap' });
+    const valAll = await tool('validate_artefact').execute({ scope: 'all' });
+    const trace = await tool('trace_control').execute({ control_id: 'GC.1.1' });
+
+    return {
+      validatorNowLoaded: Boolean(window.gppOscalValidate),
+      wsAllSetsNames: wsCtx.data.allSets.map(s => s.name),
+      wsHasNoForeignData: wsCtx.data.allSets.every(s => !('data' in s)),
+      catParams: inspCat.data.controls[0].params,
+      compReqs: inspComp.data.totalImplementedRequirements,
+      apReviewed: inspAp.data.reviewedControls,
+      valOk: valAll.data.ok,
+      valCrossRules: valAll.data.crossSetFindings.map(f => f.rule_id),
+      valPinModes: valAll.data.pinModes,
+      traceOrigin: trace.data.source.origin,
+      traceGapCodes: trace.data.gaps.map(g => g.code),
+    };
+  });
+
+  expect(p1Res.validatorNowLoaded).toBe(true);
+  expect(p1Res.wsAllSetsNames).toEqual(expect.arrayContaining(['foreign-p1', 'p1-test']));
+  expect(p1Res.wsHasNoForeignData).toBe(true);
+  expect(p1Res.catParams).toEqual([{ id: 'org.1.1_prm1', label: 'Intervall', values: ['quartalsweise'] }]);
+  expect(p1Res.compReqs).toBe(1);
+  expect(p1Res.apReviewed).toEqual(['GC.1.1']);
+  expect(p1Res.valOk).toBe(false);
+  expect(p1Res.valCrossRules).toContain('X2-COMPONENT-REF');
+  expect(p1Res.valPinModes).toContainEqual(expect.objectContaining({ source: 'P1_SSP.json', target: 'P1_Profile.json', hashMode: 'utf8-bom', ok: true }));
+  expect(p1Res.traceOrigin).toBe('gpp-catalog');
+  expect(p1Res.traceGapCodes).toContain('not-satisfied-without-poam');
+  expect(pageErrors).toEqual([]);
+});
+
+test('#23 Agent P2: propose_custom_control & propose_ssp_component (Live im ssp_generator + 30s-Sync-Schutz, Kollisions-/Referenzschutz & XSS-Abwehr)', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+
+  const mockBaseCatalogObj = {
+    catalog: {
+      uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+      metadata: { title: 'BSI GS++', version: '2026-10-22', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
+      groups: [{
+        id: 'GC', title: 'Governance',
+        controls: [{
+          id: 'GC.1.1', title: 'Aufbau eines ISMS',
+          props: [{ name: 'alt-identifier', value: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee' }],
+          parts: [{ id: 'GC.1.1_smt', name: 'statement', props: [{ name: 'modal_verb', value: 'MUSS' }], prose: 'Die Institution MUSS ein ISMS betreiben.' }],
+        }],
+      }],
+    },
+  };
+  const mockBaseCatalogText = JSON.stringify(mockBaseCatalogObj, null, 2);
+  const mockBaseCatalogSha = sha256(mockBaseCatalogText);
+  const mockMethodikProfileText = JSON.stringify({
+    profile: {
+      uuid: '22222222-3333-4444-8555-666666666666',
+      metadata: { title: 'Methodik Standard', version: '1.0', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
+      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
+    },
+  });
+
+  await page.addInitScript(({ fixtureSha, pinnedSha }) => {
+    const origDigest = crypto.subtle.digest.bind(crypto.subtle);
+    const pinnedBytes = new Uint8Array(pinnedSha.match(/.{2}/g).map(h => parseInt(h, 16))).buffer;
+    crypto.subtle.digest = async (algo, data) => {
+      const real = await origDigest(algo, data);
+      const hex = Array.from(new Uint8Array(real)).map(b => b.toString(16).padStart(2, '0')).join('');
+      return hex === fixtureSha ? pinnedBytes.slice(0) : real;
+    };
+  }, {
+    fixtureSha: mockBaseCatalogSha,
+    pinnedSha: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a',
+  });
+
+  await page.route('**/*', route => {
+    const url = route.request().url();
+    if (url.startsWith('http://127.0.0.1:') || url.startsWith('http://localhost:') || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+    if (url.includes('Grundschutz%2B%2B-resolved_catalog.json')) return route.fulfill({ status: 200, contentType: 'application/json', body: mockBaseCatalogText });
+    if (url.includes('methodik_process_profile')) return route.fulfill({ status: 200, contentType: 'application/json', body: mockMethodikProfileText });
+    if (url.includes('api.github.com/repos/') && url.includes('/git/trees/')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ tree: [] }) });
+    return route.fulfill({ status: 404, contentType: 'application/json', body: '{}' });
+  });
+
+  await page.goto('/index.html#sspgen');
+  await page.waitForFunction(() => !!window.gppAgent);
+  const genFrame = () => page.frames().find(f => f.url().includes('ssp_generator.html'));
+  await expect.poll(() => Boolean(genFrame()), { timeout: 10000 }).toBe(true);
+  await genFrame().waitForFunction(() => window.__sspGenBootReady);
+  await genFrame().evaluate(async () => {
+    await window.__sspGenBootReady;
+    bpState.metadata.title = 'Sondernetz-Verbund';
+    document.getElementById('bp-title').value = 'Sondernetz-Verbund';
+    _genFp = '';
+    await syncBlueprint();
+  });
+
+  // 1. Vorab-Sperren testen: Katalog-Kollision, fehlender Titel, Modalverb-Widerspruch & XSS-Payloads scheitern vor Staging!
+  const guards = await page.evaluate(async (baseCat) => {
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    const ccTool = gppAgent.tools.find(t => t.name === 'propose_custom_control');
+    const compTool = gppAgent.tools.find(t => t.name === 'propose_ssp_component');
+    const rCollision = await ccTool.execute({ action: 'upsert', control_id: 'GC.1.1', title: 'Duplikat', statement: 'Die Institution MUSS duplizieren.', modal_verb: 'MUSS' });
+    const rNoTitle = await ccTool.execute({ action: 'upsert', control_id: 'ORG.77.1', title: '', statement: 'Die Institution MUSS protokollieren.', modal_verb: 'MUSS' });
+    const rModalMismatch = await ccTool.execute({ action: 'upsert', control_id: 'ORG.77.1', title: 'Test', statement: 'Die Institution SOLLTE protokollieren.', modal_verb: 'MUSS' });
+    const rXssTitle = await ccTool.execute({ action: 'upsert', control_id: 'ORG.77.1', title: '<img src=x onerror=alert(1)>', statement: 'Die Institution MUSS protokollieren.', modal_verb: 'MUSS' });
+    const rXssGroup = await ccTool.execute({ action: 'upsert', control_id: 'ORG.77.1', title: 'Sauber', statement: 'Die Institution MUSS protokollieren.', modal_verb: 'MUSS', group_id: '<svg/onload=alert(1)>' });
+    const rBadType = await compTool.execute({ action: 'upsert', title: 'Host', component_type: '<script>', description: 'Desc', state: 'operational' });
+
+    // Gueltigen Komponenten- und Custom-Control-Vorschlag stagen und Karten in der Seitenleiste rendern
+    const stagedComp = await compTool.execute({
+      action: 'upsert', title: 'Jump-Host Sondernetz', component_type: 'hardware',
+      description: 'Dedizierter Administrations-Jump-Host.', state: 'operational',
+    });
+    return {
+      rCollision: rCollision.ok,
+      rNoTitle: rNoTitle.ok,
+      rModalMismatch: rModalMismatch.ok,
+      rXssTitle: rXssTitle.ok,
+      rXssGroup: rXssGroup.ok,
+      rBadType: rBadType.ok,
+      stagedComp,
+    };
+  }, mockBaseCatalogObj);
+
+  expect(guards.rCollision).toBe(false);
+  expect(guards.rNoTitle).toBe(false);
+  expect(guards.rModalMismatch).toBe(false);
+  expect(guards.rXssTitle).toBe(false);
+  expect(guards.rXssGroup).toBe(false);
+  expect(guards.rBadType).toBe(false);
+  expect(guards.stagedComp.ok).toBe(true);
+
+  // Mock-Modellantwort mit echter Freigabekarte fuer Komponente + Custom Control testen
+  const compUuid = guards.stagedComp.componentUuid;
+  await page.locator('#btn-agent').click();
+  await page.evaluate(({ cuuid }) => {
+    gppCfg.set('ai:backend', 'openai');
+    gppCfg.set('ai:key:openai', 'sk-local');
+    gppCfg.set('ai:base:openai', 'http://127.0.0.1:9/v1');
+    gppCfg.set('ai:model:openai', 'mock');
+    let step = 0;
+    gppAi._fetch = async () => {
+      step++;
+      if (step === 1) {
+        return new Response(JSON.stringify({
+          choices: [{
+            message: {
+              role: 'assistant', content: null,
+              tool_calls: [
+                { id: 'c1', type: 'function', function: { name: 'propose_ssp_component', arguments: JSON.stringify({ action: 'upsert', component_uuid: cuuid, title: 'Jump-Host Sondernetz', component_type: 'hardware', description: 'Dedizierter Jump-Host.', state: 'operational' }) } },
+              ],
+            },
+          }],
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response(JSON.stringify({
+        choices: [{ message: { role: 'assistant', content: 'Komponente vorgeschlagen.' } }],
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    };
+  }, { cuuid: compUuid });
+
+  await page.locator('#gpp-agent-input').fill('Bitte Jump-Host anlegen');
+  await page.locator('#gpp-agent-send').click();
+  const card1 = page.locator('.gpp-agent-proposal').first();
+  await expect(card1).toBeVisible();
+  await card1.locator('.gpp-agent-btn-ok').click();
+  await expect(card1).toHaveClass(/applied/);
+  await expect(card1).toContainText('direkt im offenen Werkzeug');
+
+  // Jetzt Custom Control ORG.77.1 gezielt auf diese neue Komponente vorschlagen & live committen!
+  await page.evaluate((cuuid) => {
+    let step = 0;
+    gppAi._fetch = async () => {
+      step++;
+      if (step === 1) {
+        return new Response(JSON.stringify({
+          choices: [{
+            message: {
+              role: 'assistant', content: null,
+              tool_calls: [{
+                id: 'c2', type: 'function',
+                function: {
+                  name: 'propose_custom_control',
+                  arguments: JSON.stringify({
+                    action: 'upsert', control_id: 'ORG.77.1', title: 'Zwei-Faktor-Zugang am Jump-Host',
+                    statement: 'Der Zugang zum Jump-Host MUSS durch Phishing-resistente Zwei-Faktor-Authentisierung geschuetzt werden.',
+                    guidance: 'Hardware-Token verwenden.', modal_verb: 'MUSS', sec_level: 'erhöht', effort_level: '2',
+                    group_id: 'SONDERNETZ', group_title: 'Sondernetz-Vorgaben', component_uuids: [cuuid],
+                  }),
+                },
+              }],
+            },
+          }],
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response(JSON.stringify({
+        choices: [{ message: { role: 'assistant', content: 'Custom Control ORG.77.1 vorgeschlagen.' } }],
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    };
+  }, compUuid);
+
+  await page.locator('#gpp-agent-input').fill('Bitte ORG.77.1 anlegen');
+  await page.locator('#gpp-agent-send').click();
+  const card2 = page.locator('.gpp-agent-proposal').nth(1);
+  await expect(card2).toBeVisible();
+  await card2.locator('.gpp-agent-btn-ok').click();
+  await expect(card2).toHaveClass(/applied/);
+
+  // 30s-Sync im offenen ssp_generator erzwingen + kompletten Re-Import aus Set pruefen: nichts darf verloren gehen!
+  await genFrame().evaluate(async () => {
+    _genFp = '';
+    await syncBlueprint();
+    const sspArt = await gppArtefacts.latest('ssp');
+    const profArt = await gppArtefacts.latest('profile', undefined, 'ssp_generator');
+    const catArt = await gppArtefacts.latest('catalog', undefined, 'ssp_generator');
+    await importFromSSPAndProfile(sspArt.data['system-security-plan'], profArt.data.profile, catArt.data.catalog);
+    _genFp = '';
+    await syncBlueprint();
+  });
+
+  const postSyncCheck = await page.evaluate(async (cuuid) => {
+    const val = await gppAgent.tools.find(t => t.name === 'validate_artefact').execute({ scope: 'all' });
+    const removeReferencedComp = await gppAgent.tools.find(t => t.name === 'propose_ssp_component').execute({
+      action: 'remove', component_uuid: cuuid,
+    });
+    const catInspect = await gppAgent.tools.find(t => t.name === 'inspect_artefact').execute({ kind: 'catalog' });
+    return {
+      valOk: val.data.ok,
+      schemaErrors: val.data.schemaErrors,
+      ruleFindings: val.data.ruleFindings.filter(f => f.severity === 'error'),
+      crossErrors: val.data.crossSetFindings.filter(f => f.severity === 'error'),
+      removeReferencedOk: removeReferencedComp.ok,
+      catGroups: catInspect.data.groups,
+    };
+  }, compUuid);
+
+  expect(postSyncCheck.valOk, JSON.stringify(postSyncCheck, null, 2)).toBe(true);
+  expect(postSyncCheck.schemaErrors).toEqual([]);
+  expect(postSyncCheck.ruleFindings).toEqual([]);
+  expect(postSyncCheck.crossErrors).toEqual([]);
+  expect(postSyncCheck.removeReferencedOk).toBe(false);
+  expect(postSyncCheck.catGroups).toContainEqual(expect.objectContaining({ id: 'SONDERNETZ', title: 'Sondernetz-Vorgaben', controlCount: 1 }));
+  expect(pageErrors).toEqual([]);
+});
+
+test('#24 Agent P3: propose_artefact_init Kette, atomarer propose_batch (All-or-Nothing + Multi-CAS) & propose_artefact_manage (Danger-Delete inkl. Workspace-Bereinigung & Cross-Set-Schutz)', async ({ page }) => {
+  await blockExternal(page);
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+
+  await page.goto('/index.html');
+  await page.waitForFunction(() => !!window.gppAgent);
+
+  // Katalog im Agenten laden & Set fuer P3 vorbereiten
+  await page.evaluate(async () => {
+    const baseCat = {
+      catalog: {
+        uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+        metadata: { title: 'BSI GS++', version: '2026-10', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
+        groups: [{
+          id: 'GC', title: 'Governance',
+          controls: [{
+            id: 'GC.1.1', title: 'Aufbau eines ISMS',
+            props: [{ name: 'alt-identifier', value: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee' }],
+            parts: [{ id: 'GC.1.1_smt', name: 'statement', props: [{ name: 'modal_verb', value: 'MUSS' }], prose: 'Die Institution MUSS ein ISMS betreiben.' }],
+          }],
+        }],
+      },
+    };
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+
+    gppArtefacts.setActiveSet('other-protected-set');
+    const foreignSaved = await gppArtefacts.save({
+      stage: 'explore', kind: 'report', tool: 'gpp-agent', title: 'Fremdbericht', filename: 'fremd.json',
+      data: { title: 'Fremd', markdown: 'Geheim' },
+    });
+    window.__foreignReportId = foreignSaved.id;
+
+    gppArtefacts.setActiveSet('p3-chain');
+    gppCfg.set('ai:backend', 'openai');
+    gppCfg.set('ai:key:openai', 'sk-local');
+    gppCfg.set('ai:base:openai', 'http://127.0.0.1:9/v1');
+    gppCfg.set('ai:model:openai', 'mock');
+  });
+  await page.locator('#btn-agent').click();
+
+  // Hilfsfunktion: fuehrt ein einzelnes Tool per Mock-Turn aus und klickt bei Freigabekarte echt auf den Button
+  const runToolAndApprove = async (toolName, toolArgs, expectDanger = false) => {
+    await page.evaluate(({ tn, ta }) => {
+      let step = 0;
+      gppAi._fetch = async () => {
+        step++;
+        if (step === 1) {
+          return new Response(JSON.stringify({
+            choices: [{ message: { role: 'assistant', content: null, tool_calls: [{ id: 'tc1', type: 'function', function: { name: tn, arguments: JSON.stringify(ta) } }] } }],
+          }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }
+        return new Response(JSON.stringify({ choices: [{ message: { role: 'assistant', content: 'Vorschlag bereit.' } }] }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      };
+    }, { tn: toolName, ta: toolArgs });
+    const beforeCount = await page.locator('.gpp-agent-proposal').count();
+    await page.locator('#gpp-agent-input').fill(`Run ${toolName}`);
+    await page.locator('#gpp-agent-send').click();
+    const card = page.locator('.gpp-agent-proposal').nth(beforeCount);
+    await expect(card).toBeVisible();
+    if (expectDanger) {
+      await expect(card).toHaveClass(/danger/);
+      await expect(card.locator('.gpp-agent-danger-banner')).toBeVisible();
+    }
+    await card.locator('.gpp-agent-btn-ok').click();
+    await expect(card).toHaveClass(/applied/);
+  };
+
+  // 1. Komplette Kette initialisieren: profile -> ssp -> ap -> ar
+  await runToolAndApprove('propose_artefact_init', { kind: 'profile', title: 'Ketten-Profil', practices_or_controls: ['GC.1.1'] });
+  await runToolAndApprove('propose_artefact_init', { kind: 'ssp', title: 'Ketten-SSP', default_component_title: 'Kern-Anwendung' });
+  await runToolAndApprove('propose_artefact_init', { kind: 'ap', title: 'Ketten-AP' });
+  await runToolAndApprove('propose_artefact_init', { kind: 'ar', title: 'Ketten-AR' });
+
+  // Singleton-Ueberschreibschutz pruefen
+  const dupSsp = await page.evaluate(() =>
+    gppAgent.tools.find(t => t.name === 'propose_artefact_init').execute({ kind: 'ssp', title: 'Zweiter SSP' })
+  );
+  expect(dupSsp.ok).toBe(false);
+
+  // 2. Atomarer Batch: (a) Teilfehler schreibt 0 Artefakte, (b) CAS-Konflikt auf Zweit-Artefakt bricht gesamten Batch ab, (c) sauberer Batch schreibt alles atomar!
+  const batchPreChecks = await page.evaluate(async () => {
+    const beforeShas = (await gppArtefacts.list()).map(r => `${r.kind}:${r.sha256}`).sort();
+    const ssp = (await gppArtefacts.latest('ssp')).data['system-security-plan'];
+    const compUuid = ssp['system-implementation'].components.find(c => c.title === 'Kern-Anwendung').uuid;
+    const batchTool = gppAgent.tools.find(t => t.name === 'propose_batch');
+
+    // (a) Schritt 1 ok, Schritt 2 verletzt MUSS-Ausnahmeverbot -> darf NICHTS schreiben und NICHTS stagen!
+    const badBatch = await batchTool.execute({
+      summary: 'Defekter Batch',
+      steps: [
+        { op: 'ssp_component', action: 'upsert', title: 'Darf-Nicht-Landen', component_type: 'software', description: 'Test', state: 'operational' },
+        { op: 'poam_item', control_id: 'GC.1.1', title: 'Unzulaessig', remediation: 'Ausnahme', status: 'risk-accepted', priority: 'high' },
+      ],
+    });
+    const afterBadShas = (await gppArtefacts.list()).map(r => `${r.kind}:${r.sha256}`).sort();
+    return { badBatchOk: badBatch.ok, unchangedAfterBad: JSON.stringify(beforeShas) === JSON.stringify(afterBadShas), compUuid };
+  });
+  expect(batchPreChecks.badBatchOk).toBe(false);
+  expect(batchPreChecks.unchangedAfterBad).toBe(true);
+
+  // (b) Gueltigen Multi-Artefakt-Batch im UI stagen, dann AR im Hintergrund aendern -> Klick scheitert am Multi-CAS und schreibt 0 Aenderungen am SSP!
+  await page.evaluate((cuuid) => {
+    let step = 0;
+    gppAi._fetch = async () => {
+      step++;
+      if (step === 1) {
+        return new Response(JSON.stringify({
+          choices: [{
+            message: {
+              role: 'assistant', content: null,
+              tool_calls: [{
+                id: 'b1', type: 'function',
+                function: {
+                  name: 'propose_batch',
+                  arguments: JSON.stringify({
+                    summary: 'Umsetzung, Pruefbefund & POA&M in einem Schritt',
+                    steps: [
+                      { op: 'ssp_implementation', control_id: 'GC.1.1', component_uuid: cuuid, state: 'partial', description: 'Leitlinie im Entwurf.' },
+                      { op: 'assessment_finding', control_id: 'GC.1.1', component_uuid: cuuid, status: 'not-satisfied', remarks: 'Leitlinie noch nicht freigegeben.' },
+                      { op: 'poam_item', control_id: 'GC.1.1', component_uuid: cuuid, title: 'ISMS-Leitlinie verabschieden', remediation: 'Vorstandsbeschluss einholen.', status: 'open', priority: 'high', deadline: '2027-03-31' },
+                    ],
+                  }),
+                },
+              }],
+            },
+          }],
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response(JSON.stringify({ choices: [{ message: { role: 'assistant', content: 'Batch bereit.' } }] }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    };
+  }, batchPreChecks.compUuid);
+
+  const countBeforeCasBatch = await page.locator('.gpp-agent-proposal').count();
+  await page.locator('#gpp-agent-input').fill('Batch mit CAS-Test');
+  await page.locator('#gpp-agent-send').click();
+  const casBatchCard = page.locator('.gpp-agent-proposal').nth(countBeforeCasBatch);
+  await expect(casBatchCard.locator('.gpp-agent-batch-steps li')).toHaveCount(3);
+
+  // Zweit-Artefakt (AR) konkurrierend mutieren!
+  const sspShaBeforeConflict = await page.evaluate(async () => {
+    const sspSha = (await gppArtefacts.latest('ssp')).sha256;
+    const arRec = await gppArtefacts.latest('ar');
+    arRec.data['assessment-results'].metadata.remarks = 'Konkurrierende Zwischenaenderung';
+    await gppArtefacts.save({ id: arRec.id, stage: arRec.stage, kind: 'ar', tool: arRec.tool, title: arRec.title, filename: arRec.filename, data: arRec.data });
+    return sspSha;
+  });
+  await casBatchCard.locator('.gpp-agent-btn-ok').click();
+  await expect(casBatchCard).toContainText('Konflikt (CAS)');
+  const sspShaAfterConflict = await page.evaluate(async () => (await gppArtefacts.latest('ssp')).sha256);
+  expect(sspShaAfterConflict).toBe(sspShaBeforeConflict);
+
+  // (c) Denselben 3-Schritt-Batch frisch stagen und erfolgreich uebernehmen + komplett gegen OSCAL 1.2.2 validieren!
+  await runToolAndApprove('propose_batch', {
+    summary: 'Umsetzung, Pruefbefund & POA&M atomar',
+    steps: [
+      { op: 'ssp_implementation', control_id: 'GC.1.1', component_uuid: batchPreChecks.compUuid, state: 'partial', description: 'Leitlinie im Entwurf.' },
+      { op: 'assessment_finding', control_id: 'GC.1.1', component_uuid: batchPreChecks.compUuid, status: 'not-satisfied', remarks: 'Leitlinie noch nicht freigegeben.' },
+      { op: 'poam_item', control_id: 'GC.1.1', component_uuid: batchPreChecks.compUuid, title: 'ISMS-Leitlinie verabschieden', remediation: 'Vorstandsbeschluss einholen.', status: 'open', priority: 'high', deadline: '2027-03-31' },
+    ],
+  });
+
+  const valAfterBatch = await page.evaluate(() => gppAgent.tools.find(t => t.name === 'validate_artefact').execute({ scope: 'all' }));
+  expect(valAfterBatch.data.ok).toBe(true);
+
+  // 3. propose_artefact_manage: Cross-Set-Blockade, Referenzschutz (Profil durch SSP referenziert), Copy in Ziel-Set & Danger-Delete auf AR inkl. pruefung_ap_ar-Workspace!
+  const manageGuards = await page.evaluate(async () => {
+    const mTool = gppAgent.tools.find(t => t.name === 'propose_artefact_manage');
+    const crossDel = await mTool.execute({ action: 'delete', artefact_id: window.__foreignReportId });
+    const profRec = await gppArtefacts.latest('profile');
+    const refBlockedDel = await mTool.execute({ action: 'delete', artefact_id: profRec.id });
+    // Einen pruefung_ap_ar-Workspace anlegen, um F4-Mitloeschung beim AR-Delete nachzuweisen!
+    const arRec = await gppArtefacts.latest('ar');
+    await gppArtefacts.save({
+      stage: 'assess', kind: 'workspace', tool: 'pruefung_ap_ar', title: 'Pruefung-WS', filename: 'pruefung-workspace.json',
+      data: { findings: [['GC.1.1::__none', { status: 'not-satisfied', remarks: 'Altlast im Workspace' }]] },
+    });
+    return { crossDelOk: crossDel.ok, refBlockedOk: refBlockedDel.ok, arId: arRec.id, profId: profRec.id };
+  });
+  expect(manageGuards.crossDelOk).toBe(false);
+  expect(manageGuards.refBlockedOk).toBe(false);
+
+  // Copy Profil nach 'p3-copy-target' + Rename + Destruktives Delete des AR (rote Karte!)
+  await runToolAndApprove('propose_artefact_manage', { action: 'copy', artefact_id: manageGuards.profId, new_title: 'Kopiertes Profil', target_set: 'p3-copy-target' });
+  await runToolAndApprove('propose_artefact_manage', { action: 'delete', artefact_id: manageGuards.arId }, true);
+
+  const postDeleteState = await page.evaluate(async () => {
+    const arNow = await gppArtefacts.latest('ar');
+    const wsNow = await gppArtefacts.latest('workspace', undefined, 'pruefung_ap_ar');
+    const copiedProfs = (await gppArtefacts.all('p3-copy-target')).filter(r => r.kind === 'profile');
+    const origProf = await gppArtefacts.latest('profile', 'p3-chain');
+    return {
+      arGone: !arNow,
+      wsGone: !wsNow,
+      copiedCount: copiedProfs.length,
+      freshUuid: copiedProfs[0]?.data?.profile?.uuid !== origProf?.data?.profile?.uuid,
+    };
+  });
+  expect(postDeleteState).toEqual({ arGone: true, wsGone: true, copiedCount: 1, freshUuid: true });
+
+  // Re-Open von pruefung_ap_ar.html startet wirklich mit 0 Bewertungen (keine Workspace-Wiederauferstehung F4!)
+  await page.goto('/pruefung_ap_ar.html');
+  await page.waitForFunction(() => typeof S !== 'undefined' && S.allCids.has('GC.1.1'));
+  const ratedAfterReopen = await page.evaluate(() => ({
+    ratedCount: countScopedRated(),
+    nonEmptyStatuses: [...S.findings.values()].filter(f => f && f.status).length,
+  }));
+  expect(ratedAfterReopen).toEqual({ ratedCount: 0, nonEmptyStatuses: 0 });
+  expect(pageErrors).toEqual([]);
+});
+
+test('#25 Agent P4: Distributions-Archiv GS++-oscal-app.zip enthaelt alle 15 Dateien flach & vollstaendig', async ({ page }) => {
+  await blockExternal(page);
+  await page.goto('/index.html');
+  const zipCheck = await page.evaluate(async () => {
+    const resp = await fetch('/GS++-oscal-app.zip');
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const blob = await resp.blob();
+    const entries = await gppUnzip(blob);
+    return {
+      count: entries.length,
+      names: entries.map(e => e.name).sort(),
+      allNonEmpty: entries.every(e => (e.bytes?.byteLength || e.text?.length || 0) > 0),
+    };
+  });
+  expect(zipCheck.count).toBe(15);
+  expect(zipCheck.allNonEmpty).toBe(true);
+  expect(zipCheck.names).toEqual([
+    'Baustein_2_Profile.html',
+    'ERRATA.md',
+    'GSpp-Viewer.html',
+    'abarbeiten_POAM_generator.html',
+    'config.html',
+    'gpp-agent.js',
+    'gpp-core.css',
+    'gpp-core.js',
+    'gpp-oscal-validate.js',
+    'index.html',
+    'oscal-schema-validator.html',
+    'pruefung_ap_ar.html',
+    'readme.md',
+    'ssp_ausfuellen.html',
+    'ssp_generator.html',
+  ]);
+});
 
 
 
