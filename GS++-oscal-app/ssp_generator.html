@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSP-Generator / Editor – OSCAL Blaupausen &amp; Risikoanalyse V5.19.0</title>
+    <title>SSP-Generator / Editor – OSCAL Blaupausen &amp; Risikoanalyse V5.19.1</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="gpp-core.css?v=4.5">
+    <link rel="stylesheet" href="gpp-core.css?v=4.6">
     <script>/* Farbschema vor dem ersten Rendern (gpp-core.js laedt erst am Ende): Wert aus localStorage, Vorgabe dunkel, "system" = kein Attribut */try{var _t=localStorage.getItem("gpp:cfg:ui:theme")||"dark";if(_t!=="system")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
     <style>
     /* Optionsliste zeichnet das OS — halbtransparente Flaechen greifen dort nicht */
@@ -628,7 +628,7 @@
 
         <div class="topbar-actions">
             <div id="catalog-status" class="pill"><span class="dot animate-pulse"></span>Lade Basis-Katalog…</div>
-            <div class="pill pill-quiet">BUILD V5.19.0</div>
+            <div class="pill pill-quiet">BUILD V5.19.1</div>
         </div>
 
         <div class="progress-track"><div id="ai-doc-progress-bar" class="progress-fill"></div></div>
@@ -648,7 +648,7 @@
             <button type="button" class="nav-item" onclick="navigateToSection('sec-stats')"><span class="nav-ico">◐</span>Auswertung</button>
         </div>
 
-        <div class="rail-group">
+        <div id="rail-tools-group" class="rail-group">
             <div class="rail-label">Werkzeuge</div>
             <button type="button" class="nav-item" onclick="toggleAILog(true)"><span class="nav-ico">⬡</span>Log-Konsole öffnen</button>
             <button type="button" class="nav-item" onclick="clearAIChunkCacheUI()"><span class="nav-ico">⋯</span>Chunk-Cache leeren</button>
@@ -685,7 +685,7 @@
             </div>
         </div>
 
-        <div class="rail-foot">BUILD V5.19.0</div>
+        <div class="rail-foot">BUILD V5.19.1</div>
     </aside>
 
     <div id="rail-splitter" class="splitter" title="Rail-Breite ziehen"></div>
@@ -877,7 +877,7 @@
         </div>
     </div>
 
-<script src="gpp-core.js?v=4.5"></script>
+<script src="gpp-core.js?v=4.6"></script>
     <script>
         if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 4.3) {
             document.body.innerHTML = '<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">' +
@@ -1164,7 +1164,7 @@
         // Seitenmarken und Nachtraegen je Quell-ID (Plan Stufe 1).
         const AI_EXTRACTION_CACHE_VERSION = '5';
         const AI_MAX_CHUNKS = 50;
-        const GENERATOR_VERSION = 'V5.19.0';
+        const GENERATOR_VERSION = 'V5.19.1';
         // Laufzeit-Einstellungen (in der UI änderbar, Persistenz in localStorage)
         const AI_RUN_DEFAULTS = { concurrency: 4, chunkSize: 28000, retries: 2, thinkingLevel: 'medium' };
         const AI_RUN_SETTINGS_KEY = 'ssp-generator-ai-run-settings';
@@ -1567,6 +1567,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
         let currentActiveControlId = null;
         let currentModifySourceId = null;
         let currentRiskUuidForSearch = null;
+        let tailoringFilterDock = null;
 
         // --- INIT ---
         document.addEventListener('DOMContentLoaded', () => {
@@ -1588,6 +1589,31 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             }
             refreshSetSourceOptions();
             initSidebar();
+            /* Control-Filter im normalen Flex-Fluss der linken Rail zwischen
+               Navigation und Werkzeuge (ERRATA E-003, kein position:fixed-Overlay):
+               durchsucht die Tailoring-Liste von überall und wechselt bei Fokus/Eingabe
+               in den Tailoring-Abschnitt, ohne auf schmalen Viewports die Rail zu schließen. */
+            if (typeof gppFilterDock === 'function') {
+                tailoringFilterDock = gppFilterDock({
+                    toolId: GPP_TOOL_ID, title: 'Control-Filter',
+                    container: '#sidebar', before: '#rail-tools-group', defaultCollapsed: true,
+                    fields: [{ id: 'q', label: 'Tailoring durchsuchen', placeholder: 'Control-ID / Titel…' }],
+                    onChange: v => {
+                        clearTimeout(tailoringView.searchTimer);
+                        tailoringView.limit = 120;
+                        const q = v.q || '';
+                        const inp = document.getElementById('tailoring-search-input');
+                        if (inp) inp.value = q;
+                        if (q && genView.section !== 'sec-tailoring' && typeof navigateToSection === 'function') {
+                            navigateToSection('sec-tailoring', { keepSidebar: true });
+                        }
+                        renderTailoredList(q);
+                    },
+                });
+                tailoringFilterDock.input('q')?.addEventListener('focus', () => {
+                    if (typeof navigateToSection === 'function') navigateToSection('sec-tailoring', { keepSidebar: true });
+                });
+            }
             initAIRunSettings();
             initAIPrompts();
             loadAIDocumentConfig();
@@ -1633,22 +1659,6 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     }
                 }
             } catch (e) { aiLog('warn', 'Set-Übernahme fehlgeschlagen: ' + (e && e.message || e)); }
-            /* Schwebende Filterleiste links: durchsucht die Tailoring-Liste von
-               überall; der Fokus springt zum Tailoring-Abschnitt. */
-            if (typeof gppFilterDock === 'function') {
-                const dock = gppFilterDock({
-                    toolId: GPP_TOOL_ID, title: 'Control-Filter', top: 96, defaultCollapsed: true,
-                    fields: [{ id: 'q', label: 'Tailoring durchsuchen', placeholder: 'Control-ID / Titel…' }],
-                    onChange: v => {
-                        const inp = document.getElementById('tailoring-search-input');
-                        if (inp) inp.value = v.q;
-                        renderTailoredList(v.q || '');
-                    },
-                });
-                dock.input('q')?.addEventListener('focus', () => {
-                    if (typeof navigateToSection === 'function') navigateToSection('sec-tailoring');
-                });
-            }
             })();
         });
 
@@ -2007,14 +2017,15 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             });
         }
 
-        window.navigateToSection = function (id) {
+        window.navigateToSection = function (id, opts) {
             if (!GEN_SECTIONS.includes(id)) return;
             genView.section = id;
             try { localStorage.setItem(GEN_VIEW_KEY, id); } catch (e) { /* privater Modus */ }
             applyGenView();
             document.getElementById('main-area')?.scrollTo({ top: 0 });
-            // Unter 900px überlagert die Rail den Inhalt — nach Klick schließen
-            if (window.innerWidth <= 900) setSidebar(false);
+            // Unter 900px überlagert die Rail den Inhalt — nach Navigationsklick schließen,
+            // beim Tippen/Fokussieren im Rail-Filterfeld aber offen lassen.
+            if (window.innerWidth <= 900 && !opts?.keepSidebar) setSidebar(false);
         };
 
         function setSidebar(open) {
@@ -5709,6 +5720,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
         window.queueTailoringSearch = function (term) {
             clearTimeout(tailoringView.searchTimer);
             tailoringView.limit = 120;
+            tailoringFilterDock?.set('q', term);
             tailoringView.searchTimer = setTimeout(() => renderTailoredList(term), 120);
         };
 
@@ -5722,6 +5734,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             tailoringView.limit = 120;
             const search = document.getElementById('tailoring-search-input');
             if (search) search.value = '';
+            tailoringFilterDock?.set('q', '');
             renderTailoredList('');
         };
 
@@ -5831,6 +5844,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 })
             })).filter(group => group.controls.length);
             const total = groups.reduce((sum, group) => sum + group.controls.length, 0);
+            tailoringFilterDock?.setCount(term ? String(total) : '');
             let remaining = tailoringView.limit;
             let fullHtml = '';
             groups.forEach(group => {
@@ -8495,6 +8509,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     const q = args.reset ? '' : String(args.query || '');
                     const inp = document.getElementById('tailoring-search-input');
                     if (inp) inp.value = q;
+                    tailoringFilterDock?.set('q', q);
                     if (typeof navigateToSection === 'function' && q) navigateToSection('sec-tailoring');
                     renderTailoredList(q);
                     return { toolId: GPP_TOOL_ID, query: q };
@@ -8502,6 +8517,9 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 navigate(args = {}) {
                     if (args.section && typeof navigateToSection === 'function') navigateToSection(args.section);
                     if (args.controlId) {
+                        const inp = document.getElementById('tailoring-search-input');
+                        if (inp) inp.value = args.controlId;
+                        tailoringFilterDock?.set('q', args.controlId);
                         if (typeof navigateToSection === 'function') navigateToSection('sec-tailoring');
                         renderTailoredList(args.controlId);
                         return { found: true, controlId: args.controlId };

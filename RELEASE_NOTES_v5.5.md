@@ -29,11 +29,11 @@ Die sieben eingebetteten OSCAL-1.2.2-JSON-Schemas (~570 KB), der Patch für den 
 
 ## OSCAL Custom Catalogs und Katalogauswahl im Explorer
 
-- **Eigene Controls im Custom Catalog (`ssp_generator.html` V5.19.0, `ERRATA E-001`).** Neue Controls, die über den Anwenderkatalog hinausgehen, werden als eigenständiger OSCAL-1.2.2-Katalog (`*_Custom_Catalog.json`, `kind: "catalog"`) mit `groups`, `title`, `statement`, optionaler `guidance`, `modal_verb` und stabiler `alt-identifier`-UUID im Set abgelegt. Profil und SSP referenzieren ihn über eine SHA-256-gepinnte `back-matter`-Resource samt `base64`-Einbettung; Profile mit mehreren Importen setzen verbindlich `merge: { combine: { method: "use-first" }, "as-is": true }` (Grundregeln 8 und 9). Manuell im Tailoring eingegebene unbekannte IDs öffnen direkt den Custom-Catalog-Dialog, Kollisionen mit bestehenden BSI-Katalog-IDs werden abgewiesen, und alle Folgewerkzeuge (`ssp_ausfuellen.html` v1.7.8, `pruefung_ap_ar.html` build 9.7.5, `abarbeiten_POAM_generator.html` v2.9) lösen Titel und Anforderungstexte aus den Custom Catalogs des Sets auf.
+- **Eigene Controls im Custom Catalog (`ssp_generator.html` V5.19.1, `ERRATA E-001`).** Neue Controls, die über den Anwenderkatalog hinausgehen, werden als eigenständiger OSCAL-1.2.2-Katalog (`*_Custom_Catalog.json`, `kind: "catalog"`) mit `groups`, `title`, `statement`, optionaler `guidance`, `modal_verb` und stabiler `alt-identifier`-UUID im Set abgelegt. Profil und SSP referenzieren ihn über eine SHA-256-gepinnte `back-matter`-Resource samt `base64`-Einbettung; Profile mit mehreren Importen setzen verbindlich `merge: { combine: { method: "use-first" }, "as-is": true }` (Grundregeln 8 und 9). Manuell im Tailoring eingegebene unbekannte IDs öffnen direkt den Custom-Catalog-Dialog, Kollisionen mit bestehenden BSI-Katalog-IDs werden abgewiesen, und alle Folgewerkzeuge (`ssp_ausfuellen.html` v1.7.8, `pruefung_ap_ar.html` build 9.7.5, `abarbeiten_POAM_generator.html` v2.9) lösen Titel und Anforderungstexte aus den Custom Catalogs des Sets auf.
 - **Set-Kataloge im Explorer (`GSpp-Viewer.html` v9.15).** Eigene Custom Catalogs und in ein Set hochgeladene externe OSCAL-Kataloge erscheinen im Abschnitt „Katalog hinzufügen" in einer eigenen Schnellauswahl und lassen sich direkt aus dem aktiven Set laden.
-- **Fehlerregister (`GS++-oscal-app/ERRATA.md`).** Bestätigte Fehler werden mit Ursache, Knuth-Klasse und zugehörigem Playwright-Regressionstest protokolliert (`E-001`: Custom Catalogs und D37; `E-002`: Ausschluss des initialen `PLACEHOLDER`-Wächters in `mergeEditorWork` sowie JSON-Normalisierung in `gppArtefacts.save()` gegen `undefined`-Felder beim IndexedDB Structured Clone).
+- **Fehlerregister (`GS++-oscal-app/ERRATA.md`).** Bestätigte Fehler werden mit Ursache, Knuth-Klasse und zugehörigem Playwright-Regressionstest protokolliert (`E-001`: Custom Catalogs und D37; `E-002`: Ausschluss des initialen `PLACEHOLDER`-Wächters in `mergeEditorWork` sowie JSON-Normalisierung in `gppArtefacts.save()` gegen `undefined`-Felder beim IndexedDB Structured Clone; `E-003`: Einbettung von `gppFilterDock` im normalen Flex-Fluss der linken Rail statt als überdeckendes `position: fixed`-Overlay über `1 · Metadaten` im SSP-Generator).
 
-## Gemini 4, Long Decode und Caching (`gpp-core.js` 4.5, `config.html`)
+## Gemini 4, Long Decode und Caching (`gpp-core.js` 4.6, `config.html`)
 
 - **Aktuelle Gemini-4-Modelle.** `config.html` und `gpp-core.js` führen `gemini-4-hydrogen` als Standardmodell, `gemini-4-neon` für Prüfaufgaben, `gemini-4-carbon` sowie `gemini-3.8-flash`, `gemini-3.6-flash` und `gemini-3.5-flash-lite`. Veraltete Modellkennungen (`gemini-4-argon`, `gemini-3.5-flash`) und das von Gemini 4 mit HTTP 400 abgelehnte `thinkingLevel = "minimal"` sind entfernt; `xhigh` steht auf Hydrogen und Neon bereit und wird auf Carbon sowie 3.x automatisch auf `high` begrenzt. Sampling-Parameter werden auf Gemini 4 weggelassen.
 - **Ausgaben bis 1.000.000 Tokens.** Überschreitet `ai:maxoutput` ein 64K-Segment, setzt `_geminiRunHops` die Antwort über `continuationToken` automatisch fort (20 Minuten Timeout je Segment, Herausfiltern interner `thought`-Parts).
@@ -43,13 +43,13 @@ Die sieben eingebetteten OSCAL-1.2.2-JSON-Schemas (~570 KB), der Patch für den 
 
 | Anwendung | Version |
 |---|---|
-| gemeinsamer Kern (`gpp-core.js`) | 4.5 · Cache-Buster `v=4.5` |
+| gemeinsamer Kern (`gpp-core.js`) | 4.6 · Cache-Buster `v=4.6` |
 | Katalogarbeit-Assistent (`gpp-agent.js`) | 1.1.0 · 22 Werkzeuge, `verify_kapitel`-Port, Multi-CAS & Batch |
 | OSCAL-Validierungsbibliothek (`gpp-oscal-validate.js`) | 1.0.0 · OSCAL 1.2.2 Schemas, Regeln `D1`–`D9`, Cross-Set-Prüfung |
 | Übersicht (`index.html`) | 1.10 · Assistenten-Leiste, Frame-Navigation |
 | GS++ Explorer (`GSpp-Viewer.html`) | v9.15 · Schnellauswahl für Kataloge aus dem aktiven Set |
 | BSI → G++ Profil (`Baustein_2_Profile.html`) | 0.12.4 · Live-Adapter für Profil- und Custom-Control-Vorschläge |
-| SSP-Generator / Editor (`ssp_generator.html`) | V5.19.0 · OSCAL Custom Catalog, Live-Adapter, `ERRATA E-001` & `E-002` |
+| SSP-Generator / Editor (`ssp_generator.html`) | V5.19.1 · OSCAL Custom Catalog, Live-Adapter, `ERRATA E-001`–`E-003` |
 | SSP ausfüllen / Grundschutzcheck (`ssp_ausfuellen.html`) | v1.7.8 · Custom-Catalog-Index, Komponenten-Live-Adapter |
 | Prüfung AP/AR (`pruefung_ap_ar.html`) | build 9.7.5 · Custom-Catalog-Index, Live-Adapter |
 | POA&M-Generator (`abarbeiten_POAM_generator.html`) | v2.9 · Custom-Catalog-Index, Live-Adapter & Upsert |
@@ -58,11 +58,11 @@ Die sieben eingebetteten OSCAL-1.2.2-JSON-Schemas (~570 KB), der Patch für den 
 
 ## Kompatibilitäts- und Migrationshinweise
 
-- **Einmal mit Strg+F5 neu laden.** Alle HTML-Dateien referenzieren `gpp-core.js?v=4.5` und `gpp-core.css?v=4.5`.
+- **Einmal mit Strg+F5 neu laden.** Alle HTML-Dateien referenzieren `gpp-core.js?v=4.6` und `gpp-core.css?v=4.6`.
 - **Gemini-Modelleinstellungen.** Alte gespeicherte Werte wie `gemini-3.5-flash`, `gemini-4-argon` oder `thinking = minimal` im Browser-Speicher migriert `gpp-core.js` beim Lesen automatisch auf `gemini-4-hydrogen` und `medium` bzw. `low`.
 - **Bestehende Custom Controls in älteren Blaupausen.** `ssp_generator.html` liest sowohl eingebettete Kataloge aus `back-matter` als auch Altbestände mit `modify.inserts` ein und überführt sie beim nächsten Speichern in das neue gepinnte `*_Custom_Catalog.json`-Format.
 - **Unveränderte Quellen-Pins.** Der BSI-Katalog-Pin (`dc44ea4f`, SHA-256 `9497c7a9…`), der Mapping-Selbst-Pin (`cc6ada4`), der NIS2-Katalog-Pin (`8f53b42`) und der Profil-Selbst-Pin (`1880842`) gelten unverändert weiter.
-- **Auslieferung und Tests.** `GS++-oscal-app/GS++-oscal-app.zip` enthält jetzt 15 flach gepackte Distributionsdateien (neu gegenüber 5.4: `gpp-agent.js`, `gpp-oscal-validate.js` und `ERRATA.md`). Die Offline-Playwright-Suite umfasst 21 End-to-End-Tests (`#1` bis `#25`).
+- **Auslieferung und Tests.** `GS++-oscal-app/GS++-oscal-app.zip` enthält jetzt 15 flach gepackte Distributionsdateien (neu gegenüber 5.4: `gpp-agent.js`, `gpp-oscal-validate.js` und `ERRATA.md`). Die Offline-Playwright-Suite umfasst 22 End-to-End-Tests (`#1` bis `#26`).
 
 ## Bekannte Grenzen
 

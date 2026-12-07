@@ -31,8 +31,11 @@
    ReAct-Fallback) und gppAgentHost (postMessage-Bruecke fuer gpp-agent.js).
    4.5: gppLoadLib("gpp-oscal-validate.js") / oscalValidate (Lazy-Load der
    ausgelagerten 570-KB-OSCAL-1.2.2-Validierungsbibliothek unter https:// und
-   file:// ohne Boot-Overhead). */
-const GPP_CORE_VERSION = "4.5";
+   file:// ohne Boot-Overhead).
+   4.6: gppFilterDock reiht sich im normalen Flex-Fluss in #sidebar (oder
+   container) ein und nutzt Design-Tokens aus gpp-core.css statt position:fixed
+   ueber dem ersten Navigationseintrag (ERRATA E-003). */
+const GPP_CORE_VERSION = "4.6";
 const GPP_CFG_PREFIX = "gpp:cfg:";
 const _GPP_CORE_BASE_URL = (typeof document !== "undefined" && document.currentScript && document.currentScript.src)
   ? document.currentScript.src.replace(/[^/?#]+(?:\?.*)?(?:#.*)?$/, "")
@@ -2265,40 +2268,51 @@ function gppWriteBlockedBanner(msg) {
 }
 gppWriteBlockedBanner.clear = () => { const b = document.getElementById("gpp-writeblock"); if (b) b.remove(); };
 
-/* ---------- Schwebende Filterleiste (links) ----------
-   Einheitliche, stets erreichbare Filter je Werkzeug: eine schmale, schwebende
-   Leiste am linken Rand, unabhängig vom Scrollzustand der Seite. Felder werden
-   deklarativ beschrieben (text/select) ODER vorhandene Elemente werden samt
-   ihrer Listener hineingezogen (adopt). Zustand (eingeklappt) überlebt den
+/* ---------- Filterleiste (in der linken Rail, sonst schwebend) ----------
+   Einheitliche, stets erreichbare Filter je Werkzeug: existiert eine linke
+   Seitenleiste (#sidebar) oder wird `container` übergeben, reiht sich der
+   Block im normalen Flex-Fluss ein (keine Überdeckung der Navigation, folgt
+   Rail-Breite, Scrollen und mobilem Einklappen); nur auf Seiten ohne Rail
+   schwebt er am linken Rand. Farben kommen aus den Design-Tokens in
+   gpp-core.css (Dunkel- und Hell-Schema). Zustand (eingeklappt) überlebt den
    Reload je Werkzeug. */
-function gppFilterDock({ toolId = "tool", title = "Filter", fields = [], adopt = [], top = 84, width = 200, onChange = null, defaultCollapsed = false } = {}) {
+function gppFilterDock({ toolId = "tool", title = "Filter", fields = [], adopt = [], top = 84, width = 200, container = null, before = null, onChange = null, defaultCollapsed = false } = {}) {
   const old = document.getElementById(`gpp-filter-${toolId}`);
   if (old) old.remove();
   const key = GPP_CFG_PREFIX + "filter:collapsed:" + toolId;
-  const dock = document.createElement("aside");
+  const explicitHost = typeof container === "string" ? document.querySelector(container) : container;
+  const autoSidebar = !container ? document.getElementById("sidebar") : null;
+  const host = explicitHost || autoSidebar || document.body;
+  const inline = Boolean(host && host !== document.body);
+  const dock = document.createElement(inline ? "div" : "aside");
   dock.id = `gpp-filter-${toolId}`;
+  if (inline) dock.setAttribute("role", "region");
   dock.setAttribute("aria-label", title);
-  dock.style.cssText = `position:fixed;left:14px;top:${top}px;z-index:117;width:${width}px;` +
-    "max-height:calc(100vh - " + (top + 90) + "px);display:flex;flex-direction:column;" +
-    "font:500 12px/1.35 system-ui,-apple-system,sans-serif;color:#e2e8f0;" +
-    "background:rgba(15,23,42,.94);border:1px solid rgba(148,163,184,.35);border-radius:9px;" +
-    "box-shadow:0 12px 32px rgba(0,0,0,.4);backdrop-filter:blur(12px)";
+  dock.style.cssText = (inline
+    ? "width:100%;box-sizing:border-box;flex-shrink:0;" +
+      "background:var(--bg-elev-1);border:1px solid var(--border-2);border-radius:8px;overflow:hidden;"
+    : `position:fixed;left:14px;top:${top}px;z-index:117;width:${width}px;` +
+      "max-height:calc(100vh - " + (top + 90) + "px);" +
+      "background:var(--bg-deep);border:1px solid var(--border-2);border-radius:9px;" +
+      "box-shadow:0 12px 32px oklch(0 0 0 / .35);backdrop-filter:blur(12px);"
+  ) + "display:flex;flex-direction:column;font:500 12px/1.35 'Inter',system-ui,-apple-system,sans-serif;color:var(--text-primary)";
   const head = document.createElement("button");
   head.type = "button";
-  head.style.cssText = "display:flex;align-items:center;gap:7px;width:100%;padding:8px 10px;border:0;" +
-    "background:transparent;color:inherit;cursor:pointer;font:700 11px/1 inherit;letter-spacing:.05em;text-transform:uppercase";
+  head.style.cssText = "display:flex;align-items:center;gap:7px;width:100%;padding:7px 10px;border:0;" +
+    "background:transparent;color:var(--text-secondary);cursor:pointer;text-align:left;" +
+    "font:600 10.5px/1 'JetBrains Mono',ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase";
   const caret = document.createElement("span");
   const headLabel = document.createElement("span");
   headLabel.textContent = "⌕ " + title;
   const countEl = document.createElement("span");
-  countEl.style.cssText = "margin-left:auto;font:600 10px/1 ui-monospace,Consolas,monospace;color:#94a3b8;text-transform:none";
+  countEl.style.cssText = "margin-left:auto;font:600 10px/1 'JetBrains Mono',ui-monospace,Consolas,monospace;color:var(--text-quiet);text-transform:none";
   head.append(caret, headLabel, countEl);
   const body = document.createElement("div");
   body.style.cssText = "display:flex;flex-direction:column;gap:8px;padding:2px 10px 10px;overflow:auto;min-height:0";
   dock.append(head, body);
 
-  const inputCss = "width:100%;box-sizing:border-box;padding:5px 7px;border-radius:6px;" +
-    "border:1px solid rgba(148,163,184,.4);background:rgba(2,6,23,.6);color:#e2e8f0;font:500 12px/1.3 inherit";
+  const inputCss = "width:100%;box-sizing:border-box;padding:6px 8px;border-radius:7px;" +
+    "border:1px solid var(--border-2);background:var(--bg-sunken);color:var(--text-primary);font:500 12px/1.3 inherit";
   const inputs = new Map();
   const emit = () => { if (onChange) onChange(api.values()); };
   fields.forEach(f => {
@@ -2306,7 +2320,7 @@ function gppFilterDock({ toolId = "tool", title = "Filter", fields = [], adopt =
     wrap.style.cssText = "display:flex;flex-direction:column;gap:3px";
     const cap = document.createElement("span");
     cap.textContent = f.label || f.id;
-    cap.style.cssText = "font:600 10px/1 inherit;color:#94a3b8;letter-spacing:.04em;text-transform:uppercase";
+    cap.style.cssText = "font:600 9px/1 'JetBrains Mono',ui-monospace,Consolas,monospace;color:var(--text-quiet);letter-spacing:.08em;text-transform:uppercase";
     let inp;
     if (f.type === "select") {
       inp = document.createElement("select");
@@ -2332,7 +2346,7 @@ function gppFilterDock({ toolId = "tool", title = "Filter", fields = [], adopt =
 
   const apply = (collapsed, persist) => {
     body.style.display = collapsed ? "none" : "flex";
-    countEl.style.display = collapsed ? "none" : "";
+    countEl.style.display = (collapsed && !countEl.textContent) ? "none" : "";
     caret.textContent = collapsed ? "▸" : "▾";
     head.setAttribute("aria-expanded", String(!collapsed));
     if (persist) { try { localStorage.setItem(key, collapsed ? "1" : "0"); } catch (e) { /* Quota egal */ } }
@@ -2340,7 +2354,13 @@ function gppFilterDock({ toolId = "tool", title = "Filter", fields = [], adopt =
   head.addEventListener("click", () => apply(body.style.display !== "none", true));
   const gespeichert = localStorage.getItem(key);
   apply(gespeichert === null ? Boolean(defaultCollapsed) : gespeichert === "1");
-  document.body.appendChild(dock);
+  let refNode = typeof before === "string" ? host.querySelector(before) : before;
+  if (!refNode && autoSidebar && !before) {
+    const navBlock = autoSidebar.querySelector("#sb-nav, #sb-nav-sections, .rail-group");
+    refNode = navBlock ? navBlock.nextSibling : autoSidebar.querySelector(".rail-foot");
+  }
+  if (refNode && refNode.parentNode === host) host.insertBefore(dock, refNode);
+  else host.appendChild(dock);
 
   const api = {
     el: dock, body,
@@ -2363,7 +2383,10 @@ function gppFilterDock({ toolId = "tool", title = "Filter", fields = [], adopt =
       });
       if ([...inp.options].some(o => o.value === prev)) inp.value = prev;
     },
-    setCount(text) { countEl.textContent = text == null ? "" : String(text); },
+    setCount(text) {
+      countEl.textContent = text == null ? "" : String(text);
+      countEl.style.display = (body.style.display === "none" && !countEl.textContent) ? "none" : "";
+    },
     setCollapsed(c) { apply(Boolean(c), false); },
   };
   return api;

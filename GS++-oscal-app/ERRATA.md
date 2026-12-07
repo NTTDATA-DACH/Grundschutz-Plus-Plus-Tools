@@ -37,3 +37,20 @@ Chronologisches Fehlerregister nach Knuth-Klassifikation (`algorithm`, `data`, `
   - `surprise`: IndexedDB Structured Clone erhält `{ key: undefined }` als eigene Objekt-Property, während `JSON.stringify()` sie entfernt (`mismatch` zwischen Hash-Text und gespeichertem Objekt).
 - **Regressionstest:** `tests/regression.spec.mjs` — `#23 Agent P2: propose_custom_control & propose_ssp_component (Live im ssp_generator + 30s-Sync-Schutz, Kollisions-/Referenzschutz & XSS-Abwehr)`
 
+---
+
+## E-003 · Schwebende Filterleiste (`gppFilterDock`) überdeckt ersten Navigationseintrag im SSP-Generator
+
+- **Datum:** 2026-12-07
+- **Betroffene Versionen:** `gpp-core.js` ≤ 4.5, `ssp_generator.html` ≤ V5.19.0
+- **Behoben in:** `gpp-core.js` 4.6, `ssp_generator.html` V5.19.1
+- **Klassen:** `mismatch` + `forgotten`
+- **Symptom:**
+  1. Im `ssp_generator.html` schwebte `#gpp-filter-ssp_generator` (`▸ ⌕ CONTROL-FILTER`) mit `position: fixed; left: 14px; top: 96px; z-index: 117` direkt über dem ersten Menüeintrag `1 · Metadaten` in `#sidebar` (und im aufgeklappten Zustand zusätzlich über `2 · KI-Dokumentanalyse` und `3 · Methodik & Assets`).
+  2. Das schwebende Element folgte weder der ziehbaren Rail-Breite (`--rail-w`) noch dem Einklappen der Seitenleiste unter `900px` und behielt im hellen Farbschema (`data-theme="light"`) fest codierte Dunkel-Farbwerte.
+- **Ursache:**
+  - `mismatch`: `gppFilterDock()` hängte das Element pauschal mit `position: fixed` an `document.body` statt im normalen Flex-Fluss in `#sidebar` (analog zu den Filterblöcken in `ssp_ausfuellen.html`, `pruefung_ap_ar.html` und `abarbeiten_POAM_generator.html`) und verwendete fest codierte Slate-Farbwerte aus der Zeit vor `gpp-core.css`.
+  - `forgotten`: Eingaben in `#tailoring-search-input`, Quellenwechsel (`selectTailoringSource`) und Agenten-Filteraufrufe (`gppAgentHost.filter` / `navigate`) synchronisierten das Rail-Filterfeld nicht zurück; unter `900px` hätte `navigateToSection('sec-tailoring')` beim Fokussieren des Rail-Suchfelds die Seitenleiste geschlossen.
+- **Regressionstest:** `tests/regression.spec.mjs` — `#26 ERRATA E-003: Control-Filter im SSP-Generator sitzt ueberlappungsfrei in der linken Rail, nutzt Theme-Tokens und bleibt bidirektional synchron`
+
+

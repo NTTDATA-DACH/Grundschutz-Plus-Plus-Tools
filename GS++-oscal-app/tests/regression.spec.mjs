@@ -862,7 +862,7 @@ test('#14 Eine Mapping-Logik: alle vier Apps nutzen gppMappings, Quellen sind ge
   for (const id of ['ed23-anforderungen', 'iso27001-mapping', 'c5-mapping', 'enisa-nis2-mapping', 'c5-katalog', 'enisa-nis2-katalog']) {
     expect(cfg.rows, id).toContain(id);
   }
-  expect(cfg.core).toBe('4.5');
+  expect(cfg.core).toBe('4.6');
 });
 
 test('#15 Katalogarbeit-Agent: verify_kapitel-Torture-Suite, 0-Token-Direktbefehle & Live-Filter', async ({ page }) => {
@@ -2572,6 +2572,147 @@ test('#25 Agent P4: Distributions-Archiv GS++-oscal-app.zip enthaelt alle 15 Dat
     'ssp_generator.html',
   ]);
 });
+
+test('#26 ERRATA E-003: Control-Filter im SSP-Generator sitzt ueberlappungsfrei in der linken Rail, nutzt Theme-Tokens und bleibt bidirektional synchron', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+
+  const mockBaseCatalogObj = {
+    catalog: {
+      uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+      metadata: { title: 'BSI GS++', version: '2026-10-22', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
+      groups: [{
+        id: 'GC', title: 'Governance',
+        controls: [
+          {
+            id: 'GC.1.1', title: 'Aufbau eines ISMS',
+            props: [{ name: 'alt-identifier', value: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee' }],
+            parts: [{ id: 'GC.1.1_smt', name: 'statement', props: [{ name: 'modal_verb', value: 'MUSS' }], prose: 'Die Institution MUSS ein ISMS betreiben.' }],
+          },
+          {
+            id: 'NET.1.1', title: 'Netzsegmentierung',
+            props: [{ name: 'alt-identifier', value: 'bbbbbbbb-cccc-4ddd-8eee-ffffffffffff' }],
+            parts: [{ id: 'NET.1.1_smt', name: 'statement', props: [{ name: 'modal_verb', value: 'SOLLTE' }], prose: 'Die Institution SOLLTE Netze trennen.' }],
+          },
+        ],
+      }],
+    },
+  };
+  const mockBaseCatalogText = JSON.stringify(mockBaseCatalogObj, null, 2);
+  const mockBaseCatalogSha = sha256(mockBaseCatalogText);
+  const mockMethodikProfileText = JSON.stringify({
+    profile: {
+      uuid: '22222222-3333-4444-8555-666666666666',
+      metadata: { title: 'Methodik Standard', version: '1.0', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
+      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['GC.1.1', 'NET.1.1'] }] }],
+    },
+  });
+
+  await page.addInitScript(({ fixtureSha, pinnedSha }) => {
+    const origDigest = crypto.subtle.digest.bind(crypto.subtle);
+    const pinnedBytes = new Uint8Array(pinnedSha.match(/.{2}/g).map(h => parseInt(h, 16))).buffer;
+    crypto.subtle.digest = async (algo, data) => {
+      const real = await origDigest(algo, data);
+      const hex = Array.from(new Uint8Array(real)).map(b => b.toString(16).padStart(2, '0')).join('');
+      return hex === fixtureSha ? pinnedBytes.slice(0) : real;
+    };
+  }, {
+    fixtureSha: mockBaseCatalogSha,
+    pinnedSha: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a',
+  });
+
+  await page.route('**/*', route => {
+    const url = route.request().url();
+    if (url.startsWith('http://127.0.0.1:') || url.startsWith('http://localhost:') || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+    if (url.includes('Grundschutz%2B%2B-resolved_catalog.json')) return route.fulfill({ status: 200, contentType: 'application/json', body: mockBaseCatalogText });
+    if (url.includes('methodik_process_profile')) return route.fulfill({ status: 200, contentType: 'application/json', body: mockMethodikProfileText });
+    if (url.includes('api.github.com/repos/') && url.includes('/git/trees/')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ tree: [] }) });
+    return route.fulfill({ status: 404, contentType: 'application/json', body: '{}' });
+  });
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/ssp_generator.html');
+  await page.waitForFunction(() => window.__sspGenBootReady);
+  await page.evaluate(() => window.__sspGenBootReady);
+
+  const layoutCheck = await page.evaluate(() => {
+    const overlaps = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    const dock = document.getElementById('gpp-filter-ssp_generator');
+    const sidebar = document.getElementById('sidebar');
+    const navButtons = [...sidebar.querySelectorAll('.nav-item')];
+    const firstNav = navButtons[0];
+    const toolsGroup = document.getElementById('rail-tools-group');
+
+    const rDockCollapsed = dock.getBoundingClientRect();
+    const collapsedOverlaps = navButtons.filter(b => overlaps(rDockCollapsed, b.getBoundingClientRect())).map(b => b.textContent.trim());
+
+    // Hit-Test auf dem ersten Menueeintrag (1 · Metadaten)
+    const rFirst = firstNav.getBoundingClientRect();
+    const hitEl = document.elementFromPoint(rFirst.left + rFirst.width / 2, rFirst.top + rFirst.height / 2);
+    const firstNavClickable = Boolean(hitEl && (hitEl === firstNav || firstNav.contains(hitEl)));
+
+    // Aufklappen und erneut gegen ALLE Menueeintraege pruefen
+    dock.querySelector('button').click();
+    const rDockExpanded = dock.getBoundingClientRect();
+    const expandedOverlaps = navButtons.filter(b => overlaps(rDockExpanded, b.getBoundingClientRect())).map(b => b.textContent.trim());
+
+    // Theme-Tokens pruefen (Dunkel vs. Hell)
+    gppTheme.set('dark');
+    const darkColor = getComputedStyle(dock).color;
+    gppTheme.set('light');
+    const lightColor = getComputedStyle(dock).color;
+    gppTheme.set('dark');
+
+    return {
+      parentId: dock.parentElement?.id,
+      nextSiblingId: dock.nextElementSibling?.id,
+      position: getComputedStyle(dock).position,
+      collapsedOverlaps,
+      expandedOverlaps,
+      firstNavClickable,
+      belowFirstNav: rDockExpanded.top >= rFirst.bottom,
+      aboveToolsGroup: rDockExpanded.bottom <= toolsGroup.getBoundingClientRect().top,
+      themeChangesColor: darkColor !== lightColor,
+    };
+  });
+
+  expect(layoutCheck).toEqual({
+    parentId: 'sidebar',
+    nextSiblingId: 'rail-tools-group',
+    position: 'static',
+    collapsedOverlaps: [],
+    expandedOverlaps: [],
+    firstNavClickable: true,
+    belowFirstNav: true,
+    aboveToolsGroup: true,
+    themeChangesColor: true,
+  });
+
+  // Bidirektionale Synchronisation & Trefferzaehler pruefen
+  const dockInput = page.locator('#gpp-filter-ssp_generator input[type="search"]');
+  await dockInput.fill('NET.1.1');
+  const syncAfterDockInput = await page.evaluate(() => ({
+    section: genView.section,
+    tailoringInp: document.getElementById('tailoring-search-input').value,
+    badge: document.querySelector('#gpp-filter-ssp_generator button span:last-child').textContent,
+  }));
+  expect(syncAfterDockInput).toEqual({ section: 'sec-tailoring', tailoringInp: 'NET.1.1', badge: '1' });
+
+  await page.evaluate(() => selectTailoringSource('manual'));
+  await expect(dockInput).toHaveValue('');
+
+  // Mobil-Viewport (<= 900px): Fokus im Rail-Suchfeld darf die geoeffnete Seitenleiste nicht schliessen
+  await page.setViewportSize({ width: 760, height: 800 });
+  await page.evaluate(() => { navigateToSection('sec-meta'); setSidebar(true); });
+  await dockInput.focus();
+  const mobileState = await page.evaluate(() => ({
+    section: genView.section,
+    sidebarCollapsed: document.getElementById('sidebar').classList.contains('collapsed'),
+  }));
+  expect(mobileState).toEqual({ section: 'sec-tailoring', sidebarCollapsed: false });
+  expect(pageErrors).toEqual([]);
+});
+
 
 
 
