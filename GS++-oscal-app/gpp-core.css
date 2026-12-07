@@ -257,8 +257,31 @@
   border-radius: 10px; padding: 10px 11px; background: var(--bg-elev-2);
   display: flex; flex-direction: column; gap: 7px;
 }
+.gpp-agent-proposal.danger {
+  border-color: color-mix(in oklab, var(--red) 68%, var(--border-2));
+  background: color-mix(in oklab, var(--red) 7%, var(--bg-elev-2));
+}
 .gpp-agent-proposal.applied { border-color: color-mix(in oklab, var(--green) 55%, var(--border-2)); }
 .gpp-agent-proposal.rejected { opacity: .62; border-color: var(--border-2); }
+.gpp-agent-danger-banner {
+  padding: 5px 8px; border-radius: 6px;
+  background: color-mix(in oklab, var(--red) 16%, transparent);
+  border: 1px solid color-mix(in oklab, var(--red) 55%, var(--border-2));
+  color: var(--red); font-size: .73rem; font-weight: 600;
+}
+.gpp-agent-batch-steps {
+  margin: 0; padding: 6px 8px 6px 22px; border-radius: 6px;
+  background: var(--bg-sunken); border: 1px solid var(--border-1);
+  font: 400 11px/1.45 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.gpp-agent-proposal.danger .gpp-agent-btn-ok {
+  background: color-mix(in oklab, var(--red) 22%, transparent);
+  border-color: var(--red);
+}
+.gpp-agent-proposal.danger .gpp-agent-btn-ok:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--red) 36%, transparent);
+}
 .gpp-agent-prop-hd { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-size: .78rem; font-weight: 600; }
 .gpp-agent-diff {
   display: grid; grid-template-columns: 1fr 1fr; gap: 6px;

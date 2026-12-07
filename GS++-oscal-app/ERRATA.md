@@ -20,3 +20,20 @@ Chronologisches Fehlerregister nach Knuth-Klassifikation (`algorithm`, `data`, `
   - `forgotten`: `adoptDefsFromSet()` in `pruefung_ap_ar.html`, `adoptFromSet()` in `abarbeiten_POAM_generator.html`, `restoreSession()` in `ssp_ausfuellen.html` und `renderTailoredList()` in `ssp_generator.html` lasen Control-Titel nur aus dem BSI-Basiskatalog statt zusätzlich aus den Custom Catalogs des Sets.
   - `surprise`: Das offizielle generierte NIST-JSON-Schema für OSCAL 1.2.2 lässt `combine/@method` bei `additionalProperties: false` aus (bekannter Metaschema-Generator-Bug D37).
 - **Regressionstest:** `tests/regression.spec.mjs` — `20 · ERRATA E-001: Custom Controls erzeugen OSCAL-konformen Custom Catalog (SHA-256-gepinnt, 0 Schema-/Regel-Fehler) und behalten ihren Namen in allen Folgewerkzeugen`
+
+---
+
+## E-002 · `PLACEHOLDER`-Mitnahme in `mergeEditorWork()` und `undefined`-Felder in IndexedDB-Artefakten
+
+- **Datum:** 2026-12-06
+- **Betroffene Versionen:** `gpp-core.js` ≤ 4.4, `ssp_generator.html` ≤ V5.18.0
+- **Behoben in:** `gpp-core.js` 4.5, `ssp_generator.html` V5.19.0
+- **Klassen:** `algorithm` + `surprise`
+- **Symptom:**
+  1. Wurde im `ssp_generator.html` zunächst eine rein methodik-basierte Blaupause gespeichert (die `implemented-requirements: [{ "control-id": "PLACEHOLDER", remarks: "Empty" }]` anlegt) und später ein erstes echtes Control ergänzt, übernahm `mergeEditorWork()` den `PLACEHOLDER`-Eintrag wegen `pr.remarks === "Empty"` dauerhaft in den produktiven SSP (`D5-CONTROL-REF`-Fehler).
+  2. Optionale Felder der Form `{ links: undefined, remarks: undefined }` wurden von `JSON.stringify()` beim SHA-256-Hashen verworfen, blieben beim direkten Speichern des Objekts über den IndexedDB-Structured-Clone-Algorithmus aber als eigene Schlüssel mit Wert `undefined` erhalten und lösten bei In-Memory-Schemaprüfungen `Wrong type: expected array, got undefined` aus.
+- **Ursache:**
+  - `algorithm`: `mergeEditorWork()` prüfte `hatInhalt` auf `pr.remarks`, ohne den eigenen `PLACEHOLDER`-Wächterwert auszunehmen.
+  - `surprise`: IndexedDB Structured Clone erhält `{ key: undefined }` als eigene Objekt-Property, während `JSON.stringify()` sie entfernt (`mismatch` zwischen Hash-Text und gespeichertem Objekt).
+- **Regressionstest:** `tests/regression.spec.mjs` — `#23 Agent P2: propose_custom_control & propose_ssp_component (Live im ssp_generator + 30s-Sync-Schutz, Kollisions-/Referenzschutz & XSS-Abwehr)`
+

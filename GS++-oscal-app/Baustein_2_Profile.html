@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="gpp-core.css?v=4.4">
+<link rel="stylesheet" href="gpp-core.css?v=4.5">
 <script>/* Farbschema vor dem ersten Rendern (gpp-core.js laedt erst am Ende): Wert aus localStorage, Vorgabe dunkel, "system" = kein Attribut */try{var _t=localStorage.getItem("gpp:cfg:ui:theme")||"dark";if(_t!=="system")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <style>
 :root {
@@ -608,7 +608,7 @@ select{color-scheme:dark}
 
 </div>
 
-<script src="gpp-core.js?v=4.4"></script>
+<script src="gpp-core.js?v=4.5"></script>
 <script>
 "use strict";
 if (typeof gppCfg === "undefined" || typeof GPP_CORE_VERSION === "undefined" || Number(GPP_CORE_VERSION) < 2) {
@@ -626,7 +626,7 @@ const GPP_TOOL_ID = "Baustein_2_Profile";
    Konstante; keine handgepflegten Versionsstrings mehr im File.
    ════════════════════════════════════════════════════════════════════════ */
 
-const APP_VERSION = "0.12.3";
+const APP_VERSION = "0.12.4";
 const APP_NAME     = "Baustein_2_Profile";
 
 // Fallback, wenn zentral kein Gemini-Modell gesetzt ist (config.html).
@@ -3624,6 +3624,63 @@ if (typeof gppAgentHost !== "undefined") {
       return { ok: true };
     },
     async applyProposal({ kind, payload }) {
+      if (kind === "custom_control") {
+        if (!state.profileDef?.profile || !state.customCatalog?.catalog) return { handled: false };
+        const cat = state.customCatalog.catalog;
+        const prof = state.profileDef.profile;
+        if (payload.action === "upsert") {
+          const gid = payload.groupId || "CUSTOM";
+          const gtitle = payload.groupTitle || "Organisationseigene Controls (Custom Catalog)";
+          if (!Array.isArray(cat.groups)) cat.groups = [];
+          let grp = cat.groups.find(g => g.id === gid) || cat.groups[0];
+          if (!grp) { grp = { id: gid, class: "custom", title: gtitle, controls: [] }; cat.groups.push(grp); }
+          if (!Array.isArray(grp.controls)) grp.controls = [];
+          grp.controls = grp.controls.filter(c => c && c.id !== payload.controlId);
+          const mv = payload.modalVerb || "";
+          const parts = [{
+            id: `${payload.controlId}_smt`,
+            name: "statement",
+            prose: payload.statement,
+            ...(mv ? { props: [{ name: "modal_verb", value: mv }] } : {}),
+          }];
+          if (payload.guidance) parts.push({ id: `${payload.controlId}_gdn`, name: "guidance", prose: payload.guidance });
+          grp.controls.push({
+            id: payload.controlId,
+            class: "custom",
+            title: payload.title,
+            props: [
+              { name: "alt-identifier", value: payload.altIdentifierUuid || crypto.randomUUID() },
+              ...(mv ? [{ name: "modal_verb", value: mv }] : []),
+              ...(payload.secLevel ? [{ name: "sec_level", value: payload.secLevel }] : []),
+              ...(payload.effortLevel ? [{ name: "effort_level", value: String(payload.effortLevel) }] : []),
+            ],
+            parts,
+          });
+          if (payload.includeInProfile !== false && Array.isArray(prof.imports) && prof.imports.length) {
+            const targetImp = prof.imports[prof.imports.length - 1];
+            const ic = (targetImp["include-controls"] || (targetImp["include-controls"] = [{ "with-ids": [] }]))[0];
+            if (!ic["with-ids"].includes(payload.controlId)) ic["with-ids"].push(payload.controlId);
+          }
+        } else if (payload.action === "remove") {
+          (cat.groups || []).forEach(g => { g.controls = (g.controls || []).filter(c => c && c.id !== payload.controlId); });
+          cat.groups = (cat.groups || []).filter(g => (g.controls || []).length > 0);
+          if (!cat.groups.length) return { handled: false };
+          (prof.imports || []).forEach(imp => {
+            (imp["include-controls"] || []).forEach(ic => {
+              ic["with-ids"] = (ic["with-ids"] || []).filter(id => id !== payload.controlId);
+            });
+          });
+        } else {
+          return { handled: false };
+        }
+        cat.metadata["last-modified"] = new Date().toISOString();
+        prof.metadata["last-modified"] = new Date().toISOString();
+        s3.customFlat = null;
+        if (typeof renderS3Editor === "function") renderS3Editor();
+        if ($("s3-output")) $("s3-output").value = JSON.stringify(state.profileDef, null, 2);
+        await saveProfileToSet({ ask: false, quiet: true });
+        return { handled: true };
+      }
       if (kind !== "profile" || !state.profileDef?.profile) return { handled: false };
       const activeId = state.editArtId || s3.lastArtId || "";
       if (payload.artefactId && payload.artefactId !== activeId) return { handled: false };
