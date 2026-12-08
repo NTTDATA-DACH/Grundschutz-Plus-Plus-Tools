@@ -53,4 +53,22 @@ Chronologisches Fehlerregister nach Knuth-Klassifikation (`algorithm`, `data`, `
   - `forgotten`: Eingaben in `#tailoring-search-input`, Quellenwechsel (`selectTailoringSource`) und Agenten-Filteraufrufe (`gppAgentHost.filter` / `navigate`) synchronisierten das Rail-Filterfeld nicht zurück; unter `900px` hätte `navigateToSection('sec-tailoring')` beim Fokussieren des Rail-Suchfelds die Seitenleiste geschlossen.
 - **Regressionstest:** `tests/regression.spec.mjs` — `#26 ERRATA E-003: Control-Filter im SSP-Generator sitzt ueberlappungsfrei in der linken Rail, nutzt Theme-Tokens und bleibt bidirektional synchron`
 
+---
+
+## E-004 · Katalogarbeit-Agent kennt keine Zielobjekt-Profile an SSP-Komponenten, erfindet lose Mini-Profile und `set://<id>`-Komponentenlinks scheitern in Folgewerkzeugen
+
+- **Datum:** 2026-12-08
+- **Betroffene Versionen:** `gpp-agent.js` ≤ 1.1.0, `ssp_generator.html` ≤ V5.19.1, `ssp_ausfuellen.html` ≤ v1.7.8, `pruefung_ap_ar.html` ≤ build 9.7.5
+- **Behoben in:** `gpp-agent.js` 1.2.0, `ssp_generator.html` V5.19.2, `ssp_ausfuellen.html` v1.7.9, `pruefung_ap_ar.html` build 9.7.6
+- **Klassen:** `forgotten` + `mismatch`
+- **Symptom:**
+  1. Sollte der Assistent ein konkretes Zielobjekt (z. B. einen physischen Linux-Server `joerg`) samt Hostsystem-Profil im SSP anlegen, legte er die Komponente nackt ohne Profil-Link (`ohneKategorie: true`, `controls: 0`, ohne `sicherheitsniveau`) an, riet freihändig 14 Controls in ein unverbundenes Einzelprofil (`propose_artefact_init(kind='profile')`) und behauptete anschließend, in OSCAL 1.2.2 könne eine SSP-Komponente kein Profil nutzen — bis hin zum Vorschlag, den bestehenden Blaupausen-SSP zu löschen.
+  2. Selbst bei bereits vorhandenen profilgebundenen Komponenten waren `links[rel="profile"]`, `zielobjektkategorie` und `sicherheitsniveau` weder in `inspect_artefact(kind="ssp")` noch im `getSnapshot()` des `ssp_generator.html` für den Agenten sichtbar.
+  3. Wurde im `ssp_generator.html` einer Komponente ein Profil aus dem aktiven Arbeitsstand zugewiesen (`links: [{ href: "set://<id>", rel: "profile" }]`), konnten `ssp_ausfuellen.html` und `pruefung_ap_ar.html` das `set://`-Schema nicht auflösen und luden für diese Komponente 0 Soll-Controls; zudem meldete `validate_artefact` auf frisch modellierten Blaupausen den Generator-Platzhalter `"PLACEHOLDER"` fälschlich als `D5-CONTROL-REF`-Fehler.
+- **Ursache:**
+  - `forgotten`: Dem Agenten fehlten sowohl die System-Prompt-Regel für das Zwei-Ebenen-Modell der Werkzeugsammlung (Systemebene: `import-profile` auf das aggregierte Blaupausen-Profil; Komponentenebene: `links[rel="profile"]` + Props `zielobjektkategorie` / `sicherheitsniveau`) als auch ein deterministisches Suchwerkzeug (`list_target_profiles`) über die 39 gepinnten G++-Zielobjektkategorie-Profile, die 97 ED23-Baustein-Profile und die Set-Profile.
+  - `mismatch`: `propose_ssp_component` (`gpp-agent.js` & `ssp_generator.html`) kannte weder `profile_source` noch `sec_level`, schrieb im Live-Generator hart `ohneKategorie: true` ohne Übernahme der Profil-Controls in `Blaupause_Profile.json` und ohne Nachziehen des UTF-8-BOM-SHA-256-Pins; in `ssp_ausfuellen.html` und `pruefung_ap_ar.html` wurden Set-Profile nur unter `r.filename`, nicht unter `set://${r.id}` registriert.
+- **Regressionstest:** `tests/regression.spec.mjs` — `#27 ERRATA E-004: list_target_profiles, profilgebundene SSP-Komponenten (hostsysteme + set://<id>) live & offline samt Folgewerkzeug-Aufloesung`
+
+
 
