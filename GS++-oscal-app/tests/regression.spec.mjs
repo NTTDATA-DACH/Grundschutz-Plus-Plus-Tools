@@ -3122,6 +3122,321 @@ test('#27 ERRATA E-004: list_target_profiles, profilgebundene SSP-Komponenten (h
   expect(pageErrors).toEqual([]);
 });
 
+test('#28 ERRATA E-005: Sidebar-Scroll in ssp_ausfuellen (beide DIVs ungeschrumpft & scrollbar) + propose_ssp_bulk_implementation (alle Komponenten-Controls + kein pagehide-Overwrite)', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+
+  const hostCtlIds = Array.from({ length: 12 }, (_, i) => `KONF.2.${i + 1}`);
+  const mockBaseCatalogObj = {
+    catalog: {
+      uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+      metadata: { title: 'BSI GS++', version: '2026-10-22', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
+      groups: [
+        {
+          id: 'GC', title: 'Governance',
+          controls: [{
+            id: 'GC.1.1', title: 'Aufbau eines ISMS', class: 'Methodik',
+            props: [{ name: 'alt-identifier', value: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee' }, { name: 'sec_level', value: 'normal-SdT' }, { name: 'phase', value: 'Plan' }],
+            parts: [{ id: 'GC.1.1_smt', name: 'statement', props: [{ name: 'modal_verb', value: 'MUSS' }], prose: 'Die Institution MUSS ein ISMS betreiben.' }],
+          }],
+        },
+        {
+          id: 'KONF', title: 'Konfiguration',
+          controls: hostCtlIds.map((cid, idx) => ({
+            id: cid, title: `Host-Vorgabe ${idx + 1}`, class: 'Technik',
+            props: [
+              { name: 'alt-identifier', value: `${String(idx + 1).padStart(8, '0')}-bbbb-4ccc-8ddd-eeeeeeeeeeee` },
+              { name: 'sec_level', value: 'normal-SdT' },
+              { name: 'phase', value: 'Do' },
+              { name: 'tags', value: 'linux' },
+            ],
+            parts: [{ id: `${cid}_smt`, name: 'statement', props: [{ name: 'modal_verb', value: 'SOLLTE' }], prose: `Das Hostsystem SOLLTE Vorgabe ${idx + 1} umsetzen.` }],
+          })),
+        },
+      ],
+    },
+  };
+  const mockBaseCatalogText = JSON.stringify(mockBaseCatalogObj, null, 2);
+  const mockBaseCatalogSha = sha256(mockBaseCatalogText);
+
+  const mockMethodikProfileText = JSON.stringify({
+    profile: {
+      uuid: '22222222-3333-4444-8555-666666666666',
+      metadata: { title: 'Methodik Standard', version: '1.0', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
+      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
+    },
+  });
+
+  const mockHostsystemeProfileText = JSON.stringify({
+    profile: {
+      uuid: 'cc30b04b-05e7-5544-b0bb-7cbda5dacf7f',
+      metadata: { title: 'Hostsysteme Zielobjektkategorie Profil', version: '0.0.1', 'last-modified': '2026-11-23T00:00:00Z', 'oscal-version': '1.2.2' },
+      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': hostCtlIds }] }],
+    },
+  });
+
+  await page.addInitScript(({ fixtureSha, pinnedSha }) => {
+    const origDigest = crypto.subtle.digest.bind(crypto.subtle);
+    const pinnedBytes = new Uint8Array(pinnedSha.match(/.{2}/g).map(h => parseInt(h, 16))).buffer;
+    crypto.subtle.digest = async (algo, data) => {
+      const real = await origDigest(algo, data);
+      const hex = Array.from(new Uint8Array(real)).map(b => b.toString(16).padStart(2, '0')).join('');
+      return hex === fixtureSha ? pinnedBytes.slice(0) : real;
+    };
+  }, {
+    fixtureSha: mockBaseCatalogSha,
+    pinnedSha: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a',
+  });
+
+  await page.route('**/*', route => {
+    const url = route.request().url();
+    if (url.startsWith('http://127.0.0.1:') || url.startsWith('http://localhost:') || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+    if (url.includes('Grundschutz%2B%2B-resolved_catalog.json')) return route.fulfill({ status: 200, contentType: 'application/json', body: mockBaseCatalogText });
+    if (url.includes('methodik_process_profile')) return route.fulfill({ status: 200, contentType: 'application/json', body: mockMethodikProfileText });
+    if (url.includes('hostsysteme_profile.json')) return route.fulfill({ status: 200, contentType: 'application/json', body: mockHostsystemeProfileText });
+    if (url.includes('api.github.com/repos/') && url.includes('/git/trees/')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ tree: [] }) });
+    return route.fulfill({ status: 404, contentType: 'application/json', body: '{}' });
+  });
+
+  await page.setViewportSize({ width: 1280, height: 680 });
+  await page.goto('/index.html#sspgen');
+  await page.waitForFunction(() => !!window.gppAgent);
+  const genFrame = () => page.frames().find(f => f.url().includes('ssp_generator.html'));
+  await expect.poll(() => Boolean(genFrame()), { timeout: 10000 }).toBe(true);
+  await genFrame().waitForFunction(() => window.__sspGenBootReady);
+  await genFrame().evaluate(async () => {
+    await window.__sspGenBootReady;
+    bpState.metadata.title = 'Blaupause';
+    document.getElementById('bp-title').value = 'Blaupause';
+    _genFp = '';
+    await syncBlueprint();
+  });
+
+  // 1. jörg + 10 weitere Komponenten + Custom Control ORG.1.1 anlegen (12 Profil-Controls + 1 Custom Control = 13 Controls fuer jörg)
+  await page.evaluate(async (baseCat) => {
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+  }, mockBaseCatalogObj);
+
+  await page.locator('#btn-agent').click();
+  await page.evaluate(() => {
+    gppCfg.set('ai:backend', 'openai');
+    gppCfg.set('ai:key:openai', 'sk-local');
+    gppCfg.set('ai:base:openai', 'http://127.0.0.1:9/v1');
+    gppCfg.set('ai:model:openai', 'mock');
+    let step = 0;
+    gppAi._fetch = async () => {
+      step++;
+      if (step === 1) {
+        const extraSteps = Array.from({ length: 10 }, (_, i) => ({
+          op: 'ssp_component', action: 'upsert', title: `srv-extra-${i + 1}`, component_type: 'hardware',
+          description: `Zusatzserver ${i + 1}`, state: 'operational',
+        }));
+        return new Response(JSON.stringify({
+          choices: [{
+            message: {
+              role: 'assistant', content: null,
+              tool_calls: [{
+                id: 'setup1', type: 'function',
+                function: {
+                  name: 'propose_batch',
+                  arguments: JSON.stringify({
+                    summary: 'jörg mit Hostsystem-Profil, Staub-Control ORG.1.1 und 10 Zusatzkomponenten',
+                    steps: [
+                      { op: 'ssp_component', action: 'upsert', component_uuid: '77777777-1111-4222-8333-444444444444', title: 'jörg', profile_source: 'hostsysteme', sec_level: 'erhöht', state: 'operational', description: 'Container-Host Anlagensteuerung' },
+                      { op: 'custom_control', action: 'upsert', control_id: 'ORG.1.1', title: 'Staubschutz an Hostsystemen', statement: 'Fuer exponierte Hostsysteme MUSS ein IP54-Staubschutz betrieben werden.', modal_verb: 'MUSS', sec_level: 'erhöht', component_uuids: ['77777777-1111-4222-8333-444444444444'] },
+                      ...extraSteps,
+                    ],
+                  }),
+                },
+              }],
+            },
+          }],
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response(JSON.stringify({
+        choices: [{ message: { role: 'assistant', content: 'Setup bereit.' } }],
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    };
+  });
+
+  await page.locator('#gpp-agent-input').fill('Setup jörg + ORG.1.1');
+  await page.locator('#gpp-agent-send').click();
+  const setupCard = page.locator('.gpp-agent-proposal').first();
+  await expect(setupCard).toBeVisible();
+  await setupCard.locator('.gpp-agent-btn-ok').click();
+  await expect(setupCard).toHaveClass(/applied/);
+
+  // 2. Zu ssp_ausfuellen wechseln: Sidebar-Scroll beider DIVs (#sb-flt-box & #sb-comp-nav) pruefen + Workspace-Autosave erzeugen
+  await page.evaluate(async () => { await window.gppShellNavigate('sspedit'); });
+  const editFrame = () => page.frames().find(f => f.url().includes('ssp_ausfuellen.html'));
+  await expect.poll(() => Boolean(editFrame()), { timeout: 10000 }).toBe(true);
+  await editFrame().waitForFunction(() => window.__sspBootReady);
+
+  const sidebarScrollCheck = await editFrame().evaluate(async () => {
+    await window.__sspBootReady;
+    selectImplementationComponent('77777777-1111-4222-8333-444444444444');
+    const sb = document.getElementById('sidebar');
+    const fltBox = document.getElementById('sb-flt-box');
+    const fltContent = document.getElementById('sb-flt-content');
+    const compNav = document.getElementById('sb-comp-nav');
+    const fltClientH = fltBox.clientHeight;
+    const compClientH = compNav.clientHeight;
+    const sbClientH = sb.clientHeight;
+    const sbScrollH = sb.scrollHeight;
+    sb.scrollTop = 220;
+    const scrolledTo = sb.scrollTop;
+
+    // Zuklappen von Komponenten Filter reduziert auf 0px Padding/Hoehe
+    tog('sb-flt');
+    const collapsedFltH = fltContent.offsetHeight;
+    tog('sb-flt');
+
+    return {
+      fltFlexShrink: getComputedStyle(fltBox).flexShrink,
+      compFlexShrink: getComputedStyle(compNav).flexShrink,
+      fltUncrushed: fltClientH >= 160,
+      compUncrushed: compClientH >= 300,
+      sidebarOverflows: sbScrollH > sbClientH + 100,
+      sidebarScrolled: scrolledTo >= 150,
+      collapsedFltH,
+    };
+  });
+
+  expect(sidebarScrollCheck).toEqual({
+    fltFlexShrink: '0',
+    compFlexShrink: '0',
+    fltUncrushed: true,
+    compUncrushed: true,
+    sidebarOverflows: true,
+    sidebarScrolled: true,
+    collapsedFltH: 0,
+  });
+
+  // 3. Offline/Explorer-Pfad (mit vorhandenem ssp-editor-workspace.json!): propose_ssp_bulk_implementation(random_test) setzt ALLE 13 Controls von jörg
+  await page.evaluate(async () => { await window.gppShellNavigate('explorer'); });
+  await page.evaluate(() => {
+    let step = 0;
+    gppAi._fetch = async () => {
+      step++;
+      if (step === 1) {
+        return new Response(JSON.stringify({
+          choices: [{
+            message: {
+              role: 'assistant', content: null,
+              tool_calls: [{
+                id: 'bulk1', type: 'function',
+                function: {
+                  name: 'propose_ssp_bulk_implementation',
+                  arguments: JSON.stringify({
+                    mode: 'random_test',
+                    component_title: 'jörg',
+                    seed: 'deterministic-e005',
+                    implementation_date: '2026-12-09',
+                  }),
+                },
+              }],
+            },
+          }],
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response(JSON.stringify({
+        choices: [{ message: { role: 'assistant', content: 'Alle 13 Controls mit Zufallswerten vorbereitet.' } }],
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    };
+  });
+
+  await page.locator('#gpp-agent-input').fill('jetzt setzen wir die controls fuer jörg auf umsetzungs zufallswerte fuer einen test');
+  await page.locator('#gpp-agent-send').click();
+  const bulkCard = page.locator('.gpp-agent-proposal').nth(1);
+  await expect(bulkCard).toBeVisible();
+  await expect(bulkCard).toContainText('13 Control-Umsetzungsangaben an "jörg"');
+  await bulkCard.locator('.gpp-agent-btn-ok').click();
+  await expect(bulkCard).toHaveClass(/applied/);
+
+  // Zurueck in ssp_ausfuellen: KEIN alter Workspace ueberschreibt; ALLE 13 Controls von jörg sind gesetzt (0 Offen)!
+  await page.evaluate(async () => { await window.gppShellNavigate('sspedit'); });
+  await expect.poll(() => Boolean(editFrame()), { timeout: 10000 }).toBe(true);
+  await editFrame().waitForFunction(() => window.__sspBootReady);
+
+  const afterRandomBulk = await editFrame().evaluate(async () => {
+    await window.__sspBootReady;
+    selectImplementationComponent('77777777-1111-4222-8333-444444444444');
+    const selects = [...document.querySelectorAll('.ctrl-entry select[id^="state-"]')];
+    const values = selects.map(s => s.value);
+    return {
+      renderedCount: selects.length,
+      openCount: values.filter(v => !v).length,
+      implementedCount: values.filter(v => v === 'implemented').length,
+      distinctStatesCount: new Set(values).size,
+    };
+  });
+  expect(afterRandomBulk.renderedCount).toBe(13);
+  expect(afterRandomBulk.openCount).toBe(0);
+  expect(afterRandomBulk.implementedCount).toBeGreaterThanOrEqual(3);
+  expect(afterRandomBulk.distinctStatesCount).toBeGreaterThanOrEqual(3);
+
+  // 4. Live-Pfad direkt im geoeffneten ssp_ausfuellen: uniform -> implemented auf alle 13 Controls + OSCAL-Validierung!
+  await page.evaluate(() => {
+    let step = 0;
+    gppAi._fetch = async () => {
+      step++;
+      if (step === 1) {
+        return new Response(JSON.stringify({
+          choices: [{
+            message: {
+              role: 'assistant', content: null,
+              tool_calls: [{
+                id: 'bulk2', type: 'function',
+                function: {
+                  name: 'propose_ssp_bulk_implementation',
+                  arguments: JSON.stringify({
+                    mode: 'uniform',
+                    component_title: 'jörg',
+                    state: 'implemented',
+                    description: 'Vollstaendig im Abnahmelauf verifiziert.',
+                    implementing_user: 'Admin',
+                    implementation_date: '2026-12-09',
+                  }),
+                },
+              }],
+            },
+          }],
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response(JSON.stringify({
+        choices: [{ message: { role: 'assistant', content: 'Alle 13 Controls auf umgesetzt vorgeschlagen.' } }],
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    };
+  });
+
+  await page.locator('#gpp-agent-input').fill('Alle Controls von jörg auf umgesetzt stellen');
+  await page.locator('#gpp-agent-send').click();
+  const uniformCard = page.locator('.gpp-agent-proposal').nth(2);
+  await expect(uniformCard).toBeVisible();
+  await uniformCard.locator('.gpp-agent-btn-ok').click();
+  await expect(uniformCard).toHaveClass(/applied/);
+  await expect(uniformCard).toContainText('direkt im offenen Werkzeug');
+
+  const finalCheck = await page.evaluate(async () => {
+    const val = await gppAgent.tools.find(t => t.name === 'validate_artefact').execute({ scope: 'all' });
+    return {
+      valOk: val.data.ok,
+      schemaErrors: val.data.schemaErrors,
+      ruleErrors: val.data.ruleFindings.filter(f => f.severity === 'error'),
+      crossErrors: val.data.crossSetFindings.filter(f => f.severity === 'error'),
+    };
+  });
+  const domAllImplemented = await editFrame().evaluate(() => {
+    const selects = [...document.querySelectorAll('.ctrl-entry select[id^="state-"]')];
+    return selects.length === 13 && selects.every(s => s.value === 'implemented');
+  });
+
+  expect(domAllImplemented).toBe(true);
+  expect(finalCheck).toEqual({ valOk: true, schemaErrors: [], ruleErrors: [], crossErrors: [] });
+  expect(pageErrors).toEqual([]);
+});
+
+
 
 
 
