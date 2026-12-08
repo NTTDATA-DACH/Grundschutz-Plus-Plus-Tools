@@ -70,5 +70,22 @@ Chronologisches Fehlerregister nach Knuth-Klassifikation (`algorithm`, `data`, `
   - `mismatch`: `propose_ssp_component` (`gpp-agent.js` & `ssp_generator.html`) kannte weder `profile_source` noch `sec_level`, schrieb im Live-Generator hart `ohneKategorie: true` ohne Übernahme der Profil-Controls in `Blaupause_Profile.json` und ohne Nachziehen des UTF-8-BOM-SHA-256-Pins; in `ssp_ausfuellen.html` und `pruefung_ap_ar.html` wurden Set-Profile nur unter `r.filename`, nicht unter `set://${r.id}` registriert.
 - **Regressionstest:** `tests/regression.spec.mjs` — `#27 ERRATA E-004: list_target_profiles, profilgebundene SSP-Komponenten (hostsysteme + set://<id>) live & offline samt Folgewerkzeug-Aufloesung`
 
+---
+
+## E-005 · Massen-/Testbefüllung einer SSP-Komponente stoppt bei 8 Controls (`pagehide`-Autosave-Rennen) und linke Seitenleiste in `ssp_ausfuellen.html` scrollt nicht
+
+- **Datum:** 2026-12-09
+- **Betroffene Versionen:** `gpp-agent.js` ≤ 1.2.0, `ssp_ausfuellen.html` ≤ v1.7.9, `pruefung_ap_ar.html` ≤ build 9.7.6
+- **Behoben in:** `gpp-agent.js` 1.2.1, `ssp_ausfuellen.html` v1.7.10, `pruefung_ap_ar.html` build 9.7.7
+- **Klassen:** `forgotten` + `mismatch`
+- **Symptom:**
+  1. Beim Auftrag, alle Controls eines Zielobjekts (z. B. `jörg` mit 105 Controls) zu Testzwecken auf Zufalls-Umsetzungswerte zu setzen, konnte der Agent über `propose_batch` höchstens 8 Controls bündeln; 97 Controls blieben auf `Offen` (im ersten sichtbaren Ausschnitt erschien nur `ARCH.2.3` als `Umgesetzt`). Zusätzlich feuerte `ssp_ausfuellen.html` bei jedem `pagehide` ohne Dirty-Prüfung einen ungedrosselten Autosave, der `last-modified` neu stempelte und mit `persistVirtualSetStore` / `ssp-editor-workspace.json` konkurrieren konnte.
+  2. In `ssp_ausfuellen.html` ließen sich in der linken Navigationsleiste (`#sidebar`) weder der Filter-Container (`Komponenten Filter`) noch die Komponentenliste (`#sb-comp-nav`) scrollen; die Filter-Dropdowns wurden auf `0–90 px` zusammengequetscht und abgeschnitten.
+- **Ursache:**
+  - `forgotten`: Es fehlte ein deterministisches Massen-/Testbefüllungswerkzeug (`propose_ssp_bulk_implementation`), das alle über `links[rel="profile"]` und `implemented-requirements` aufgelösten Soll-Controls einer Komponente in einer einzigen Freigabekarte belegt; `propose_batch` war zudem hart auf 8 Schritte begrenzt.
+  - `mismatch`: `ssp_ausfuellen.html` überschrieb bei jedem `pagehide` ohne Änderungserkennung `ssp.metadata['last-modified']` und speicherte parallel `workspace` + `ssp`, während `persistVirtualSetStore` `ssp-editor-workspace.json` nicht mitsynchronisierte. In `#sidebar` (`display: flex; flex-direction: column`) fehlte `flex-shrink: 0` auf den Kind-Elementen; zusammen mit `overflow-hidden` auf dem Filter-Container schrumpfte Flexbox den Filter-Block auf `clientHeight: 0` und verhinderte zugleich das Überlaufen/Scrollen von `#sidebar`.
+- **Regressionstest:** `tests/regression.spec.mjs` — `#28 ERRATA E-005: Sidebar-Scroll in ssp_ausfuellen (beide DIVs ungeschrumpft & scrollbar) + propose_ssp_bulk_implementation (alle Komponenten-Controls + kein pagehide-Overwrite)`
+
+
 
 

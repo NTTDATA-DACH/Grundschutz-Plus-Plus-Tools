@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSCAL Assessment Plan & Results Generator v9 (build 9.7.6 — Backends Gemini | OpenRouter, editierbare Prompts, Structured Outputs)</title>
+    <title>OSCAL Assessment Plan & Results Generator v9 (build 9.7.7 — Backends Gemini | OpenRouter, editierbare Prompts, Structured Outputs)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@ a:hover{text-decoration:underline}
   background:var(--bg-elev-1);color:var(--text-tertiary);white-space:nowrap;display:inline-flex;
   align-items:center;gap:6px;max-width:38ch;overflow:hidden;text-overflow:ellipsis}
 .pill button{background:none;border:0;padding:0;font:inherit;cursor:pointer}
-.body-row{flex:1 1 auto;display:flex;min-height:0}
+.body-row{flex:1 1 auto;display:flex;min-height:0;overflow:hidden}
 .splitter{flex:0 0 5px;cursor:col-resize;background:transparent;position:relative;transition:background 120ms ease}
 .splitter::after{content:"";position:absolute;inset:0 2px;background:var(--border-1)}
 .splitter:hover::after,.splitter.dragging::after{background:var(--accent-soft)}
@@ -80,6 +80,7 @@ main{flex:1 1 auto;overflow-y:auto;min-height:0;min-width:0;padding:24px}
   background:var(--bg-elev-1);backdrop-filter:blur(20px);border-right:1px solid var(--border-1);
   padding:12px;display:flex;flex-direction:column;gap:8px;transition:opacity 160ms ease;
 }
+.sidebar>*{flex-shrink:0}
 .sidebar.collapsed{display:none}
 .sb-toggle{
   background:var(--bg-elev-2);border:1px solid var(--border-2);border-radius:8px;
@@ -151,6 +152,7 @@ textarea.inp{min-height:80px;line-height:1.55}
 
 /* --- Collapsibles / Chevrons --- */
 .coll-content{transition:max-height .3s ease-out,opacity .2s ease-in-out;overflow:hidden;max-height:0;opacity:0}
+.coll-content:not(.open){padding-top:0!important;padding-bottom:0!important;border-top-width:0!important}
 .coll-content.open{max-height:50000px;opacity:1;overflow:visible}
 .chev{transition:transform .18s ease}.chev.open{transform:rotate(90deg)}
 .ctrl-detail{transition:max-height .3s ease-out,opacity .2s ease-in-out,padding .3s ease;
@@ -406,7 +408,7 @@ textarea.inp{min-height:80px;line-height:1.55}
         <span class="sub">OSCAL AP &amp; AR — SSP → Prüfung → Assessment Plan + Results</span>
     </div>
     <div class="topbar-meta">
-        <span class="pill">build 9.7.6</span>
+        <span class="pill">build 9.7.7</span>
         <span id="cat-status" class="pill">Katalog wird geladen …</span>
         <span id="ssp-status" class="pill">Kein SSP</span>
         <span id="comp-status" class="pill hidden"></span>
@@ -455,7 +457,7 @@ textarea.inp{min-height:80px;line-height:1.55}
             </div>
         </div>
         <!-- Filters -->
-        <div class="border border-slate-700 rounded overflow-hidden">
+        <div class="border border-slate-700 rounded">
             <button onclick="tog('sb-flt')" class="w-full flex justify-between items-center p-1.5 bg-slate-900/60 text-[10px] font-bold text-slate-300">⌕ Filter<svg id="icon-sb-flt" class="chev open w-3 h-3 text-slate-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/></svg></button>
             <div id="sb-flt-content" class="coll-content open p-2 bg-slate-900/30 space-y-1.5">
                 <input type="text" id="cf" oninput="fltC()" placeholder="Control / Titel..." class="inp text-[10px] font-mono">
@@ -719,7 +721,7 @@ let _pruefungBootResolve=null;
 const _pruefungBootReady=new Promise(r=>{_pruefungBootResolve=r});
 document.addEventListener('DOMContentLoaded',()=>{
     initSplitter();
-    L.info('OSCAL AP & AR — build 9.7.6 gestartet');
+    L.info('OSCAL AP & AR — build 9.7.7 gestartet');
     L.debug('Bei CORS-Fehlern: Ordner mit `python -m http.server` bedienen und über http://localhost:8000/ öffnen.');
     initPrompts();
     loadAICfg();
