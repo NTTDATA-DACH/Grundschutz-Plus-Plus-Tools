@@ -35,7 +35,7 @@
    4.6: gppFilterDock reiht sich im normalen Flex-Fluss in #sidebar (oder
    container) ein und nutzt Design-Tokens aus gpp-core.css statt position:fixed
    ueber dem ersten Navigationseintrag (ERRATA E-003). */
-const GPP_CORE_VERSION = "4.6";
+const GPP_CORE_VERSION = "4.7";
 const GPP_CFG_PREFIX = "gpp:cfg:";
 const _GPP_CORE_BASE_URL = (typeof document !== "undefined" && document.currentScript && document.currentScript.src)
   ? document.currentScript.src.replace(/[^/?#]+(?:\?.*)?(?:#.*)?$/, "")
@@ -549,21 +549,21 @@ function gppPrompt(toolId, promptId, fallbackDefault) {
 const GPP_RELEASE_MANIFEST_NS = "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/release-manifest";
 const GPP_RELEASE_MANIFESTS = [
   {
-    id: "release-5.2",
-    label: "GS++ Release 5.2 (BSI SdT dc44ea4 · Tools cc6ada4)",
-    date: "2026-11-23",
-    sdtCommit: "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35",
+    id: "release-5.6",
+    label: "GS++ Release 5.6 (BSI SdT 685defc · Tools cc6ada4)",
+    date: "2026-12-08",
+    sdtCommit: "685defc38c3ecbe5534bee922244c4b105c7d218",
     toolsCommit: "cc6ada4bef89f070aaa91d44cddf4be56beac81a",
     catalog: {
-      commit: "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35",
-      sha256: "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a",
-      resourceUuid: "1743f782-c978-51fd-acd0-81168bc1727f",
-      url: "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+      commit: "685defc38c3ecbe5534bee922244c4b105c7d218",
+      sha256: "23a6151516247f91de77dcf679994f75f5ed892d9f378c042d5fe412193d7e95",
+      resourceUuid: "e064929a-7795-5537-be40-cccbebfbca62",
+      url: "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/685defc38c3ecbe5534bee922244c4b105c7d218/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
     },
     bsiItgsMap: {
-      commit: "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35",
-      sha256: "df7ea11261ace956a3ebb440f60928851a4815f5545775ac9b24e4d3d22f267f",
-      url: "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Mappings/IT-GS2023-zu-GSpp/ITGS-to-GS%2B%2B-mapping_collection.json",
+      commit: "685defc38c3ecbe5534bee922244c4b105c7d218",
+      sha256: "efb7e2c082c3521fdf5e711cae3785b2108ce30c2c6b0136deb1363d8868dd58",
+      url: "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/685defc38c3ecbe5534bee922244c4b105c7d218/control_layer/Mappings/IT-GS2023-zu-GSpp/ITGS-to-GS%2B%2B-mapping_collection.json",
     },
     sources: {
       "c5-katalog": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/kataloge/c5-2026-oscal-catalog.json",

@@ -2,6 +2,8 @@
 
 Dieses Repository bündelt Werkzeuge, OSCAL-Artefakte, Zielobjektkategorien, Hilfsdateien und Beispielkataloge für die praktische Arbeit mit Grundschutz++.
 
+[Version 5.6](./RELEASE_NOTES_v5.6.md) pinnt die aktiven BSI-Quellen auf `685defc` und passt die Mapping-Resolver an die neuen Ziel-UUIDs an.
+
 **Direkt im Browser:** [Grundschutz++ OSCAL Tools](https://nttdata-dach.github.io/Grundschutz-Plus-Plus-Tools/) — die Startseite öffnet automatisch die Übersicht unter `GS++-oscal-app/`.
 
 Es dient als technische Arbeitsbasis, als zitierfähige Referenz für Publikationen und als zentrale Heimat für wiederverwendbare Inhalte rund um Profile, Prüfunterlagen, Kataloge und unterstützende Automatisierung.

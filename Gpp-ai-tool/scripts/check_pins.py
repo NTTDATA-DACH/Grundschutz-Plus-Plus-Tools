@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""check_pins.py -- v1.0.1
+"""check_pins.py -- v1.3.0
 
 Prueft die Quellen-Pins der Werkzeugsammlung gegen Upstream
 (Handbuch Kapitel 3.13/3.14, Repin-Verfahren):
 
-1. Inventar: alle gepinnten raw.githubusercontent.com-URLs mit 40er-SHA
+1. Inventar: aktive gepinnte raw.githubusercontent.com-URLs mit 40er-SHA
    und alle nackten SHA-Konstanten (GPP_CATALOG_PIN_COMMIT, STDT_PIN, ...)
    im Repo, je Datei gezaehlt. Meldet uneinheitliche Pins je Quelle.
+   Generierte Profil-/Katalog-JSONs behalten ihre historischen Herkunfts-Pins
+   und werden nicht als aktive Laufzeit-Pins gewertet.
 2. Upstream: je gepinntem (Repo, Pfad) der juengste Commit auf main, der
    den Pfad beruehrt (`commits?path=...&per_page=1`, Konvention aus
    config.html). Pin == juengster Commit -> aktuell.
@@ -53,7 +55,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 UA = f"check-pins/{VERSION}"
 
 SELF_REPO = "NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools"
@@ -67,6 +69,7 @@ SELF_REPO = "NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools"
 SKIP_DIRS = {".git", ".claude", "hilfsdateien", "fixtures", "node_modules", "__pycache__", ".venv", "venv", ".cache", ".pytest_cache"}
 SKIP_SUFFIXES = {".zip", ".png", ".jpg", ".pdf", ".pyc", ".docx", ".xlsx"}
 SKIP_NAMES = {"RELEASE_NOTES_v3.0.md", "RELEASE_NOTES_v4.0.md"}
+GENERATED_ARTIFACT_DIRS = {"ED23-Baustein-profile", "Zielobjektkategorien", "mindeststandards"}
 
 RAW_URL = re.compile(
     r"https://raw\.githubusercontent\.com/"
@@ -156,6 +159,8 @@ def iter_files(root: Path):
         for fn in filenames:
             p = Path(dirpath) / fn
             if p.suffix.lower() in SKIP_SUFFIXES or fn in SKIP_NAMES:
+                continue
+            if p.suffix.lower() == ".json" and p.relative_to(root).parts[0] in GENERATED_ARTIFACT_DIRS:
                 continue
             if p.name == Path(__file__).name:
                 continue

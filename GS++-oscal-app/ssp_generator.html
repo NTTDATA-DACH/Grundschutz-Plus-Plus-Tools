@@ -628,7 +628,7 @@
 
         <div class="topbar-actions">
             <div id="catalog-status" class="pill"><span class="dot animate-pulse"></span>Lade Basis-Katalog…</div>
-            <div class="pill pill-quiet">BUILD V5.19.1</div>
+            <div class="pill pill-quiet">BUILD V5.20.0</div>
         </div>
 
         <div class="progress-track"><div id="ai-doc-progress-bar" class="progress-fill"></div></div>
@@ -685,7 +685,7 @@
             </div>
         </div>
 
-        <div class="rail-foot">BUILD V5.19.1</div>
+        <div class="rail-foot">BUILD V5.20.0</div>
     </aside>
 
     <div id="rail-splitter" class="splitter" title="Rail-Breite ziehen"></div>
@@ -877,7 +877,7 @@
         </div>
     </div>
 
-<script src="gpp-core.js?v=4.6"></script>
+<script src="gpp-core.js?v=4.7"></script>
     <script>
         if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 4.3) {
             document.body.innerHTML = '<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">' +
@@ -1164,7 +1164,7 @@
         // Seitenmarken und Nachtraegen je Quell-ID (Plan Stufe 1).
         const AI_EXTRACTION_CACHE_VERSION = '5';
         const AI_MAX_CHUNKS = 50;
-        const GENERATOR_VERSION = 'V5.19.1';
+        const GENERATOR_VERSION = 'V5.20.0';
         // Laufzeit-Einstellungen (in der UI änderbar, Persistenz in localStorage)
         const AI_RUN_DEFAULTS = { concurrency: 4, chunkSize: 28000, retries: 2, thinkingLevel: 'medium' };
         const AI_RUN_SETTINGS_KEY = 'ssp-generator-ai-run-settings';
@@ -3722,9 +3722,9 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
         // Kompendiums-IDs (ISMS.1.A5, SYS.2.2.3.A9 …) deterministisch ueber das
         // amtliche BSI-GSMap ITGS→GS++ aufloesen, bevor das Modell gefragt wird
         // (Plan S1.10, Gutachten-Nachtrag Punkt 1). Quelle: gepinnter Commit mit
-        // SHA-256-Pruefung; die Ziel-IDs werden ueber die oscal_uuid der Maps und das
-        // alt-identifier-Prop des Katalogs aufgeloest, nicht ueber den String
-        // (79 von 1013 Zielen tragen im Mapping noch alte IDs). Rangfolge der
+        // SHA-256-Pruefung; die Ziel-IDs werden ueber die alt-identifier-UUID der
+        // Targets und des Katalogs aufgeloest, nie ueber den ID-String.
+        // oscal_uuid bleibt als Fallback fuer alte Mapping-Staende. Rangfolge der
         // Relationen: equal-to, equivalent-to, subset-of, superset-of, intersects-with.
         // Ohne aufloesbare UUID wird nichts behauptet.
         const ED23_ID_RE = /^[A-Z]{2,5}(\.\d+)+\.A\d+$/i;
@@ -3740,7 +3740,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     if (digest !== BSI_ITGS_MAP_PIN_SHA256) throw new Error(`SHA-256 des BSI-Mappings weicht vom Pin ab (${digest.slice(0, 12)}…)`);
                     const doc = JSON.parse(new TextDecoder().decode(buf));
                     const index = new Map();   // ED23-Anforderung (ohne -UA.n) → [{ id, idref, rel, ua, resolved, uuid }]
-                    let maps = 0;
+                    let maps = 0, skippedTargets = 0;
                     ((doc['mapping-collection'] || {}).mappings || []).forEach(mp => (mp.maps || []).forEach(m => {
                         maps++;
                         (m.sources || []).forEach(src => {
@@ -3749,14 +3749,16 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                             if (!base) return;
                             const ua = (/-UA\.(\d+)$/i.exec(idref) || [])[1] || '';
                             (m.targets || []).forEach(t => {
-                                const uuid = String(((t.props || []).find(p => p.name === 'oscal_uuid') || {}).value || '').toLowerCase();
+                                const uuid = String(((t.props || []).find(p => p.name === 'alt-identifier') || (t.props || []).find(p => p.name === 'oscal_uuid') || {}).value || '').toLowerCase();
                                 const resolved = uuid ? bpState.altIdIndex.get(uuid) : '';
+                                if (!resolved) { skippedTargets++; return; }
                                 if (!index.has(base)) index.set(base, []);
-                                index.get(base).push({ id: resolved || String(t['id-ref'] || ''), idref: String(t['id-ref'] || ''), rel: m.relationship || '', ua, resolved: Boolean(resolved), uuid });
+                                index.get(base).push({ id: resolved, idref: String(t['id-ref'] || ''), rel: m.relationship || '', ua, resolved: true, uuid });
                             });
                         });
                     }));
-                    return { index, maps, commit: BSI_ITGS_MAP_PIN_COMMIT, sha256: digest, url: BSI_ITGS_MAP_URL };
+                    if (skippedTargets) aiLog('warn', `BSI-Mapping: ${skippedTargets} Zielreferenz(en) ohne auflösbare Katalog-UUID übersprungen`);
+                    return { index, maps, skippedTargets, commit: BSI_ITGS_MAP_PIN_COMMIT, sha256: digest, url: BSI_ITGS_MAP_URL };
                 })().catch(e => { bsiItgsIndexPromise = null; throw e; });
             }
             return bsiItgsIndexPromise;

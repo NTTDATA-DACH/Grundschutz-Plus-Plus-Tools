@@ -608,7 +608,7 @@ select{color-scheme:dark}
 
 </div>
 
-<script src="gpp-core.js?v=4.6"></script>
+<script src="gpp-core.js?v=4.7"></script>
 <script>
 "use strict";
 if (typeof gppCfg === "undefined" || typeof GPP_CORE_VERSION === "undefined" || Number(GPP_CORE_VERSION) < 2) {
@@ -779,7 +779,7 @@ const DEFAULTS = {
 // --- G++-Katalog-Pin (Handbuch 3.13/3.14, Katalogarbeit-Skill Grundregel 8) ---
 // Gleiche Werte wie Gpp-ai-tool/src/constants.py und die gepinnten Repo-Profile.
 // Katalog-Update = bewusster Pin-Wechsel an allen Stellen zugleich.
-const GPP_CATALOG_PIN_COMMIT = "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35";
+const GPP_CATALOG_PIN_COMMIT = "685defc38c3ecbe5534bee922244c4b105c7d218";
 // Pin des eigenen Repos für die Hilfsdateien (zielobjekt_controls.json).
 const GPP_TOOLS_PIN_COMMIT = "1880842a9bb07ce5d47cdda929aa31f713bc2cbf";
 
@@ -842,11 +842,11 @@ function loadEd23Map() {
   }
   return _ed23MapPromise;
 }
-const GPP_CATALOG_PIN_SHA256 = "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a";
+const GPP_CATALOG_PIN_SHA256 = "23a6151516247f91de77dcf679994f75f5ed892d9f378c042d5fe412193d7e95";
 const GPP_CATALOG_PINNED_URL = `https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/${GPP_CATALOG_PIN_COMMIT}/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json`;
 // uuid5(NAMESPACE_URL, GPP_CATALOG_PINNED_URL) — identisch zu den vom Pin-Skript
 // migrierten Profilen, damit Browser- und Pipeline-Artefakte ununterscheidbar sind.
-const GPP_CATALOG_RESOURCE_UUID = "1743f782-c978-51fd-acd0-81168bc1727f";
+const GPP_CATALOG_RESOURCE_UUID = "e064929a-7795-5537-be40-cccbebfbca62";
 
 async function sha256Hex(buf) {
   const d = await crypto.subtle.digest("SHA-256", buf);

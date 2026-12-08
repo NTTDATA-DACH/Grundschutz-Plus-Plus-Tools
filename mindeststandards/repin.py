@@ -289,6 +289,7 @@ def main(argv=None) -> int:
         sys.exit(f'Neuer Pin passt nicht zum Werkzeug: Werkzeug {tool_pin[:12]}/{tool_sha[:12]}, hier {args.neu_commit[:12]}/{new_sha[:12]}')
     new_url = f'{SDT_RAW}{args.neu_commit}/{CATALOG_PATH}'
     new_gsmap = f'{SDT_RAW}{args.neu_commit}/{GSMAP_PATH}'
+    new_gsmap_sha = tool_constant('GSMAP_SHA256')
 
     stems = args.stem or sorted({p.name[:-len('.profile.json')] for p in HERE.glob('*.profile.json')})
     rc = 0
@@ -416,6 +417,7 @@ def main(argv=None) -> int:
             href = r['rlinks'][0]['href']
             if GSMAP_PATH in href:
                 r['rlinks'][0]['href'] = new_gsmap
+                r['rlinks'][0]['hashes'] = [{'algorithm': 'SHA-256', 'value': new_gsmap_sha}]
                 r['title'] = r['title'].replace(old_commit[:12], args.neu_commit[:12])
                 old_u, r['uuid'] = r['uuid'], str(uuid.uuid5(uuid.NAMESPACE_URL, new_gsmap))
                 for imp in p['imports']:

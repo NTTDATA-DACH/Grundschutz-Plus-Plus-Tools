@@ -1,6 +1,33 @@
 # ERRATA — GS++-oscal-app
 
-Chronologisches Fehlerregister nach Knuth-Klassifikation (`algorithm`, `data`, `forgotten`, `mismatch`, `surprise`, `blunder`). Jeder Eintrag benennt Symptom, Ursache, Klasse und den abdeckenden Regressionstest in `GS++-oscal-app/tests/regression.spec.mjs`.
+Chronologisches Fehlerregister nach Knuth-Klassifikation (`algorithm`, `data`, `forgotten`, `mismatch`, `surprise`, `blunder`). Jeder Eintrag benennt Symptom, Ursache, Klasse und den abdeckenden Regressionstest.
+
+## E-004 · ITGS-Ziel-UUID nach Upstream-Schemawechsel nicht aufgelöst
+
+- **Datum:** 2026-12-08
+- **Betroffen:** SSP-Generator bis V5.19.1 und Mindeststandard-Werkzeug bis 1.4.2 beim Laden des Mappings ab `685defc`.
+- **Behoben in:** Release 5.6, SSP-Generator V5.20.0 und Mindeststandard-Werkzeug 1.5.0.
+- **Klasse:** `mismatch`
+- **Symptom und Ursache:** Die Resolver lasen nur `oscal_uuid`. Upstream führt die Ziel-UUID jetzt als `alt-identifier`. Der SSP-Index nahm bei fehlender UUID ersatzweise die sprechende ID auf. Beide Werkzeuge lesen jetzt zuerst `alt-identifier`; alte Mappings bleiben lesbar. Fehlende oder nicht auflösbare Zielreferenzen werden übersprungen und protokolliert.
+- **Regression:** `tests/repin.test.mjs`, Tests mit Präfix `E-004`.
+
+## E-005 · Mindeststandard-Re-Pin behält alten Mapping-Hash
+
+- **Datum:** 2026-12-08
+- **Betroffen:** `mindeststandards/repin.py` vor Release 5.6.
+- **Behoben in:** Release 5.6.
+- **Klasse:** `forgotten`
+- **Symptom und Ursache:** Beim Re-Pin wechselten URL und Resource-UUID des GSMap, der SHA-256 blieb jedoch auf dem alten Stand. Das Skript übernimmt jetzt auch den Mapping-Hash aus dem Werkzeug. Erneutes Ausführen auf dem neuen Pin verändert keine Dateien.
+- **Regression:** `Gpp-ai-tool/tests/test_repin.py::test_e005_repin_updates_mapping_hash_and_is_idempotent`.
+
+## E-006 · Quellenprüfung vermischt historische Exporte und aktive Pins
+
+- **Datum:** 2026-12-08
+- **Betroffen:** `Gpp-ai-tool/scripts/check_pins.py` bis 1.2.0 beim ersten getrennten Re-Pin.
+- **Behoben in:** Release 5.6, Quellenprüfung 1.3.0.
+- **Klasse:** `mismatch`
+- **Symptom und Ursache:** Die Quellenprüfung wertete Herkunfts-Pins generierter Profile als aktive Quellen. Ein absichtlich beibehaltener Export-Pin erschien dadurch als Widerspruch zum neuen Laufzeit-Pin. Generierte JSON-Artefakte werden jetzt aus dieser Konsistenzprüfung ausgenommen. Die Abdeckungsanalyse übernimmt ihre aktiven ITGS-Pins aus `constants.py`.
+- **Regression:** `Gpp-ai-tool/tests/test_repin.py::test_e006_pin_audit_separates_historical_artifacts_but_rejects_active_drift`.
 
 ---
 

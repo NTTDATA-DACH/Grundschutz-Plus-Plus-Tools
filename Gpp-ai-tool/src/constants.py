@@ -23,7 +23,7 @@ OUTPUT_ROOT = os.path.abspath(os.environ.get("OUTPUT_ROOT", REPO_ROOT))
 ANFORDERUNG_ID_PATTERN = re.compile(r"^.*$")
 
 # --- Build ---
-BUILD_VERSION = "5.4.0"
+BUILD_VERSION = "5.6.0"
 
 # --- Data Source URLs ---
 # Input data is fetched directly from the upstream GitHub repositories (raw content), always
@@ -54,16 +54,15 @@ BSI_2023_PLAIN_JSON_PATH = _ED23_RAW + "BSI_GS_OSCAL_current_2023.json"  # 111 B
 
 # --- G++ Catalog Pin (Handbuch 3.13/3.14, Katalogarbeit-Skill Grundregel 8) ---
 # The G++ catalog is consumed at a pinned commit and verified against a known SHA-256 —
-# the same pin the generated OSCAL profiles carry in their back-matter (see
-# scripts/pin_profile_imports.py). A catalog update is a conscious pin change: update
-# these two values together (or override both via env), re-run the pin script over the
-# profile directories, and commit the result as one change.
+# the pin newly generated OSCAL profiles carry in their back-matter. Update commit
+# and hash together (or override both via env). Existing exports retain their source
+# pins; verify their selected IDs against a new catalog before reusing them.
 GPP_CATALOG_PIN_COMMIT = os.environ.get(
-    "GPP_CATALOG_PIN_COMMIT", "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35"
+    "GPP_CATALOG_PIN_COMMIT", "685defc38c3ecbe5534bee922244c4b105c7d218"
 )
 GPP_CATALOG_PIN_SHA256 = os.environ.get(
     "GPP_CATALOG_PIN_SHA256",
-    "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a",
+    "23a6151516247f91de77dcf679994f75f5ed892d9f378c042d5fe412193d7e95",
 )
 GPP_KOMPENDIUM_JSON_PATH = (
     "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/"
@@ -137,12 +136,12 @@ NG_KATALOG_FILENAME = "NG-ergaenzungskatalog.json"
 NG_KATALOG_PATH = os.path.join(ED23_PROFILES_DIR, NG_KATALOG_FILENAME)
 
 # --- BSI GSMap (ITGS 2023 -> GS++), the official bridge; pinned, used as a deterministic source ---
-ITGS_PIN_COMMIT = "8f0bcd1fbb4f47a7bec911fc20118ce6e8ef4dad"
+ITGS_PIN_COMMIT = "685defc38c3ecbe5534bee922244c4b105c7d218"
 ITGS_MAPPING_URL = (
     "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/"
     f"{ITGS_PIN_COMMIT}/control_layer/Mappings/IT-GS2023-zu-GSpp/ITGS-to-GS%2B%2B-mapping_collection.json"
 )
-ITGS_MAPPING_PIN_SHA256 = "df7ea11261ace956a3ebb440f60928851a4815f5545775ac9b24e4d3d22f267f"
+ITGS_MAPPING_PIN_SHA256 = "efb7e2c082c3521fdf5e711cae3785b2108ce30c2c6b0136deb1363d8868dd58"
 SDT_SECURITY_LEVEL_CSV_PATH = (
     "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/"
     f"{GPP_CATALOG_PIN_COMMIT}/documentation/namespaces/security_level.csv"

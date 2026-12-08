@@ -51,6 +51,9 @@ from constants import (  # noqa: E402
     GPP_KOMPENDIUM_JSON_PATH,
     GPP_CATALOG_PIN_COMMIT,
     GPP_CATALOG_PIN_SHA256,
+    ITGS_PIN_COMMIT,
+    ITGS_MAPPING_URL,
+    ITGS_MAPPING_PIN_SHA256 as ITGS_MAPPING_SHA256,
     PROZESSBAUSTEINE_LAYERS,
 )
 # XML parsing, modal-verb semantics and the pinned download live in utils.ed23_xml (shared
@@ -67,14 +70,7 @@ from utils.ed23_xml import (  # noqa: E402,F401
 )
 
 # --- Pinned sources ------------------------------------------------------------------------
-# Commit that last touched the GSMap mapping file (2026-07-27) — pinned instead of `main`.
-ITGS_PIN_COMMIT = "8f0bcd1fbb4f47a7bec911fc20118ce6e8ef4dad"
-ITGS_MAPPING_URL = (
-    "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/"
-    f"{ITGS_PIN_COMMIT}/control_layer/Mappings/IT-GS2023-zu-GSpp/"
-    "ITGS-to-GS%2B%2B-mapping_collection.json"
-)
-ITGS_MAPPING_SHA256 = "df7ea11261ace956a3ebb440f60928851a4815f5545775ac9b24e4d3d22f267f"
+# Active catalog and GSMap pins come from constants together.
 # Last commit before the strict maker-checker re-run — its mapping file is the 5521-entry
 # pre-review state used for the before/after comparison (5521 -> 3046).
 OLD_MAPPING_GIT_REF = "d188329"

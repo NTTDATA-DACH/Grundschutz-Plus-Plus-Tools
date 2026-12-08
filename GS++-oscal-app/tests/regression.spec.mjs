@@ -434,7 +434,7 @@ test('#8 Atomares Release-Manifest als Standard, Einzel-Overrides nur im Experte
     return { manifestId, expertOff, urlWhenOff, checkDisabled, urlWhenOn, propsWhenOn, checkEnabled };
   });
 
-  expect(check.manifestId).toBe('release-5.2');
+  expect(check.manifestId).toBe('release-5.6');
   expect(check.expertOff).toBe(false);
   expect(check.checkDisabled).toBe(true);
   expect(check.urlWhenOff).not.toContain('example.invalid');
@@ -862,7 +862,7 @@ test('#14 Eine Mapping-Logik: alle vier Apps nutzen gppMappings, Quellen sind ge
   for (const id of ['ed23-anforderungen', 'iso27001-mapping', 'c5-mapping', 'enisa-nis2-mapping', 'c5-katalog', 'enisa-nis2-katalog']) {
     expect(cfg.rows, id).toContain(id);
   }
-  expect(cfg.core).toBe('4.6');
+  expect(cfg.core).toBe('4.7');
 });
 
 test('#15 Katalogarbeit-Agent: verify_kapitel-Torture-Suite, 0-Token-Direktbefehle & Live-Filter', async ({ page }) => {
@@ -905,7 +905,7 @@ test('#15 Katalogarbeit-Agent: verify_kapitel-Torture-Suite, 0-Token-Direktbefeh
           ],
         }],
       },
-    }, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'test', pinned: true });
+    }, { commit: '685defc38c3ecbe5534bee922244c4b105c7d218', sha256: 'test', pinned: true });
 
     const validMd = [
       '| Control | Verbindlichkeit | Dokument |',
@@ -1080,7 +1080,7 @@ test('#16 Katalogarbeit-Agent: Tool-Schleife (thoughtSignature), Freigabekarte (
         metadata: { title: 'GS++ Test', version: '2026-10-22' },
         groups: [{ id: 'GC', title: 'Governance', controls: [{ id: 'GC.1.1', title: 'ISMS', parts: [{ name: 'statement', props: [{ name: 'modal_verb', value: 'MUSS' }], prose: 'ISMS betreiben.' }] }] }],
       },
-    }, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    }, { commit: '685defc38c3ecbe5534bee922244c4b105c7d218', sha256: 'x', pinned: true });
   }, sampleSSP);
 
   // Assistent über Kopfzeile öffnen und Anfrage absenden
@@ -1223,7 +1223,7 @@ test('#17 Katalogarbeit-Agent: automatische Selbstkorrektur bei verify_kapitel-B
           ],
         }],
       },
-    }, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    }, { commit: '685defc38c3ecbe5534bee922244c4b105c7d218', sha256: 'x', pinned: true });
 
     // 1. Standard 300-1 Kap. 4.1.2: keine Risikoakzeptanz fuer MUSS im POA&M
     const mussReject = await gppAgent.tools.find(t => t.name === 'propose_poam_item').execute({
@@ -1494,7 +1494,7 @@ test('#19 Security- & Code-Review-Härtung (S1-S4, C1-C7): Stored-XSS-Schutz, Se
           },
         ],
       },
-    }, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    }, { commit: '685defc38c3ecbe5534bee922244c4b105c7d218', sha256: 'x', pinned: true });
 
     // --- S2: Fremdes Set darf weder per inspect_artefact noch per propose_profile_alter gelesen/geaendert werden ---
     gppArtefacts.setActiveSet('geheim-set');
@@ -1673,7 +1673,7 @@ test('#20 ERRATA E-001: Custom Controls erzeugen OSCAL-konformen Custom Catalog 
     profile: {
       uuid: '22222222-3333-4444-8555-666666666666',
       metadata: { title: 'Methodik Standard', version: '1.0', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
-      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
+      imports: [{ href: '#e064929a-7795-5537-be40-cccbebfbca62', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
     },
   });
 
@@ -1689,7 +1689,7 @@ test('#20 ERRATA E-001: Custom Controls erzeugen OSCAL-konformen Custom Catalog 
     };
   }, {
     fixtureSha: mockBaseCatalogSha,
-    pinnedSha: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a',
+    pinnedSha: '23a6151516247f91de77dcf679994f75f5ed892d9f378c042d5fe412193d7e95',
   });
 
   await page.route('**/*', (route) => {
@@ -1843,7 +1843,7 @@ test('#20 ERRATA E-001: Custom Controls erzeugen OSCAL-konformen Custom Catalog 
   // 6. Katalogarbeit-Assistent loest ORG.42.1 ueber den Custom Catalog des aktiven Sets auf & inspect_artefact kennt kind="catalog"
   await page.goto('/index.html');
   const agentLookup = await page.evaluate(async (baseCat) => {
-    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: '685defc38c3ecbe5534bee922244c4b105c7d218', sha256: 'x', pinned: true });
     const ctl = await gppAgent.tools.find(t => t.name === 'get_control').execute({ control_id: 'ORG.42.1' });
     const catInspect = await gppAgent.tools.find(t => t.name === 'inspect_artefact').execute({ kind: 'catalog' });
     const ver = await gppAgent.tools.find(t => t.name === 'verify_markdown').execute({
@@ -1931,7 +1931,7 @@ test('#22 Agent P1: gpp-oscal-validate.js Lazy-Load (0 KB Boot), inspect_artefac
   const p1Res = await page.evaluate(async () => {
     const baseCat = {
       catalog: {
-        uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+        uuid: 'e064929a-7795-5537-be40-cccbebfbca62',
         metadata: { title: 'BSI GS++', version: '2026-10', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
         groups: [{
           id: 'GC', title: 'Governance',
@@ -1944,7 +1944,7 @@ test('#22 Agent P1: gpp-oscal-validate.js Lazy-Load (0 KB Boot), inspect_artefac
         }],
       },
     };
-    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: '685defc38c3ecbe5534bee922244c4b105c7d218', sha256: 'x', pinned: true });
 
     // Fremdes Set fuer Cross-Set-Test anlegen
     gppArtefacts.setActiveSet('foreign-p1');
@@ -2121,7 +2121,7 @@ test('#23 Agent P2: propose_custom_control & propose_ssp_component (Live im ssp_
 
   const mockBaseCatalogObj = {
     catalog: {
-      uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+      uuid: 'e064929a-7795-5537-be40-cccbebfbca62',
       metadata: { title: 'BSI GS++', version: '2026-10-22', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
       groups: [{
         id: 'GC', title: 'Governance',
@@ -2139,7 +2139,7 @@ test('#23 Agent P2: propose_custom_control & propose_ssp_component (Live im ssp_
     profile: {
       uuid: '22222222-3333-4444-8555-666666666666',
       metadata: { title: 'Methodik Standard', version: '1.0', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
-      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
+      imports: [{ href: '#e064929a-7795-5537-be40-cccbebfbca62', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
     },
   });
 
@@ -2153,7 +2153,7 @@ test('#23 Agent P2: propose_custom_control & propose_ssp_component (Live im ssp_
     };
   }, {
     fixtureSha: mockBaseCatalogSha,
-    pinnedSha: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a',
+    pinnedSha: '23a6151516247f91de77dcf679994f75f5ed892d9f378c042d5fe412193d7e95',
   });
 
   await page.route('**/*', route => {
@@ -2180,7 +2180,7 @@ test('#23 Agent P2: propose_custom_control & propose_ssp_component (Live im ssp_
 
   // 1. Vorab-Sperren testen: Katalog-Kollision, fehlender Titel, Modalverb-Widerspruch & XSS-Payloads scheitern vor Staging!
   const guards = await page.evaluate(async (baseCat) => {
-    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: '685defc38c3ecbe5534bee922244c4b105c7d218', sha256: 'x', pinned: true });
     const ccTool = gppAgent.tools.find(t => t.name === 'propose_custom_control');
     const compTool = gppAgent.tools.find(t => t.name === 'propose_ssp_component');
     const rCollision = await ccTool.execute({ action: 'upsert', control_id: 'GC.1.1', title: 'Duplikat', statement: 'Die Institution MUSS duplizieren.', modal_verb: 'MUSS' });
@@ -2339,7 +2339,7 @@ test('#24 Agent P3: propose_artefact_init Kette, atomarer propose_batch (All-or-
   await page.evaluate(async () => {
     const baseCat = {
       catalog: {
-        uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+        uuid: 'e064929a-7795-5537-be40-cccbebfbca62',
         metadata: { title: 'BSI GS++', version: '2026-10', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
         groups: [{
           id: 'GC', title: 'Governance',
@@ -2351,7 +2351,7 @@ test('#24 Agent P3: propose_artefact_init Kette, atomarer propose_batch (All-or-
         }],
       },
     };
-    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: '685defc38c3ecbe5534bee922244c4b105c7d218', sha256: 'x', pinned: true });
 
     gppArtefacts.setActiveSet('other-protected-set');
     const foreignSaved = await gppArtefacts.save({
@@ -2579,7 +2579,7 @@ test('#26 ERRATA E-003: Control-Filter im SSP-Generator sitzt ueberlappungsfrei 
 
   const mockBaseCatalogObj = {
     catalog: {
-      uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+      uuid: 'e064929a-7795-5537-be40-cccbebfbca62',
       metadata: { title: 'BSI GS++', version: '2026-10-22', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
       groups: [{
         id: 'GC', title: 'Governance',
@@ -2604,7 +2604,7 @@ test('#26 ERRATA E-003: Control-Filter im SSP-Generator sitzt ueberlappungsfrei 
     profile: {
       uuid: '22222222-3333-4444-8555-666666666666',
       metadata: { title: 'Methodik Standard', version: '1.0', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
-      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['GC.1.1', 'NET.1.1'] }] }],
+      imports: [{ href: '#e064929a-7795-5537-be40-cccbebfbca62', 'include-controls': [{ 'with-ids': ['GC.1.1', 'NET.1.1'] }] }],
     },
   });
 
@@ -2618,7 +2618,7 @@ test('#26 ERRATA E-003: Control-Filter im SSP-Generator sitzt ueberlappungsfrei 
     };
   }, {
     fixtureSha: mockBaseCatalogSha,
-    pinnedSha: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a',
+    pinnedSha: '23a6151516247f91de77dcf679994f75f5ed892d9f378c042d5fe412193d7e95',
   });
 
   await page.route('**/*', route => {

@@ -454,15 +454,15 @@
    Eingabe: IT-Grundschutz-Referenztabelle des BSI (xlsx) + Anwenderkatalog Grundschutz++ (gepinnt).
    Ausgabe: OSCAL-Profil (imports/merge.custom/modify) und daraus aufgelöster Katalog, beide als Download. */
 'use strict';
-const BUILD = '1.4.2';
+const BUILD = '1.5.0';
 
 // ───────────────────────────── Pins und Namespaces ─────────────────────────────
-const SDT_PIN_COMMIT = 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35';
+const SDT_PIN_COMMIT = '685defc38c3ecbe5534bee922244c4b105c7d218';
 const CATALOG_URL = `https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/${SDT_PIN_COMMIT}/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json`;
-const CATALOG_SHA256 = '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a';
-const CATALOG_RESOURCE_UUID = '1743f782-c978-51fd-acd0-81168bc1727f'; // uuid5(NAMESPACE_URL, CATALOG_URL), wie in allen Profilen der Sammlung
+const CATALOG_SHA256 = '23a6151516247f91de77dcf679994f75f5ed892d9f378c042d5fe412193d7e95';
+const CATALOG_RESOURCE_UUID = 'e064929a-7795-5537-be40-cccbebfbca62'; // uuid5(NAMESPACE_URL, CATALOG_URL), wie in allen Profilen der Sammlung
 const GSMAP_URL = `https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/${SDT_PIN_COMMIT}/control_layer/Mappings/IT-GS2023-zu-GSpp/ITGS-to-GS%2B%2B-mapping_collection.json`;
-const GSMAP_SHA256 = 'df7ea11261ace956a3ebb440f60928851a4815f5545775ac9b24e4d3d22f267f';
+const GSMAP_SHA256 = 'efb7e2c082c3521fdf5e711cae3785b2108ce30c2c6b0136deb1363d8868dd58';
 const NS_MST = 'https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/mindeststandard';
 const NS_SDT = 'https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces';
 const UUID_NS_URL = '6ba7b811-9dad-11d1-80b4-00c04fd430c8';
@@ -1107,16 +1107,21 @@ async function loadGsmap() {
     const buf = await res.arrayBuffer(); const hash = await sha256Hex(buf);
     if (hash !== GSMAP_SHA256) throw new Error(`SHA-256 des Mappings weicht vom Pin ab (${hash.slice(0, 12)}…)`);
     const mc = JSON.parse(new TextDecoder().decode(buf))['mapping-collection'];
-    const bySource = new Map(); let count = 0;
+    const bySource = new Map(); let count = 0, skippedTargets = 0;
     for (const mapping of mc.mappings || []) for (const m of mapping.maps || []) {
       for (const s of m.sources || []) {
         const src = s['id-ref'] || ''; if (!src) continue;
-        const targets = (m.targets || []).map(t => ({ idRef: t['id-ref'], uuid: propOf(t, 'oscal_uuid') }));
+        const targets = (m.targets || []).flatMap(t => {
+          const uuid = (propOf(t, 'alt-identifier') || propOf(t, 'oscal_uuid')).toLowerCase();
+          if (!uuid) { skippedTargets++; return []; }
+          return [{ idRef: t['id-ref'], uuid }];
+        });
         const entry = { src, rel: m.relationship, targets, uuid: m.uuid };
         if (!bySource.has(src)) bySource.set(src, []); bySource.get(src).push(entry); count++;
       }
     }
-    state.gsmap = { bySource, count, sha256: hash, status: mc.mappings?.[0]?.status || '?', version: mc.metadata?.version || '' };
+    state.gsmap = { bySource, count, skippedTargets, sha256: hash, status: mc.mappings?.[0]?.status || '?', version: mc.metadata?.version || '' };
+    if (skippedTargets) l.warn(`GSMap: ${skippedTargets} Zielreferenz(en) ohne UUID übersprungen`);
     l.ok(`GSMap geladen: ${count} Maps aus ${bySource.size} Teilanforderungen, Status ${state.gsmap.status}, SHA-256 bestätigt`);
     refreshPills(); computeBridgeAll(); renderAll();
   } catch (e) { l.err(`GSMap laden fehlgeschlagen: ${e.message}`); }

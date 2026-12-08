@@ -345,3 +345,7 @@ Halte dich strikt an diese Übergabepunkte. Falls du die Namen der exportierten 
 * **Datenschutz:** Alle Tools arbeiten rein clientseitig. Es werden keine Daten an einen Server übertragen; die Speicherung erfolgt lokal über den JSON-Export.
 * **KI Nutzung:** Sollte ein API Key eingetragen sein, werden Daten an die KI-Cloud übermittelt.
 * **Beiträge:** Fehler oder Verbesserungsvorschläge können über die [GitHub Issues](https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/issues) gemeldet werden.
+
+## Release 5.6: BSI-Katalog und ITGS-Mapping
+
+Die aktiven BSI-Quellen sind auf `685defc38c3ecbe5534bee922244c4b105c7d218` gepinnt. Der SSP-Generator löst Mapping-Ziele über `alt-identifier` auf und meldet übersprungene Zielreferenzen. Bestehende generierte Profile behalten ihre bisherigen Pins. Details stehen in [`RELEASE_NOTES_v5.6.md`](../RELEASE_NOTES_v5.6.md).
