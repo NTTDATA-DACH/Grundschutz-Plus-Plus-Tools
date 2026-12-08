@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSP-Generator / Editor – OSCAL Blaupausen &amp; Risikoanalyse V5.19.1</title>
+    <title>SSP-Generator / Editor – OSCAL Blaupausen &amp; Risikoanalyse V5.19.2</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -628,7 +628,7 @@
 
         <div class="topbar-actions">
             <div id="catalog-status" class="pill"><span class="dot animate-pulse"></span>Lade Basis-Katalog…</div>
-            <div class="pill pill-quiet">BUILD V5.19.1</div>
+            <div class="pill pill-quiet">BUILD V5.19.2</div>
         </div>
 
         <div class="progress-track"><div id="ai-doc-progress-bar" class="progress-fill"></div></div>
@@ -685,7 +685,7 @@
             </div>
         </div>
 
-        <div class="rail-foot">BUILD V5.19.1</div>
+        <div class="rail-foot">BUILD V5.19.2</div>
     </aside>
 
     <div id="rail-splitter" class="splitter" title="Rail-Breite ziehen"></div>
@@ -1164,7 +1164,7 @@
         // Seitenmarken und Nachtraegen je Quell-ID (Plan Stufe 1).
         const AI_EXTRACTION_CACHE_VERSION = '5';
         const AI_MAX_CHUNKS = 50;
-        const GENERATOR_VERSION = 'V5.19.1';
+        const GENERATOR_VERSION = 'V5.19.2';
         // Laufzeit-Einstellungen (in der UI änderbar, Persistenz in localStorage)
         const AI_RUN_DEFAULTS = { concurrency: 4, chunkSize: 28000, retries: 2, thinkingLevel: 'medium' };
         const AI_RUN_SETTINGS_KEY = 'ssp-generator-ai-run-settings';
@@ -6770,12 +6770,17 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                                 data = await res.json();
                             }
                             const schutzProp = (c.props || []).find(p => p.name === 'sicherheitsniveau');
+                            const rawCompDesc = String(c.description || '').trim();
+                            const customCompDesc = (rawCompDesc && !/^Instanz\s+'/.test(rawCompDesc))
+                                ? rawCompDesc.replace(/\s*\(Zielobjekt-Profil:\s*[^)]+\)\s*$/, '').trim()
+                                : '';
                             const comp = {
                                 id: c.uuid,
                                 name: c.title,
                                 source: quelle,
                                 state: c.status?.state || 'operational',
                                 schutzbedarf: schutzProp?.value || ((c.props || []).some(p => p.name === 'sicherheitsniveau-herkunft' && p.value === 'unbestimmt') ? '' : 'normal-SdT'),
+                                ...(customCompDesc ? { description: customCompDesc } : {}),
                                 controls: profileControlIds(data)
                             };
                             if (!quelle.startsWith('set://')) applyEd23Extras(comp, await loadEd23ProfileExtras(data, quelle), data);
@@ -8498,8 +8503,18 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     return {
                         toolId: GPP_TOOL_ID,
                         title: bpState.metadata?.title || '',
+                        methodikType: bpState.methodik?.type || 'standard',
                         componentsCount: bpState.components.length,
-                        components: bpState.components.map(c => ({ uuid: c.id, title: c.name, state: c.state })),
+                        components: bpState.components.map(c => ({
+                            uuid: c.id,
+                            title: c.name,
+                            state: c.state,
+                            secLevel: c.schutzbedarf || null,
+                            kategorie: c.kategorie || (c.source && !String(c.source).startsWith('set://') ? zielobjektKategorieFromSource(c.source) : '') || null,
+                            profileHref: c.source || null,
+                            controlsCount: c.controls ? c.controls.size : 0,
+                            ohneKategorie: !!c.ohneKategorie,
+                        })),
                         risksCount: bpState.riskData.length,
                         manualControlsCount: bpState.manualControls.size,
                         customControlsCount: bpState.customControls.size,
@@ -8576,13 +8591,75 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     }
                     if (kind === 'ssp_component') {
                         clearTimeout(_genT);
+                        const clearCompProfileMods = compObj => {
+                            if (!compObj) return;
+                            for (const k of Array.from(bpState.modifications.keys())) {
+                                if (k.startsWith(`${compObj.id}||`)) bpState.modifications.delete(k);
+                            }
+                            delete compObj.bausteine;
+                            delete compObj.herkunft;
+                            delete compObj.profilTitel;
+                            delete compObj.ngControls;
+                        };
                         if (payload.action === 'upsert') {
                             const existing = bpState.components.find(c => c.id === payload.componentUuid);
-                            if (existing) {
+                            if (payload.profileHref && payload.profileDoc?.profile) {
+                                if (existing) clearCompProfileMods(existing);
+                                const ausSet = String(payload.profileHref).startsWith('set://');
+                                const extra = ausSet ? null : await loadEd23ProfileExtras(payload.profileDoc, payload.profileHref);
+                                const setMods = profileAltersAsMods(payload.profileDoc);
+                                const extractedControls = profileControlIds(payload.profileDoc);
+                                if (existing?.controls) {
+                                    existing.controls.forEach(cid => { if (bpState.customControls.has(cid)) extractedControls.add(cid); });
+                                }
+                                const targetComp = existing || { id: payload.componentUuid };
+                                targetComp.name = payload.title;
+                                targetComp.source = payload.profileHref;
+                                targetComp.kategorie = payload.kategorie || '';
+                                targetComp.profilTitel = payload.profileTitle || payload.profileDoc.profile.metadata?.title || '';
+                                targetComp.state = payload.state || 'operational';
+                                targetComp.schutzbedarf = payload.secLevel || 'normal-SdT';
+                                targetComp.description = payload.customDescription || '';
+                                targetComp.controls = extractedControls;
+                                targetComp.ohneKategorie = false;
+                                delete targetComp.aiComponentType;
+                                if (ausSet) {
+                                    const h = profilHerkunft(payload.profileDoc);
+                                    if (h.bausteine.length) targetComp.bausteine = h.bausteine;
+                                    if (h.kategorie && !targetComp.kategorie) targetComp.kategorie = h.kategorie;
+                                    if (h.titel && !targetComp.profilTitel) targetComp.profilTitel = h.titel;
+                                } else {
+                                    applyEd23Extras(targetComp, extra, payload.profileDoc);
+                                }
+                                if (!existing) bpState.components.push(targetComp);
+                                if (setMods) {
+                                    setMods.forEach((mods, cid) => {
+                                        if (!extractedControls.has(cid)) return;
+                                        bpState.modifications.set(`${targetComp.id}||${cid}`, mods);
+                                    });
+                                }
+                                pruneNgCatalog();
+                            } else if (existing && payload.preserveExistingProfile && !existing.ohneKategorie) {
+                                existing.name = payload.title;
+                                existing.state = payload.state || existing.state;
+                                if (payload.secLevel !== undefined) existing.schutzbedarf = payload.secLevel;
+                                if (payload.customDescription !== undefined) existing.description = payload.customDescription;
+                            } else if (existing) {
+                                if (payload.clearProfile && !existing.ohneKategorie) {
+                                    clearCompProfileMods(existing);
+                                    const keptCustom = new Set();
+                                    (existing.controls || new Set()).forEach(cid => { if (bpState.customControls.has(cid)) keptCustom.add(cid); });
+                                    existing.source = '';
+                                    existing.kategorie = '';
+                                    existing.controls = keptCustom;
+                                    existing.ohneKategorie = true;
+                                    pruneNgCatalog();
+                                }
                                 existing.name = payload.title;
                                 existing.state = payload.state;
-                                existing.description = payload.description;
-                                if (existing.ohneKategorie) existing.aiComponentType = payload.componentType;
+                                existing.description = payload.customDescription !== undefined ? payload.customDescription : payload.description;
+                                if (payload.secLevel !== undefined) existing.schutzbedarf = payload.secLevel;
+                                if (existing.ohneKategorie) existing.aiComponentType = payload.componentType || existing.aiComponentType || 'software';
                             } else {
                                 bpState.components.push({
                                     id: payload.componentUuid,
@@ -8590,8 +8667,8 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                                     source: '',
                                     kategorie: '',
                                     state: payload.state || 'operational',
-                                    schutzbedarf: '',
-                                    description: payload.description || '',
+                                    schutzbedarf: payload.secLevel || '',
+                                    description: payload.customDescription !== undefined ? payload.customDescription : (payload.description || ''),
                                     aiComponentType: payload.componentType || 'software',
                                     controls: new Set(),
                                     ohneKategorie: true,

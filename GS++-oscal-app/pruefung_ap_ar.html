@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSCAL Assessment Plan & Results Generator v9 (build 9.7.5 — Backends Gemini | OpenRouter, editierbare Prompts, Structured Outputs)</title>
+    <title>OSCAL Assessment Plan & Results Generator v9 (build 9.7.6 — Backends Gemini | OpenRouter, editierbare Prompts, Structured Outputs)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -406,7 +406,7 @@ textarea.inp{min-height:80px;line-height:1.55}
         <span class="sub">OSCAL AP &amp; AR — SSP → Prüfung → Assessment Plan + Results</span>
     </div>
     <div class="topbar-meta">
-        <span class="pill">build 9.7.5</span>
+        <span class="pill">build 9.7.6</span>
         <span id="cat-status" class="pill">Katalog wird geladen …</span>
         <span id="ssp-status" class="pill">Kein SSP</span>
         <span id="comp-status" class="pill hidden"></span>
@@ -719,7 +719,7 @@ let _pruefungBootResolve=null;
 const _pruefungBootReady=new Promise(r=>{_pruefungBootResolve=r});
 document.addEventListener('DOMContentLoaded',()=>{
     initSplitter();
-    L.info('OSCAL AP & AR — build 9.7.5 gestartet');
+    L.info('OSCAL AP & AR — build 9.7.6 gestartet');
     L.debug('Bei CORS-Fehlern: Ordner mit `python -m http.server` bedienen und über http://localhost:8000/ öffnen.');
     initPrompts();
     loadAICfg();
@@ -878,6 +878,17 @@ async function fetchDef(u){
             return JSON.parse(new TextDecoder().decode(buf).replace(/^﻿/,''));
         }
         return fetchDef(rl.href);
+    }
+    if(/^set:\/\//i.test(u)){
+        if(S.localDefs.has(u))return S.localDefs.get(u);
+        if(typeof gppArtefacts!=='undefined'){
+            const rec=await gppArtefacts.get(u.slice(6));
+            if(rec&&rec.data&&gppSetOf(rec)===gppArtefacts.activeSet()){
+                S.localDefs.set(u,rec.data);
+                return rec.data;
+            }
+        }
+        throw new Error(`Set-Profil "${u}" im aktiven Set nicht gefunden`);
     }
     const ln=localName(u);
     if(ln!=null){
@@ -1149,6 +1160,7 @@ async function adoptDefsFromSet(){
     let customAdded = 0;
     defs.forEach(r=>{
         S.localDefs.set(r.filename,r.data);
+        if(r.id)S.localDefs.set(`set://${r.id}`,r.data);
         if(r.kind==='catalog'&&r.data?.catalog){
             customAdded += indexAssessmentCatalogObj(r.data.catalog, false);
         }

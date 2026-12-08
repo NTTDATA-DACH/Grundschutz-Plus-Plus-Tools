@@ -942,7 +942,7 @@
     // CONFIG & STATE
     // ============================================================
     // Build-Version der App (nicht zu verwechseln mit dem Session-Format `_v`).
-    const BUILD_VERSION = 'v1.7.8';
+    const BUILD_VERSION = 'v1.7.9';
 
     // --- G++-Katalog-Pin (Handbuch 3.13/3.14, Katalogarbeit-Skill Grundregel 8) ---
     // Gleiche Werte wie Gpp-ai-tool/src/constants.py und die gepinnten Repo-Profile.
@@ -1453,7 +1453,10 @@ Controls (ID · Titel · Anforderung · Stufen):
                 sspFileName = ssp.filename || 'ssp.json';   // gleiche Identität weiterschreiben, kein "-edited"
                 if (wsOk) aiCache = ws.data.aiCache || {};
                 const refs = (await gppArtefacts.all()).filter(r => r.kind === 'catalog' || r.kind === 'profile');
-                refs.forEach(r => workspaceFiles.set(r.filename, r.data));
+                refs.forEach(r => {
+                    if (r.filename && r.data) workspaceFiles.set(r.filename, r.data);
+                    if (r.id && r.data) workspaceFiles.set(`set://${r.id}`, r.data);
+                });
                 L.ok(`SSP aus Set „${set}" übernommen: ${ssp.title}${refs.length ? ` (+ ${refs.length} Katalog/Profil)` : ''}${wsOk ? ' — Artefakt war jünger als der Arbeitsstand' : ''}`);
                 await processWorkspace();
             } else if (ssp) {
@@ -1501,7 +1504,10 @@ Controls (ID · Titel · Anforderung · Stufen):
         if (typeof gppArtefacts !== 'undefined') {
             try {
                 const refs = (await gppArtefacts.all()).filter(r => r.kind === 'catalog' || r.kind === 'profile');
-                refs.forEach(r => { if (r.filename && r.data) workspaceFiles.set(r.filename, r.data); });
+                refs.forEach(r => {
+                    if (r.filename && r.data) workspaceFiles.set(r.filename, r.data);
+                    if (r.id && r.data) workspaceFiles.set(`set://${r.id}`, r.data);
+                });
             } catch (e) { /* Set-Zugriff optional */ }
         }
         L.info(`Session wiederhergestellt: ${sspFileName} · ${workspaceFiles.size} Workspace-Datei(en) · KI-Cache für ${Object.keys(aiCache).length} Control(s).`);
@@ -1792,6 +1798,17 @@ Controls (ID · Titel · Anforderung · Stufen):
             L.debug(`${filename} aus dem Workspace bedient (href: ${href}).`);
             if (!existingStatus) resourceLoadStatus.push({ href, status: 'success', source: 'workspace' });
             return workspaceFiles.get(filename);
+        }
+        if (/^set:\/\//i.test(href) && typeof gppArtefacts !== 'undefined') {
+            try {
+                const rec = await gppArtefacts.get(href.slice(6));
+                if (rec && rec.data && gppSetOf(rec) === gppArtefacts.activeSet()) {
+                    workspaceFiles.set(href, rec.data);
+                    L.ok(`Set-Artefakt ${rec.title || rec.filename} (${href}) aus dem aktiven Set geladen.`);
+                    if (!existingStatus) resourceLoadStatus.push({ href, status: 'success', source: 'workspace' });
+                    return rec.data;
+                }
+            } catch (e) { /* faellt durch auf missing */ }
         }
 
         if (href.startsWith('http')) {
@@ -3953,7 +3970,15 @@ Controls (ID · Titel · Anforderung · Stufen):
                     toolId: GPP_TOOL_ID,
                     hasSsp: !!ssp,
                     title: ssp?.metadata?.title || '',
-                    components: (ssp?.['system-implementation']?.components || []).map(c => ({ uuid: c.uuid, title: c.title })),
+                    components: (ssp?.['system-implementation']?.components || []).map(c => ({
+                        uuid: c.uuid,
+                        title: c.title,
+                        type: c.type || '',
+                        state: c.status?.state || '',
+                        secLevel: ((c.props || []).find(p => p.name === 'sicherheitsniveau') || {}).value || null,
+                        kategorie: ((c.props || []).find(p => p.name === 'zielobjektkategorie') || {}).value || null,
+                        profileHref: ((c.links || []).find(l => l.rel === 'profile' || l.rel === 'source-profile') || {}).href || null,
+                    })),
                     implementedRequirementsCount: (ssp?.['control-implementation']?.['implemented-requirements'] || []).length,
                     search: document.getElementById('global-search')?.value || '',
                 };
@@ -3999,6 +4024,10 @@ Controls (ID · Titel · Anforderung · Stufen):
                 clearTimeout(autoSaveTimer);
                 const ssp = sspData['system-security-plan'];
                 if (kind === 'ssp_component') {
+                    /* Wenn das Komponenten-Proposal zugleich das Blaupausen-Profil oder einen
+                       Ergänzungskatalog mitschreibt (touchesProfile), übernimmt gpp-agent.js
+                       den atomaren Multi-Artefakt-Commit über persistVirtualSetStore samt Reload. */
+                    if (payload.touchesProfile) return { handled: false };
                     if (!ssp['system-implementation']) ssp['system-implementation'] = { components: [] };
                     const comps = ssp['system-implementation'].components || (ssp['system-implementation'].components = []);
                     if (payload.action === 'upsert') {
@@ -4008,6 +4037,14 @@ Controls (ID · Titel · Anforderung · Stufen):
                             existing.type = payload.componentType;
                             existing.description = payload.description;
                             existing.status = { state: payload.state };
+                            if (Array.isArray(payload.componentProps)) {
+                                if (payload.componentProps.length) existing.props = payload.componentProps;
+                                else delete existing.props;
+                            }
+                            if (Array.isArray(payload.componentLinks)) {
+                                if (payload.componentLinks.length) existing.links = payload.componentLinks;
+                                else delete existing.links;
+                            }
                         } else {
                             comps.push({
                                 uuid: payload.componentUuid,
@@ -4015,6 +4052,8 @@ Controls (ID · Titel · Anforderung · Stufen):
                                 title: payload.title,
                                 description: payload.description,
                                 status: { state: payload.state },
+                                ...(Array.isArray(payload.componentProps) && payload.componentProps.length ? { props: payload.componentProps } : {}),
+                                ...(Array.isArray(payload.componentLinks) && payload.componentLinks.length ? { links: payload.componentLinks } : {}),
                             });
                         }
                     } else if (payload.action === 'remove') {

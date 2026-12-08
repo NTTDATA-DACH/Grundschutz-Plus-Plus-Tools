@@ -2713,6 +2713,416 @@ test('#26 ERRATA E-003: Control-Filter im SSP-Generator sitzt ueberlappungsfrei 
   expect(pageErrors).toEqual([]);
 });
 
+test('#27 ERRATA E-004: list_target_profiles, profilgebundene SSP-Komponenten (hostsysteme + set://<id>) live & offline samt Folgewerkzeug-Aufloesung', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+
+  const mockBaseCatalogObj = {
+    catalog: {
+      uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+      metadata: { title: 'BSI GS++', version: '2026-10-22', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
+      groups: [
+        {
+          id: 'GC', title: 'Governance',
+          controls: [{
+            id: 'GC.1.1', title: 'Aufbau eines ISMS',
+            props: [{ name: 'alt-identifier', value: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee' }],
+            parts: [{ id: 'GC.1.1_smt', name: 'statement', props: [{ name: 'modal_verb', value: 'MUSS' }], prose: 'Die Institution MUSS ein ISMS betreiben.' }],
+          }],
+        },
+        {
+          id: 'KONF', title: 'Konfiguration',
+          controls: [
+            {
+              id: 'KONF.2.1', title: 'Grundkonfiguration dokumentieren',
+              props: [{ name: 'alt-identifier', value: '11111111-bbbb-4ccc-8ddd-eeeeeeeeeeee' }],
+              parts: [{ id: 'KONF.2.1_smt', name: 'statement', props: [{ name: 'modal_verb', value: 'SOLLTE' }], prose: 'Die Institution SOLLTE die Grundkonfiguration dokumentieren.' }],
+            },
+            {
+              id: 'DET.3.2', title: 'Sicherheitsrelevante Ereignisse protokollieren',
+              props: [{ name: 'alt-identifier', value: '22222222-bbbb-4ccc-8ddd-eeeeeeeeeeee' }],
+              parts: [{ id: 'DET.3.2_smt', name: 'statement', props: [{ name: 'modal_verb', value: 'SOLLTE' }], prose: 'Die Institution SOLLTE sicherheitsrelevante Ereignisse protokollieren.' }],
+            },
+            {
+              id: 'ASST.2.3', title: 'Verzeichnis der IT-Assets',
+              props: [{ name: 'alt-identifier', value: '33333333-bbbb-4ccc-8ddd-eeeeeeeeeeee' }],
+              parts: [{ id: 'ASST.2.3_smt', name: 'statement', props: [{ name: 'modal_verb', value: 'MUSS' }], prose: 'Die Institution MUSS ein Verzeichnis der IT-Assets fuehren.' }],
+            },
+          ],
+        },
+      ],
+    },
+  };
+  const mockBaseCatalogText = JSON.stringify(mockBaseCatalogObj, null, 2);
+  const mockBaseCatalogSha = sha256(mockBaseCatalogText);
+
+  const mockMethodikProfileText = JSON.stringify({
+    profile: {
+      uuid: '22222222-3333-4444-8555-666666666666',
+      metadata: { title: 'Methodik Standard', version: '1.0', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
+      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
+    },
+  });
+
+  const mockHostsystemeProfileText = JSON.stringify({
+    profile: {
+      uuid: 'cc30b04b-05e7-5544-b0bb-7cbda5dacf7f',
+      metadata: { title: 'Hostsysteme Zielobjektkategorie Profil', version: '0.0.1', 'last-modified': '2026-11-23T00:00:00Z', 'oscal-version': '1.2.2' },
+      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['DET.3.2', 'KONF.2.1'] }] }],
+      'back-matter': {
+        resources: [{
+          uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+          title: 'BSI Grundschutz++ Anwenderkatalog',
+          rlinks: [{
+            href: 'https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json',
+            hashes: [{ algorithm: 'SHA-256', value: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a' }],
+          }],
+        }],
+      },
+    },
+  });
+
+  await page.addInitScript(({ fixtureSha, pinnedSha }) => {
+    const origDigest = crypto.subtle.digest.bind(crypto.subtle);
+    const pinnedBytes = new Uint8Array(pinnedSha.match(/.{2}/g).map(h => parseInt(h, 16))).buffer;
+    crypto.subtle.digest = async (algo, data) => {
+      const real = await origDigest(algo, data);
+      const hex = Array.from(new Uint8Array(real)).map(b => b.toString(16).padStart(2, '0')).join('');
+      return hex === fixtureSha ? pinnedBytes.slice(0) : real;
+    };
+  }, {
+    fixtureSha: mockBaseCatalogSha,
+    pinnedSha: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a',
+  });
+
+  let evilFetchAttempted = false;
+  await page.route('**/*', route => {
+    const url = route.request().url();
+    if (url.includes('evil.example')) { evilFetchAttempted = true; return route.abort(); }
+    if (url.startsWith('http://127.0.0.1:') || url.startsWith('http://localhost:') || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+    if (url.includes('Grundschutz%2B%2B-resolved_catalog.json')) return route.fulfill({ status: 200, contentType: 'application/json', body: mockBaseCatalogText });
+    if (url.includes('methodik_process_profile')) return route.fulfill({ status: 200, contentType: 'application/json', body: mockMethodikProfileText });
+    if (url.includes('hostsysteme_profile.json')) return route.fulfill({ status: 200, contentType: 'application/json', body: mockHostsystemeProfileText });
+    if (url.includes('api.github.com/repos/') && url.includes('/git/trees/')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ tree: [] }) });
+    return route.fulfill({ status: 404, contentType: 'application/json', body: '{}' });
+  });
+
+  await page.goto('/index.html#sspgen');
+  await page.waitForFunction(() => !!window.gppAgent);
+  const genFrame = () => page.frames().find(f => f.url().includes('ssp_generator.html'));
+  await expect.poll(() => Boolean(genFrame()), { timeout: 10000 }).toBe(true);
+  await genFrame().waitForFunction(() => window.__sspGenBootReady);
+  await genFrame().evaluate(async () => {
+    await window.__sspGenBootReady;
+    bpState.metadata.title = 'Blaupause';
+    document.getElementById('bp-title').value = 'Blaupause';
+    _genFp = '';
+    await syncBlueprint();
+  });
+
+  // 1. Eigenes Baustein-Profil im Set ablegen + list_target_profiles & Sicherheits-Sperren pruefen
+  const discoveryAndGuards = await page.evaluate(async (baseCat) => {
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    const setProf = await gppArtefacts.save({
+      stage: 'author', kind: 'profile', tool: 'Baustein_2_Profile',
+      title: 'SYS.1.8 Speicherloesungen → Dateiserver', filename: 'Dateiserver_Set_Profile.json',
+      data: {
+        profile: {
+          uuid: 'dddddddd-1111-4222-8333-eeeeeeeeeeee',
+          metadata: {
+            title: 'SYS.1.8 Speicherloesungen → Dateiserver', version: '1.0.0', 'last-modified': '2026-12-08T00:00:00Z', 'oscal-version': '1.2.2',
+            props: [{ name: 'source-baustein', value: 'SYS.1.8' }],
+          },
+          imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['ASST.2.3'] }] }],
+          'back-matter': {
+            resources: [{
+              uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+              title: 'BSI GS++',
+              rlinks: [{
+                href: 'https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json',
+                hashes: [{ algorithm: 'SHA-256', value: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a' }],
+              }],
+            }],
+          },
+        },
+      },
+    });
+    const bpProf = await gppArtefacts.latest('profile', undefined, 'ssp_generator');
+
+    const listTool = gppAgent.tools.find(t => t.name === 'list_target_profiles');
+    const compTool = gppAgent.tools.find(t => t.name === 'propose_ssp_component');
+
+    const qLinux = await listTool.execute({ query: 'linux server' });
+    const qTypo = await listTool.execute({ query: 'hustsysteme' });
+    const qAllSet = await listTool.execute({ family: 'set' });
+
+    const rEvilUrl = await compTool.execute({ action: 'upsert', title: 'bad', profile_source: 'https://evil.example/p.json' });
+    const rCircularBp = await compTool.execute({ action: 'upsert', title: 'bad', profile_source: `set://${bpProf.id}` });
+    const rBadSec = await compTool.execute({ action: 'upsert', title: 'bad', profile_source: 'hostsysteme', sec_level: 'sehr-hoch' });
+
+    return {
+      setProfId: setProf.id,
+      linuxGpp: qLinux.data.gppCategoryProfiles.map(p => p.profileSource),
+      linuxEd23: qLinux.data.ed23BausteinProfiles.map(p => p.baustein),
+      linuxAskHint: qLinux.data.askUserGuidance,
+      typoGpp: qTypo.data.gppCategoryProfiles.map(p => p.profileSource),
+      setProfileSources: qAllSet.data.setProfiles.map(p => p.profileSource),
+      rEvilUrlOk: rEvilUrl.ok,
+      rCircularBpOk: rCircularBp.ok,
+      rBadSecOk: rBadSec.ok,
+    };
+  }, mockBaseCatalogObj);
+
+  expect(evilFetchAttempted).toBe(false);
+  expect(discoveryAndGuards.linuxGpp).toContain('hostsysteme');
+  expect(discoveryAndGuards.linuxEd23).toEqual(expect.arrayContaining(['SYS.1.3', 'SYS.1.1']));
+  expect(discoveryAndGuards.linuxAskHint).toContain('frage den Nutzer');
+  expect(discoveryAndGuards.typoGpp[0]).toBe('hostsysteme');
+  expect(discoveryAndGuards.setProfileSources).toEqual([`set://${discoveryAndGuards.setProfId}`]);
+  expect(discoveryAndGuards.rEvilUrlOk).toBe(false);
+  expect(discoveryAndGuards.rCircularBpOk).toBe(false);
+  expect(discoveryAndGuards.rBadSecOk).toBe(false);
+
+  // 2. Live im ssp_generator: erst nackten Server "joerg" anlegen, dann "hostsysteme"-Profil zuweisen (wie im Chat-Befund!)
+  await page.locator('#btn-agent').click();
+  await page.evaluate(() => {
+    gppCfg.set('ai:backend', 'openai');
+    gppCfg.set('ai:key:openai', 'sk-local');
+    gppCfg.set('ai:base:openai', 'http://127.0.0.1:9/v1');
+    gppCfg.set('ai:model:openai', 'mock');
+    let step = 0;
+    gppAi._fetch = async () => {
+      step++;
+      if (step === 1) {
+        return new Response(JSON.stringify({
+          choices: [{
+            message: {
+              role: 'assistant', content: null,
+              tool_calls: [{
+                id: 'j1', type: 'function',
+                function: {
+                  name: 'propose_ssp_component',
+                  arguments: JSON.stringify({
+                    action: 'upsert', title: 'joerg', component_type: 'hardware',
+                    description: 'Physischer produktiver Linux-Basisserver', state: 'operational',
+                  }),
+                },
+              }],
+            },
+          }],
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response(JSON.stringify({
+        choices: [{ message: { role: 'assistant', content: 'Komponente joerg vorgeschlagen.' } }],
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    };
+  });
+
+  await page.locator('#gpp-agent-input').fill('Lege joerg an');
+  await page.locator('#gpp-agent-send').click();
+  const cardBare = page.locator('.gpp-agent-proposal').first();
+  await expect(cardBare).toBeVisible();
+  await cardBare.locator('.gpp-agent-btn-ok').click();
+  await expect(cardBare).toHaveClass(/applied/);
+
+  const bareCheck = await page.evaluate(async () => {
+    const insp = await gppAgent.tools.find(t => t.name === 'inspect_artefact').execute({ kind: 'ssp' });
+    const joerg = insp.data.components.find(c => c.title === 'joerg');
+    return { profileHref: joerg?.profileHref || null, kategorie: joerg?.zielobjektkategorie || null };
+  });
+  expect(bareCheck).toEqual({ profileHref: null, kategorie: null });
+
+  // Jetzt nachtraeglich "hostsysteme"-Profil + normal-SdT zuweisen (auch ohne explizite component_uuid -> Idempotenz-Upsert auf "joerg"!)
+  await page.evaluate(() => {
+    let step = 0;
+    gppAi._fetch = async () => {
+      step++;
+      if (step === 1) {
+        return new Response(JSON.stringify({
+          choices: [{
+            message: {
+              role: 'assistant', content: null,
+              tool_calls: [{
+                id: 'j2', type: 'function',
+                function: {
+                  name: 'propose_ssp_component',
+                  arguments: JSON.stringify({
+                    action: 'upsert', title: 'joerg', profile_source: 'hostsysteme',
+                    sec_level: 'normal-SdT', state: 'operational',
+                  }),
+                },
+              }],
+            },
+          }],
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response(JSON.stringify({
+        choices: [{ message: { role: 'assistant', content: 'Hostsystem-Profil fuer joerg vorgeschlagen.' } }],
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    };
+  });
+
+  await page.locator('#gpp-agent-input').fill('joerg soll das hostsystem profil nutzen');
+  await page.locator('#gpp-agent-send').click();
+  const cardProf = page.locator('.gpp-agent-proposal').nth(1);
+  await expect(cardProf).toBeVisible();
+  await expect(cardProf).toContainText('Hostsysteme Zielobjektkategorie Profil');
+  await cardProf.locator('.gpp-agent-btn-ok').click();
+  await expect(cardProf).toHaveClass(/applied/);
+  await expect(cardProf).toContainText('direkt im offenen Werkzeug');
+
+  // 30s-Sync + Re-Import im ssp_generator pruefen: kein Duplikat, Profil + Controls + Beschreibung bleiben stabil
+  const liveAfterSync = await genFrame().evaluate(async () => {
+    _genFp = '';
+    await syncBlueprint();
+    const sspArt = await gppArtefacts.latest('ssp');
+    const profArt = await gppArtefacts.latest('profile', undefined, 'ssp_generator');
+    await importFromSSPAndProfile(sspArt.data['system-security-plan'], profArt.data.profile, null);
+    _genFp = '';
+    await syncBlueprint();
+    return {
+      compCount: bpState.components.length,
+      comp: {
+        name: bpState.components[0].name,
+        ohneKategorie: !!bpState.components[0].ohneKategorie,
+        schutzbedarf: bpState.components[0].schutzbedarf,
+        description: bpState.components[0].description,
+        controls: [...bpState.components[0].controls].sort(),
+        hasHostUrl: bpState.components[0].source.includes('hostsysteme_profile.json'),
+      },
+    };
+  });
+  expect(liveAfterSync.compCount).toBe(1);
+  expect(liveAfterSync.comp).toEqual({
+    name: 'joerg',
+    ohneKategorie: false,
+    schutzbedarf: 'normal-SdT',
+    description: 'Physischer produktiver Linux-Basisserver',
+    controls: ['DET.3.2', 'KONF.2.1'],
+    hasHostUrl: true,
+  });
+
+  // 3. Offline-Commit (Pfad B bei geschlossenem Generator) mit set://<id>-Profil + Schutzbedarf "erhöht"
+  await page.evaluate(async () => { await window.gppShellNavigate('explorer'); });
+  await page.evaluate((setProfId) => {
+    let step = 0;
+    gppAi._fetch = async () => {
+      step++;
+      if (step === 1) {
+        return new Response(JSON.stringify({
+          choices: [{
+            message: {
+              role: 'assistant', content: null,
+              tool_calls: [{
+                id: 'f1', type: 'function',
+                function: {
+                  name: 'propose_ssp_component',
+                  arguments: JSON.stringify({
+                    action: 'upsert', title: 'filesrv-01', profile_source: `set://${setProfId}`,
+                    sec_level: 'erhöht', state: 'operational', description: 'Zentraler Dateiserver',
+                  }),
+                },
+              }],
+            },
+          }],
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response(JSON.stringify({
+        choices: [{ message: { role: 'assistant', content: 'Dateiserver mit Set-Profil vorgeschlagen.' } }],
+      }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    };
+  }, discoveryAndGuards.setProfId);
+
+  await page.locator('#gpp-agent-input').fill('Fuege filesrv-01 mit dem Set-Profil hinzu');
+  await page.locator('#gpp-agent-send').click();
+  const cardSetProf = page.locator('.gpp-agent-proposal').nth(2);
+  await expect(cardSetProf).toBeVisible();
+  await cardSetProf.locator('.gpp-agent-btn-ok').click();
+  await expect(cardSetProf).toHaveClass(/applied/);
+
+  const setCheck = await page.evaluate(async (setProfId) => {
+    const val = await gppAgent.tools.find(t => t.name === 'validate_artefact').execute({ scope: 'all' });
+    const inspSsp = await gppAgent.tools.find(t => t.name === 'inspect_artefact').execute({ kind: 'ssp' });
+    const inspProf = await gppAgent.tools.find(t => t.name === 'inspect_artefact').execute({
+      kind: 'profile',
+      artefact_id: (await gppArtefacts.latest('profile', undefined, 'ssp_generator')).id,
+    });
+    const sspDoc = (await gppArtefacts.latest('ssp')).data['system-security-plan'];
+    const joerg = inspSsp.data.components.find(c => c.title === 'joerg');
+    const filesrv = inspSsp.data.components.find(c => c.title === 'filesrv-01');
+    return {
+      valOk: val.data.ok,
+      schemaErrors: val.data.schemaErrors,
+      ruleErrors: val.data.ruleFindings.filter(f => f.severity === 'error'),
+      crossErrors: val.data.crossSetFindings.filter(f => f.severity === 'error'),
+      sysSensitivity: sspDoc['system-characteristics']['security-sensitivity-level'],
+      bpProfIds: inspProf.data.imports[0].matchingIds,
+      joergMeta: { kategorie: joerg.zielobjektkategorie, secLevel: joerg.secLevel, hasHostLink: String(joerg.profileHref || '').includes('hostsysteme_profile.json') },
+      filesrvMeta: { kategorie: filesrv.zielobjektkategorie, secLevel: filesrv.secLevel, profileHref: filesrv.profileHref, sourceBaustein: filesrv.sourceBaustein },
+    };
+  }, discoveryAndGuards.setProfId);
+
+  expect(setCheck.valOk, JSON.stringify(setCheck, null, 2)).toBe(true);
+  expect(setCheck.schemaErrors).toEqual([]);
+  expect(setCheck.ruleErrors).toEqual([]);
+  expect(setCheck.crossErrors).toEqual([]);
+  expect(setCheck.sysSensitivity).toBe('hoch');
+  expect(setCheck.bpProfIds).toEqual(['ASST.2.3', 'DET.3.2', 'GC.1.1', 'KONF.2.1']);
+  expect(setCheck.joergMeta).toEqual({ kategorie: 'hostsysteme', secLevel: 'normal-SdT', hasHostLink: true });
+  expect(setCheck.filesrvMeta).toEqual({
+    kategorie: 'dateiserver',
+    secLevel: 'erhöht',
+    profileHref: `set://${discoveryAndGuards.setProfId}`,
+    sourceBaustein: 'SYS.1.8',
+  });
+
+  // 4. Folgewerkzeug 1: ssp_ausfuellen.html loest sowohl gepinnte URL (joerg) als auch set://<id> (filesrv-01) auf!
+  await page.evaluate(async () => { await window.gppShellNavigate('sspedit'); });
+  const editFrame = () => page.frames().find(f => f.url().includes('ssp_ausfuellen.html'));
+  await expect.poll(() => Boolean(editFrame()), { timeout: 10000 }).toBe(true);
+  await editFrame().waitForFunction(() => window.__sspBootReady);
+  const editorResolved = await editFrame().evaluate(async () => {
+    await window.__sspBootReady;
+    const ssp = sspData['system-security-plan'];
+    const reqs = ssp['control-implementation']?.['implemented-requirements'] || [];
+    const comps = ssp['system-implementation'].components;
+    const joerg = comps.find(c => c.title === 'joerg');
+    const filesrv = comps.find(c => c.title === 'filesrv-01');
+    return {
+      missingResources: resourceLoadStatus.filter(r => r.status !== 'success'),
+      joergControls: componentControlModel(joerg, reqs).sorted,
+      filesrvControls: componentControlModel(filesrv, reqs).sorted,
+    };
+  });
+  expect(editorResolved.missingResources).toEqual([]);
+  expect(editorResolved.joergControls).toEqual(['DET.3.2', 'KONF.2.1']);
+  expect(editorResolved.filesrvControls).toEqual(['ASST.2.3']);
+
+  // 5. Folgewerkzeug 2: pruefung_ap_ar.html loest ebenfalls sowohl gepinnte URL als auch set://<id> fehlerfrei auf!
+  await page.evaluate(async () => { await window.gppShellNavigate('pruefung'); });
+  const auditFrame = () => page.frames().find(f => f.url().includes('pruefung_ap_ar.html'));
+  await expect.poll(() => Boolean(auditFrame()), { timeout: 10000 }).toBe(true);
+  await auditFrame().waitForFunction(() => _pruefungBootReady);
+  const auditResolved = await auditFrame().evaluate(async () => {
+    await _pruefungBootReady;
+    let joergUuid = '', filesrvUuid = '';
+    S.compMeta.forEach((m, u) => {
+      if (m.title === 'joerg') joergUuid = u;
+      if (m.title === 'filesrv-01') filesrvUuid = u;
+    });
+    return {
+      failedDefs: S._failedDefs || [],
+      joergControls: [...(S.compGroups.get(joergUuid)?.keys() || [])].sort(),
+      filesrvControls: [...(S.compGroups.get(filesrvUuid)?.keys() || [])].sort(),
+    };
+  });
+  expect(auditResolved.failedDefs).toEqual([]);
+  expect(auditResolved.joergControls).toEqual(['DET.3.2', 'KONF.2.1']);
+  expect(auditResolved.filesrvControls).toEqual(['ASST.2.3']);
+  expect(pageErrors).toEqual([]);
+});
+
+
 
 
 
