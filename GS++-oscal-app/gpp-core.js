@@ -34,8 +34,10 @@
    file:// ohne Boot-Overhead).
    4.6: gppFilterDock reiht sich im normalen Flex-Fluss in #sidebar (oder
    container) ein und nutzt Design-Tokens aus gpp-core.css statt position:fixed
-   ueber dem ersten Navigationseintrag (ERRATA E-003). */
-const GPP_CORE_VERSION = "4.6";
+   ueber dem ersten Navigationseintrag (ERRATA E-003).
+   4.7: Eigener Versions-Cache-Buster fuer gpp-agent.js (ERRATA E-007). */
+const GPP_CORE_VERSION = "4.7";
+const GPP_AGENT_SCRIPT_VERSION = "1.2.3";
 const GPP_CFG_PREFIX = "gpp:cfg:";
 const _GPP_CORE_BASE_URL = (typeof document !== "undefined" && document.currentScript && document.currentScript.src)
   ? document.currentScript.src.replace(/[^/?#]+(?:\?.*)?(?:#.*)?$/, "")
@@ -4302,7 +4304,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined" && !gppAgen
     if (document.getElementById("gpp-agent-script") || window.gppAgent) return;
     const s = document.createElement("script");
     s.id = "gpp-agent-script";
-    s.src = `${_GPP_CORE_BASE_URL}gpp-agent.js?v=${GPP_CORE_VERSION}`;
+    s.src = `${_GPP_CORE_BASE_URL}gpp-agent.js?v=${GPP_AGENT_SCRIPT_VERSION}`;
     s.defer = true;
     s.onerror = () => console.warn("gpp-agent.js konnte nicht geladen werden — Katalogarbeit-Assistent deaktiviert.");
     document.head.appendChild(s);
