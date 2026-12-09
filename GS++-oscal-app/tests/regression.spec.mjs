@@ -862,7 +862,7 @@ test('#14 Eine Mapping-Logik: alle vier Apps nutzen gppMappings, Quellen sind ge
   for (const id of ['ed23-anforderungen', 'iso27001-mapping', 'c5-mapping', 'enisa-nis2-mapping', 'c5-katalog', 'enisa-nis2-katalog']) {
     expect(cfg.rows, id).toContain(id);
   }
-  expect(cfg.core).toBe('4.6');
+  expect(cfg.core).toBe('4.7');
 });
 
 test('#15 Katalogarbeit-Agent: verify_kapitel-Torture-Suite, 0-Token-Direktbefehle & Live-Filter', async ({ page }) => {
@@ -3583,6 +3583,137 @@ test('#29 ERRATA E-006: Strikte Artefakt-Unabhaengigkeit zwischen SSP und AR (no
   expect(afterMergeState.arFindingTargets).toEqual(['DET.3.2:satisfied']);
   expect(pageErrors).toEqual([]);
 });
+
+test('#30 ERRATA E-007: ssp_ausfuellen gleicht Workspace per sspSha statt updatedAt ab, aktualisiert bei externem SSP-Touch live und nutzt Cache-Buster', async ({ page }) => {
+  await blockExternal(page);
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+
+  const compUuid = '88888888-1111-4222-8333-999999999999';
+  const buildTestSsp = (stateVal, descText) => ({
+    'system-security-plan': {
+      uuid: 'bbbbbbbb-1111-4222-8333-cccccccccccc',
+      metadata: { title: 'Sync-SSP', version: '1.0.0', 'last-modified': '2026-12-09T01:00:00Z', 'oscal-version': '1.2.2' },
+      'import-profile': { href: '#prof-sync' },
+      'system-characteristics': {
+        'system-ids': [{ id: 'sys-sync' }],
+        'system-name': 'Sync-System',
+        description: 'Test',
+        'security-sensitivity-level': 'normal',
+        'system-information': { 'information-types': [] },
+        status: { state: 'operational' },
+        'authorization-boundary': { description: 'Test' },
+      },
+      'system-implementation': {
+        components: [{ uuid: compUuid, type: 'hardware', title: 'Host jörg', description: 'Host', status: { state: 'operational' } }],
+      },
+      'control-implementation': {
+        description: 'Umsetzung',
+        'implemented-requirements': stateVal
+          ? [{
+              uuid: '99999999-1111-4222-8333-aaaaaaaaaaaa',
+              'control-id': 'GC.1.1',
+              'by-components': [{
+                uuid: '77777777-2222-4333-8444-bbbbbbbbbbbb',
+                'component-uuid': compUuid,
+                description: descText,
+                'implementation-status': { state: stateVal },
+              }],
+            }]
+          : [{ uuid: '99999999-0000-4000-8000-000000000000', 'control-id': 'PLACEHOLDER', remarks: 'Empty' }],
+      },
+    },
+  });
+
+  await page.goto('/index.html#explorer');
+  await page.waitForFunction(() => !!window.gppAgent);
+
+  // 1. Cache-Buster auf gpp-agent-Script und eingebettetem #app-frame pruefen
+  const cacheBusters = await page.evaluate(() => ({
+    agentSrc: document.getElementById('gpp-agent-script')?.getAttribute('src') || '',
+    frameSrc: document.getElementById('app-frame')?.getAttribute('src') || '',
+  }));
+  expect(cacheBusters.agentSrc).toContain('gpp-agent.js?v=1.2.3');
+  expect(cacheBusters.frameSrc).toContain('?v=1.11');
+
+  // 2. Exakt das Bug-Szenario nachstellen: SSP im Set hat "not-implemented" (aelteres updatedAt),
+  //    DANACH wird ein veralteter ssp-editor-workspace.json ("Offen", neueres updatedAt, falsches/fehlendes sspSha, aber mit KI-Cache!) gespeichert!
+  await page.evaluate(async ({ sspCurrent, sspStale }) => {
+    await gppArtefacts.save({
+      stage: 'implement', kind: 'ssp', tool: 'ssp_generator',
+      title: 'Sync-SSP', filename: 'Sync_SSP.json', data: sspCurrent,
+    });
+    await new Promise(r => setTimeout(r, 25));
+    await gppArtefacts.save({
+      stage: 'implement', kind: 'workspace', tool: 'ssp_ausfuellen',
+      title: 'Grundschutzcheck Arbeitsstand', filename: 'ssp-editor-workspace.json',
+      data: {
+        _v: 2,
+        sspFileName: 'Sync_SSP.json',
+        sspSha: '0000000000000000000000000000000000000000000000000000000000000000',
+        sspData: sspStale,
+        aiCache: { 'GC.1.1': 'Erhaltener KI-Hinweis' },
+        wsFilesArr: [],
+      },
+    });
+  }, {
+    sspCurrent: buildTestSsp('not-implemented', 'Im SSP als nicht umgesetzt hinterlegt.'),
+    sspStale: buildTestSsp('', ''),
+  });
+
+  // 3. Sowohl AP/AR als auch SSP-Editor muessen sofort "not-implemented" zeigen (und KI-Cache im Editor erhalten)!
+  await page.evaluate(async () => { await window.gppShellNavigate('pruefung'); });
+  const auditFrame = () => page.frames().find(f => f.url().includes('pruefung_ap_ar.html'));
+  await expect.poll(() => Boolean(auditFrame()), { timeout: 10000 }).toBe(true);
+  await auditFrame().waitForFunction(() => _pruefungBootReady);
+  const apArStatus = await auditFrame().evaluate(async (cuuid) => {
+    await _pruefungBootReady;
+    return S.compGroups.get(cuuid)?.get('GC.1.1')?.status || '';
+  }, compUuid);
+  expect(apArStatus).toBe('not-implemented');
+
+  await page.evaluate(async () => { await window.gppShellNavigate('sspedit'); });
+  const editFrame = () => page.frames().find(f => f.url().includes('ssp_ausfuellen.html'));
+  await expect.poll(() => Boolean(editFrame()), { timeout: 10000 }).toBe(true);
+  await editFrame().waitForFunction(() => window.__sspBootReady);
+
+  const editorInitial = await editFrame().evaluate(async (cuuid) => {
+    await window.__sspBootReady;
+    selectImplementationComponent(cuuid);
+    const sel = document.querySelector('.ctrl-entry[data-cid="GC.1.1"] select[id^="state-"]');
+    const wsAfter = await gppArtefacts.latest('workspace', undefined, 'ssp_ausfuellen');
+    const sspNow = await gppArtefacts.latest('ssp');
+    return {
+      selectValue: sel?.value || '',
+      aiCachePreserved: aiCache['GC.1.1'] || '',
+      wsShaMatchesSsp: Boolean(wsAfter?.data?.sspSha && wsAfter.data.sspSha === sspNow?.sha256),
+    };
+  }, compUuid);
+
+  expect(editorInitial).toEqual({
+    selectValue: 'not-implemented',
+    aiCachePreserved: 'Erhaltener KI-Hinweis',
+    wsShaMatchesSsp: true,
+  });
+
+  // 4. Live-Hintergrund-Aktualisierung: SSP wird extern im Set auf "implemented" geaendert, waehrend ssp_ausfuellen offen & uneditiert ist!
+  await page.evaluate(async (sspNext) => {
+    await gppArtefacts.save({
+      stage: 'implement', kind: 'ssp', tool: 'ssp_generator',
+      title: 'Sync-SSP', filename: 'Sync_SSP.json', data: sspNext,
+    });
+  }, buildTestSsp('implemented', 'Extern aktualisiert auf umgesetzt.'));
+
+  await expect.poll(async () => {
+    return editFrame().evaluate(() => {
+      const sel = document.querySelector('.ctrl-entry[data-cid="GC.1.1"] select[id^="state-"]');
+      return sel?.value || '';
+    });
+  }, { timeout: 5000 }).toBe('implemented');
+
+  expect(pageErrors).toEqual([]);
+});
+
 
 
 

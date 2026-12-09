@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSP ausfüllen / Grundschutzcheck v1.7.11</title>
+    <title>SSP ausfüllen / Grundschutzcheck v1.7.12</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -817,7 +817,7 @@
     <div id="log-body" class="log-body cscroll"></div>
 </section>
 
-<script src="gpp-core.js?v=4.6"></script>
+<script src="gpp-core.js?v=4.7"></script>
 <script>
     if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 4.3) {
         document.body.innerHTML = '<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">' +
@@ -944,7 +944,7 @@
     // CONFIG & STATE
     // ============================================================
     // Build-Version der App (nicht zu verwechseln mit dem Session-Format `_v`).
-    const BUILD_VERSION = 'v1.7.11';
+    const BUILD_VERSION = 'v1.7.12';
 
     // --- G++-Katalog-Pin (Handbuch 3.13/3.14, Katalogarbeit-Skill Grundregel 8) ---
     // Gleiche Werte wie Gpp-ai-tool/src/constants.py und die gepinnten Repo-Profile.
@@ -1032,6 +1032,8 @@ Controls (ID · Titel · Anforderung · Stufen):
     let autoSaveTimer = null;
     let _dirtyByUser = false;
     let _lastSavedSspFp = '';
+    let _currentSspSha = '';
+    let _savingNow = false;
 
     // UI Elements
     const editorDiv = document.getElementById('ssp-editor');
@@ -1405,6 +1407,7 @@ Controls (ID · Titel · Anforderung · Stufen):
         return JSON.stringify({
             _v: 2,
             sspFileName,
+            sspSha: _currentSspSha || '',
             sspData,
             aiCache,
             wsFilesArr: [...workspaceFiles.entries()]
@@ -1414,35 +1417,43 @@ Controls (ID · Titel · Anforderung · Stufen):
     // Der Arbeitsstand liegt im gemeinsamen Artefakt-Set — kein tool-eigener
     // Speicher mehr, damit alle Werkzeuge denselben Stand sehen. Zusätzlich
     // wird das SSP selbst als Einzelstück geschrieben: Prüfung und Generator
-    // lesen es live; der Kern überspringt inhaltlich unveränderte Stände.
+    // lesen es live; der Workspace hält sspSha (wie pruefung_ap_ar), damit eine
+    // veraltete Schattenkopie niemals einen veränderten SSP überdeckt.
     async function autoSave({ sspAlso = true } = {}) {
         if(!sspData || typeof gppArtefacts === 'undefined') return;
         const curFp = sspContentFingerprint(sspData);
         const shouldSaveSsp = sspAlso && (_dirtyByUser || curFp !== _lastSavedSspFp);
         _dirtyByUser = false;
         _lastSavedSspFp = curFp;
+        _savingNow = true;
         try {
-            const wsRec = await gppArtefacts.save({
-                stage: 'implement', kind: 'workspace', title: 'Grundschutzcheck Arbeitsstand',
-                filename: 'ssp-editor-workspace.json', tool: GPP_TOOL_ID, data: JSON.parse(ser())
-            });
-            if (wsRec) L.debug(`Arbeitsstand im Set „${gppArtefacts.activeSet()}" gesichert (${(wsRec.size/1024).toFixed(1)} kB).`);
-        } catch (e) {
-            L.warn(`Arbeitsstand nicht gesichert: ${e.message}`);
-        }
-        if (!shouldSaveSsp) return;
-        const reqs = sspData?.['system-security-plan']?.['control-implementation']?.['implemented-requirements'] || [];
-        try {
-            await gppArtefacts.save({
-                stage: 'implement', kind: 'ssp', tool: GPP_TOOL_ID,
-                title: sspData?.['system-security-plan']?.metadata?.title || sspFileName,
-                filename: sspFileName, data: sspData, meta: { controls: reqs.length },
-            });
-            if (typeof gppWriteBlockedBanner === 'function') gppWriteBlockedBanner.clear();
-        } catch (e) {
-            L.warn('SSP nicht ins Set gelegt: ' + e.message);
-            if (typeof gppWriteBlockedBanner === 'function')
-                gppWriteBlockedBanner('Änderungen werden derzeit NICHT gespeichert: ' + e.message + ' — in der Übersicht „Bearbeiten (sperren)" wählen.');
+            if (shouldSaveSsp) {
+                const reqs = sspData?.['system-security-plan']?.['control-implementation']?.['implemented-requirements'] || [];
+                try {
+                    const savedSsp = await gppArtefacts.save({
+                        stage: 'implement', kind: 'ssp', tool: GPP_TOOL_ID,
+                        title: sspData?.['system-security-plan']?.metadata?.title || sspFileName,
+                        filename: sspFileName, data: sspData, meta: { controls: reqs.length },
+                    });
+                    if (savedSsp?.sha256) _currentSspSha = savedSsp.sha256;
+                    if (typeof gppWriteBlockedBanner === 'function') gppWriteBlockedBanner.clear();
+                } catch (e) {
+                    L.warn('SSP nicht ins Set gelegt: ' + e.message);
+                    if (typeof gppWriteBlockedBanner === 'function')
+                        gppWriteBlockedBanner('Änderungen werden derzeit NICHT gespeichert: ' + e.message + ' — in der Übersicht „Bearbeiten (sperren)" wählen.');
+                }
+            }
+            try {
+                const wsRec = await gppArtefacts.save({
+                    stage: 'implement', kind: 'workspace', title: 'Grundschutzcheck Arbeitsstand',
+                    filename: 'ssp-editor-workspace.json', tool: GPP_TOOL_ID, data: JSON.parse(ser())
+                });
+                if (wsRec) L.debug(`Arbeitsstand im Set „${gppArtefacts.activeSet()}" gesichert (${(wsRec.size/1024).toFixed(1)} kB).`);
+            } catch (e) {
+                L.warn(`Arbeitsstand nicht gesichert: ${e.message}`);
+            }
+        } finally {
+            _savingNow = false;
         }
     }
     // Beim Verlassen der Seite nur dann sofort sichern, wenn tatsächlich ungespeicherte DOM-Änderungen vorliegen.
@@ -1473,26 +1484,39 @@ Controls (ID · Titel · Anforderung · Stufen):
             // per Hochladen beliebiges JSON landen, also hier prüfen statt vertrauen.
             const sspOk = ssp && ssp.data && ssp.data['system-security-plan'] &&
                 ssp.data['system-security-plan'].metadata;
-            /* Das SSP-Artefakt ist die gemeinsame Wahrheit: hat Generator oder ein
-               anderes Fenster es jünger geschrieben als den eigenen Arbeitsstand,
-               gilt das Artefakt — der KI-Cache aus dem Arbeitsstand bleibt. */
-            if (wsOk && !(sspOk && (ssp.updatedAt || '') > (ws.updatedAt || ''))) {
+            /* Strikter SHA-256-Abgleich (wie pruefung_ap_ar.html): Das SSP-Artefakt im
+               Set ist die gemeinsame Wahrheit. Der Editor-Workspace wird nur dann direkt
+               wiederhergestellt, wenn sein gespeicherter sspSha exakt zum aktuellen SSP
+               passt (oder gar kein separates SSP-Artefakt im Set liegt). Andernfalls gilt
+               immer das aktuelle SSP-Artefakt; KI-Cache und manuelle Zusatzdateien aus
+               dem Workspace bleiben erhalten. */
+            const wsMatchesSsp = Boolean(wsOk && sspOk && ws.data.sspSha && ws.data.sspSha === ssp.sha256);
+            if (wsOk && (!sspOk || wsMatchesSsp)) {
+                _currentSspSha = sspOk ? (ssp.sha256 || '') : (ws.data.sspSha || '');
                 L.info(`Arbeitsstand aus Set „${set}" übernommen.`);
                 await restoreSession(ws.data);
                 return;
             }
             if (sspOk) {
                 workspaceFiles.clear();
+                if (wsOk && Array.isArray(ws.data.wsFilesArr)) {
+                    ws.data.wsFilesArr.forEach(([k, v]) => {
+                        if (k && k !== (ssp.filename || 'ssp.json') && k !== ws.data.sspFileName) {
+                            workspaceFiles.set(k, v);
+                        }
+                    });
+                }
                 workspaceFiles.set(ssp.filename || 'ssp.json', ssp.data);
                 sspData = ssp.data;
                 sspFileName = ssp.filename || 'ssp.json';   // gleiche Identität weiterschreiben, kein "-edited"
+                _currentSspSha = ssp.sha256 || '';
                 if (wsOk) aiCache = ws.data.aiCache || {};
                 const refs = (await gppArtefacts.all()).filter(r => r.kind === 'catalog' || r.kind === 'profile');
                 refs.forEach(r => {
                     if (r.filename && r.data) workspaceFiles.set(r.filename, r.data);
                     if (r.id && r.data) workspaceFiles.set(`set://${r.id}`, r.data);
                 });
-                L.ok(`SSP aus Set „${set}" übernommen: ${ssp.title}${refs.length ? ` (+ ${refs.length} Katalog/Profil)` : ''}${wsOk ? ' — Artefakt war jünger als der Arbeitsstand' : ''}`);
+                L.ok(`SSP aus Set „${set}" übernommen: ${ssp.title}${refs.length ? ` (+ ${refs.length} Katalog/Profil)` : ''}${wsOk ? ' — SSP-Inhalt hatte sich geändert' : ''}`);
                 await processWorkspace();
             } else if (ssp) {
                 L.warn(`SSP „${ssp.title}" im Set „${set}" hat keine metadata und wurde nicht geladen.`);
@@ -1518,12 +1542,22 @@ Controls (ID · Titel · Anforderung · Stufen):
         } catch (e) { /* Altbestand unlesbar — dann eben nicht */ }
     }
 
-    // Ein anderes Fenster hat etwas abgelegt oder das Set gewechselt
+    // Ein anderes Fenster, der Agent oder ein Set-Wechsel hat das SSP im Hintergrund geändert:
+    // solange keine ungespeicherten Tipp-Änderungen im DOM stehen, sofort frisch übernehmen.
+    async function refreshIfExternalSspChanged() {
+        if (_savingNow || _dirtyByUser || autoSaveTimer || typeof gppArtefacts === 'undefined') return;
+        try {
+            const latestSsp = await gppArtefacts.latest('ssp');
+            if (!sspData || (latestSsp && (latestSsp.sha256 || '') !== _currentSspSha)) {
+                await bootFromSet();
+            }
+        } catch (e) { /* Hintergrund-Abgleich optional */ }
+    }
     window.addEventListener('storage', e => {
-        if (e.key !== 'gpp:cfg:artefacts:touch') return;
-        if (!sspData) bootFromSet();
-        else L.debug('Set-Änderung erkannt — laufende Bearbeitung bleibt unberührt.');
+        if (e.key !== 'gpp:cfg:artefacts:touch' && e.key !== 'gpp:cfg:artefacts:set') return;
+        refreshIfExternalSspChanged();
     });
+    window.addEventListener('gpp:artefacts-changed', () => { refreshIfExternalSspChanged(); });
 
     async function restoreSession(d) {
         sspFileName = d.sspFileName || 'edited-ssp.json';
@@ -4074,21 +4108,27 @@ Controls (ID · Titel · Anforderung · Stufen):
                 const ssp = sspData['system-security-plan'];
 
                 const persistLiveEditorAndSsp = async () => {
-                    ssp.metadata['last-modified'] = new Date().toISOString();
-                    _lastSavedSspFp = sspContentFingerprint(sspData);
-                    renderSSP(ssp);
-                    const ciReqs = ssp['control-implementation']?.['implemented-requirements'] || [];
-                    await gppArtefacts.save({
-                        stage: 'implement', kind: 'workspace', title: 'Grundschutzcheck Arbeitsstand',
-                        filename: 'ssp-editor-workspace.json', tool: GPP_TOOL_ID, data: JSON.parse(ser()),
-                    });
-                    await gppArtefacts.save({
-                        stage: 'implement', kind: 'ssp', tool: GPP_TOOL_ID,
-                        title: ssp.metadata?.title || sspFileName,
-                        filename: sspFileName, data: sspData,
-                        meta: { controls: ciReqs.length },
-                    });
-                    if (typeof gppWriteBlockedBanner === 'function') gppWriteBlockedBanner.clear();
+                    _savingNow = true;
+                    try {
+                        ssp.metadata['last-modified'] = new Date().toISOString();
+                        _lastSavedSspFp = sspContentFingerprint(sspData);
+                        renderSSP(ssp);
+                        const ciReqs = ssp['control-implementation']?.['implemented-requirements'] || [];
+                        const savedSsp = await gppArtefacts.save({
+                            stage: 'implement', kind: 'ssp', tool: GPP_TOOL_ID,
+                            title: ssp.metadata?.title || sspFileName,
+                            filename: sspFileName, data: sspData,
+                            meta: { controls: ciReqs.length },
+                        });
+                        if (savedSsp?.sha256) _currentSspSha = savedSsp.sha256;
+                        await gppArtefacts.save({
+                            stage: 'implement', kind: 'workspace', title: 'Grundschutzcheck Arbeitsstand',
+                            filename: 'ssp-editor-workspace.json', tool: GPP_TOOL_ID, data: JSON.parse(ser()),
+                        });
+                        if (typeof gppWriteBlockedBanner === 'function') gppWriteBlockedBanner.clear();
+                    } finally {
+                        _savingNow = false;
+                    }
                 };
 
                 if (kind === 'ssp_component') {

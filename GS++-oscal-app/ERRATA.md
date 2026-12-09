@@ -100,6 +100,22 @@ Chronologisches Fehlerregister nach Knuth-Klassifikation (`algorithm`, `data`, `
   - `algorithm` + `mismatch`: `initSSP()` und `mergeSSP()` koppelten die Betreiber-Selbstauskunft (`SSP`, Rolle `bearbeiter`) direkt an das Prüfurteil (`AR`, Rolle `pruefer`) und verletzten damit die fachliche Unabhängigkeit beider OSCAL-Artefakte sowie das Vier-Augen-Prinzip.
 - **Regressionstest:** `tests/regression.spec.mjs` — `#29 ERRATA E-006: Strikte Artefakt-Unabhaengigkeit zwischen SSP und AR (not-implemented im SSP erzeugt 0 AR-Befunde in initSSP, mergeSSP und liveSync)`
 
+---
+
+## E-007 · Veraltete `ssp-editor-workspace.json`-Schattenkopie überdeckt aktuellen SSP in `ssp_ausfuellen.html` und Iframes cachen alte Werkzeugstände
+
+- **Datum:** 2026-12-09
+- **Betroffene Versionen:** `ssp_ausfuellen.html` ≤ v1.7.11, `gpp-agent.js` ≤ 1.2.2, `gpp-core.js` ≤ 4.6, `index.html` ≤ v1.10
+- **Behoben in:** `ssp_ausfuellen.html` v1.7.12, `gpp-agent.js` 1.2.3, `gpp-core.js` 4.7, `index.html` v1.11
+- **Klassen:** `mismatch` + `forgotten`
+- **Symptom:**
+  1. In `pruefung_ap_ar.html` wurden Controls bereits korrekt als `not-implemented` („Nicht umgesetzt" aus dem aktuellen `SSP`-Artefakt) angezeigt, während `ssp_ausfuellen.html` dieselben Controls noch als `Offen` darstellte, bis `Strg+Umschalt+R` gedrückt wurde.
+- **Ursache:**
+  - `mismatch`: `pruefung_ap_ar.html` prüfte die Aktualität seines Workspaces über den Inhaltshash (`ssp.sha256 !== ws.data.sspSha`), während `ssp_ausfuellen.html` kein `sspSha` im `ssp-editor-workspace.json` speicherte, nur `ssp.updatedAt > ws.updatedAt` verglich und bei laufender Sitzung externe `artefacts:touch`-Updates ignorierte. War `ws.updatedAt >= ssp.updatedAt` (z. B. durch Millisekunden-Gleichstand oder verzögerten `pagehide`-Write), überdeckte die alte `ws.data.sspData`-Kopie das aktuelle `SSP`-Artefakt.
+  - `forgotten`: `index.html` setzte `frame.src = app.file` ohne `?v=${APP_VERSION}` und `gpp-core.js` lud `gpp-agent.js` mit unveränderter Kern-Versionsnummer, sodass Browser auf GitHub Pages (`max-age=600`) beim Tabwechsel gecachte Vorversionen luden.
+- **Regressionstest:** `tests/regression.spec.mjs` — `#30 ERRATA E-007: ssp_ausfuellen gleicht Workspace per sspSha statt updatedAt ab, aktualisiert bei externem SSP-Touch live und nutzt Cache-Buster`
+
+
 
 
 

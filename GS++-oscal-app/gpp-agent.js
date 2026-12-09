@@ -1,4 +1,4 @@
-/* ==GPP-AGENT-START== v1.2.2
+/* ==GPP-AGENT-START== v1.2.3
    In-Browser-Katalogarbeit-Agent fuer die GS++-oscal-app.
 
    Was diese Datei tut:
@@ -37,7 +37,7 @@
   "use strict";
   if (typeof window === "undefined" || window.gppAgent) return;
 
-  const GPP_AGENT_VERSION = "1.2.2";
+  const GPP_AGENT_VERSION = "1.2.3";
   const GPP_AGENT_TOOL_ID = "gpp-agent";
   const EM_DASH = "\u2014";
 
@@ -5545,30 +5545,9 @@
       const ib = SAVE_KIND_ORDER.indexOf(b.kind);
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
     });
-    /* T3-Workspace-Sync fuer ssp_ausfuellen VOR dem SSP-Save: liegt bereits ein
-       ssp-editor-workspace.json im Ziel-Set, dessen sspData zuerst nachziehen
-       (KI-Cache bleibt erhalten), damit sowohl der Workspace aktuell ist als auch
-       ssp.updatedAt >= ws.updatedAt garantiert bleibt. */
-    const dirtySsp = dirty.find(r => r.kind === "ssp");
-    if (dirtySsp && !dirty.some(r => r.kind === "workspace" && r.tool === "ssp_ausfuellen")) {
-      const edWs = await gppArtefacts.latest("workspace", targetSet, "ssp_ausfuellen");
-      if (edWs && edWs.data && gppSetOf(edWs) === targetSet) {
-        await gppArtefacts.save({
-          id: edWs.id,
-          set: targetSet,
-          stage: edWs.stage || "implement",
-          kind: "workspace",
-          tool: "ssp_ausfuellen",
-          title: edWs.title || "Grundschutzcheck Arbeitsstand",
-          filename: edWs.filename || "ssp-editor-workspace.json",
-          data: { ...edWs.data, sspData: dirtySsp.data },
-          meta: edWs.meta || {},
-        });
-      }
-    }
-
+    let savedSspRec = null;
     for (const r of dirty) {
-      await gppArtefacts.save({
+      const saved = await gppArtefacts.save({
         ...(!r._isNew && r.id && !String(r.id).startsWith("virt-") ? { id: r.id } : {}),
         set: targetSet,
         stage: r.stage,
@@ -5579,6 +5558,27 @@
         data: r.data,
         meta: r.meta || {},
       });
+      if (r.kind === "ssp" && saved) savedSspRec = saved;
+    }
+
+    /* T3-Workspace-Sync fuer ssp_ausfuellen mit exakt passendem sspSha (ERRATA E-007):
+       liegt bereits ein ssp-editor-workspace.json im Ziel-Set, dessen sspData + sspSha
+       auf das frisch gespeicherte SSP nachziehen (KI-Cache bleibt erhalten). */
+    if (savedSspRec && !dirty.some(r => r.kind === "workspace" && r.tool === "ssp_ausfuellen")) {
+      const edWs = await gppArtefacts.latest("workspace", targetSet, "ssp_ausfuellen");
+      if (edWs && edWs.data && gppSetOf(edWs) === targetSet) {
+        await gppArtefacts.save({
+          id: edWs.id,
+          set: targetSet,
+          stage: edWs.stage || "implement",
+          kind: "workspace",
+          tool: "ssp_ausfuellen",
+          title: edWs.title || "Grundschutzcheck Arbeitsstand",
+          filename: edWs.filename || "ssp-editor-workspace.json",
+          data: { ...edWs.data, sspData: savedSspRec.data, sspSha: savedSspRec.sha256 || "" },
+          meta: edWs.meta || {},
+        });
+      }
     }
 
     if (prevApp && reloadFrameAfter && typeof window.gppShellNavigate === "function") {
@@ -5860,20 +5860,20 @@
       if (nextProps.length) bc.props = nextProps;
       else delete bc.props;
       ssp.metadata["last-modified"] = new Date().toISOString();
+      const savedSsp = await gppArtefacts.save({
+        id: rec.id, set: targetSet, stage: rec.stage || "implement", kind: "ssp",
+        tool: rec.tool || "ssp_ausfuellen", title: rec.title, filename: rec.filename,
+        data: doc, meta: { ...(rec.meta || {}), controls: reqs.length },
+      });
       const edWs = await gppArtefacts.latest("workspace", targetSet, "ssp_ausfuellen");
       if (edWs && edWs.data && gppSetOf(edWs) === targetSet) {
         await gppArtefacts.save({
           id: edWs.id, set: targetSet, stage: edWs.stage || "implement", kind: "workspace",
           tool: "ssp_ausfuellen", title: edWs.title || "Grundschutzcheck Arbeitsstand",
           filename: edWs.filename || "ssp-editor-workspace.json",
-          data: { ...edWs.data, sspData: doc }, meta: edWs.meta || {},
+          data: { ...edWs.data, sspData: doc, sspSha: savedSsp?.sha256 || "" }, meta: edWs.meta || {},
         });
       }
-      await gppArtefacts.save({
-        id: rec.id, set: targetSet, stage: rec.stage || "implement", kind: "ssp",
-        tool: rec.tool || "ssp_ausfuellen", title: rec.title, filename: rec.filename,
-        data: doc, meta: { ...(rec.meta || {}), controls: reqs.length },
-      });
       prop.status = "applied";
       return { via: "artefacts-ssp" };
     }
