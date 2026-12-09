@@ -86,6 +86,21 @@ Chronologisches Fehlerregister nach Knuth-Klassifikation (`algorithm`, `data`, `
   - `mismatch`: `ssp_ausfuellen.html` überschrieb bei jedem `pagehide` ohne Änderungserkennung `ssp.metadata['last-modified']` und speicherte parallel `workspace` + `ssp`, während `persistVirtualSetStore` `ssp-editor-workspace.json` nicht mitsynchronisierte. In `#sidebar` (`display: flex; flex-direction: column`) fehlte `flex-shrink: 0` auf den Kind-Elementen; zusammen mit `overflow-hidden` auf dem Filter-Container schrumpfte Flexbox den Filter-Block auf `clientHeight: 0` und verhinderte zugleich das Überlaufen/Scrollen von `#sidebar`.
 - **Regressionstest:** `tests/regression.spec.mjs` — `#28 ERRATA E-005: Sidebar-Scroll in ssp_ausfuellen (beide DIVs ungeschrumpft & scrollbar) + propose_ssp_bulk_implementation (alle Komponenten-Controls + kein pagehide-Overwrite)`
 
+---
+
+## E-006 · SSP-Status `not-implemented` schreibt ungeprüft `not-satisfied`-Befunde in Assessment Results (`AR`)
+
+- **Datum:** 2026-12-09
+- **Betroffene Versionen:** `pruefung_ap_ar.html` ≤ build 9.7.7, `ssp_ausfuellen.html` ≤ v1.7.10, `gpp-agent.js` ≤ 1.2.1
+- **Behoben in:** `pruefung_ap_ar.html` build 9.7.8, `ssp_ausfuellen.html` v1.7.11, `gpp-agent.js` 1.2.2, `skills/gs-plusplus-katalogarbeit.skill` (Grundregel 11)
+- **Klassen:** `algorithm` + `mismatch`
+- **Symptom:**
+  1. Wurde ein Control im SSP auf `not-implemented` („Nicht umgesetzt") gesetzt, trugen `initSSP()` und `mergeSSP()` in `pruefung_ap_ar.html` beim Laden des SSP automatisch ein Prüfurteil `status: 'not-satisfied'` samt Risiko-Text in `S.findings` ein; der nachfolgende `liveSync()` erzeugte daraus ungefragt ein `AR`-Artefakt mit Prüfbefunden, obwohl kein Prüfer jemals ein Urteil gefällt hatte.
+- **Ursache:**
+  - `algorithm` + `mismatch`: `initSSP()` und `mergeSSP()` koppelten die Betreiber-Selbstauskunft (`SSP`, Rolle `bearbeiter`) direkt an das Prüfurteil (`AR`, Rolle `pruefer`) und verletzten damit die fachliche Unabhängigkeit beider OSCAL-Artefakte sowie das Vier-Augen-Prinzip.
+- **Regressionstest:** `tests/regression.spec.mjs` — `#29 ERRATA E-006: Strikte Artefakt-Unabhaengigkeit zwischen SSP und AR (not-implemented im SSP erzeugt 0 AR-Befunde in initSSP, mergeSSP und liveSync)`
+
+
 
 
 
