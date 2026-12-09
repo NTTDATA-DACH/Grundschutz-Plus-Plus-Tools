@@ -3436,6 +3436,155 @@ test('#28 ERRATA E-005: Sidebar-Scroll in ssp_ausfuellen (beide DIVs ungeschrump
   expect(pageErrors).toEqual([]);
 });
 
+test('#29 ERRATA E-006: Strikte Artefakt-Unabhaengigkeit zwischen SSP und AR (not-implemented im SSP erzeugt 0 AR-Befunde in initSSP, mergeSSP und liveSync)', async ({ page }) => {
+  await blockExternal(page);
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+
+  await page.goto('/index.html#pruefung');
+  await page.waitForFunction(() => !!window.gppAgent);
+  const auditFrame = () => page.frames().find(f => f.url().includes('pruefung_ap_ar.html'));
+  await expect.poll(() => Boolean(auditFrame()), { timeout: 10000 }).toBe(true);
+  await auditFrame().waitForFunction(() => _pruefungBootReady);
+
+  const compA = '11111111-2222-4333-8444-555555555555';
+  const makeSsp = (konfState) => ({
+    'system-security-plan': {
+      uuid: 'aaaaaaaa-bbbb-4ccc-8ddd-111111111111',
+      metadata: { title: 'Unabhaengigkeits-SSP', version: '1.0.0', 'last-modified': '2026-12-09T00:00:00Z', 'oscal-version': '1.2.2' },
+      'import-profile': { href: '#prof-1' },
+      'system-characteristics': {
+        'system-ids': [{ id: 'sys-indep' }],
+        'system-name': 'Unabhaengigkeits-System',
+        description: 'Test',
+        'security-sensitivity-level': 'normal',
+        'system-information': { 'information-types': [] },
+        status: { state: 'operational' },
+        'authorization-boundary': { description: 'Test' },
+      },
+      'system-implementation': {
+        components: [
+          { uuid: compA, type: 'hardware', title: 'Server jörg', description: 'Host', status: { state: 'operational' } },
+        ],
+      },
+      'control-implementation': {
+        description: 'Umsetzung',
+        'implemented-requirements': [
+          {
+            uuid: '22222222-1111-4222-8333-111111111111',
+            'control-id': 'GC.1.1',
+            'by-components': [{
+              uuid: '33333333-1111-4222-8333-111111111111',
+              'component-uuid': compA,
+              description: 'Noch nicht umgesetzt.',
+              'implementation-status': { state: 'not-implemented' },
+            }],
+          },
+          {
+            uuid: '22222222-1111-4222-8333-222222222222',
+            'control-id': 'KONF.2.1',
+            'by-components': [{
+              uuid: '33333333-1111-4222-8333-222222222222',
+              'component-uuid': compA,
+              description: 'In Bearbeitung.',
+              'implementation-status': { state: konfState },
+            }],
+          },
+          {
+            uuid: '22222222-1111-4222-8333-333333333333',
+            'control-id': 'DET.3.2',
+            'by-components': [{
+              uuid: '33333333-1111-4222-8333-333333333333',
+              'component-uuid': compA,
+              description: 'Aktiv.',
+              'implementation-status': { state: 'implemented' },
+            }],
+          },
+        ],
+      },
+    },
+  });
+
+  // 1. Grundregel 11 ist im registrierten System-Prompt des Agenten verankert
+  const promptHasRule11 = await page.evaluate(() => {
+    const reg = JSON.parse(localStorage.getItem('gpp:cfg:promptdefaults:gpp-agent') || '{}');
+    const def = (reg.prompts || []).find(p => p.id === 'system')?.default || '';
+    return def.includes('11. Strikte Unabhaengigkeit der OSCAL-Artefakte');
+  });
+  expect(promptHasRule11).toBe(true);
+
+  // 2. SSP mit "not-implemented" speichern, Pruefung neu laden + liveSync ausfuehren: 0 AR-Befunde, kein AR-Artefakt!
+  await page.evaluate(async (ssp) => {
+    await gppArtefacts.save({ stage: 'implement', kind: 'ssp', title: 'Unabhaengigkeits-SSP', filename: 'Indep_SSP.json', tool: 'ssp_ausfuellen', data: ssp });
+  }, makeSsp('partial'));
+
+  await auditFrame().evaluate(async () => {
+    await bootFromSet();
+    liveSync();
+    await new Promise(r => setTimeout(r, 60));
+  });
+
+  const initialAuditState = await auditFrame().evaluate(async (cuuid) => {
+    const fGc = getFinding('GC.1.1', cuuid);
+    const fKonf = getFinding('KONF.2.1', cuuid);
+    const fDet = getFinding('DET.3.2', cuuid);
+    const sspContextGc = S.compGroups.get(cuuid)?.get('GC.1.1')?.status || '';
+    const builtAr = buildAR();
+    const savedAr = await gppArtefacts.latest('ar');
+    return {
+      sspContextGc,
+      fGc,
+      fKonf,
+      fDet,
+      builtAr,
+      savedArExists: Boolean(savedAr),
+    };
+  }, compA);
+
+  expect(initialAuditState.sspContextGc).toBe('not-implemented');
+  expect(initialAuditState.fGc).toEqual({ status: '', observation: '', risk: '', remarks: '' });
+  expect(initialAuditState.fKonf).toEqual({ status: '', observation: '', risk: '', remarks: '' });
+  expect(initialAuditState.fDet).toEqual({ status: '', observation: '', risk: '', remarks: '' });
+  expect(initialAuditState.builtAr).toBeNull();
+  expect(initialAuditState.savedArExists).toBe(false);
+
+  // 3. Pruefer notiert Beobachtung ohne Urteil zu GC.1.1 und bewertet nur DET.3.2 -> SSP wechselt KONF.2.1 auf not-implemented -> mergeSSP darf weiterhin nichts vorbelegen!
+  await auditFrame().evaluate(async ({ cuuid, updatedSsp }) => {
+    window.setF('GC.1.1', cuuid, 'observation', 'Rueckfrage an Betreiber offen');
+    window.setF('DET.3.2', cuuid, 'status', 'satisfied');
+    window.setF('DET.3.2', cuuid, 'remarks', 'Log-Rotation geprueft.');
+    liveSync();
+    await new Promise(r => setTimeout(r, 60));
+    const savedSspRec = await gppArtefacts.save({
+      stage: 'implement', kind: 'ssp', title: 'Unabhaengigkeits-SSP', filename: 'Indep_SSP.json', tool: 'ssp_ausfuellen', data: updatedSsp,
+    });
+    await mergeSSP(savedSspRec);
+    liveSync();
+    await new Promise(r => setTimeout(r, 60));
+  }, { cuuid: compA, updatedSsp: makeSsp('not-implemented') });
+
+  const afterMergeState = await auditFrame().evaluate(async (cuuid) => {
+    const fGc = getFinding('GC.1.1', cuuid);
+    const fKonf = getFinding('KONF.2.1', cuuid);
+    const fDet = getFinding('DET.3.2', cuuid);
+    const savedAr = await gppArtefacts.latest('ar');
+    const arFindings = savedAr?.data?.['assessment-results']?.results?.[0]?.findings || [];
+    return {
+      fGc,
+      fKonf,
+      fDetStatus: fDet.status,
+      arFindingTargets: arFindings.map(f => `${f.target['target-id']}:${f.target.status.state}`),
+    };
+  }, compA);
+
+  expect(afterMergeState.fGc).toEqual({ status: '', observation: 'Rueckfrage an Betreiber offen', risk: '', remarks: '' });
+  expect(afterMergeState.fKonf).toEqual({ status: '', observation: '', risk: '', remarks: '' });
+  expect(afterMergeState.fDetStatus).toBe('satisfied');
+  expect(afterMergeState.arFindingTargets).toEqual(['DET.3.2:satisfied']);
+  expect(pageErrors).toEqual([]);
+});
+
+
 
 
 

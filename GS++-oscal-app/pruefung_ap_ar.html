@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSCAL Assessment Plan & Results Generator v9 (build 9.7.7 — Backends Gemini | OpenRouter, editierbare Prompts, Structured Outputs)</title>
+    <title>OSCAL Assessment Plan & Results Generator v9 (build 9.7.8 — Backends Gemini | OpenRouter, editierbare Prompts, Structured Outputs)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -408,7 +408,7 @@ textarea.inp{min-height:80px;line-height:1.55}
         <span class="sub">OSCAL AP &amp; AR — SSP → Prüfung → Assessment Plan + Results</span>
     </div>
     <div class="topbar-meta">
-        <span class="pill">build 9.7.7</span>
+        <span class="pill">build 9.7.8</span>
         <span id="cat-status" class="pill">Katalog wird geladen …</span>
         <span id="ssp-status" class="pill">Kein SSP</span>
         <span id="comp-status" class="pill hidden"></span>
@@ -721,7 +721,7 @@ let _pruefungBootResolve=null;
 const _pruefungBootReady=new Promise(r=>{_pruefungBootResolve=r});
 document.addEventListener('DOMContentLoaded',()=>{
     initSplitter();
-    L.info('OSCAL AP & AR — build 9.7.7 gestartet');
+    L.info('OSCAL AP & AR — build 9.7.8 gestartet');
     L.debug('Bei CORS-Fehlern: Ordner mit `python -m http.server` bedienen und über http://localhost:8000/ öffnen.');
     initPrompts();
     loadAICfg();
@@ -1085,15 +1085,6 @@ async function mergeSSP(ssp){
         const targets=cuuid?[cuuid]:compsForControl(cid);
         targets.forEach(cu=>{
             const fk=findingKey(cid,cu);
-            /* Ein alter Eintrag OHNE Urteil darf eine frische Vorbelegung (SSP sagt
-               not-implemented → "nicht erfuellt") nicht wieder leeren — die Notizen
-               des Pruefers bleiben, das vorbelegte Urteil auch. Ein echtes altes
-               Urteil gewinnt weiterhin. */
-            const neu=S.findings.get(fk);
-            if(!f.status&&neu&&neu.status){
-                S.findings.set(fk,{status:neu.status,observation:f.observation||neu.observation,risk:f.risk||neu.risk,remarks:f.remarks||neu.remarks});
-                return;
-            }
             S.findings.set(fk,{...f});
             if(f.status){if(S.allCids.has(cid)&&(S.compGroups.get(cu)?.has(cid)))kept++;else ruht++}
         });
@@ -1211,7 +1202,6 @@ async function initSSP(){
         S.compGroups.set(c.uuid,new Map());
     });
 
-    let nichtUmgesetzt=0;
     (ssp['control-implementation']?.['implemented-requirements']||[]).forEach(r=>{
         const cid=r['control-id'];S.allCids.add(cid);
         S.methods.set(cid,new Set(['EXAMINE']));
@@ -1229,18 +1219,13 @@ async function initSSP(){
                 date:bc.props?.find(p=>p.name==='implementation-date')?.value||'',
                 desc:bc.description||'',stmtId:bc.props?.find(p=>p.name==='implemented-statement-id')?.value||'',fromDef:false
             });
-            /* SSP sagt "not-implemented" (Vokabular-Erweiterung, Issue #2272 an usnistgov/
-               OSCAL): eine DEKLARIERTE Nicht-Umsetzung ist bereits ein Befund — pro Komponente
-               vorbelegen, damit es im AR für genau diese Komponente steht. */
-            if(st==='not-implemented'){
-                setFinding(cid,cuuid,{status:'not-satisfied',observation:'',risk:'Im SSP als „nicht umgesetzt" (not-implemented) deklariert — die Umsetzung fehlt.',remarks:''});
-                nichtUmgesetzt++;
-            }else{
-                setFinding(cid,cuuid,{status:'',observation:'',risk:'',remarks:''});
-            }
+            /* Grundregel 11 (Unabhängigkeit von SSP und AR / Vier-Augen-Prinzip):
+               SSP-Statuswerte (auch "not-implemented") dienen dem Prüfer nur als
+               schreibgeschützter Kontext und belegen NIEMALS automatisch ein Prüfurteil
+               (satisfied / not-satisfied) in S.findings bzw. im AR vor. */
+            setFinding(cid,cuuid,{status:'',observation:'',risk:'',remarks:''});
         });
     });
-    if(nichtUmgesetzt)L.info(`${nichtUmgesetzt} Control-Komponenten-Eintrag/-Einträge im SSP als "not-implemented" deklariert — Befund "nicht erfuellt" vorbelegt (ein importiertes AR ueberschreibt).`);
 
     S.sspRisks=extractSSPRisks(ssp);
     const riskTxt=S.sspRisks.length?`, ${S.sspRisks.length} Risiken`:'';

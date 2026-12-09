@@ -89,8 +89,8 @@ flowchart TB
 
 Die Auslieferung im Ordner `GS++-oscal-app/` umfasst fünfzehn Distributionsdateien (inklusive `gpp-agent.js`, `gpp-oscal-validate.js` und `ERRATA.md`). Der GitHub-Pages-Workflow (`.github/workflows/pages.yml`, Zeile 32: `cp GS++-oscal-app/*.html GS++-oscal-app/*.js ...`) übernimmt neue `.js`-Dateien ohne Workflow-Änderung; `GS++-oscal-app.zip` enthält alle fünfzehn Dateien flach im Archivwurzelverzeichnis.
 
-1. **`GS++-oscal-app/gpp-agent.js` (`v1.2.1`):**
-   - Statische Wissensbasis aus `skills/gs-plusplus-katalogarbeit.skill` (Grundregeln 1 bis 10 inklusive Zwei-Ebenen-SSP-/Zielobjekt-Profil-Modell, Stolperfallen aus `quellenlage.md`, Profilauflösungsregeln aus `profilaufloesung.md`, Fundstellen- und Übergangstabelle aus `standard-300-1.md`, Kapitelstruktur aus `kapitelvorlage.md`, Sprachregeln ohne KI-Floskeln und ohne Geviertstriche).
+1. **`GS++-oscal-app/gpp-agent.js` (`v1.2.2`):**
+   - Statische Wissensbasis aus `skills/gs-plusplus-katalogarbeit.skill` (Grundregeln 1 bis 11 inklusive Zwei-Ebenen-SSP-/Zielobjekt-Profil-Modell und strikter Unabhängigkeit zwischen SSP, AP/AR und POA&M, Stolperfallen aus `quellenlage.md`, Profilauflösungsregeln aus `profilaufloesung.md`, Fundstellen- und Übergangstabelle aus `standard-300-1.md`, Kapitelstruktur aus `kapitelvorlage.md`, Sprachregeln ohne KI-Floskeln und ohne Geviertstriche).
    - Deterministischer Katalog- und Zielobjekt-Profilkern (`gppCatalogIndex`, `gppCatalogVerifier` sowie die 39 gepinnten G++-Zielobjektkategorie-Profile und 97 ED23-Baustein-Profile): einmaliges Einlesen und SHA-256-Prüfen des gepinnten Anwenderkatalogs (samt Auflösung aktiver Custom Catalogs des Sets), exakte Nachbildung von `dump_praktik.py`, `gen_anhaenge.py` und `verify_kapitel.py`.
    - Reine In-Memory-Builder (`VirtualSetStore`) mit Vorab-OSCAL-Validierung, Multi-CAS-Prüfung, 24 Werkzeugen (`gppAgentTools`), All-or-Nothing-Batches, deterministischer Komponenten-Massenbefüllung (`propose_ssp_bulk_implementation`), rot markierten Destruktiv-Karten und Seitenleisten-UI.
 2. **`GS++-oscal-app/gpp-oscal-validate.js` (`v1.0.0`, Single Source of Truth, lazy via `gppLoadLib`):**
