@@ -41,7 +41,7 @@ from utils.iso27001_2022_units import (
 TARGET_KEYS = ("iso27001", "c5", "enisa-nis2")
 
 C5_CATALOG_PATH = os.path.join(REPO_ROOT, "kataloge", "c5-2026-oscal-catalog.json")
-C5_CATALOG_SHA256 = "f753fffef1a93a0391a3b30410d0f8247628806620416ce76006dfc063f0b24f"
+C5_CATALOG_SHA256 = "ef008f3065a4b2a4056e0cc25033cfebca94d6a4251a6d83b45aef61b527ccad"
 ENISA_NIS2_CATALOG_PATH = os.path.join(REPO_ROOT, "kataloge", "enisa-nis2-2024-2690-oscal-catalog.json")
 # Written by scripts/build_enisa_nis2_catalog.py --update-pin after a deliberate rebuild.
 ENISA_NIS2_CATALOG_SHA256 = "5150ce25559a80522a5b9d493fc51ed99f3b6683ce9100717bf4d26b424fc5a4"

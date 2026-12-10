@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C5:2026 → OSCAL Catalog Converter · v1.1</title>
+<title>C5:2026 → OSCAL Catalog Converter · v1.2</title>
 <!-- js-yaml 4.1.0 (MIT) inlined so this tool stays self-contained and runs offline -->
 <script>
 /*! js-yaml 4.1.0 https://github.com/nodeca/js-yaml @license MIT */
@@ -448,7 +448,7 @@ let loadedFiles = new Map(); // filename -> { name, content, size, status }
 let oscalOutput = null;
 
 // ── DOM ──
-const APP_VERSION    = '1.1';
+const APP_VERSION    = '1.2';
 
 const dropZone       = document.getElementById('dropZone');
 const fileInput      = document.getElementById('fileInput');
@@ -653,7 +653,13 @@ btnConvert.addEventListener('click', () => {
     };
 
     for (const item of items) {
-      const ctrlId = `${domain}-${String(item.identifier).replace(/'/g, '').padStart(2, '0')}`;
+      // Ohne Kennung entstünde die ID "<domain>-undefined" (mehrfach, nicht eindeutig)
+      const ident = item.identifier;
+      if (ident === undefined || ident === null || String(ident).trim() === '') {
+        log(`✗ ${domain}: Kriterium „${item.name || '(ohne Namen)'}“ hat keine Kennung (identifier) – übersprungen`, 'error');
+        continue;
+      }
+      const ctrlId = `${domain}-${String(ident).replace(/'/g, '').trim().padStart(2, '0')}`;
       const control = {
         id: ctrlId.toLowerCase(),
         title: item.name || ctrlId,
@@ -821,11 +827,42 @@ btnConvert.addEventListener('click', () => {
       totalControls++;
     }
 
+    if (group.controls.length === 0) {
+      log(`  → Group "${domain}": keine verwertbaren Kriterien – Gruppe ausgelassen`, 'warn');
+      continue;
+    }
     catalog.catalog.groups.push(group);
     log(`  → Group "${domain}": ${group.controls.length} controls`, 'info');
   }
 
-  log(`Conversion complete: ${sortedDomains.length} groups, ${totalControls} controls, ${totalParts} parts`, 'success');
+  // OSCAL verlangt eindeutige IDs — mit Dubletten wird kein Katalog ausgegeben
+  const seenIds = new Map();
+  const duplicates = [];
+  (function walk(node, path) {
+    if (Array.isArray(node)) {
+      node.forEach((v, i) => walk(v, `${path}/${i}`));
+    } else if (node && typeof node === 'object') {
+      if (typeof node.id === 'string') {
+        if (seenIds.has(node.id)) duplicates.push(`„${node.id}“ (${seenIds.get(node.id)} und ${path})`);
+        else seenIds.set(node.id, path);
+      }
+      for (const [k, v] of Object.entries(node)) walk(v, `${path}/${k}`);
+    }
+  })(catalog.catalog, '/catalog');
+  if (duplicates.length > 0) {
+    for (const d of duplicates) log(`✗ Doppelte OSCAL-ID ${d}`, 'error');
+    log(`Conversion aborted: ${duplicates.length} doppelte ID(s) – kein Katalog erzeugt`, 'error');
+    oscalOutput = null;
+    outputPre.textContent = '';
+    outputPre.style.display = 'none';
+    outputPlaceholder.style.display = 'flex';
+    statsBar.style.display = 'none';
+    btnDownload.disabled = true;
+    btnCopy.disabled = true;
+    return;
+  }
+
+  log(`Conversion complete: ${catalog.catalog.groups.length} groups, ${totalControls} controls, ${totalParts} parts`, 'success');
 
   // 4. Render output
   oscalOutput = JSON.stringify(catalog, null, 2);
@@ -836,7 +873,7 @@ btnConvert.addEventListener('click', () => {
   // 5. Stats
   statsBar.style.display = 'flex';
   document.getElementById('statFiles').textContent = parsed.size;
-  document.getElementById('statGroups').textContent = sortedDomains.length;
+  document.getElementById('statGroups').textContent = catalog.catalog.groups.length;
   document.getElementById('statControls').textContent = totalControls;
   document.getElementById('statParts').textContent = totalParts;
 
