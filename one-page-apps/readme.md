@@ -48,10 +48,10 @@ kein Feld für einen API-Schlüssel, keine Modellauswahl und keine Prompts —
 dieselbe Eingabe erzeugt bei jedem Lauf byteweise dasselbe Ergebnis. Die
 YAML-Bibliothek ist eingebettet, das Werkzeug läuft auch offline.
 
-Kriterien ohne Kennung (`identifier`) werden mit einer Fehlermeldung im Log
-übersprungen; eine Gruppe ohne verwertbare Kriterien entfällt. Vor der Ausgabe
-prüft der Konverter, dass alle OSCAL-IDs eindeutig sind — bei Dubletten wird
-kein Katalog erzeugt.
+Kriterien und Unterkriterien ohne Kennung (`identifier`) werden mit einer
+Fehlermeldung im Log übersprungen; eine Gruppe ohne verwertbare Kriterien
+entfällt. Vor der Ausgabe prüft der Konverter, dass alle OSCAL-IDs eindeutig
+sind — bei Dubletten wird kein Katalog erzeugt.
 
 Trotz des Namens ist es im Kern ein YAML-nach-OSCAL-Konverter: Wer eine andere
 Kriteriensammlung in derselben YAML-Struktur vorliegen hat, kann es dafür

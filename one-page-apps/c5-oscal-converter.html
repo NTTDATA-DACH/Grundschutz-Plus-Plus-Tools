@@ -487,6 +487,10 @@ function handleFiles(files) {
   }
 }
 
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
 function renderFileList() {
   fileList.innerHTML = '';
   for (const [, f] of loadedFiles) {
@@ -495,7 +499,7 @@ function renderFileList() {
     const statusCls = f.status === 'ok' ? 'ok' : f.status === 'err' ? 'err' : 'pending';
     el.innerHTML = `
       <span class="fi-icon">▸</span>
-      <span class="fi-name">${f.name}</span>
+      <span class="fi-name">${escapeHtml(f.name)}</span>
       <span class="fi-size">${(f.size / 1024).toFixed(1)} KB</span>
       <span class="fi-status ${statusCls}"></span>
     `;
@@ -667,14 +671,25 @@ btnConvert.addEventListener('click', () => {
         controls: []
       };
 
+      const cleanSubId = (sub, kind) => {
+        const sid = sub && sub.identifier;
+        if (sid === undefined || sid === null || String(sid).trim() === '') {
+          log(`✗ ${ctrlId} (${kind}): Unterkriterium ohne Kennung (identifier) – übersprungen`, 'error');
+          return null;
+        }
+        return String(sid).trim();
+      };
+
       // Basic subcriteria
       if (Array.isArray(item.basic)) {
         for (const sub of item.basic) {
-          const subId = `${ctrlId}-${sub.identifier}`.toLowerCase();
+          const sid = cleanSubId(sub, 'basic');
+          if (!sid) continue;
+          const subId = `${ctrlId}-${sid}`.toLowerCase();
           const subControl = {
             id: subId,
             class: 'basic',
-            title: `${ctrlId} Basic ${sub.identifier}`,
+            title: `${ctrlId} Basic ${sid}`,
             parts: []
           };
           if (sub.criterion) {
@@ -692,11 +707,13 @@ btnConvert.addEventListener('click', () => {
       // Additional Sharpen
       if (Array.isArray(item.additional_sharpen)) {
         for (const sub of item.additional_sharpen) {
-          const subId = `${ctrlId}-${sub.identifier}`.toLowerCase();
+          const sid = cleanSubId(sub, 'additional_sharpen');
+          if (!sid) continue;
+          const subId = `${ctrlId}-${sid}`.toLowerCase();
           const subControl = {
             id: subId,
             class: 'additional-sharpen',
-            title: `${ctrlId} Additional Sharpen ${sub.identifier}`,
+            title: `${ctrlId} Additional Sharpen ${sid}`,
             parts: []
           };
           if (sub.criterion) {
@@ -721,11 +738,13 @@ btnConvert.addEventListener('click', () => {
       // Additional Complement
       if (Array.isArray(item.additional_complement)) {
         for (const sub of item.additional_complement) {
-          const subId = `${ctrlId}-${sub.identifier}`.toLowerCase();
+          const sid = cleanSubId(sub, 'additional_complement');
+          if (!sid) continue;
+          const subId = `${ctrlId}-${sid}`.toLowerCase();
           const subControl = {
             id: subId,
             class: 'additional-complement',
-            title: `${ctrlId} Additional Complement ${sub.identifier}`,
+            title: `${ctrlId} Additional Complement ${sid}`,
             parts: []
           };
           if (sub.criterion) {

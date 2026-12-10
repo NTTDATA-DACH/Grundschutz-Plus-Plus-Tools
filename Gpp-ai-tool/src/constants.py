@@ -23,7 +23,7 @@ OUTPUT_ROOT = os.path.abspath(os.environ.get("OUTPUT_ROOT", REPO_ROOT))
 ANFORDERUNG_ID_PATTERN = re.compile(r"^.*$")
 
 # --- Build ---
-BUILD_VERSION = "5.4.0"
+BUILD_VERSION = "5.4.1"
 
 # --- Data Source URLs ---
 # Input data is fetched directly from the upstream GitHub repositories (raw content), always
@@ -183,7 +183,7 @@ STANDARD_MAPPING_CHECK_CHUNK = int(os.environ.get("STANDARD_MAPPING_CHECK_CHUNK"
 # is in utils/target_catalogs.py). Plain literals, so scripts/check_pins.py sees them and
 # compares them with the self-pins of the GS++-oscal-app. A new catalog is committed first,
 # then pinned here; the release self-pin moves both together with the app.
-C5_CATALOG_PIN_COMMIT = "1880842a9bb07ce5d47cdda929aa31f713bc2cbf"
+C5_CATALOG_PIN_COMMIT = "fd0e52731a8e521d55bc3f779d14f5ebc5ba7809"
 ENISA_NIS2_CATALOG_PIN_COMMIT = "8f53b428966873cfc3376009899ed680a1b8d792"
 STANDARD_CATALOG_PIN_COMMITS = {"c5": C5_CATALOG_PIN_COMMIT, "enisa-nis2": ENISA_NIS2_CATALOG_PIN_COMMIT}
 # How many ED2023 Anforderungen stage_prozessbausteine sends per request. The whole G++

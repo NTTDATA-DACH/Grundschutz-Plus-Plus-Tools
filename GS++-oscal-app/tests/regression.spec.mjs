@@ -846,14 +846,15 @@ test('#14 Eine Mapping-Logik: alle vier Apps nutzen gppMappings, Quellen sind ge
     const m = gppReleaseManifest.active();
     return {
       commit: m.toolsCommit,
-      urls: ['enisa-nis2-katalog', 'iso27001-mapping', 'c5-mapping', 'enisa-nis2-mapping'].map(k => m.sources[k]),
+      urls: ['c5-katalog', 'enisa-nis2-katalog', 'iso27001-mapping', 'c5-mapping', 'enisa-nis2-mapping'].map(k => m.sources[k]),
       rows: [...document.querySelectorAll('#src-body [data-src]')].map(r => r.dataset.src),
       core: GPP_CORE_VERSION,
     };
   });
   const base = `https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/${cfg.commit}/`;
   expect(cfg.urls).toEqual([
-    // der NIS2-Katalog trägt den Commit, auf den auch die Mapping-Datei als Ziel zeigt
+    // C5- und NIS2-Katalog tragen den jeweiligen Katalog-Commit (Issue #62 -> fd0e5273…)
+    `${base.replace(cfg.commit, 'fd0e52731a8e521d55bc3f779d14f5ebc5ba7809')}kataloge/c5-2026-oscal-catalog.json`,
     `${base.replace(cfg.commit, '8f53b428966873cfc3376009899ed680a1b8d792')}kataloge/enisa-nis2-2024-2690-oscal-catalog.json`,
     `${base}hilfsdateien/gpp_iso27001_2022_mapping.json`,
     `${base}hilfsdateien/gpp_c5_2026_mapping.json`,
@@ -862,7 +863,7 @@ test('#14 Eine Mapping-Logik: alle vier Apps nutzen gppMappings, Quellen sind ge
   for (const id of ['ed23-anforderungen', 'iso27001-mapping', 'c5-mapping', 'enisa-nis2-mapping', 'c5-katalog', 'enisa-nis2-katalog']) {
     expect(cfg.rows, id).toContain(id);
   }
-  expect(cfg.core).toBe('4.7');
+  expect(cfg.core).toBe('4.8');
 });
 
 test('#15 Katalogarbeit-Agent: verify_kapitel-Torture-Suite, 0-Token-Direktbefehle & Live-Filter', async ({ page }) => {
@@ -3634,7 +3635,7 @@ test('#30 ERRATA E-007: ssp_ausfuellen gleicht Workspace per sspSha statt update
     frameSrc: document.getElementById('app-frame')?.getAttribute('src') || '',
   }));
   expect(cacheBusters.agentSrc).toContain('gpp-agent.js?v=1.2.3');
-  expect(cacheBusters.frameSrc).toContain('?v=1.11');
+  expect(cacheBusters.frameSrc).toContain('?v=1.12');
 
   // 2. Exakt das Bug-Szenario nachstellen: SSP im Set hat "not-implemented" (aelteres updatedAt),
   //    DANACH wird ein veralteter ssp-editor-workspace.json ("Offen", neueres updatedAt, falsches/fehlendes sspSha, aber mit KI-Cache!) gespeichert!

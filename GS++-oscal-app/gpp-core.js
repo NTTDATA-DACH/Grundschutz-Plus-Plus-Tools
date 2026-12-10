@@ -35,8 +35,9 @@
    4.6: gppFilterDock reiht sich im normalen Flex-Fluss in #sidebar (oder
    container) ein und nutzt Design-Tokens aus gpp-core.css statt position:fixed
    ueber dem ersten Navigationseintrag (ERRATA E-003).
-   4.7: Eigener Versions-Cache-Buster fuer gpp-agent.js (ERRATA E-007). */
-const GPP_CORE_VERSION = "4.7";
+   4.7: Eigener Versions-Cache-Buster fuer gpp-agent.js (ERRATA E-007).
+   4.8: C5:2026-Katalog auf fd0e5273 umgepinnt (Issue #62, ohne gc-undefined). */
+const GPP_CORE_VERSION = "4.8";
 const GPP_AGENT_SCRIPT_VERSION = "1.2.3";
 const GPP_CFG_PREFIX = "gpp:cfg:";
 const _GPP_CORE_BASE_URL = (typeof document !== "undefined" && document.currentScript && document.currentScript.src)
@@ -568,7 +569,7 @@ const GPP_RELEASE_MANIFESTS = [
       url: "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Mappings/IT-GS2023-zu-GSpp/ITGS-to-GS%2B%2B-mapping_collection.json",
     },
     sources: {
-      "c5-katalog": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/kataloge/c5-2026-oscal-catalog.json",
+      "c5-katalog": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/fd0e52731a8e521d55bc3f779d14f5ebc5ba7809/kataloge/c5-2026-oscal-catalog.json",
       "c3a-katalog": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/kataloge/c3a_oscal_catalog.json",
       "methodik-profil": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/Zielobjektkategorien/profile/process/methodik_process_profile.json",
       "methodik-profil-enhanced": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/Zielobjektkategorien/profile/process/methodik_process_profile_enhanced.json",
