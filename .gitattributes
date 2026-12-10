@@ -2,3 +2,7 @@
 # infra/terraform/startup.sh wird per file() eingelesen und auf einer Linux-VM
 # ausgeführt — mit CRLF scheitert schon die Shebang-Zeile.
 *.sh text eol=lf
+
+# Lokal per SHA-256 gepinnte OSCAL-Kataloge (target_catalogs.py, check_pins.py):
+# die Konstanten prüfen die rohen Datei-Bytes gegen den LF-Git-Blob / raw.githubusercontent.com.
+kataloge/*.json text eol=lf

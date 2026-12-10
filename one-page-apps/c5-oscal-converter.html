@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>C5:2026 → OSCAL Catalog Converter · v1.1</title>
+<title>C5:2026 → OSCAL Catalog Converter · v1.2</title>
 <!-- js-yaml 4.1.0 (MIT) inlined so this tool stays self-contained and runs offline -->
 <script>
 /*! js-yaml 4.1.0 https://github.com/nodeca/js-yaml @license MIT */
@@ -448,7 +448,7 @@ let loadedFiles = new Map(); // filename -> { name, content, size, status }
 let oscalOutput = null;
 
 // ── DOM ──
-const APP_VERSION    = '1.1';
+const APP_VERSION    = '1.2';
 
 const dropZone       = document.getElementById('dropZone');
 const fileInput      = document.getElementById('fileInput');
@@ -487,6 +487,10 @@ function handleFiles(files) {
   }
 }
 
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
 function renderFileList() {
   fileList.innerHTML = '';
   for (const [, f] of loadedFiles) {
@@ -495,7 +499,7 @@ function renderFileList() {
     const statusCls = f.status === 'ok' ? 'ok' : f.status === 'err' ? 'err' : 'pending';
     el.innerHTML = `
       <span class="fi-icon">▸</span>
-      <span class="fi-name">${f.name}</span>
+      <span class="fi-name">${escapeHtml(f.name)}</span>
       <span class="fi-size">${(f.size / 1024).toFixed(1)} KB</span>
       <span class="fi-status ${statusCls}"></span>
     `;
@@ -653,7 +657,13 @@ btnConvert.addEventListener('click', () => {
     };
 
     for (const item of items) {
-      const ctrlId = `${domain}-${String(item.identifier).replace(/'/g, '').padStart(2, '0')}`;
+      // Ohne Kennung entstünde die ID "<domain>-undefined" (mehrfach, nicht eindeutig)
+      const ident = item.identifier;
+      if (ident === undefined || ident === null || String(ident).trim() === '') {
+        log(`✗ ${domain}: Kriterium „${item.name || '(ohne Namen)'}“ hat keine Kennung (identifier) – übersprungen`, 'error');
+        continue;
+      }
+      const ctrlId = `${domain}-${String(ident).replace(/'/g, '').trim().padStart(2, '0')}`;
       const control = {
         id: ctrlId.toLowerCase(),
         title: item.name || ctrlId,
@@ -661,14 +671,25 @@ btnConvert.addEventListener('click', () => {
         controls: []
       };
 
+      const cleanSubId = (sub, kind) => {
+        const sid = sub && sub.identifier;
+        if (sid === undefined || sid === null || String(sid).trim() === '') {
+          log(`✗ ${ctrlId} (${kind}): Unterkriterium ohne Kennung (identifier) – übersprungen`, 'error');
+          return null;
+        }
+        return String(sid).trim();
+      };
+
       // Basic subcriteria
       if (Array.isArray(item.basic)) {
         for (const sub of item.basic) {
-          const subId = `${ctrlId}-${sub.identifier}`.toLowerCase();
+          const sid = cleanSubId(sub, 'basic');
+          if (!sid) continue;
+          const subId = `${ctrlId}-${sid}`.toLowerCase();
           const subControl = {
             id: subId,
             class: 'basic',
-            title: `${ctrlId} Basic ${sub.identifier}`,
+            title: `${ctrlId} Basic ${sid}`,
             parts: []
           };
           if (sub.criterion) {
@@ -686,11 +707,13 @@ btnConvert.addEventListener('click', () => {
       // Additional Sharpen
       if (Array.isArray(item.additional_sharpen)) {
         for (const sub of item.additional_sharpen) {
-          const subId = `${ctrlId}-${sub.identifier}`.toLowerCase();
+          const sid = cleanSubId(sub, 'additional_sharpen');
+          if (!sid) continue;
+          const subId = `${ctrlId}-${sid}`.toLowerCase();
           const subControl = {
             id: subId,
             class: 'additional-sharpen',
-            title: `${ctrlId} Additional Sharpen ${sub.identifier}`,
+            title: `${ctrlId} Additional Sharpen ${sid}`,
             parts: []
           };
           if (sub.criterion) {
@@ -715,11 +738,13 @@ btnConvert.addEventListener('click', () => {
       // Additional Complement
       if (Array.isArray(item.additional_complement)) {
         for (const sub of item.additional_complement) {
-          const subId = `${ctrlId}-${sub.identifier}`.toLowerCase();
+          const sid = cleanSubId(sub, 'additional_complement');
+          if (!sid) continue;
+          const subId = `${ctrlId}-${sid}`.toLowerCase();
           const subControl = {
             id: subId,
             class: 'additional-complement',
-            title: `${ctrlId} Additional Complement ${sub.identifier}`,
+            title: `${ctrlId} Additional Complement ${sid}`,
             parts: []
           };
           if (sub.criterion) {
@@ -821,11 +846,42 @@ btnConvert.addEventListener('click', () => {
       totalControls++;
     }
 
+    if (group.controls.length === 0) {
+      log(`  → Group "${domain}": keine verwertbaren Kriterien – Gruppe ausgelassen`, 'warn');
+      continue;
+    }
     catalog.catalog.groups.push(group);
     log(`  → Group "${domain}": ${group.controls.length} controls`, 'info');
   }
 
-  log(`Conversion complete: ${sortedDomains.length} groups, ${totalControls} controls, ${totalParts} parts`, 'success');
+  // OSCAL verlangt eindeutige IDs — mit Dubletten wird kein Katalog ausgegeben
+  const seenIds = new Map();
+  const duplicates = [];
+  (function walk(node, path) {
+    if (Array.isArray(node)) {
+      node.forEach((v, i) => walk(v, `${path}/${i}`));
+    } else if (node && typeof node === 'object') {
+      if (typeof node.id === 'string') {
+        if (seenIds.has(node.id)) duplicates.push(`„${node.id}“ (${seenIds.get(node.id)} und ${path})`);
+        else seenIds.set(node.id, path);
+      }
+      for (const [k, v] of Object.entries(node)) walk(v, `${path}/${k}`);
+    }
+  })(catalog.catalog, '/catalog');
+  if (duplicates.length > 0) {
+    for (const d of duplicates) log(`✗ Doppelte OSCAL-ID ${d}`, 'error');
+    log(`Conversion aborted: ${duplicates.length} doppelte ID(s) – kein Katalog erzeugt`, 'error');
+    oscalOutput = null;
+    outputPre.textContent = '';
+    outputPre.style.display = 'none';
+    outputPlaceholder.style.display = 'flex';
+    statsBar.style.display = 'none';
+    btnDownload.disabled = true;
+    btnCopy.disabled = true;
+    return;
+  }
+
+  log(`Conversion complete: ${catalog.catalog.groups.length} groups, ${totalControls} controls, ${totalParts} parts`, 'success');
 
   // 4. Render output
   oscalOutput = JSON.stringify(catalog, null, 2);
@@ -836,7 +892,7 @@ btnConvert.addEventListener('click', () => {
   // 5. Stats
   statsBar.style.display = 'flex';
   document.getElementById('statFiles').textContent = parsed.size;
-  document.getElementById('statGroups').textContent = sortedDomains.length;
+  document.getElementById('statGroups').textContent = catalog.catalog.groups.length;
   document.getElementById('statControls').textContent = totalControls;
   document.getElementById('statParts').textContent = totalParts;
 

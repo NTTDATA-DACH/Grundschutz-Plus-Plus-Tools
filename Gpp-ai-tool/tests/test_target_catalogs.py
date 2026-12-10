@@ -190,6 +190,26 @@ def test_c5_loader_returns_leaves_only_with_exact_ids_and_parent_titles():
     assert all(t.id == t.id.lower() for t in targets)
 
 
+def test_c5_catalog_ids_are_unique():
+    # OSCAL requires unique ids; converter once emitted six "gc-undefined" controls (issue #62)
+    doc = json.loads(Path(tc.C5_CATALOG_PATH).read_text(encoding="utf-8"))
+    ids: list[str] = []
+
+    def walk(node):
+        if isinstance(node, dict):
+            if isinstance(node.get("id"), str):
+                ids.append(node["id"])
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    walk(doc["catalog"])
+    assert len(ids) == len(set(ids))
+    assert not [i for i in ids if "undefined" in i]
+
+
 def test_c5_loader_fails_closed_on_hash_mismatch():
     with pytest.raises(ValueError, match="SHA-256"):
         tc.load_c5_2026_targets(expected_sha256="0" * 64)
