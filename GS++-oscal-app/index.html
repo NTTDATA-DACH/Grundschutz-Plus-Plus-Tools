@@ -239,32 +239,32 @@
         <h2 id="art-h2">Artefakte</h2>
         <button class="btn" id="btn-art-close" title="Fläche schließen und zum Werkzeug zurückkehren (auch: Klick auf ARTEFAKTE oben oder auf einen Werkzeug-Reiter)">✕ Zurück zum Werkzeug</button>
       </div>
-      <p class="sub">Ein <b>Set</b> ist ein zusammengehöriger Arbeitsstand — Profil, SSP, Prüfung, POA&M. Alle Werkzeuge
-        lesen und schreiben immer das aktive Set (IndexedDB <code>gpp-artefacts</code>, im Browser dieses Rechners,
-        nicht auf einem Server). Hier wechselst du Sets, lädst sie als ZIP herunter oder ein exportiertes Set wieder hoch.</p>
+      <p class="sub">Ein <b>Informationsverbund</b> umfasst die zusammengehörigen Artefakte — Profil, SSP, Prüfung, POA&M. Alle Werkzeuge
+        lesen und schreiben immer den aktiven Informationsverbund (IndexedDB <code>gpp-artefacts</code>, im Browser dieses Rechners,
+        nicht auf einem Server). Hier wechselst du Informationsverbünde, lädst sie als ZIP herunter oder einen exportierten Informationsverbund wieder hoch.</p>
       <div class="btn-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
-        <label for="set-select" style="font-size:.74rem;color:var(--text-quiet)">Aktives Set</label>
+        <label for="set-select" style="font-size:.74rem;color:var(--text-quiet)">Aktiver Informationsverbund</label>
         <select id="set-select" style="background:var(--bg-elev-2);color:var(--text-primary);border:1px solid var(--border-2);border-radius:8px;padding:6px 10px;font-size:.78rem"></select>
-        <button class="btn" id="btn-set-new">+ Neues Set</button>
-        <button class="btn" id="btn-set-upload" title="JSON-Dateien oder ein exportiertes Set-ZIP in ein Set laden">⤒ Hochladen</button>
+        <button class="btn" id="btn-set-new">+ Neuer Informationsverbund</button>
+        <button class="btn" id="btn-set-upload" title="JSON-Dateien oder ein exportiertes Informationsverbund-ZIP in einen Informationsverbund laden">⤒ Hochladen</button>
         <input type="file" id="set-upload-input" accept=".json,.zip" multiple hidden>
         <span id="lock-state" style="font-size:.72rem;display:none"></span>
         <button class="btn" id="btn-lock" style="display:none"></button>
         <button class="btn" id="btn-push-set" style="display:none"
-                title="Bestehenden lokalen Bestand dieses Sets in die gemeinsame Datenbank übertragen — für Arbeit, die vor der Anmeldung entstanden ist">⤒ In DB übertragen</button>
+                title="Bestehenden lokalen Bestand dieses Informationsverbunds in die gemeinsame Datenbank übertragen — für Arbeit, die vor der Anmeldung entstanden ist">⤒ In DB übertragen</button>
         <span style="flex:1"></span>
-        <button class="btn" id="btn-set-delete">Set löschen</button>
+        <button class="btn" id="btn-set-delete">Informationsverbund löschen</button>
       </div>
       <div class="stage-grid" id="stage-grid"></div>
       <div class="btn-row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
         <span style="font-size:.74rem;color:var(--text-quiet)">⤓ Herunterladen:</span>
-        <button class="btn" id="btn-export-files" title="Jedes Artefakt des aktiven Sets als eigene JSON-Datei — ein Browser-Download je Datei">Einzeldateien (JSON)</button>
-        <button class="btn" id="btn-export-zip" title="Alle Artefakte des aktiven Sets in einem ZIP mit manifest.json und Prüfsummen — zum Weitergeben oder späteren Hochladen">Set als ZIP</button>
+        <button class="btn" id="btn-export-files" title="Jedes Artefakt des aktiven Informationsverbunds als eigene JSON-Datei — ein Browser-Download je Datei">Einzeldateien (JSON)</button>
+        <button class="btn" id="btn-export-zip" title="Alle Artefakte des aktiven Informationsverbunds in einem ZIP mit manifest.json und Prüfsummen — zum Weitergeben oder späteren Hochladen">Informationsverbund als ZIP</button>
         <button class="btn" id="btn-refresh-art" title="Liste neu aus dem Artefaktspeicher lesen">⟳ Aktualisieren</button>
         <span style="flex:1"></span>
-        <button class="btn" id="btn-clear-art">Set leeren</button>
+        <button class="btn" id="btn-clear-art">Informationsverbund leeren</button>
       </div>
-      <p class="sub" style="margin:0 0 10px">Einzeldateien liefert jedes Artefakt als eigene JSON-Datei, Set als ZIP das ganze Set in einem Archiv mit <code>manifest.json</code> (Prüfsummen) — das ZIP lässt sich über „Hochladen" wieder einspielen. Ein einzelnes Artefakt lädt der ⤓-Knopf in seiner Zeile.</p>
+      <p class="sub" style="margin:0 0 10px">Einzeldateien liefert jedes Artefakt als eigene JSON-Datei, Informationsverbund als ZIP den ganzen Informationsverbund in einem Archiv mit <code>manifest.json</code> (Prüfsummen) — das ZIP lässt sich über „Hochladen" wieder einspielen. Ein einzelnes Artefakt lädt der ⤓-Knopf in seiner Zeile.</p>
       <div id="export-note" class="sub" style="margin-bottom:14px"></div>
       <div id="art-list"></div>
     </section>
@@ -443,7 +443,7 @@
           catch (e) { break; }
         }
       }
-      document.getElementById("art-h2").textContent = `Artefakte · Set „${gppArtefacts.activeSet()}"`;
+      document.getElementById("art-h2").textContent = `Artefakte · Informationsverbund „${gppArtefacts.activeSet()}"`;
       await renderSets();
       renderLock();   // Sperranzeige folgt dem aktiven Set
       /* Zähler an den Reitern: die Zahl der CONTROLS in den Dokumenten des
@@ -583,7 +583,7 @@
     document.getElementById("btn-clear-art").addEventListener("click", async () => {
       if (!artefacts.length) return;
       const set = gppArtefacts.activeSet();
-      if (!confirm(`Alle ${artefacts.length} Artefakte des Sets „${set}" löschen? Heruntergeladene Dateien bleiben erhalten. Vorher exportieren?` +
+      if (!confirm(`Alle ${artefacts.length} Artefakte des Informationsverbunds „${set}" löschen? Heruntergeladene Dateien bleiben erhalten. Vorher exportieren?` +
         (typeof gppRemote !== "undefined" && gppRemote.enabled() && gppRemote.loggedIn()
           ? " Die Löschung wird auch in der gemeinsamen Datenbank und damit bei allen anderen wirksam." : ""))) return;
       try {
@@ -620,7 +620,7 @@
       refreshArtefacts();
     });
     document.getElementById("btn-set-new").addEventListener("click", () => {
-      const name = (prompt("Name des neuen Sets:", "") || "").trim();
+      const name = (prompt("Name des neuen Informationsverbunds:", "") || "").trim();
       if (!name) return;
       gppArtefacts.setActiveSet(name);
       refreshArtefacts();
@@ -628,7 +628,7 @@
     document.getElementById("btn-set-delete").addEventListener("click", async () => {
       const set = gppArtefacts.activeSet();
       const n = artefacts.length;
-      if (!confirm(`Set „${set}" mit ${n} Artefakt(en) komplett löschen?` +
+      if (!confirm(`Informationsverbund „${set}" mit ${n} Artefakt(en) komplett löschen?` +
         (typeof gppRemote !== "undefined" && gppRemote.enabled() && gppRemote.loggedIn()
           ? " Die Löschung wird auch in der gemeinsamen Datenbank und damit bei allen anderen wirksam." : ""))) return;
       try {
@@ -771,7 +771,7 @@
         const suggestion = zipFile
           ? zipFile.name.replace(/\.zip$/i, "").replace(/^gpp-set_/, "").replace(/_\d{4}-\d{2}-\d{2}$/, "")
           : gppArtefacts.activeSet();
-        const target = (prompt("In welches Set laden?", suggestion) || "").trim();
+        const target = (prompt("In welchen Informationsverbund laden?", suggestion) || "").trim();
         if (!target) return;
         let imported = 0;
         /* Prüfsummen aus dem Manifest: Ein Export schreibt je Datei den SHA-256
@@ -828,7 +828,7 @@
           if (hash.ohneEintrag.length) teile.push(`ohne Manifest-Eintrag: ${hash.ohneEintrag.join(", ")}`);
           pruefsumme = " — " + teile.join(" · ") + ".";
         }
-        note.textContent = `${imported} Artefakt(e) in Set „${target}" geladen — es ist jetzt das aktive Set.${pruefsumme}`;
+        note.textContent = `${imported} Artefakt(e) in Informationsverbund „${target}" geladen — er ist jetzt der aktive Informationsverbund.${pruefsumme}`;
       } catch (err) {
         note.textContent = `Hochladen fehlgeschlagen: ${err.message}`;
       }

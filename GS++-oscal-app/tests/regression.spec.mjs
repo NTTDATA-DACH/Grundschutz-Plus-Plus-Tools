@@ -14,6 +14,75 @@ async function blockExternal(page) {
   });
 }
 
+test('Informationsverbund: Beschriftungen, Anlegen und Wechseln bleiben mit gespeicherten Sets kompatibel', async ({ page }) => {
+  await blockExternal(page);
+  await page.goto('/index.html');
+  await page.evaluate(async () => {
+    gppArtefacts.setActiveSet('Bestand');
+    await gppArtefacts.save({
+      stage: 'author', kind: 'report', tool: 'test', title: 'Bestehender Bericht',
+      filename: 'bericht.json', data: { text: 'Bestehende Daten' },
+    });
+  });
+  await page.reload();
+  await page.locator('#btn-artefacts').click();
+  await expect(page.getByLabel('Aktiver Informationsverbund', { exact: true })).toHaveValue('Bestand');
+  await expect(page.locator('#art-h2')).toHaveText('Artefakte · Informationsverbund „Bestand"');
+  await expect(page.locator('#btn-export-zip')).toHaveText('Informationsverbund als ZIP');
+  await expect(page.locator('#btn-clear-art')).toHaveText('Informationsverbund leeren');
+  await expect(page.locator('#btn-set-delete')).toHaveText('Informationsverbund löschen');
+
+  await Promise.all([
+    page.waitForEvent('dialog').then(async dialog => {
+      expect(dialog.message()).toBe('Name des neuen Informationsverbunds:');
+      await dialog.accept('Neuer Verbund');
+    }),
+    page.getByRole('button', { name: '+ Neuer Informationsverbund', exact: true }).click(),
+  ]);
+  await expect(page.locator('#set-select')).toHaveValue('Neuer Verbund');
+  await expect(page.locator('#art-h2')).toHaveText('Artefakte · Informationsverbund „Neuer Verbund"');
+  expect(await page.evaluate(() => gppArtefacts.list())).toHaveLength(0);
+
+  await page.locator('#set-select').selectOption('Bestand');
+  await expect(page.locator('#art-h2')).toHaveText('Artefakte · Informationsverbund „Bestand"');
+  expect(await page.evaluate(async () => (await gppArtefacts.list()).map(r => r.title))).toEqual(['Bestehender Bericht']);
+
+  await Promise.all([
+    page.waitForEvent('dialog').then(async dialog => {
+      expect(dialog.message()).toContain('Informationsverbund „Bestand" mit 1 Artefakt(en) komplett löschen?');
+      await dialog.dismiss();
+    }),
+    page.locator('#btn-set-delete').click(),
+  ]);
+  expect(await page.evaluate(() => gppArtefacts.list())).toHaveLength(1);
+
+  await page.goto('/GSpp-Viewer.html');
+  await expect(page.getByLabel('Katalog aus dem aktiven Informationsverbund auswählen', { exact: true })).toBeAttached();
+  await expect(page.locator('#setCatalogStatus')).toContainText('Keine OSCAL-Kataloge im aktiven Informationsverbund „Bestand"');
+  await expect(page.locator('#loadSetCatalogBtn')).toHaveText('▶ Katalog aus Informationsverbund öffnen');
+});
+
+test('Informationsverbund: Werkzeugoberflächen verwenden keine alten Set-Beschriftungen', async ({ page }) => {
+  await blockExternal(page);
+  for (const app of [
+    'index.html', 'config.html', 'GSpp-Viewer.html', 'Baustein_2_Profile.html',
+    'ssp_generator.html', 'ssp_ausfuellen.html', 'pruefung_ap_ar.html',
+    'abarbeiten_POAM_generator.html', 'oscal-schema-validator.html',
+  ]) {
+    await page.goto('/' + app);
+    const labels = await page.evaluate(() => {
+      const body = document.body.cloneNode(true);
+      body.querySelectorAll('script, style, textarea').forEach(el => el.remove());
+      return [
+        body.textContent,
+        ...Array.from(body.querySelectorAll('[title], [aria-label], [placeholder]')).flatMap(el =>
+          ['title', 'aria-label', 'placeholder'].map(attr => el.getAttribute(attr) || '')),
+      ].join('\n');
+    });
+    expect(labels, app).not.toMatch(/\bSets?\b/);
+  }
+});
+
 test('#1 Komponentenbezogener SSP -> AR -> Reimport -> POA&M Roundtrip', async ({ page }) => {
   await blockExternal(page);
   await page.goto('/pruefung_ap_ar.html');
@@ -2551,10 +2620,14 @@ test('#25 Agent P4: Distributions-Archiv GS++-oscal-app.zip enthaelt alle 15 Dat
       count: entries.length,
       names: entries.map(e => e.name).sort(),
       allNonEmpty: entries.every(e => (e.bytes?.byteLength || e.text?.length || 0) > 0),
+      staleFiles: (await Promise.all(entries.map(async e =>
+        e.text === await (await fetch('/' + e.name)).text() ? null : e.name
+      ))).filter(Boolean),
     };
   });
   expect(zipCheck.count).toBe(15);
   expect(zipCheck.allNonEmpty).toBe(true);
+  expect(zipCheck.staleFiles).toEqual([]);
   expect(zipCheck.names).toEqual([
     'Baustein_2_Profile.html',
     'ERRATA.md',
