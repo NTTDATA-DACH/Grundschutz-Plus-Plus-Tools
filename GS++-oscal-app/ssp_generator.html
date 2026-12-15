@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSP-Generator / Editor – OSCAL Blaupausen &amp; Risikoanalyse V5.19.3</title>
+    <title>SSP-Generator / Editor – OSCAL Blaupausen &amp; Risikoanalyse V5.20.0</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -586,6 +586,43 @@
             .group:hover .md\:opacity-0 { opacity: 1; }
         }
 
+        /* Tailoring: Inline-Hervorhebung gesetzter und offener OSCAL-Parameter */
+        .tailoring-param-set {
+            display: inline-block;
+            padding: 0 5px;
+            border-radius: 4px;
+            background: rgba(16, 185, 129, 0.22);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.55);
+            font-weight: 600;
+        }
+        .tailoring-param-mst {
+            display: inline-block;
+            padding: 0 5px;
+            border-radius: 4px;
+            background: rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            font-weight: 600;
+        }
+        .tailoring-param-default {
+            color: #94a3b8;
+            font-style: italic;
+        }
+        [data-theme="light"] .tailoring-param-set {
+            background: rgba(16, 185, 129, 0.16);
+            color: #065f46;
+            border-color: rgba(5, 150, 105, 0.45);
+        }
+        [data-theme="light"] .tailoring-param-mst {
+            background: rgba(245, 158, 11, 0.16);
+            color: #92400e;
+            border-color: rgba(217, 119, 6, 0.45);
+        }
+        [data-theme="light"] .tailoring-param-default {
+            color: #475569;
+        }
+
         /* Mobil: Rail wird zum Overlay (Klasse .collapsed steuert das wie bisher) */
         @media (max-width: 900px) {
             .main { left: 0; }
@@ -628,7 +665,7 @@
 
         <div class="topbar-actions">
             <div id="catalog-status" class="pill"><span class="dot animate-pulse"></span>Lade Basis-Katalog…</div>
-            <div class="pill pill-quiet">BUILD V5.19.3</div>
+            <div class="pill pill-quiet">BUILD V5.20.0</div>
         </div>
 
         <div class="progress-track"><div id="ai-doc-progress-bar" class="progress-fill"></div></div>
@@ -685,7 +722,7 @@
             </div>
         </div>
 
-        <div class="rail-foot">BUILD V5.19.3</div>
+        <div class="rail-foot">BUILD V5.20.0</div>
     </aside>
 
     <div id="rail-splitter" class="splitter" title="Rail-Breite ziehen"></div>
@@ -877,7 +914,73 @@
         </div>
     </div>
 
-<script src="gpp-core.js?v=4.8"></script>
+    <!-- Modal 3: Asset bearbeiten (Name, Betriebsstatus, Schutzbedarf, Beschreibung, ggf. Profil) -->
+    <div id="edit-asset-modal" class="hidden fixed inset-0 backdrop-blur-sm overflow-y-auto h-full w-full z-[95] flex items-center justify-center">
+        <div class="modal-container relative mx-auto p-6 w-full max-w-xl">
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <h3 class="text-lg font-semibold text-white">Asset bearbeiten</h3>
+                    <p id="edit-asset-provenance" class="text-xs text-slate-400 mt-1"></p>
+                </div>
+                <button type="button" onclick="closeEditAssetModal()" class="text-slate-400 hover:text-white text-2xl font-bold">&times;</button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1" for="edit-asset-name">Asset-Name</label>
+                    <input type="text" id="edit-asset-name" class="w-full px-3 py-2 rounded-lg text-sm outline-none">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1" for="edit-asset-state">Betriebsstatus (OSCAL)</label>
+                        <select id="edit-asset-state" class="w-full px-3 py-2 rounded-lg text-sm outline-none">
+                            <option value="operational">In Betrieb (operational)</option>
+                            <option value="under-development">In Entwicklung (under-development)</option>
+                            <option value="disposition">Außer Betrieb (disposition)</option>
+                            <option value="other">Sonstig (other)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-1" for="edit-asset-schutzbedarf">Schutzbedarf (BSI Grundschutz)</label>
+                        <select id="edit-asset-schutzbedarf" class="w-full px-3 py-2 rounded-lg text-sm outline-none">
+                            <option value="normal-SdT">Normal (Standard-Sicherheitsstufe)</option>
+                            <option value="erhöht">Erhöht (Erhöhte Sicherheitsstufe)</option>
+                            <option value="">Unbestimmt (noch im Review)</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="edit-asset-type-wrap">
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1" for="edit-asset-type">OSCAL-Komponententyp (optional)</label>
+                    <select id="edit-asset-type" class="w-full px-3 py-2 rounded-lg text-sm outline-none">
+                        <option value="">Automatisch aus Zielobjektkategorie / CDef</option>
+                        <option value="software">software</option>
+                        <option value="hardware">hardware</option>
+                        <option value="network">network</option>
+                        <option value="service">service</option>
+                        <option value="interconnection">interconnection</option>
+                        <option value="physical">physical</option>
+                        <option value="process-procedure">process-procedure</option>
+                        <option value="validation">validation</option>
+                    </select>
+                </div>
+                <div id="edit-asset-profile-wrap" class="hidden">
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1" for="edit-asset-profile">Zielobjektkategorie-Profil nachträglich zuweisen (optional)</label>
+                    <select id="edit-asset-profile" class="w-full px-3 py-2 rounded-lg text-sm outline-none">
+                        <option value="">— Ohne Kategorie-Profil belassen —</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1" for="edit-asset-description">Beschreibung (optional)</label>
+                    <textarea id="edit-asset-description" rows="3" class="w-full px-3 py-2 rounded-lg text-sm outline-none" placeholder="Optionale fachliche Beschreibung dieses Zielobjekts..."></textarea>
+                </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-700 flex justify-end gap-3">
+                <button type="button" onclick="closeEditAssetModal()" class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-300 hover:bg-slate-700 text-sm font-semibold">Abbrechen</button>
+                <button type="button" onclick="saveEditedAsset()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-white text-sm font-bold">Änderungen speichern</button>
+            </div>
+        </div>
+    </div>
+
+<script src="gpp-core.js?v=4.9"></script>
     <script>
         if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 4.3) {
             document.body.innerHTML = '<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">' +
@@ -921,7 +1024,7 @@
               default: 'https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/kataloge/c3a_oscal_catalog.json' },
             { id: 'methodik-profil', label: 'Methodik-Prozessprofil', repo: 'NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools',
               path: 'Zielobjektkategorien/profile/process/methodik_process_profile.json',
-              default: 'https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/Zielobjektkategorien/profile/process/methodik_process_profile.json' },
+              default: 'https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/84fcf68ca039580c2f988ff4c98b29e1c56a63ce/Zielobjektkategorien/profile/process/methodik_process_profile.json' },
         ]);
 
         // --- Atomares Release-Manifest aus gpp-core.js (Katalog + Profile + Mappings als Einheit) ---
@@ -962,8 +1065,8 @@
 
         /* Pin-Override aus config.html (gppSource) gilt für das registrierte
            Standard-Profil; das Enhanced-Profil folgt demselben Commit. */
-        const METHODIK_URL_STANDARD_DEFAULT = 'https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/Zielobjektkategorien/profile/process/methodik_process_profile.json';
-        const METHODIK_URL_ENHANCED_DEFAULT = 'https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/Zielobjektkategorien/profile/process/methodik_process_profile_enhanced.json';
+        const METHODIK_URL_STANDARD_DEFAULT = 'https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/84fcf68ca039580c2f988ff4c98b29e1c56a63ce/Zielobjektkategorien/profile/process/methodik_process_profile.json';
+        const METHODIK_URL_ENHANCED_DEFAULT = 'https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/84fcf68ca039580c2f988ff4c98b29e1c56a63ce/Zielobjektkategorien/profile/process/methodik_process_profile_enhanced.json';
         const METHODIK_URL_STANDARD = gppSource('methodik-profil', METHODIK_URL_STANDARD_DEFAULT);
         const METHODIK_URLS = {
             standard: METHODIK_URL_STANDARD,
@@ -1082,7 +1185,7 @@
         }
         // Schlüsselwörter für KI-Freitexttypen ("Raum/Gebäude", "Netzkomponente (Firewall)", …)
         const COMPONENT_TYPE_KEYWORDS = [
-            [/geb(ä|ae)ude|raum|r(ä|ae)ume|standort|archiv|gel(ä|ae)nde/i, 'physical'],
+            [/geb(ä|ae)ude|raum|r(ä|ae)ume|standort|archiv|gel(ä|ae)nde|fahrzeug/i, 'physical'],
             [/netz|firewall|router|switch|vpn|wlan|lan\b|leitung|standleitung/i, 'network'],
             [/server|client|laptop|notebook|drucker|ger(ä|ae)t|hardware|maschine|sps|sensor|aktor|iot|mobil|it-system|endger(ä|ae)t/i, 'hardware'],
             [/software|anwendung|applikation|programm|system\b|datenbank|dienst\b/i, 'software'],
@@ -1164,7 +1267,7 @@
         // Seitenmarken und Nachtraegen je Quell-ID (Plan Stufe 1).
         const AI_EXTRACTION_CACHE_VERSION = '5';
         const AI_MAX_CHUNKS = 50;
-        const GENERATOR_VERSION = 'V5.19.3';
+        const GENERATOR_VERSION = 'V5.20.0';
         // Laufzeit-Einstellungen (in der UI änderbar, Persistenz in localStorage)
         const AI_RUN_DEFAULTS = { concurrency: 4, chunkSize: 28000, retries: 2, thinkingLevel: 'medium' };
         const AI_RUN_SETTINGS_KEY = 'ssp-generator-ai-run-settings';
@@ -1448,6 +1551,8 @@ und zu Nachweisen. Setze sourceDocument immer auf "{dateiname}".
 
         const DEFAULT_MAPPING_PROMPT = `Du ordnest Assets und Sicherheitsprozesse eines Informationsverbunds den G++ (IT-Grundschutz++) Zielobjektkategorien bzw. Praktiken zu.
 Wähle je Asset genau eine Zielobjektkategorie aus der Kandidatenliste (exakter Wert vor dem Doppelpunkt). Die speziellste passende Kategorie gewinnt (Dateiserver vor Anwendungen, Serverräume vor Räume); übergeordnete Kategorien ergänzt das Werkzeug. Passt keine, gib einen leeren String zurück.
+Entscheide strikt nach Funktion, Name und Beschreibung des Assets — übernimm NIEMALS blind das Feld documentCategory aus der Quelltabelle (Dokumente ordnen Server, Firewalls, Switches oder Router häufig fälschlich unter Sammelspalten wie „Endgeräte“ ein).
+Schichttrennung (Anwendung vs. Hardware): Modelliert das Dokument sowohl einen Dienst bzw. eine Anwendung (z. B. Axxx: Webserver, Mailserver, Active Directory, File Service, Fax-Server) als auch die zugrundeliegende Server-Hardware (z. B. Sxxx: Domain Controller, Fileserver, Mailserver-Hardware), ordne den Dienst der spezifischen Anwendungskategorie (webserver, e-mail, verzeichnisdienste, dateiserver, faxanwendungen) und die Server-Hardware der Kategorie hostsysteme zu.
 Wähle je Prozess ein Praktik-Kürzel nur dann, wenn der Prozess die Tätigkeit dieser Praktik selbst beschreibt (z. B. Berechtigungsvergabe → BER, Patchmanagement → TEST). Eine Einzelmaßnahme, ein Werkzeug oder ein Geschäftsprozess ist keine Praktik: dann leerer String. Der leere String ist die Vorgabe.
 Halte rationale extrem knapp (höchstens ein kurzer Satz).
 
@@ -1457,7 +1562,7 @@ Zielobjektkategorien (Wert: Bezeichnung — Definition; Beispiele; Synonyme; üb
 Praktiken (Kürzel: Bezeichnung — Definition):
 {praktiken}
 
-Assets:
+Assets (documentCategory ist nur die Rohspalte des Quelldokuments, kein verbindlicher Typ):
 {assets}
 
 Prozesse:
@@ -1571,6 +1676,10 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
 
         // --- INIT ---
         document.addEventListener('DOMContentLoaded', () => {
+            if (new URLSearchParams(location.search).get('gpp_register_only') === '1') {
+                initAIPrompts();
+                return;
+            }
             window.__sspGenBootReady = (async () => {
             // Kern v4: Log-Konsole und Token-Statistik dieses Werkzeugs an gppAi haengen.
             gppAi.log = aiLog;
@@ -1653,7 +1762,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     const prof = profArt?.data?.profile || null;
                     const customCat = customCatArt?.data?.catalog || null;
                     if (ssp || prof || customCat) {
-                        await importFromSSPAndProfile(ssp, prof, customCat);
+                        await importFromSSPAndProfile(ssp, prof, customCat, { preserveUnappliedCheckpoint: true });
                         _genFp = _genInputs();
                         aiLog('ok', `Arbeitsstand aus dem Set übernommen (${[ssp && 'SSP', prof && 'Profil', customCat && 'Custom Catalog'].filter(Boolean).join(' + ')}) — Änderungen fließen automatisch zurück.`);
                     }
@@ -1774,9 +1883,11 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                         </button>
                     </div>
 
-                    <div class="flex items-start justify-between gap-3 text-[11px] text-slate-500 leading-relaxed">
+                    <div class="flex items-start justify-between gap-3 text-[11px] text-slate-500 leading-relaxed flex-wrap">
                         <span>Klassifikationen hängen am Dokument, Extraktionsergebnisse werden pro Chunk lokal gecacht (IndexedDB) — Wiederholungsläufe kosten nur neue oder geänderte Chunks. Verlauf und Token-Verbrauch in der Log-Konsole unten.</span>
-                        <span class="flex gap-3 flex-shrink-0">
+                        <span class="flex gap-3 flex-shrink-0 items-center flex-wrap">
+                            <button type="button" id="btn-ai-save-checkpoint-top" onclick="saveAIAnalysisCheckpoint()" class="px-2.5 py-1 rounded bg-slate-800 border border-cyan-700/70 text-cyan-300 hover:bg-slate-700 font-semibold" title="Aktuelle Dokumente, Klassifikationen und Extraktions-JSON als Zwischenstand lokal und im aktiven Set sichern">Zwischenstand abspeichern</button>
+                            <span id="ai-checkpoint-status" class="text-emerald-400 font-mono"></span>
                             <button type="button" onclick="exportAIChunkCacheUI()" class="underline hover:text-slate-300" title="Rohantworten je Chunk als JSON sichern (QS-Fixture, Replay ohne neue Modellaufrufe)">Chunk-Cache exportieren</button>
                             <button type="button" onclick="clearAIChunkCacheUI()" class="underline hover:text-slate-300">Chunk-Cache leeren</button>
                         </span>
@@ -1794,6 +1905,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                         <p class="text-[11px] text-slate-500 leading-relaxed">Beim Übernehmen ordnet die KI jedes erkannte Asset einer G++ Zielobjektkategorie und jeden Prozess einer Praktik zu. Die zugehörigen Profile werden geladen und erscheinen mit ihren Controls im Tailoring. Extrahierte Maßnahmen werden nur dann als manuelle Controls ergänzt, wenn sie nicht bereits durch Controls aus Assets und Profilen abgedeckt sind (Abdeckungsprüfung per KI).</p>
                         <div class="flex flex-wrap gap-3">
                             <button type="button" onclick="validateAIDocumentJSON()" class="px-4 py-2 bg-slate-700 text-white text-sm font-semibold rounded-lg hover:bg-slate-600">JSON prüfen</button>
+                            <button type="button" id="btn-ai-save-checkpoint" onclick="saveAIAnalysisCheckpoint()" class="px-4 py-2 bg-cyan-800 text-cyan-100 border border-cyan-600 text-sm font-semibold rounded-lg hover:bg-cyan-700">Zwischenstand abspeichern</button>
                             <button type="button" onclick="applyAIDocumentAnalysis()" class="px-4 py-2 bg-emerald-600 text-white text-sm font-bold rounded-lg hover:bg-emerald-500">3. Zuordnen &amp; in SSP übernehmen</button>
                             <button type="button" onclick="clearAIDocumentAnalysis()" class="px-4 py-2 border border-red-800 text-red-300 text-sm font-semibold rounded-lg hover:bg-red-950/40">Analyse verwerfen</button>
                         </div>
@@ -2452,34 +2564,101 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             }
         };
 
+        /* Zwischenstand der KI-Dokumentanalyse explizit sichern: Dokumente,
+           Klassifikationen und aktuelles (ggf. manuell editiertes) Extraktions-JSON
+           gehen sowohl in den lokalen Browser-Cache (IndexedDB) als auch als
+           Workspace-Artefakt ins aktive Set (ueberlebt Set-Wechsel & ZIP-Export). */
+        window.saveAIAnalysisCheckpoint = async function () {
+            const jsonArea = document.getElementById('ai-doc-json');
+            const rawJson = (jsonArea?.value || '').trim();
+            let analysis = bpState.aiAnalysis;
+            if (rawJson) {
+                try {
+                    analysis = normalizeAIDocumentAnalysis(parseAIJson(rawJson));
+                    bpState.aiAnalysis = analysis;
+                    renderAIDocumentResult(analysis);
+                } catch (e) {
+                    alert('Zwischenstand konnte nicht gespeichert werden — JSON ist ungültig: ' + e.message);
+                    return;
+                }
+            }
+            const docs = Array.from(bpState.aiDocuments.values());
+            if (!docs.length && !analysis) {
+                alert('Noch keine Dokumente oder KI-Analyse zum Abspeichern vorhanden.');
+                return;
+            }
+            const savedAt = new Date().toISOString();
+            try {
+                for (const rec of docs) {
+                    await cacheAIDocument(rec);
+                }
+                if (analysis) {
+                    await cacheAIAnalysis({ id: 'current', analysis, applied: Boolean(bpState.aiAnalysisApplied), savedAt });
+                }
+                if (typeof gppArtefacts !== 'undefined') {
+                    const t = bpState.metadata.title || 'Blaupause';
+                    await gppArtefacts.save({
+                        stage: 'model',
+                        kind: 'workspace',
+                        tool: GPP_TOOL_ID,
+                        title: `${t} — KI-Analyse Zwischenstand`,
+                        filename: 'ki-analyse-zwischenstand.json',
+                        data: {
+                            _t: 'ai-analysis-checkpoint',
+                            version: 1,
+                            savedAt,
+                            applied: Boolean(bpState.aiAnalysisApplied),
+                            documents: docs,
+                            analysis: analysis || null,
+                        },
+                    });
+                }
+                const hhmm = new Date(savedAt).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+                const st = document.getElementById('ai-checkpoint-status');
+                if (st) st.textContent = `✓ Zwischenstand gespeichert (${hhmm})`;
+                aiLog('ok', `KI-Analyse Zwischenstand gespeichert: ${docs.length} Dokument(e)${analysis ? `, ${analysis.assets.length} Assets, ${analysis.processes.length} Prozesse, ${analysis.controls.length} Controls` : ''} (IndexedDB + Set).`);
+            } catch (e) {
+                aiLog('err', 'Zwischenstand konnte nicht vollständig gespeichert werden: ' + e.message);
+                alert('Zwischenstand konnte nicht vollständig gespeichert werden: ' + e.message);
+            }
+        };
+
         async function loadCachedAIDocuments() {
             let records = [];
             let cached = null;
-            try { records = await getCachedAIDocuments(); } catch (e) { console.warn('Lokaler Dokumentcache nicht verfügbar:', e); }
-            try { cached = await getCachedAIAnalysis(); } catch (e) { console.warn('Gespeicherte KI-Analyse nicht lesbar:', e); }
+            let checkpointSavedAt = null;
+            /* Zuerst einen im aktiven Set abgelegten KI-Zwischenstand pruefen,
+               sonst still aus IndexedDB laden — ohne blockierenden confirm()-Dialog,
+               da das SSP aus dem Set ohnehin automatisch geladen wird (Issue #67 #2). */
+            if (typeof gppArtefacts !== 'undefined') {
+                try {
+                    const ws = await gppArtefacts.latest('workspace', undefined, GPP_TOOL_ID);
+                    if (ws?.data?._t === 'ai-analysis-checkpoint') {
+                        if (Array.isArray(ws.data.documents)) records = ws.data.documents;
+                        if (ws.data.analysis) cached = { analysis: ws.data.analysis, applied: Boolean(ws.data.applied) };
+                        checkpointSavedAt = ws.data.savedAt || ws.updatedAt || null;
+                    }
+                } catch (e) { console.warn('Set-Zwischenstand der KI-Analyse nicht lesbar:', e); }
+            }
+            if (records.length === 0) {
+                try { records = await getCachedAIDocuments(); } catch (e) { console.warn('Lokaler Dokumentcache nicht verfügbar:', e); }
+            }
+            if (!cached?.analysis) {
+                try { cached = await getCachedAIAnalysis(); } catch (e) { console.warn('Gespeicherte KI-Analyse nicht lesbar:', e); }
+            }
 
-            bpState.aiDocuments = new Map();
-            // Wie in ssp_ausfuellen.html: gespeicherte Sitzungsdaten nur nach Rückfrage laden.
+            bpState.aiDocuments = new Map(records.filter(r => r && r.id).map(record => [record.id, record]));
+            renderAIDocumentList();
             if (records.length > 0 || cached?.analysis) {
                 const parts = [];
                 if (records.length > 0) parts.push(`${records.length} Dokument(e)`);
-                if (cached?.analysis) parts.push(`KI-Analyse${cached.applied ? ' (im SSP aktiv)' : ''}`);
-                let restore = true;
-                try {
-                    restore = confirm(`Im Browser-Speicher gefunden: ${parts.join(' + ')}.\n\nDaten aus dem lokalen Speicher wiederherstellen?`);
-                } catch (e) {
-                    // Dialog nicht verfügbar (z. B. Automatisierung) — im Zweifel wiederherstellen
-                    console.warn('Bestätigungsdialog nicht verfügbar — stelle automatisch wieder her.', e);
+                if (cached?.analysis) parts.push(`KI-Analyse${cached.applied ? ' (im SSP aktiv)' : ' (Zwischenstand)'}`);
+                aiLog('info', `KI-Zwischenstand geladen: ${parts.join(' + ')}`);
+                if (checkpointSavedAt) {
+                    const st = document.getElementById('ai-checkpoint-status');
+                    if (st) st.textContent = `Zwischenstand geladen (${new Date(checkpointSavedAt).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })})`;
                 }
-                if (!restore) {
-                    aiLog('info', 'Wiederherstellung übersprungen — Daten bleiben im Browser-Speicher (löschen über "Analyse verwerfen" bzw. "Chunk-Cache leeren").');
-                    renderAIDocumentList();
-                    return;
-                }
-                bpState.aiDocuments = new Map(records.map(record => [record.id, record]));
-                aiLog('ok', `Wiederhergestellt: ${parts.join(' + ')}`);
             }
-            renderAIDocumentList();
             try {
                 if (cached?.analysis) {
                     const normalized = normalizeAIDocumentAnalysis(cached.analysis);
@@ -2959,6 +3138,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     sourceDocument: cleanAIString(process.sourceDocument),
                     praktik: cleanAIString(process.praktik),
                     praktikProfileUrl: cleanAIString(process.praktikProfileUrl),
+                    ...(process.praktikRemoved ? { praktikRemoved: true } : {}),
                     schutzbedarf,
                     schutzbedarfHerkunft: cleanAIString(process.schutzbedarfHerkunft) || (schutzbedarf ? 'explizit' : ''),
                     mappingRationale: cleanAIString(process.mappingRationale),
@@ -3464,11 +3644,17 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             return rows.filter(r => r.some(v => v.trim())).map(r => Object.fromEntries(header.map((h, i) => [h, (r[i] || '').trim()])));
         }
         // Zielobjekt-Name → Slug der Profildatei (raeume_fuer_technische_infrastruktur, it-systeme …)
-        // Projektseitige Zuordnungshinweise je Kategorie-Slug, ergänzend zur BSI-Definition.
-        // Mobile Endgeräte: Die Definition (SdT a128311) nennt nur mobile Geräte, die ED23-
-        // Client-Bausteine SYS.2.x hängen über die unveränderte UUID aber weiter hier.
+        // Projektseitige Zuordnungshinweise je Kategorie-Slug, ergänzend zur BSI-Definition
+        // (target_object_categories.csv @ dc44ea4f; ERRATA E-008).
         const KATEGORIE_ZUORDNUNGSHINWEISE = {
-            mobile_endgeraete: 'umfasst auch stationäre Clients (Arbeitsplatz-PC, Desktop, Thin Client); Server gehören zu Hostsysteme',
+            mobile_endgeraete: 'umfasst auch stationäre Clients (Arbeitsplatz-PC, Desktop, Thin Client); KEINE Server, KEINE aktiven Netzkomponenten (Firewall, Switch, Router, Access Point → hostsysteme) und KEINE Peripherie (Drucker, Multifunktionsgeräte → it-systeme)',
+            hostsysteme: 'umfasst Server-Hardware UND aktive Netzkomponenten (Server, Firewall, Router, Switch, Access Point) gemäß BSI-Beispielen',
+            netze: 'nur Netzsegmente, -architekturen und -verbindungen selbst — KEINE einzelnen Hardware-Geräte (Firewall, Switch, Router, Access Point → hostsysteme)',
+            interne_netzsegmente: 'nur interne Netzsegmente/VLANs selbst — KEINE einzelnen Hardware-Geräte (Firewall, Switch, Router, Access Point → hostsysteme)',
+            externe_netzanschluesse: 'nur externe Netzanschlüsse/Leitungen/Übergänge selbst — KEINE einzelnen Hardware-Geräte (Firewall, Router → hostsysteme)',
+            wlans: 'nur WLAN-Funknetze/SSIDs als Netzsegment — KEINE einzelnen Access-Point-Hardware-Geräte (→ hostsysteme)',
+            'it-systeme': 'Fallback für Peripherie sowie OT-/Infrastrukturgeräte ohne eigene Kategorie (Drucker, Multifunktionsgeräte, IoT/OT, SPS, USV, NEA) — niemals mobile_endgeraete',
+            faxanwendungen: 'umfasst sowohl Fax-Software/-Server (Fax-Server) als auch Fax-Hardware (Faxgeräte) — nicht tk-anwendungen',
         };
         function slugKategorie(name) {
             return String(name || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
@@ -3492,6 +3678,27 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 })().catch(e => { aiNamespacePromise = null; throw e; });
             }
             return aiNamespacePromise;
+        }
+
+        /* Zweistufige Zuordnung der KI-Mapping-Antworten auf die Analyse-Liste (ERRATA E-008):
+           1. Exakter Treffer über sourceId über die GESAMTE Liste — verhindert, dass ein zweites
+              Asset mit identischem Namen und anderer Kennung (z. B. S207 Webserver nach A203
+              Webserver) das erste überschreibt und selbst ungemappt bleibt.
+           2. Namens-Fallback nur wenn sourceId leer ist oder nicht in der Liste vorkommt —
+              und niemals auf einen Eintrag mit abweichender, nicht-leerer sourceId. */
+        function findAIMappingEntry(list, mapped) {
+            const mappedId = cleanAIString(mapped?.sourceId).toLowerCase();
+            if (mappedId) {
+                const byId = list.find(entry => cleanAIString(entry?.sourceId).toLowerCase() === mappedId);
+                if (byId) return byId;
+            }
+            const mappedName = cleanAIString(mapped?.name).toLowerCase();
+            if (!mappedName) return undefined;
+            return list.find(entry => {
+                const entryId = cleanAIString(entry?.sourceId).toLowerCase();
+                if (mappedId && entryId && entryId !== mappedId) return false;
+                return cleanAIString(entry?.name).toLowerCase() === mappedName;
+            });
         }
 
         // KI-Aufruf: ordnet jedem extrahierten Asset eine G++ Zielobjektkategorie und jedem
@@ -3529,18 +3736,14 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             const prompt = fillAIPrompt('mapping', {
                 kategorien: kategorieLines.join('\n'),
                 praktiken: praktikLines.join('\n'),
-                assets: JSON.stringify(analysis.assets.map(a => ({ sourceId: a.sourceId, name: a.name, description: a.description, componentType: a.componentTypeOriginal || a.componentType })), null, 1),
+                assets: JSON.stringify(analysis.assets.map(a => ({ sourceId: a.sourceId, name: a.name, description: a.description, documentCategory: a.componentTypeOriginal || a.componentType })), null, 1),
                 prozesse: JSON.stringify(sicherheitsprozesse.map(p => ({ sourceId: p.sourceId, name: p.name, description: p.description })), null, 1)
             });
             const mapping = await callAIDocumentModel(getAISystemInstruction(), prompt, AI_MAPPING_SCHEMA, 'Zielobjekt-/Praktik-Zuordnung');
             const kategorieByName = new Map(bpState.zielobjektProfiles.map(p => [normKategorieSlug(p.kategorie), p]));
             const praktikByKuerzel = new Map(praktiken.map(p => [p.kuerzel.toUpperCase(), p]));
-            const findEntry = (list, mapped) => list.find(entry =>
-                (cleanAIString(mapped.sourceId) && entry.sourceId.toLowerCase() === cleanAIString(mapped.sourceId).toLowerCase()) ||
-                (cleanAIString(mapped.name) && entry.name.toLowerCase() === cleanAIString(mapped.name).toLowerCase())
-            );
             (mapping.assets || []).forEach(mapped => {
-                const asset = findEntry(analysis.assets, mapped);
+                const asset = findAIMappingEntry(analysis.assets, mapped);
                 if (!asset) return;
                 const profile = kategorieByName.get(normKategorieSlug(cleanAIString(mapped.zielobjektkategorie)));
                 asset.zielobjektkategorie = profile?.kategorie || '';
@@ -3548,7 +3751,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 asset.mappingRationale = cleanAIString(mapped.rationale);
             });
             (mapping.processes || []).forEach(mapped => {
-                const process = findEntry(analysis.processes, mapped);
+                const process = findAIMappingEntry(analysis.processes, mapped);
                 if (!process || process.kind === 'geschaeftsprozess') return;
                 const praktik = praktikByKuerzel.get(cleanAIString(mapped.praktik).toUpperCase());
                 process.praktik = praktik?.kuerzel || '';
@@ -3581,14 +3784,18 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             for (const asset of analysis.assets) {
                 const profile = kategorieByName.get(normKategorieSlug(cleanAIString(asset.zielobjektkategorie)));
                 const url = profile?.url || asset.zielobjektProfileUrl;
-                // Bestand zuerst über die Kennung, dann über den Namen; ein namensgleiches
-                // Objekt mit anderer Kennung (zwei Serverräume, Firewall als Anwendung und
-                // als Netzkomponente) ist ein eigenes Zielobjekt und bekommt die Kennung im Namen.
+                // Bestand zuerst über UUID, dann über die Kennung (sourceId), dann über
+                // den Namen — verhindert UUID-Explosion beim Re-Import (ERRATA E-008).
                 const assetId = aiRealId(asset.sourceId);
-                const existing = bpState.components.find(component => assetId
-                    ? aiRealId(component.sourceId) === assetId
-                    : (!aiRealId(component.sourceId) && component.name.toLowerCase() === asset.name.toLowerCase()));
-                if (existing) continue;
+                const existing = bpState.components.find(component =>
+                    (asset.componentUuid && component.id === asset.componentUuid)
+                    || (assetId
+                        ? aiRealId(component.sourceId) === assetId
+                        : (!aiRealId(component.sourceId) && component.name.toLowerCase() === asset.name.toLowerCase())));
+                if (existing) {
+                    if (assetId && !existing.sourceId) existing.sourceId = asset.sourceId;
+                    continue;
+                }
                 const assetName = bpState.components.some(component => component.name.toLowerCase() === asset.name.toLowerCase())
                     ? `${asset.name} (${asset.sourceId})` : asset.name;
                 if (!url) {
@@ -3634,13 +3841,27 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
 
             let praktikAdded = false;
             for (const process of analysis.processes) {
-                const praktik = praktikByKuerzel.get(cleanAIString(process.praktik).toUpperCase());
+                if (process.praktikRemoved) continue;
+                const kuerzel = cleanAIString(process.praktik).toUpperCase();
+                if (!kuerzel || METHODIK_ONLY_PRACTICES.has(kuerzel)) continue;
+                const praktik = praktikByKuerzel.get(kuerzel);
                 const url = praktik?.url || process.praktikProfileUrl;
-                if (!url || bpState.praktiken.has(url)) continue;
+                if (!url) continue;
+                /* Deduplizierung über das kanonische Praktik-Kürzel statt nur die rohe URL:
+                   ein re-importiertes SSP kann dieselbe Praktik noch unter einem älteren
+                   Commit-Pin tragen — sonst taucht derselbe Prozess doppelt auf und lässt
+                   sich über die Checkbox in Methodik & Assets nicht mehr abwählen (Issue #67 #4). */
+                const existingEntry = findPraktikEntryByKuerzel(kuerzel) || (bpState.praktiken.has(url) ? [url, bpState.praktiken.get(url)] : null);
+                if (existingEntry) {
+                    const [, existingPraktik] = existingEntry;
+                    if (!existingPraktik.kuerzel) existingPraktik.kuerzel = kuerzel;
+                    continue;
+                }
                 try {
                     const controls = await loadProfileControls(url);
                     bpState.praktiken.set(url, {
                         id: crypto.randomUUID(),
+                        kuerzel,
                         name: praktik?.label || process.praktik,
                         url,
                         controls,
@@ -4292,8 +4513,8 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             };
             fill(sel, fremd.filter(r => r.kind === 'catalog' || r.kind === 'profile'),
                 '— aus dem Arbeitsstand wählen —', '— Arbeitsstand enthält keine Kataloge/Profile —');
-            fill(selAsset, fremd.filter(r => r.kind === 'profile'),
-                '— Profil aus dem Set wählen —', '— Arbeitsstand enthält keine Profile —');
+            fill(selAsset, fremd.filter(r => r.kind === 'profile' || r.kind === 'component'),
+                '— Profil oder Custom CDef aus dem Set —', '— Arbeitsstand enthält keine Profile / CDefs —');
         }
 
         /* Alle Control-IDs eines Profils — über ALLE imports und include-controls.
@@ -4849,8 +5070,9 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                             <select id="dd-gplus" class="w-full px-3 py-2 bg-slate-900 border border-slate-600 rounded-lg text-sm text-white"><option value="">Lade...</option></select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Aus dem Arbeitsstand (Profil)</label>
-                            <select id="dd-set-profile" class="w-full px-3 py-2 bg-slate-900 border border-slate-600 rounded-lg text-sm text-white"><option value="">— Profil aus dem Set wählen —</option></select>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Aus dem Arbeitsstand (Profil / Custom CDef)</label>
+                            <select id="dd-set-profile" class="w-full px-3 py-2 bg-slate-900 border border-slate-600 rounded-lg text-sm text-white"><option value="">— Profil oder Custom CDef aus dem Set —</option></select>
+                            <div class="text-[10px] text-slate-500 mt-1">Eigene Component Definitions (CDefs) über „◱ ARTEFAKTE → Artefakt / Set hochladen“ ins Set legen.</div>
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-400 uppercase mb-1">BSI-Komponente (SdT)</label>
@@ -4943,6 +5165,36 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             }
         }
 
+        // Methodik-Praktiken, deren Controls (auch SOLLTE wie VRB.6.2 / VRB.7.1)
+        // vollständig im Basis-Methodik-Profil enthalten sind — keine eigenen optionalen Prozesse.
+        const METHODIK_ONLY_PRACTICES = new Set(['GC', 'STM', 'UMS', 'VRB', 'PERF', 'RISK']);
+
+        /* Kanonisches Praktik-Kürzel aus einer Profil-URL oder einem Prozessnamen
+           ableiten — unabhängig vom Commit-SHA oder Branch in der URL (ERRATA E-008,
+           Issue #67 #4). So erzeugt ein Pin-Wechsel (main -> Commit-SHA oder alter
+           Pin -> neuer Pin) keine doppelten Prozesse in bpState.praktiken. */
+        function praktikKuerzelFromUrl(url, fallbackName = '') {
+            const raw = String(url || '');
+            const file = decodeURIComponent(raw.split('/').pop() || '').split('?')[0];
+            if (file && /_process_profile(_enhanced)?\.json$/i.test(file)) {
+                const stem = file.replace(/_process_profile(_enhanced)?\.json$/i, '').replace(/_?prozesse$/i, '');
+                if (stem) return stem.toUpperCase();
+            }
+            const nameMatch = String(fallbackName || '').match(/\(([A-Z]{2,8})\)\s*$/);
+            if (nameMatch) return nameMatch[1].toUpperCase();
+            return file ? file.toLowerCase() : String(fallbackName || '').trim().toLowerCase();
+        }
+
+        function findPraktikEntryByKuerzel(kuerzelOrUrl, fallbackName = '') {
+            const target = praktikKuerzelFromUrl(kuerzelOrUrl, fallbackName) || String(kuerzelOrUrl || '').trim().toUpperCase();
+            if (!target) return null;
+            for (const [k, p] of bpState.praktiken.entries()) {
+                const pk = (p.kuerzel || praktikKuerzelFromUrl(p.url || k, p.name)).toUpperCase();
+                if (pk === target.toUpperCase()) return [k, p];
+            }
+            return null;
+        }
+
         // Liefert das Datei-Suffix der Prozess-Profile passend zur gewählten Methodik:
         // "G++ Erweitert" (enhanced) → angereicherte Profile mit Reifegraden, sonst Standard.
         function praktikenSuffix() {
@@ -4960,14 +5212,16 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
 
                 const suffix = praktikenSuffix();
                 const isEnhanced = suffix.includes('_enhanced');
-                const processFiles = data.filter(file =>
-                    file.name.endsWith(suffix)
-                    // Im Standard-Modus die _enhanced-Dateien ausschließen (beide enden auf _process_profile…json)
-                    && (isEnhanced || !file.name.endsWith('_process_profile_enhanced.json'))
-                    && !file.name.includes('methodik')
-                );
+                const processFiles = data.filter(file => {
+                    if (!file.name.endsWith(suffix)) return false;
+                    if (!isEnhanced && file.name.endsWith('_process_profile_enhanced.json')) return false;
+                    if (file.name.includes('methodik')) return false;
+                    const prefix = praktikKuerzelFromUrl(file.name);
+                    if (METHODIK_ONLY_PRACTICES.has(prefix)) return false;
+                    return true;
+                });
 
-                if (processFiles.length === 0) {
+                if (processFiles.length === 0 && bpState.praktiken.size === 0) {
                     container.innerHTML = '<div class="text-slate-500 text-sm">Keine Prozess-Komponenten gefunden.</div>';
                     return;
                 }
@@ -4987,23 +5241,43 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     return { kuerzel: prefix, label, url: file.download_url };
                 });
 
-                container.innerHTML = bpState.processProfiles.map(p => {
-                    const id = crypto.randomUUID();
-                    const checked = bpState.praktiken.has(p.url) ? 'checked' : '';
+                /* Alle aktuell in bpState.praktiken aktiven Einträge sichtbar machen:
+                   Standard-Praktiken per Kürzel abgleichen (auch wenn die gespeicherte URL
+                   noch von einem älteren Commit stammt), plus eventuelle Alt-/Fremd-Prozesse,
+                   damit JEDER aktive Prozess in „Methodik & Assets“ abgewählt werden kann. */
+                const renderedKuerzel = new Set();
+                const items = bpState.processProfiles.map(p => {
+                    renderedKuerzel.add(p.kuerzel.toUpperCase());
+                    const match = findPraktikEntryByKuerzel(p.kuerzel);
+                    const id = match ? match[1].id : crypto.randomUUID();
+                    const checked = match ? 'checked' : '';
                     return `
                         <label class="flex items-start space-x-3 p-3 bg-slate-800 border border-slate-700 rounded-lg hover:border-blue-500 cursor-pointer transition-colors">
-                            <input type="checkbox" ${checked} onchange="togglePraktik(this, '${p.url}', '${p.label}', '${id}')" class="mt-0.5 form-checkbox h-4 w-4 text-blue-500 rounded border-slate-600 bg-slate-900 focus:ring-blue-500 focus:ring-offset-slate-800">
-                            <span class="text-sm font-semibold text-slate-200">${p.label}${isEnhanced ? ' <span class="text-[10px] text-amber-400 font-normal">★ erweitert</span>' : ''}</span>
+                            <input type="checkbox" ${checked} onchange="togglePraktik(this, decodeURIComponent('${gppAttrArg(p.url)}'), decodeURIComponent('${gppAttrArg(p.label)}'), decodeURIComponent('${gppAttrArg(id)}'), decodeURIComponent('${gppAttrArg(p.kuerzel)}'))" class="mt-0.5 form-checkbox h-4 w-4 text-blue-500 rounded border-slate-600 bg-slate-900 focus:ring-blue-500 focus:ring-offset-slate-800">
+                            <span class="text-sm font-semibold text-slate-200">${escapeHTML(p.label)}${isEnhanced ? ' <span class="text-[10px] text-amber-400 font-normal">★ erweitert</span>' : ''}${match?.[1]?.aiGenerated ? ' <span class="text-[10px] text-purple-300 font-normal">◉ KI</span>' : ''}</span>
                         </label>
                     `;
-                }).join('');
+                });
+                bpState.praktiken.forEach((p, url) => {
+                    const k = (p.kuerzel || praktikKuerzelFromUrl(url, p.name)).toUpperCase();
+                    if (renderedKuerzel.has(k)) return;
+                    renderedKuerzel.add(k);
+                    items.push(`
+                        <label class="flex items-start space-x-3 p-3 bg-slate-800 border border-amber-700/70 rounded-lg hover:border-blue-500 cursor-pointer transition-colors">
+                            <input type="checkbox" checked onchange="togglePraktik(this, decodeURIComponent('${gppAttrArg(url)}'), decodeURIComponent('${gppAttrArg(p.name)}'), decodeURIComponent('${gppAttrArg(p.id)}'), decodeURIComponent('${gppAttrArg(k)}'))" class="mt-0.5 form-checkbox h-4 w-4 text-blue-500 rounded border-slate-600 bg-slate-900 focus:ring-blue-500 focus:ring-offset-slate-800">
+                            <span class="text-sm font-semibold text-slate-200">${escapeHTML(p.name)} <span class="text-[10px] text-amber-300 font-normal">(${p.controls?.size || 0} Controls · aus SSP)</span></span>
+                        </label>
+                    `);
+                });
+                container.innerHTML = items.join('');
 
             } catch (e) {
                 document.getElementById('praktiken-container').innerHTML = '<div class="text-red-400 text-sm">Fehler beim Laden der Prozesse.</div>';
             }
         }
 
-        window.togglePraktik = async function (checkbox, url, label, id) {
+        window.togglePraktik = async function (checkbox, url, label, id, kuerzel = '') {
+            const normKuerzel = (kuerzel || praktikKuerzelFromUrl(url, label)).toUpperCase();
             if (checkbox.checked) {
                 toggleLoader(true, `Lade Prozess: ${label}...`);
                 try {
@@ -5025,7 +5299,10 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                         });
                     }
 
-                    bpState.praktiken.set(url, { id: id, name: label, url: url, controls: extractedControls });
+                    // Eventuelle Alt-URL derselben Praktik ersetzen statt doppelt halten
+                    const existing = findPraktikEntryByKuerzel(normKuerzel);
+                    if (existing && existing[0] !== url) bpState.praktiken.delete(existing[0]);
+                    bpState.praktiken.set(url, { id: existing ? existing[1].id : id, kuerzel: normKuerzel, name: label, url: url, controls: extractedControls });
                 } catch (e) {
                     alert(`Fehler beim Verarbeiten von ${label}: ` + e.message);
                     checkbox.checked = false;
@@ -5033,9 +5310,42 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     toggleLoader(false);
                 }
             } else {
-                bpState.praktiken.delete(url);
+                // Alle Einträge mit dieser URL ODER demselben Kürzel (z. B. älterer Commit-Pin) entfernen
+                const toDelete = [];
+                bpState.praktiken.forEach((p, key) => {
+                    const pk = (p.kuerzel || praktikKuerzelFromUrl(p.url || key, p.name)).toUpperCase();
+                    if (key === url || (normKuerzel && pk === normKuerzel)) toDelete.push([key, p]);
+                });
+                toDelete.forEach(([key, p]) => {
+                    bpState.praktiken.delete(key);
+                    bpState.aiImportedPraktikUrls.delete(key);
+                    bpState.modifications.forEach((_, mk) => {
+                        if (mk.startsWith(`${p.id}||`)) bpState.modifications.delete(mk);
+                    });
+                });
+                /* Falls der Prozess aus einer KI-Dokumentanalyse stammte, dort als entfernt
+                   markieren — sonst stellt ihn der nächste Re-Import (applyAIMappingsToWorkspace)
+                   oder appendAIComponent im SSP still wieder her (Issue #67 #4). */
+                if (bpState.aiAnalysis && Array.isArray(bpState.aiAnalysis.processes)) {
+                    let aiChanged = false;
+                    bpState.aiAnalysis.processes.forEach(proc => {
+                        const pk = cleanAIString(proc.praktik).toUpperCase();
+                        const urlK = proc.praktikProfileUrl ? praktikKuerzelFromUrl(proc.praktikProfileUrl) : '';
+                        if ((normKuerzel && (pk === normKuerzel || urlK === normKuerzel)) || proc.praktikProfileUrl === url) {
+                            proc.praktik = '';
+                            proc.praktikProfileUrl = '';
+                            proc.praktikRemoved = true;
+                            aiChanged = true;
+                        }
+                    });
+                    if (aiChanged) {
+                        renderAIDocumentResult(bpState.aiAnalysis);
+                        cacheAIAnalysis({ id: 'current', analysis: bpState.aiAnalysis, applied: Boolean(bpState.aiAnalysisApplied) }).catch(() => {});
+                    }
+                }
             }
-            renderTailoredList();
+            renderTailoredList(document.getElementById('tailoring-search-input')?.value || '');
+            scheduleLiveSync();
         }
 
         // --- BSI-Komponenten (SdT implementation_layer) ---
@@ -5057,30 +5367,23 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             }
         }
 
-        /* Quell-CDef laden, hashen und auf G++-Controls mappen. Gemeinsamer Weg für
-           das Anlegen aus Kapitel 4 (addCdefAssets) und die Wiederherstellung aus dem
-           SSP beim Seitenstart (restoreCdefAssetsFromSSP) — beide müssen dieselbe
-           Struktur liefern, sonst schreibt der nächste Live-Sync etwas anderes ins
-           Set als vorher drinstand. */
-        async function loadBsiComponentDefinition(url, name) {
-            // Bytes laden und hashen: Die Quell-CDef wird im SSP als gepinnte
-            // back-matter-Resource (rlink + SHA-256, Grundregel 8) geführt.
-            const res = await fetch(url);
-            if (!res.ok) throw new Error(`HTTP ${res.status} beim Laden von ${url}`);
-            const buf = await res.arrayBuffer();
-            const sha256 = await sha256Hex(buf);
-            const data = JSON.parse(new TextDecoder().decode(buf));
-            const cd = data['component-definition'];
+        /* Gemeinsamer Parser für BSI-SdT-CDefs UND Custom-CDefs aus dem Set / aus Dateien:
+           unterstützt sowohl Kernel-UUID-IDs ("_<uuid>" über bpState.altIdIndex) als auch
+           direkte GS++- / Zusatzkatalog- / Custom-Catalog-Control-IDs (z. B. "GC.1.1", "KONF.2.4"). */
+        function parseComponentDefinitionData(data, { name, source, sha256 = null, reloaded = true } = {}) {
+            const cd = data && data['component-definition'];
             if (!cd) throw new Error('Keine component-definition im Dokument.');
             let mapped = 0, unmapped = 0;
             const components = (cd.components || []).map(c => {
                 const impls = [];
                 (c['control-implementations'] || []).forEach(ci => {
                     (ci['implemented-requirements'] || []).forEach(req => {
-                        // control-id ist "_<uuid>" aus dem Kernel-Katalog; Mapping auf die
-                        // G++-ID über das alt-identifier-Prop des Anwenderkatalogs.
-                        const key = String(req['control-id'] || '').replace(/^_/, '').trim().toLowerCase();
-                        const gppId = bpState.altIdIndex.get(key);
+                        const rawId = String(req['control-id'] || '').trim();
+                        if (!rawId) return;
+                        const key = rawId.replace(/^_/, '').trim().toLowerCase();
+                        const gppId = bpState.altIdIndex.get(key)
+                            || findCanonicalCatalogId(rawId)
+                            || findCanonicalCustomId(rawId);
                         if (gppId) { impls.push({ gppId, text: req.description || '' }); mapped++; }
                         else unmapped++;
                     });
@@ -5090,7 +5393,46 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 // bleibt als sourceUuid erhalten (wird als Prop exportiert).
                 return { uuid: crypto.randomUUID(), sourceUuid: c.uuid || null, title: c.title || 'Komponente', type: c.type || 'software', description: c.description || '', impls };
             });
-            return { uuid: cd.uuid || crypto.randomUUID(), name, source: url, sha256, components, mapped, unmapped, reloaded: true };
+            return {
+                uuid: cd.uuid || crypto.randomUUID(),
+                name: name || cd.metadata?.title || 'Component Definition',
+                source: source || '',
+                sha256: sha256 || null,
+                components,
+                mapped,
+                unmapped,
+                reloaded
+            };
+        }
+
+        /* Quell-CDef laden, hashen und auf G++-Controls mappen. Gemeinsamer Weg für
+           das Anlegen aus Kapitel 4 (addCdefAssets) und die Wiederherstellung aus dem
+           SSP beim Seitenstart (restoreCdefAssetsFromSSP) — beide müssen dieselbe
+           Struktur liefern, sonst schreibt der nächste Live-Sync etwas anderes ins
+           Set als vorher drinstand. Unterstützt sowohl GitHub-URLs als auch set://<id>. */
+        async function loadBsiComponentDefinition(url, name) {
+            if (String(url || '').startsWith('set://')) {
+                const setId = String(url).slice('set://'.length);
+                const rec = await gppArtefacts.get(setId);
+                if (!rec || !rec.data?.['component-definition']) {
+                    throw new Error('Component Definition nicht mehr im aktiven Set vorhanden.');
+                }
+                const sha256 = rec.sha256 || await sha256Hex(new TextEncoder().encode(JSON.stringify(rec.data, null, 2)));
+                return parseComponentDefinitionData(rec.data, {
+                    name: name || rec.title || rec.data['component-definition']?.metadata?.title || rec.filename,
+                    source: url,
+                    sha256,
+                    reloaded: true
+                });
+            }
+            // Bytes laden und hashen: Die Quell-CDef wird im SSP als gepinnte
+            // back-matter-Resource (rlink + SHA-256, Grundregel 8) geführt.
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`HTTP ${res.status} beim Laden von ${url}`);
+            const buf = await res.arrayBuffer();
+            const sha256 = await sha256Hex(buf);
+            const data = JSON.parse(new TextDecoder().decode(buf));
+            return parseComponentDefinitionData(data, { name, source: url, sha256, reloaded: true });
         }
 
         /* Name eines Zielobjekts aus einer CDef: der eigene Name gilt bei einer
@@ -5196,7 +5538,12 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             if (!ssp || !bsiSspComponents.length) return restored;
             const resources = ssp['back-matter']?.resources || [];
             const reqs = ssp['control-implementation']?.['implemented-requirements'] || [];
-            const RES_TITLE_PREFIX = 'BSI-Komponente (Component Definition):';
+            const RES_TITLE_PREFIXES = ['BSI-Komponente (Component Definition):', 'Komponente (Component Definition):'];
+            const stripCdefPrefix = title => {
+                const s = String(title || '');
+                for (const p of RES_TITLE_PREFIXES) { if (s.startsWith(p)) return s.slice(p.length).trim(); }
+                return '';
+            };
 
             // Zuordnungen aus dem SSP: by-components, die auf dieses Bauteil zeigen.
             // Nur Controls des Basis-Katalogs (wie das alt-identifier-Mapping); ist der
@@ -5241,9 +5588,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 const res = href.startsWith('#') ? resources.find(r => r.uuid === href.slice(1)) : null;
                 const source = res?.rlinks?.[0]?.href || (href.startsWith('#') ? null : href);
                 const sha256 = (res?.rlinks?.[0]?.hashes || []).find(h => /sha-?256/i.test(h.algorithm || ''))?.value || null;
-                const name = (res?.title || '').startsWith(RES_TITLE_PREFIX)
-                    ? res.title.slice(RES_TITLE_PREFIX.length).trim()
-                    : bsiComponentNameFromUrl(source);
+                const name = stripCdefPrefix(res?.title) || bsiComponentNameFromUrl(source);
                 // Fallback-Zielobjekt aus dem SSP selbst (Titel ist der Asset-Name;
                 // vor V5.13 hießen die Bauteile "<CDef>: <Titel>", das bleibt so stehen).
                 const fromSsp = (c, bc) => cdefAssetFromComponent(
@@ -5371,7 +5716,14 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     const rec = await gppArtefacts.get(setId);
                     if (!rec) throw new Error('Eintrag nicht mehr im Set — Liste wird aktualisiert.');
                     data = rec.data;
-                    if (!data?.profile) throw new Error('Der Eintrag ist kein OSCAL-Profil.');
+                    if (data?.['component-definition']) {
+                        toggleLoader(false);
+                        await addCdefAssets(`set://${rec.id}`, rec.title || data['component-definition']?.metadata?.title || rec.filename);
+                        if (ddS) ddS.selectedIndex = 0;
+                        refreshSetSourceOptions();
+                        return;
+                    }
+                    if (!data?.profile) throw new Error('Der Eintrag ist weder OSCAL-Profil noch Component Definition.');
                     url = `set://${rec.id}`;
                     originalName = rec.title || data.profile.metadata?.title || rec.filename;
                     setMods = profileAltersAsMods(data);
@@ -5457,6 +5809,39 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
 				const extractedControls = new Set();
 				let isValid = false;
 
+				if (data['component-definition']) {
+					/* Custom CDef aus lokaler Datei: für Re-Import-Fähigkeit auch ins aktive Set
+					   ablegen (kind: 'component'), dann als CDef-Asset übernehmen (Issue #67 #7). */
+					const cdefTitle = data['component-definition']?.metadata?.title || file.name.replace(/\.json$/i, '');
+					let sourceHref = `local://${file.name.replace(/\s+/g, '_')}`;
+					let sha256 = await sha256Hex(new TextEncoder().encode(clean));
+					if (typeof gppArtefacts !== 'undefined') {
+						try {
+							const saved = await gppArtefacts.save({
+								stage: 'author', kind: 'component', tool: 'import',
+								title: cdefTitle, filename: file.name, data,
+							});
+							if (saved?.id) { sourceHref = `set://${saved.id}`; sha256 = saved.sha256 || sha256; }
+							refreshSetSourceOptions();
+						} catch (saveErr) { console.warn('Lokale CDef konnte nicht ins Set gespeichert werden:', saveErr); }
+					}
+					const bc = parseComponentDefinitionData(data, { name: cdefTitle, source: sourceHref, sha256, reloaded: true });
+					if (!bc.components.length) throw new Error('Die Component Definition enthält keine Komponenten.');
+					const customName = customNameInput ? customNameInput.value.trim() : '';
+					bc.components.forEach(comp => bpState.components.push(cdefAssetFromComponent(bc, comp, {
+						name: eindeutigerAssetName(cdefAssetName(customName, bc.name, comp.title, bc.components.length)),
+						state: finalState, schutzbedarf: finalSchutzbedarf
+					})));
+					aiLog(bc.unmapped ? 'warn' : 'ok', `Custom CDef „${bc.name}": ${bc.components.length} Zielobjekt(e) angelegt, ${bc.mapped} Anforderungen auf G++ gemappt${bc.unmapped ? `, ${bc.unmapped} ohne Mapping` : ''}.`);
+					if (customNameInput) customNameInput.value = '';
+					if (stateInput) stateInput.selectedIndex = 0;
+					if (schutzbedarfInput) schutzbedarfInput.selectedIndex = 0;
+					renderAssetsList();
+					renderTailoredList();
+					refreshRiskUI();
+					return;
+				}
+
 				if (data.profile && data.profile.imports) {
 					isValid = true;
 					if ((data.profile['back-matter']?.resources || []).some(r => (r.rlinks || []).some(rl => /ergaenzungskatalog\.json$/i.test(rl.href || ''))))
@@ -5473,7 +5858,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
 				}
 
 				if (!isValid) {
-					throw new Error("Die Datei muss ein OSCAL 'profile' sein.");
+					throw new Error("Die Datei muss ein OSCAL 'profile' oder eine 'component-definition' sein.");
 				}
 
 				// Speichern im State als identisches, vollwertiges Asset
@@ -5513,13 +5898,16 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
             bpState.components.forEach((c, i) => {
                 const stateBadge = c.state === 'operational' ? 'bg-emerald-900 text-emerald-300' : 'bg-amber-900 text-amber-300';
+                const cdefIsSet = c.cdef && String(c.cdef.source || '').startsWith('set://');
+                const cdefIsLocal = c.cdef && String(c.cdef.source || '').startsWith('local://');
+                const cdefLabel = cdefIsSet ? 'Custom CDef (Set)' : (cdefIsLocal ? 'Custom CDef (Lokal)' : 'BSI-Komponente');
                 const cdefBadge = c.cdef
-                    ? `<span class="px-2 py-0.5 rounded text-[10px] uppercase bg-amber-900 text-amber-300 border border-amber-700" title="Zielobjekt aus der BSI-Komponente „${esc(c.cdef.name)}" (Component Definition, SdT implementation_layer)${c.cdef.reloaded === false ? ' — Quelle beim Seitenstart nicht nachgeladen, Stand aus dem SSP' : ''}">⚙ BSI-Komponente${c.cdef.reloaded === false ? ' ⚠' : ''}</span>`
+                    ? `<span class="px-2 py-0.5 rounded text-[10px] uppercase bg-amber-900 text-amber-300 border border-amber-700" title="Zielobjekt aus Component Definition „${esc(c.cdef.name)}"${c.cdef.reloaded === false ? ' — Quelle beim Seitenstart nicht nachgeladen, Stand aus dem SSP' : ''}">⚙ ${cdefLabel}${c.cdef.reloaded === false ? ' ⚠' : ''}</span>`
                     : '';
                 // Badge-Farbe kommt aus derselben Map wie das Diagramm in der Auswertung.
                 const schutzColor = SCHUTZBEDARF_COLORS[c.schutzbedarf || 'unbestimmt'];
                 list.innerHTML += `
-                    <li class="flex justify-between items-center p-3 bg-slate-900 border border-slate-700 rounded-lg">
+                    <li class="flex justify-between items-center gap-2 p-3 bg-slate-900 border border-slate-700 rounded-lg">
                         <button type="button" onclick="openTailoringSource('${gppAttrArg(c.id)}')" class="flex-1 text-left min-w-0" title="Nur die Controls dieses Assets anzeigen">
                             <div class="flex items-center gap-2 font-bold text-slate-200 text-sm flex-wrap">
                                 ▣ ${esc(c.name)}
@@ -5531,13 +5919,116 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                             </div>
                             <div class="text-xs text-indigo-400 mt-1">+ ${c.controls.size} Controls ${c.cdef ? 'aus der Component Definition (auf G++ gemappt)' : 'importiert'}${c.ngControls?.size ? `, davon ${c.ngControls.size} NG` : ''}</div>
                         </button>
-                        <button onclick="removeAsset(${i})" class="text-red-400 hover:text-red-300 font-bold p-2 text-sm">✕</button>
+                        <div class="flex items-center gap-1 flex-shrink-0">
+                            <button type="button" onclick="openEditAssetModal(${i})" class="px-2.5 py-1.5 bg-slate-800 text-blue-300 hover:bg-slate-700 border border-slate-700 rounded text-xs font-bold transition-colors" title="Asset bearbeiten (Name, Status, Schutzbedarf, Beschreibung)">✎</button>
+                            <button type="button" onclick="removeAsset(${i})" class="text-red-400 hover:text-red-300 font-bold p-2 text-sm" title="Asset entfernen">✕</button>
+                        </div>
                     </li>
                 `;
             });
             // Ab elf Zielobjekten ein Suchfeld als erster Eintrag (Kern: gppListFilter).
             if (typeof gppListFilter === 'function') gppListFilter(list, { item: ':scope > li', placeholder: 'Zielobjekte filtern …' });
         }
+
+        let currentEditAssetIndex = -1;
+        window.openEditAssetModal = function (index) {
+            const c = bpState.components[index];
+            if (!c) return;
+            currentEditAssetIndex = index;
+            document.getElementById('edit-asset-name').value = c.name || '';
+            document.getElementById('edit-asset-state').value = c.state || 'operational';
+            document.getElementById('edit-asset-schutzbedarf').value = c.schutzbedarf || '';
+            document.getElementById('edit-asset-description').value = c.description || c.cdef?.description || '';
+            const typeSel = document.getElementById('edit-asset-type');
+            if (typeSel) {
+                const curType = c.cdef ? (c.cdef.type || '') : (c.explicitComponentType || (c.ohneKategorie && OSCAL_COMPONENT_TYPES.has(String(c.aiComponentType || '').toLowerCase()) ? String(c.aiComponentType).toLowerCase() : ''));
+                typeSel.value = OSCAL_COMPONENT_TYPES.has(curType) ? curType : '';
+            }
+            const provEl = document.getElementById('edit-asset-provenance');
+            if (provEl) {
+                const parts = [];
+                if (c.cdef) parts.push(`Component Definition: ${c.cdef.name}`);
+                else if (c.source) parts.push(`Profil: ${c.profilTitel || String(c.source).split('/').pop()}`);
+                else parts.push('Ohne Profil-Zuordnung');
+                parts.push(`${c.controls?.size || 0} Controls`);
+                provEl.textContent = parts.join(' · ');
+            }
+            const profWrap = document.getElementById('edit-asset-profile-wrap');
+            const profSel = document.getElementById('edit-asset-profile');
+            if (profWrap && profSel) {
+                if (c.ohneKategorie && !c.cdef && !c.source && bpState.zielobjektProfiles.length) {
+                    profWrap.classList.remove('hidden');
+                    profSel.innerHTML = '<option value="">— Ohne Kategorie-Profil belassen —</option>' +
+                        bpState.zielobjektProfiles.map(p => `<option value="${escapeHTML(p.url)}">${escapeHTML(p.kategorie)}</option>`).join('');
+                } else {
+                    profWrap.classList.add('hidden');
+                    profSel.value = '';
+                }
+            }
+            document.getElementById('edit-asset-modal').classList.remove('hidden');
+        };
+
+        window.closeEditAssetModal = function () {
+            document.getElementById('edit-asset-modal').classList.add('hidden');
+            currentEditAssetIndex = -1;
+        };
+
+        window.saveEditedAsset = async function () {
+            const c = bpState.components[currentEditAssetIndex];
+            if (!c) return closeEditAssetModal();
+            const newName = (document.getElementById('edit-asset-name')?.value || '').trim();
+            if (!newName) { alert('Bitte einen Asset-Namen angeben.'); return; }
+            const newState = document.getElementById('edit-asset-state')?.value || 'operational';
+            const newSchutzbedarf = document.getElementById('edit-asset-schutzbedarf')?.value ?? '';
+            const newDesc = (document.getElementById('edit-asset-description')?.value || '').trim();
+            const newType = document.getElementById('edit-asset-type')?.value || '';
+            const newProfileUrl = document.getElementById('edit-asset-profile')?.value || '';
+
+            const schutzChanged = (c.schutzbedarf || '') !== newSchutzbedarf;
+            c.name = newName;
+            c.state = newState;
+            c.schutzbedarf = newSchutzbedarf;
+            if (schutzChanged) c.schutzbedarfHerkunft = newSchutzbedarf ? 'manuell' : 'unbestimmt';
+            c.description = newDesc;
+            if (c.cdef) {
+                if (newDesc) c.cdef.description = newDesc;
+                if (newType) c.cdef.type = newType;
+            } else {
+                if (newType) c.explicitComponentType = newType;
+                else delete c.explicitComponentType;
+            }
+
+            if (newProfileUrl && c.ohneKategorie && !c.cdef) {
+                toggleLoader(true, `Lade Zielobjekt-Profil für ${newName}...`);
+                try {
+                    const res = await fetch(newProfileUrl);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    const extracted = profileControlIds(data);
+                    const keptCustom = new Set([...(c.controls || [])].filter(cid => bpState.customControls.has(cid)));
+                    keptCustom.forEach(cid => extracted.add(cid));
+                    c.source = newProfileUrl;
+                    c.controls = extracted;
+                    c.ohneKategorie = false;
+                    const profEntry = bpState.zielobjektProfiles.find(p => p.url === newProfileUrl);
+                    if (profEntry) c.kategorie = profEntry.kategorie;
+                } catch (e) {
+                    alert('Profil konnte nicht geladen werden: ' + e.message);
+                    toggleLoader(false);
+                    return;
+                } finally {
+                    toggleLoader(false);
+                }
+            }
+
+            closeEditAssetModal();
+            renderAssetsList();
+            renderTailoredList(document.getElementById('tailoring-search-input')?.value || '');
+            refreshRiskUI();
+            renderStats();
+            scheduleLiveSync();
+            aiLog('ok', `Asset „${c.name}" aktualisiert (Status: ${c.state}, Schutzbedarf: ${c.schutzbedarf || 'unbestimmt'}).`);
+        };
 
         window.removeAsset = function (i) {
             const removed = bpState.components[i];
@@ -5748,6 +6239,50 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             renderTailoredList(document.getElementById('tailoring-search-input')?.value || '');
         };
 
+        /* Ermittelt den im Tailoring gesetzten Wert für einen Parameter — zuerst im
+           aktuellen Quellenkontext, hilfsweise global im Profil (set-parameters gelten
+           in OSCAL profilweit pro param-id). */
+        function findSetParameterValue(paramId, sourceMods) {
+            const local = (sourceMods || []).find(m => m.type === 'set-parameter' && m.paramId === paramId);
+            if (local && local.value) return local.value;
+            for (const mods of bpState.modifications.values()) {
+                const hit = (mods || []).find(m => m.type === 'set-parameter' && m.paramId === paramId && m.value);
+                if (hit) return hit.value;
+            }
+            return '';
+        }
+
+        /* Ersetzt OSCAL-Parameter-Platzhalter {{ insert: param, <id> }} im Control-Text:
+           gesetzte Tailoring-Parameter erscheinen farbig hervorgehoben anstelle des
+           Platzhalters, Mindeststandard-Werte in Bernstein, offene Parameter dezent
+           mit ihrem Katalog-Label (Issue #67 #1). */
+        const TAILORING_PARAM_RE = /{{\s*insert:\s*param,\s*([a-zA-Z0-9._-]+)\s*}}/g;
+        function renderControlProseWithParams(text, info, sourceMods) {
+            const raw = String(text || '');
+            if (!raw) return { html: '', plain: '' };
+            const paramById = new Map((info?.params || []).map(p => [p.id, p]));
+            const plain = raw.replace(TAILORING_PARAM_RE, (_m, pid) => {
+                const customVal = findSetParameterValue(pid, sourceMods);
+                if (customVal) return customVal;
+                const p = paramById.get(pid);
+                if (p?.values?.length) return p.values[0];
+                return `[${p?.label || pid}]`;
+            });
+            const html = escapeHTML(raw).replace(TAILORING_PARAM_RE, (_m, pid) => {
+                const p = paramById.get(pid);
+                const catDefault = (p?.values?.length ? p.values.join(' · ') : (p?.label || pid));
+                const customVal = findSetParameterValue(pid, sourceMods);
+                if (customVal) {
+                    return `<span class="tailoring-param-set" title="Gesetzter Parameter ${escapeHTML(pid)} (Katalogwert: ${escapeHTML(catDefault)})">${escapeHTML(customVal)}</span>`;
+                }
+                if (p?.mstValue && p.values?.length) {
+                    return `<span class="tailoring-param-mst" title="Mindeststandard ${escapeHTML(p.mstValue)} (${escapeHTML(pid)})">${escapeHTML(p.values[0])}</span>`;
+                }
+                return `<span class="tailoring-param-default" title="Parameter ${escapeHTML(pid)} (nicht angepasst)">[${escapeHTML(catDefault)}]</span>`;
+            });
+            return { html, plain };
+        }
+
         function renderTailoredList(filterTerm = '') {
             const list = document.getElementById('tailored-list');
             if (!list) return;
@@ -5772,13 +6307,16 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 if (typeof gppListFilter === 'function') gppListFilter(nav, { item: ':scope > button', placeholder: 'Quellen filtern …' });
             }
 
-            function renderGroup(source, filteredControls) {
+            function renderGroup(source, filteredControls, totalInGroup = filteredControls.length) {
+                const countLabel = filteredControls.length < totalInGroup
+                    ? `${filteredControls.length} von ${totalInGroup}`
+                    : `${totalInGroup}`;
                 let html = `
                     <div class="border border-slate-700 rounded-lg overflow-hidden">
                         <div class="w-full flex justify-between items-center p-3 bg-slate-800 border-b border-slate-700">
                             <div class="flex items-center gap-2">
                                 ${source.badgeHtml}
-                                <h4 class="text-sm font-bold text-slate-300 uppercase">${escapeHTML(source.title)} (${filteredControls.length})</h4>
+                                <h4 class="text-sm font-bold text-slate-300 uppercase">${escapeHTML(source.title)} (${countLabel})</h4>
                             </div>
                         </div>
                         <ul class="p-3 space-y-2 bg-slate-900/50">
@@ -5799,7 +6337,8 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     if (info?.ngNew) badges += ngBadge('ml-1', `Control des NG-Ergänzungskatalogs (nutzergeneriert, NTT DATA) zu Anforderung ${info.ed23Anforderung || '?'} des Bausteins ${info.ngNew}`);
                     if (isMuss) badges += `<span class="bg-red-900/50 text-red-300 border border-red-700 text-[10px] px-2 py-0.5 rounded font-bold ml-1">MUSS</span>`;
 
-                    const safeTextForTitle = info?.text ? escapeHTML(info.text) : '';
+                    const proseRendered = info?.text ? renderControlProseWithParams(info.text, info, mods) : { html: '', plain: '' };
+                    const safeTextForTitle = proseRendered.plain ? escapeHTML(proseRendered.plain) : '';
                     const argCid = gppAttrArg(cid);
                     const argSourceId = gppAttrArg(source.id);
                     const argSourceTitle = gppAttrArg(source.title);
@@ -5813,7 +6352,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                                     ${badges}
                                 </div>
                                 <div class="text-xs font-semibold text-slate-300 truncate">${escapeHTML(info?.title || 'Titel nicht im Basis-Katalog')}</div>
-                                ${info?.text ? `<div class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed" title="${safeTextForTitle}">${escapeHTML(info.text)}</div>` : ''}
+                                ${proseRendered.html ? `<div class="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed" title="${safeTextForTitle}">${proseRendered.html}</div>` : ''}
                                 ${info?.mstErgaenzungen?.length ? `<div class="text-[11px] text-amber-200/80 mt-1 leading-relaxed">${info.mstErgaenzungen.map(x => `<span class="font-bold">${escapeHTML(x.by)}:</span> ${escapeHTML(x.prose)}`).join('<br>')}</div>` : ''}
                                 ${info?.ngNew ? `<div class="text-[11px] text-fuchsia-200/80 mt-1">NG-Ergänzung zu ${escapeHTML(info.ed23Anforderung || info.ngNew)} — nutzergeneriert, nicht vom BSI</div>` : ''}
                             </div>
@@ -5851,7 +6390,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 if (remaining <= 0) return;
                 const visible = group.controls.slice(0, remaining);
                 remaining -= visible.length;
-                if (visible.length) fullHtml += renderGroup(group.source, visible);
+                if (visible.length) fullHtml += renderGroup(group.source, visible, group.controls.length);
             });
             if (total > tailoringView.limit) {
                 fullHtml += `<button type="button" onclick="showMoreTailoringControls()" class="w-full p-3 bg-slate-800 border border-slate-700 rounded-lg text-sm font-bold text-emerald-300 hover:bg-slate-700">Weitere Controls anzeigen (${tailoringView.limit} von ${total})</button>`;
@@ -5997,6 +6536,8 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             bpState.modifications.set(modKey, mods);
             refreshModifyList();
             renderModifyAlterList();
+            renderTailoredList(document.getElementById('tailoring-search-input')?.value || '');
+            scheduleLiveSync();
         }
 
         /* Vorhandene Text-Ergänzungen im Alter-Reiter — editierbar, nicht nur
@@ -6065,6 +6606,8 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             bpState.modifications.get(`${currentModifySourceId}||${currentActiveControlId}`).splice(i, 1);
             refreshModifyList();
             renderModifyAlterList();
+            renderTailoredList(document.getElementById('tailoring-search-input')?.value || '');
+            scheduleLiveSync();
         }
 
         // --- SECTION 4: RISK ANALYSIS ---
@@ -6573,8 +7116,10 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             return /_Custom_Catalog\.json$/i.test(h) || /^custom-controls-catalog\.json$/i.test(h);
         }
 
-        async function importFromSSPAndProfile(ssp, profile, customCatalog = null) {
+        async function importFromSSPAndProfile(ssp, profile, customCatalog = null, { preserveUnappliedCheckpoint = false } = {}) {
             // Reset mutable parts of state (keep base catalog + its index)
+            const prevUnappliedAnalysis = (preserveUnappliedCheckpoint && bpState.aiAnalysis && !bpState.aiAnalysisApplied)
+                ? bpState.aiAnalysis : null;
             const baseCatalog = bpState.catalogs[0];
             bpState.catalogs = [baseCatalog];
             bpState.controlsIndex = new Map();
@@ -6596,7 +7141,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             bpState.riskData = [];
             bpState.customControls = new Map();
             bpState.customCatalogUuid = customCatalog?.uuid || crypto.randomUUID();
-            bpState.aiAnalysis = null;
+            bpState.aiAnalysis = prevUnappliedAnalysis;
             bpState.aiAnalysisApplied = false;
             bpState.aiImportedControlIds = new Set();
             bpState.aiImportedComponentIds = new Set();
@@ -6686,12 +7231,46 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             if (bpState.catalogs.some(c => c.kind === 'mindeststandard')) { rebuildMindeststandardOverlays(); renderMindeststandardList(); }
 
             // --- Methodik, Praktiken, Assets (from SSP components) ---
+            /* Defensiv gegen bereits beschädigte SSPs mit doppelten Komponenten-UUIDs
+               (ERRATA E-008): nach UUID zusammenführen und zusätzliche Props (z. B.
+               identified-risk, source-id) sowie Links aus früheren Duplikaten erhalten. */
+            const dedupedSspComponents = [];
+            const sspCompByUuid = new Map();
+            const mergeUniqueArr = (base = [], extra = []) => {
+                const seen = new Set(base.map(x => JSON.stringify(x)));
+                extra.forEach(x => { const k = JSON.stringify(x); if (!seen.has(k)) { seen.add(k); base.push(x); } });
+                return base;
+            };
+            let mergedDupComps = 0;
+            for (const rawComp of sspComponents) {
+                if (!rawComp || !rawComp.uuid) { dedupedSspComponents.push(rawComp); continue; }
+                const prev = sspCompByUuid.get(rawComp.uuid);
+                if (!prev) {
+                    const copy = {
+                        ...rawComp,
+                        ...(rawComp.props ? { props: rawComp.props.slice() } : {}),
+                        ...(rawComp.links ? { links: rawComp.links.slice() } : {}),
+                        ...(rawComp['responsible-roles'] ? { 'responsible-roles': rawComp['responsible-roles'].slice() } : {}),
+                    };
+                    sspCompByUuid.set(rawComp.uuid, copy);
+                    dedupedSspComponents.push(copy);
+                } else {
+                    mergedDupComps++;
+                    if (rawComp.props?.length) prev.props = mergeUniqueArr(prev.props || [], rawComp.props);
+                    if (rawComp.links?.length) prev.links = mergeUniqueArr(prev.links || [], rawComp.links);
+                    if (rawComp['responsible-roles']?.length) prev['responsible-roles'] = mergeUniqueArr(prev['responsible-roles'] || [], rawComp['responsible-roles']);
+                    if (!prev.description && rawComp.description) prev.description = rawComp.description;
+                }
+            }
+            if (mergedDupComps > 0) aiLog('warn', `SSP-Import: ${mergedDupComps} doppelte Komponenten-Einträge (identische UUID) bereinigt; Props & Links zusammengeführt.`);
+
             // BSI-Komponenten (Link rel="component-definition") werden hier nur
             // eingesammelt und unten gemeinsam je Quell-CDef wiederhergestellt.
             const bsiSspComponents = [];
+            const seenComponentIds = new Set();
             let riskCompUuid = null;
             if (ssp) {
-                for (const c of sspComponents) {
+                for (const c of dedupedSspComponents) {
                     if (!c.title) continue;
                     if (c.type === 'this-system') continue;
                     if (c.title === 'Risikoanalyse Controls') { riskCompUuid = c.uuid; continue; }
@@ -6731,6 +7310,9 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     // Praktik (process component — new schema — or legacy process profile)
                     if (c.title.startsWith('Prozess:') && href) {
                         const name = c.title.replace('Prozess:', '').trim();
+                        const kuerzel = praktikKuerzelFromUrl(href, name);
+                        // Deduplizieren über Kürzel statt volle URL (Commit-Pin-Wechsel main → SHA, ERRATA E-008)
+                        if (findPraktikEntryByKuerzel(kuerzel, name)) continue;
                         try {
                             const res = await fetch(href);
                             const data = await res.json();
@@ -6742,10 +7324,15 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                                     });
                                 });
                             }
-                            bpState.praktiken.set(href, { id: c.uuid, name, url: href, controls });
+                            bpState.praktiken.set(href, { id: c.uuid, kuerzel, name, url: href, controls });
                         } catch (e) { console.warn('Praktik konnte nicht geladen werden', href, e); }
                         continue;
                     }
+
+                    if (c.uuid && seenComponentIds.has(c.uuid)) continue;
+                    const aiSourceIdProp = (c.props || []).find(p => p && p.ns === OSCAL_NAMESPACES.aiDocumentAnalysis && p.name === 'source-id');
+                    const origTypeProp = (c.props || []).find(p => p && p.ns === OSCAL_NAMESPACES.aiDocumentAnalysis && p.name === 'component-type-original');
+                    const extraRiskProps = (c.props || []).filter(p => p && p.name === 'identified-risk');
 
                     // Asset component: erkennbar am Profil-Link, NICHT am OSCAL-Typ —
                     // mapZielobjektComponentType vergibt hardware/software/network/
@@ -6781,6 +7368,11 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                                 state: c.status?.state || 'operational',
                                 schutzbedarf: schutzProp?.value || ((c.props || []).some(p => p.name === 'sicherheitsniveau-herkunft' && p.value === 'unbestimmt') ? '' : 'normal-SdT'),
                                 ...(customCompDesc ? { description: customCompDesc } : {}),
+                                // sourceId wiederherstellen — sonst hängt applyAIMappingsToWorkspace
+                                // das Asset bei jedem Neuladen erneut an (UUID-Explosion, ERRATA E-008).
+                                ...(aiSourceIdProp?.value ? { sourceId: aiSourceIdProp.value, aiGenerated: true } : {}),
+                                ...(origTypeProp?.value ? { aiComponentType: origTypeProp.value } : {}),
+                                ...(extraRiskProps.length ? { preservedRiskProps: extraRiskProps } : {}),
                                 controls: profileControlIds(data)
                             };
                             if (!quelle.startsWith('set://')) applyEd23Extras(comp, await loadEd23ProfileExtras(data, quelle), data);
@@ -6791,14 +7383,15 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                                 if (h.titel) comp.profilTitel = h.titel;
                             }
                             bpState.components.push(comp);
+                            if (c.uuid) seenComponentIds.add(c.uuid);
                         } catch (e) { console.warn('Asset konnte nicht geladen werden', quelle, e); }
-                    } else if (!(c.props || []).some(p => p.ns === OSCAL_NAMESPACES.aiDocumentAnalysis && p.name === 'source-id')) {
+                    } else if (!aiSourceIdProp) {
                         /* Manuell oder per Agent angelegte eigenstaendige SSP-Komponente ohne Profil-Link
                            (ohneKategorie): beim Re-Import erhalten, damit der 30s-Generator-Sync sie nicht loescht. */
                         const schutzProp = (c.props || []).find(p => p.name === 'sicherheitsniveau');
                         const assignedControls = new Set();
                         (ssp['control-implementation']?.['implemented-requirements'] || []).forEach(r => {
-                            if (r['control-id'] && (r['by-components'] || []).some(bc => bc['component-uuid'] === c.uuid)) {
+                            if (r['control-id'] && r['control-id'] !== 'PLACEHOLDER' && (r['by-components'] || []).some(bc => bc['component-uuid'] === c.uuid)) {
                                 assignedControls.add(r['control-id']);
                             }
                         });
@@ -6810,19 +7403,25 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                             state: c.status?.state || 'operational',
                             schutzbedarf: schutzProp?.value || '',
                             description: c.description || '',
-                            aiComponentType: c.type || 'software',
+                            aiComponentType: origTypeProp?.value || c.type || 'software',
+                            ...(extraRiskProps.length ? { preservedRiskProps: extraRiskProps } : {}),
                             controls: assignedControls,
                             ohneKategorie: true,
                         });
+                        if (c.uuid) seenComponentIds.add(c.uuid);
                     }
                 }
 
                 // --- Zielobjekte aus BSI-Komponenten (CDefs) wiederherstellen ---
                 if (bsiSspComponents.length) {
                     const cdefAssets = await restoreCdefAssetsFromSSP(ssp, bsiSspComponents);
-                    cdefAssets.forEach(a => bpState.components.push(a));
+                    cdefAssets.forEach(a => {
+                        if (a.id && seenComponentIds.has(a.id)) return;
+                        bpState.components.push(a);
+                        if (a.id) seenComponentIds.add(a.id);
+                    });
                     const stale = cdefAssets.filter(a => a.cdef.reloaded === false).length;
-                    aiLog(stale ? 'warn' : 'ok', `${cdefAssets.length} Zielobjekt(e) aus BSI-Komponenten wiederhergestellt${stale ? ` (${stale} davon ohne Nachladen der Quelle)` : ''}.`);
+                    aiLog(stale ? 'warn' : 'ok', `${cdefAssets.length} Zielobjekt(e) aus Component Definitions wiederhergestellt${stale ? ` (${stale} davon ohne Nachladen der Quelle)` : ''}.`);
                 }
 
                 // --- Manual controls: implemented-requirements whose by-components target the risk component
@@ -6997,17 +7596,9 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             // --- Re-render UI ---
             renderCatalogsList();
             renderAssetsList();
-            // Prozess-Liste passend zur importierten Methodik (Standard/Erweitert) neu laden,
-            // damit die wiederhergestellten Prozesse als angehakt erscheinen.
+            // Prozess-Liste passend zur importierten Methodik (Standard/Erweitert) neu laden;
+            // fetchPraktikenProfiles() hakt alle per Kürzel oder URL vorhandenen Praktiken an.
             await fetchPraktikenProfiles();
-            // Re-check praktik checkboxes that matched
-            document.querySelectorAll('#praktiken-container input[type="checkbox"]').forEach(cb => {
-                const handler = cb.getAttribute('onchange') || '';
-                // URLs live inside the onchange attribute string — match against loaded praktiken
-                for (const url of bpState.praktiken.keys()) {
-                    if (handler.includes(url)) { cb.checked = true; break; }
-                }
-            });
             renderTailoredList();
             refreshRiskUI();
         }
@@ -7161,6 +7752,20 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             };
         }
 
+        /* Gesamtzahl eindeutiger, realer Controls der Blaupause (ohne PLACEHOLDER) —
+           identisch zur Vereinigung aller Quellen in Profil und SSP (Issue #67 #8). */
+        function collectAllUniqueBlueprintControls() {
+            const ids = new Set();
+            const addAll = s => (s || []).forEach(cid => { if (cid && cid !== 'PLACEHOLDER') ids.add(cid); });
+            addAll(bpState.methodik.controls);
+            bpState.praktiken.forEach(p => addAll(p.controls));
+            bpState.components.forEach(c => addAll(c.controls));
+            bpState.catalogs.slice(1).forEach(cat => addAll(cat.controls));
+            addAll(bpState.manualControls);
+            addAll(bpState.customControls.keys());
+            return ids;
+        }
+
         async function syncBlueprint() {
             if (typeof gppArtefacts === 'undefined' || !bpState.catalogs.length) return;
             const fp = _genInputs();
@@ -7193,10 +7798,11 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     await gppArtefacts.remove(_customCatArtId).catch(() => {});
                     _customCatArtId = '';
                 }
+                const profUniqueIds = profileControlIds(profileData);
                 const savedProf = await gppArtefacts.save({
                     stage: 'model', kind: 'profile', tool: GPP_TOOL_ID,
                     title: `${t} — OSCAL-Profil`, filename: `${safeName}_Profile.json`, data: profileData,
-                    meta: { controls: (profileData.profile.imports || []).reduce((s, imp) => s + (imp['include-controls'] || []).reduce((x, ic) => x + (ic['with-ids'] || []).length, 0), 0) },
+                    meta: { controls: profUniqueIds.size },
                 });
                 /* Profile sind keine Einzelstücke (mehrere Bausteine sind legitim) —
                    die eigene alte Ablage nach einer Titeländerung räumen wir selbst. */
@@ -7228,18 +7834,21 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 const prev = await gppArtefacts.latest('ssp');
                 const carried = mergeEditorWork(sspData['system-security-plan'], prev?.data?.['system-security-plan'] || null);
                 const reqs = sspData['system-security-plan']?.['control-implementation']?.['implemented-requirements'] || [];
+                const realReqIds = new Set(reqs.map(r => r && r['control-id']).filter(cid => cid && cid !== 'PLACEHOLDER'));
+                const scopedIds = new Set([...collectAllUniqueBlueprintControls(), ...realReqIds]);
                 await gppArtefacts.save({
                     stage: 'model', kind: 'ssp', tool: GPP_TOOL_ID,
                     title: `${t} — SSP`, filename: `${safeName}_SSP.json`, data: sspData,
                     meta: {
-                        controls: reqs.length,
+                        controls: scopedIds.size,
+                        implementedControls: realReqIds.size,
                         customControls: bpState.customControls.size,
                         profile: `${safeName}_Profile.json`,
                         profileSha256: profileHash,
                         ...(customCatOpts ? { customCatalog: customCatOpts.customCatFileName, customCatalogSha256: customCatOpts.customCatSha256 } : {})
                     },
                 });
-                aiLog('ok', `Blaupause ins Set geschrieben: ${customCatOpts ? `Custom Catalog (${bpState.customControls.size}) + ` : ''}Profil + SSP mit ${reqs.length} Controls${carried ? ` (${carried} Editor-Einträge übernommen)` : ''} — Editor und Prüfung lesen automatisch mit.`);
+                aiLog('ok', `Blaupause ins Set geschrieben: ${customCatOpts ? `Custom Catalog (${bpState.customControls.size}) + ` : ''}Profil + SSP mit ${scopedIds.size} Controls (${realReqIds.size} mit Detail-Eintrag)${carried ? `, ${carried} Editor-Einträge übernommen` : ''} — Editor und Prüfung lesen automatisch mit.`);
             if (typeof gppWriteBlockedBanner === 'function') gppWriteBlockedBanner.clear();
         }
 
@@ -7626,9 +8235,31 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     value: c.sourceId,
                     remarks: 'Aus der KI-gestützten Dokumentanalyse übernommen.'
                 });
+                /* OSCAL-Komponententyp (ERRATA E-008): Freitexttypen aus der KI-Analyse
+                   ("Endgeräte", "Fahrzeuge" …) dürfen nie roh in component.type landen —
+                   immer über mapFreeTextComponentType() auf das OSCAL-Vokabular abbilden
+                   und die Originalbezeichnung in component-type-original sichern. */
+                const mappedType = c.explicitComponentType
+                    ? mapFreeTextComponentType(c.explicitComponentType)
+                    : (c.ohneKategorie && c.aiComponentType
+                        ? mapFreeTextComponentType(c.aiComponentType)
+                        : mapZielobjektComponentType(kategorieSlug || c.source, c.bausteine));
+                const rawAiType = cleanAIString(c.aiComponentType);
+                if (rawAiType && rawAiType.toLowerCase() !== mappedType) {
+                    props.push({
+                        name: 'component-type-original',
+                        ns: OSCAL_NAMESPACES.aiDocumentAnalysis,
+                        value: rawAiType,
+                        remarks: `Typbezeichnung aus der Dokumentanalyse, abgebildet auf OSCAL-Typ "${mappedType}".`
+                    });
+                }
+                if (Array.isArray(c.preservedRiskProps) && c.preservedRiskProps.length) {
+                    const seenProps = new Set(props.map(p => JSON.stringify(p)));
+                    c.preservedRiskProps.forEach(rp => { const k = JSON.stringify(rp); if (!seenProps.has(k)) { seenProps.add(k); props.push(rp); } });
+                }
                 sspComponents.push({
                     uuid: c.id,
-                    type: (c.ohneKategorie && c.aiComponentType) || mapZielobjektComponentType(kategorieSlug || c.source, c.bausteine),
+                    type: mappedType,
                     title: c.name,
                     // Substanzbeschreibung schlägt Generator-Boilerplate (SSP-7)
                     description: hatProfil
@@ -7709,11 +8340,24 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 });
             });
             const appendAIComponent = (item, type) => {
+                /* Vom Nutzer in Methodik & Assets explizit abgewählte KI-Prozesse nicht
+                   erneut als Phantom-Komponente in den SSP schreiben (Issue #67 #4). */
+                if (type === 'process' && item.praktikRemoved) return;
                 const normalizedName = cleanAIString(item.name).toLowerCase();
                 const sourceKey = cleanAIString(item.sourceId).toLowerCase();
-                const existing = (sourceKey && componentBySourceId.get(sourceKey)) || sspComponents.find(component =>
-                    cleanAIString(component.title).replace(/^Prozess:\s*/i, '').toLowerCase() === normalizedName
-                );
+                let existing = (item.componentUuid && sspComponents.find(c => c.uuid === item.componentUuid))
+                    || (sourceKey && componentBySourceId.get(sourceKey))
+                    || sspComponents.find(component =>
+                        cleanAIString(component.title).replace(/^Prozess:\s*/i, '').toLowerCase() === normalizedName
+                    );
+                /* Prozess, der bereits als Praktik in bpState.praktiken hängt: auf diese
+                   Praktik-Komponente zeigen statt einen zweiten Prozess im SSP anzulegen. */
+                if (!existing && type === 'process' && (item.praktik || item.praktikProfileUrl)) {
+                    const matchedPraktik = findPraktikEntryByKuerzel(item.praktik || item.praktikProfileUrl, item.name);
+                    if (matchedPraktik) {
+                        existing = sspComponents.find(c => c.uuid === matchedPraktik[1].id) || null;
+                    }
+                }
                 const componentUuid = existing?.uuid || item.componentUuid || crypto.randomUUID();
                 if (!existing) {
                     const props = [
@@ -7817,11 +8461,13 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 const comp = sspComponents.find(c => c.uuid === targetUuid);
                 if (comp) {
                     if (!comp.props) comp.props = [];
-                    comp.props.push({
-                        name: "identified-risk",
-                        value: r.title,
-                        remarks: `Schaden: ${r.impact}, Wahrscheinlichkeit: ${r.likelihood}.${r.likelihoodSource || r.impactSource ? ` Quellskala: ${r.likelihoodSource || '?'} / ${r.impactSource || '?'}${r.riskLevelSource ? `, Risiko ${r.riskLevelSource}` : ''}.` : ''}${r.evaluated === false ? ' Nicht bewertet (Gefährdungsübersicht).' : ''} ${r.description}`
-                    });
+                    if (!comp.props.some(p => p.name === 'identified-risk' && p.value === r.title)) {
+                        comp.props.push({
+                            name: "identified-risk",
+                            value: r.title,
+                            remarks: `Schaden: ${r.impact}, Wahrscheinlichkeit: ${r.likelihood}.${r.likelihoodSource || r.impactSource ? ` Quellskala: ${r.likelihoodSource || '?'} / ${r.impactSource || '?'}${r.riskLevelSource ? `, Risiko ${r.riskLevelSource}` : ''}.` : ''}${r.evaluated === false ? ' Nicht bewertet (Gefährdungsübersicht).' : ''} ${r.description}`
+                        });
+                    }
                 }
             });
 
@@ -7839,12 +8485,14 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     const component = sspComponents.find(entry => entry.uuid === targetUuid);
                     if (!component) return;
                     if (!component.props) component.props = [];
-                    component.props.push({
-                        name: 'identified-risk',
-                        ns: OSCAL_NAMESPACES.aiDocumentAnalysis,
-                        value: risk.title,
-                        remarks: `Schaden: ${risk.impact}, Wahrscheinlichkeit: ${risk.likelihood}. ${risk.description}${risk.threat ? ` Bedrohung: ${risk.threat}` : ''}`
-                    });
+                    if (!component.props.some(p => p.name === 'identified-risk' && p.value === risk.title)) {
+                        component.props.push({
+                            name: 'identified-risk',
+                            ns: OSCAL_NAMESPACES.aiDocumentAnalysis,
+                            value: risk.title,
+                            remarks: `Schaden: ${risk.impact}, Wahrscheinlichkeit: ${risk.likelihood}. ${risk.description}${risk.threat ? ` Bedrohung: ${risk.threat}` : ''}`
+                        });
+                    }
                 });
             });
 
@@ -8192,6 +8840,30 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             });
             if (characteristicProps.length) systemCharacteristics.props = characteristicProps;
 
+            // Letzte Sicherheitsstufe gegen doppelte Komponenten-UUIDs im Export (ERRATA E-008):
+            // bei Kollision werden Props/Links zusammengeführt statt zwei Komponenten mit
+            // identischer UUID in system-implementation.components zu schreiben.
+            const uniqueSspComponents = [];
+            const seenSspCompUuid = new Map();
+            const mergeCompArr = (dst = [], src = []) => {
+                const seen = new Set(dst.map(x => JSON.stringify(x)));
+                src.forEach(x => { const k = JSON.stringify(x); if (!seen.has(k)) { seen.add(k); dst.push(x); } });
+                return dst;
+            };
+            sspComponents.forEach(comp => {
+                if (!comp || !comp.uuid) { uniqueSspComponents.push(comp); return; }
+                const kept = seenSspCompUuid.get(comp.uuid);
+                if (!kept) {
+                    seenSspCompUuid.set(comp.uuid, comp);
+                    uniqueSspComponents.push(comp);
+                } else {
+                    if (comp.props?.length) kept.props = mergeCompArr(kept.props || [], comp.props);
+                    if (comp.links?.length) kept.links = mergeCompArr(kept.links || [], comp.links);
+                    if (comp['responsible-roles']?.length) kept['responsible-roles'] = mergeCompArr(kept['responsible-roles'] || [], comp['responsible-roles']);
+                    if (!kept.description && comp.description) kept.description = comp.description;
+                }
+            });
+
             // Pin-Muster (Grundregel 8): import-profile als Fragment auf eine
             // back-matter-Resource; deren SHA-256 nagelt die Schwester-Profildatei fest.
             const profileResUuid = crypto.randomUUID();
@@ -8202,7 +8874,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     metadata,
                     "import-profile": { href: `#${profileResUuid}` },
                     "system-characteristics": systemCharacteristics,
-                    "system-implementation": { components: sspComponents },
+                    "system-implementation": { components: uniqueSspComponents },
                     "control-implementation": { description: "Spezifische Risikomitigierung, manuelle Controls und Prozesse", "implemented-requirements": reqs.length > 0 ? reqs : [{ uuid: crypto.randomUUID(), "control-id": "PLACEHOLDER", remarks: "Empty" }] }
                 }
             };
@@ -8274,10 +8946,13 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             // der by-components zeigen als Fragment hierauf.
             cdefResourceUuids.forEach((resUuid, key) => {
                 const meta = cdefResourceMeta.get(key) || {};
+                const isCustom = String(meta.source || '').startsWith('set://') || String(meta.source || '').startsWith('local://');
                 backMatterResources.push({
                     uuid: resUuid,
-                    title: `BSI-Komponente (Component Definition): ${meta.name || bsiComponentNameFromUrl(meta.source)}`,
-                    description: 'Quell-Component-Definition aus der Stand-der-Technik-Bibliothek (implementation_layer). Komponenten und Vorlagentexte wurden bei der Generierung per Kopie instanziiert (kein Live-Import); Änderungen an der Quelle wirken nicht automatisch auf diesen SSP.',
+                    title: `${isCustom ? 'Komponente' : 'BSI-Komponente'} (Component Definition): ${meta.name || bsiComponentNameFromUrl(meta.source)}`,
+                    description: isCustom
+                        ? 'Benutzerdefinierte Component Definition aus dem aktiven Artefakt-Set. Komponenten und Vorlagentexte wurden bei der Generierung per Kopie instanziiert (kein Live-Import).'
+                        : 'Quell-Component-Definition aus der Stand-der-Technik-Bibliothek (implementation_layer). Komponenten und Vorlagentexte wurden bei der Generierung per Kopie instanziiert (kein Live-Import); Änderungen an der Quelle wirken nicht automatisch auf diesen SSP.',
                     props: [{ name: 'source-type', ns: OSCAL_NAMESPACES.componentDefinition, value: 'component-definition' }],
                     // Ohne bekannte Quelle (aus einem SSP ohne auflösbare Resource
                     // wiederhergestellt) keinen rlink mit leerem href schreiben.
@@ -8478,7 +9153,9 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             }
             grid.innerHTML = cards.join('');
             if (meta) {
-                meta.textContent = `${stats.counts.assets} Assets · ${stats.counts.risks} Risiken · `
+                const uniqueControls = typeof collectAllUniqueBlueprintControls === 'function'
+                    ? collectAllUniqueBlueprintControls().size : 0;
+                meta.textContent = `${uniqueControls} Controls (eindeutig) · ${stats.counts.assets} Assets · ${stats.counts.risks} Risiken · `
                     + `${stats.counts.implementations} Umsetzungsangaben`;
             }
         }

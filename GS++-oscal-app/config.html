@@ -253,7 +253,11 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 
   <div class="card" id="sec-prompts">
     <h2>Prompts</h2>
-    <p class="sub">Jedes Tool meldet seine Prompts beim Start hier an — samt Standardtext. Bearbeitet wird also immer der aktuelle Stand des jeweiligen Tools, ohne dass die Texte doppelt gepflegt werden müssten. Ein Tool, das noch nie geöffnet wurde, taucht erst nach dem ersten Start auf.</p>
+    <p class="sub">Alle Prompts aller Werkzeuge der Sammlung lassen sich hier zentral anzeigen, bearbeiten und auf den Standard zurücksetzen. Fehlende Werkzeuge werden beim Öffnen automatisch einmalig im Hintergrund angemeldet (ohne Daten oder Kataloge zu laden).</p>
+    <div class="row" style="margin-bottom:10px">
+      <button class="btn" id="btn-prompts-refresh" title="Alle Werkzeuge einmalig abfragen, um fehlende oder aktualisierte Standard-Prompts einzulesen">⟳ Alle Tool-Prompts laden</button>
+      <span class="note" id="prompts-sync-note" style="margin:0"></span>
+    </div>
     <div class="tabs" id="prompt-tabs"></div>
     <div id="prompt-body"></div>
   </div>
@@ -369,7 +373,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   </div>
 </main>
 
-<script src="gpp-core.js?v=4.8"></script>
+<script src="gpp-core.js?v=4.9"></script>
 <script>
 /* Diese Seite unterdrückt den selbst einhängenden Status-Chip des Kerns —
    der Zustand steht hier ausführlich im Abschnitt "Zusammenarbeit". */
@@ -527,42 +531,104 @@ for (const tool of GPP_AUSGEZOGEN) {
 }
 
 /* ---------- Prompts (aus der Selbstregistrierung der Tools) ---------- */
+const KNOWN_PROMPT_TOOLS = [
+  { tool: "GSpp-Viewer",               label: "Explorer",                  file: "GSpp-Viewer.html" },
+  { tool: "Baustein_2_Profile",        label: "BSI → G++ Profil",          file: "Baustein_2_Profile.html" },
+  { tool: "ssp_generator",             label: "SSP-Generator",             file: "ssp_generator.html" },
+  { tool: "ssp_ausfuellen",            label: "SSP ausfüllen",             file: "ssp_ausfuellen.html" },
+  { tool: "pruefung_ap_ar",            label: "Prüfung (AP/AR)",           file: "pruefung_ap_ar.html" },
+  { tool: "abarbeiten_POAM_generator", label: "POA&M",                     file: "abarbeiten_POAM_generator.html" },
+  { tool: "oscal-schema-validator",    label: "OSCAL-Validator",           file: "oscal-schema-validator.html" },
+  { tool: "gpp-agent",                 label: "Katalogarbeit-Assistent",   file: null },
+];
+const _toolMetaById = new Map(KNOWN_PROMPT_TOOLS.map(t => [t.tool, t]));
 function promptRegistrations() {
   const out = [];
   for (const k of Object.keys(localStorage)) {
     if (!k.startsWith("gpp:cfg:promptdefaults:")) continue;
     try { out.push(JSON.parse(localStorage.getItem(k))); } catch (e) { /* kaputter Eintrag wird ignoriert */ }
   }
-  return out.sort((a, b) => (a.tool || "").localeCompare(b.tool || ""));
+  const order = id => {
+    const idx = KNOWN_PROMPT_TOOLS.findIndex(t => t.tool === id);
+    return idx >= 0 ? idx : 999;
+  };
+  return out.sort((a, b) => (order(a.tool) - order(b.tool)) || (a.tool || "").localeCompare(b.tool || ""));
 }
 let activeTool = null;
+let _promptBootstrapRunning = false;
+async function bootstrapMissingToolPrompts(forceAll = false) {
+  if (_promptBootstrapRunning) return;
+  const regs = new Set(promptRegistrations().map(r => r.tool));
+  const targets = KNOWN_PROMPT_TOOLS.filter(t => t.file && (forceAll || !regs.has(t.tool)));
+  const note = $("prompts-sync-note");
+  if (!targets.length) {
+    if (note) note.textContent = `${promptRegistrations().length} von ${KNOWN_PROMPT_TOOLS.length} Werkzeugen angemeldet.`;
+    return;
+  }
+  _promptBootstrapRunning = true;
+  if (note) note.textContent = `Lade Prompt-Vorlagen für ${targets.length} Werkzeug(e) …`;
+  try {
+    await Promise.all(targets.map(t => new Promise(resolve => {
+      const iframe = document.createElement("iframe");
+      iframe.hidden = true;
+      iframe.style.display = "none";
+      iframe.setAttribute("aria-hidden", "true");
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        window.removeEventListener("message", onMsg);
+        clearTimeout(timer);
+        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+        resolve();
+      };
+      const onMsg = ev => {
+        if (ev.data && ev.data._gppPromptsRegistered === t.tool) finish();
+      };
+      window.addEventListener("message", onMsg);
+      iframe.addEventListener("load", () => setTimeout(finish, 180));
+      iframe.addEventListener("error", finish);
+      const timer = setTimeout(finish, 4000);
+      iframe.src = `${t.file}?gpp_register_only=1&v=${encodeURIComponent(GPP_CORE_VERSION)}`;
+      document.body.appendChild(iframe);
+    })));
+  } finally {
+    _promptBootstrapRunning = false;
+    renderPrompts();
+    const after = promptRegistrations();
+    if (note) note.textContent = `${after.length} Werkzeug(e) mit insgesamt ${after.reduce((s, r) => s + (r.prompts || []).length, 0)} editierbaren Prompts angemeldet.`;
+  }
+}
 function renderPrompts() {
   const regs = promptRegistrations();
   const tabs = $("prompt-tabs"), body = $("prompt-body");
   if (!regs.length) {
     tabs.innerHTML = "";
-    body.innerHTML = '<div class="empty">Noch kein Tool hat Prompts angemeldet. Öffne die Anwendungen einmal über die <a href="index.html" style="color:var(--accent)">Übersicht</a> — danach sind ihre Prompts hier bearbeitbar.</div>';
+    body.innerHTML = '<div class="empty">Lade Prompt-Vorlagen der Werkzeuge … Falls kein Werkzeug erscheint, klicke auf „⟳ Alle Tool-Prompts laden“ oder öffne die Anwendungen über die <a href="index.html" style="color:var(--accent)">Übersicht</a>.</div>';
     return;
   }
   if (!regs.find(r => r.tool === activeTool)) activeTool = regs[0].tool;
-  tabs.innerHTML = regs.map(r =>
-    `<button data-tool="${r.tool}" class="${r.tool === activeTool ? "active" : ""}">${r.tool} <span class="pill">${r.prompts.length}</span></button>`
-  ).join("");
+  tabs.innerHTML = regs.map(r => {
+    const meta = _toolMetaById.get(r.tool);
+    const title = meta ? meta.label : r.tool;
+    return `<button data-tool="${gppEscapeHtml(r.tool)}" class="${r.tool === activeTool ? "active" : ""}" title="${gppEscapeHtml(r.tool)}">${gppEscapeHtml(title)} <span class="pill">${(r.prompts || []).length}</span></button>`;
+  }).join("");
   tabs.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { activeTool = b.dataset.tool; renderPrompts(); }));
   const reg = regs.find(r => r.tool === activeTool);
   body.innerHTML = reg.prompts.map(p => {
     const stored = localStorage.getItem("gpp:cfg:prompt:" + reg.tool + ":" + p.id);
     const value = stored !== null ? stored : p.default;
     const custom = stored !== null && stored !== p.default;
+    const escId = gppEscapeHtml(p.id);
     return `<div style="margin-bottom:18px">
       <div class="row" style="margin-bottom:6px">
-        <b style="font-size:.85rem">${p.label || p.id}</b>
-        <span class="pill ${custom ? "warn" : ""}">${custom ? "angepasst" : "standard"}</span>
+        <b style="font-size:.85rem">${gppEscapeHtml(p.label || p.id)}</b>
+        <span class="pill ${custom ? "warn" : ""}" data-state="${escId}">${custom ? "angepasst" : "standard"}</span>
         <span class="spacer" style="flex:1"></span>
-        <button class="btn" data-reset="${p.id}">Auf Standard zurücksetzen</button>
+        <button class="btn" data-reset="${escId}">Auf Standard zurücksetzen</button>
       </div>
-      <textarea data-prompt="${p.id}" spellcheck="false">${value.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</textarea>
-      <div class="note" data-ph="${p.id}"></div>
+      <textarea data-prompt="${escId}" spellcheck="false">${value.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</textarea>
+      <div class="note" data-ph="${escId}"></div>
     </div>`;
   }).join("");
   body.querySelectorAll("textarea[data-prompt]").forEach(ta => {
@@ -570,23 +636,34 @@ function renderPrompts() {
     const check = () => {
       const p = reg.prompts.find(x => x.id === id);
       const missing = (p.placeholders || []).filter(ph => !ta.value.includes(ph));
-      const el = body.querySelector(`[data-ph="${id}"]`);
-      el.innerHTML = missing.length
-        ? `<span style="color:var(--amber)">Platzhalter fehlt: ${missing.join(", ")} — wird zur Laufzeit angehängt.</span>`
-        : (p.placeholders || []).length ? `Platzhalter vollständig: ${p.placeholders.join(", ")}` : "";
+      const el = body.querySelector(`[data-ph="${CSS.escape(id)}"]`);
+      if (el) el.innerHTML = missing.length
+        ? `<span style="color:var(--amber)">Platzhalter fehlt: ${gppEscapeHtml(missing.join(", "))} — wird zur Laufzeit angehängt.</span>`
+        : (p.placeholders || []).length ? `Platzhalter vollständig: ${gppEscapeHtml(p.placeholders.join(", "))}` : "";
+    };
+    const updateBadge = () => {
+      const p = reg.prompts.find(x => x.id === id);
+      const pill = body.querySelector(`[data-state="${CSS.escape(id)}"]`);
+      if (!pill || !p) return;
+      const custom = ta.value !== p.default;
+      pill.textContent = custom ? "angepasst" : "standard";
+      pill.classList.toggle("warn", custom);
     };
     check();
-    /* Debounced, und identisch-mit-Default löscht den Override wieder — sonst
-       friert ein Tipp-und-Undo den heutigen Standardtext dauerhaft ein und
-       spätere verbesserte Defaults kämen nie an. */
+    /* Debounced bei Tippen, sofort auf change/blur — und identisch-mit-Default
+       löscht den Override wieder, damit spätere verbesserte Defaults ankommen. */
     let t;
     const persist = () => {
+      clearTimeout(t);
       const p = reg.prompts.find(x => x.id === id);
       if (p && ta.value === p.default) localStorage.removeItem("gpp:cfg:prompt:" + reg.tool + ":" + id);
       else localStorage.setItem("gpp:cfg:prompt:" + reg.tool + ":" + id, ta.value);
+      updateBadge();
       flashSaved();
     };
-    ta.addEventListener("input", () => { check(); clearTimeout(t); t = setTimeout(persist, 300); });
+    ta.addEventListener("input", () => { check(); updateBadge(); clearTimeout(t); t = setTimeout(persist, 300); });
+    ta.addEventListener("change", persist);
+    ta.addEventListener("blur", persist);
   });
   body.querySelectorAll("button[data-reset]").forEach(b => b.addEventListener("click", () => {
     localStorage.removeItem("gpp:cfg:prompt:" + reg.tool + ":" + b.dataset.reset);
@@ -594,6 +671,19 @@ function renderPrompts() {
   }));
 }
 renderPrompts();
+$("btn-prompts-refresh")?.addEventListener("click", () => bootstrapMissingToolPrompts(true));
+window.addEventListener("gpp:prompts-registered", () => {
+  const activeEl = document.activeElement;
+  if (activeEl && activeEl.matches && activeEl.matches("#prompt-body textarea[data-prompt]")) return;
+  renderPrompts();
+});
+window.addEventListener("storage", e => {
+  if (!e.key || (!e.key.startsWith("gpp:cfg:promptdefaults:") && !e.key.startsWith("gpp:cfg:prompt:"))) return;
+  const activeEl = document.activeElement;
+  if (activeEl && activeEl.matches && activeEl.matches("#prompt-body textarea[data-prompt]")) return;
+  renderPrompts();
+});
+bootstrapMissingToolPrompts(false);
 
 /* ---------- Quellen und Pins ---------- */
 function sourceRegistrations() {

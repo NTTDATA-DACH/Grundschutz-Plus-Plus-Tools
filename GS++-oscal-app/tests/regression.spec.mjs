@@ -438,7 +438,7 @@ test('#8 Atomares Release-Manifest als Standard, Einzel-Overrides nur im Experte
   expect(check.expertOff).toBe(false);
   expect(check.checkDisabled).toBe(true);
   expect(check.urlWhenOff).not.toContain('example.invalid');
-  expect(check.urlWhenOff).toContain('1880842a9bb07ce5d47cdda929aa31f713bc2cbf');
+  expect(check.urlWhenOff).toContain('84fcf68ca039580c2f988ff4c98b29e1c56a63ce');
   expect(check.checkEnabled).toBe(true);
   expect(check.urlWhenOn).toBe('https://example.invalid/custom.json');
   expect(check.propsWhenOn.some(p => p.name === 'expert-source-overrides' && p.value === 'methodik-profil')).toBe(true);
@@ -863,7 +863,7 @@ test('#14 Eine Mapping-Logik: alle vier Apps nutzen gppMappings, Quellen sind ge
   for (const id of ['ed23-anforderungen', 'iso27001-mapping', 'c5-mapping', 'enisa-nis2-mapping', 'c5-katalog', 'enisa-nis2-katalog']) {
     expect(cfg.rows, id).toContain(id);
   }
-  expect(cfg.core).toBe('4.8');
+  expect(cfg.core).toBe('4.9');
 });
 
 test('#15 Katalogarbeit-Agent: verify_kapitel-Torture-Suite, 0-Token-Direktbefehle & Live-Filter', async ({ page }) => {
@@ -3635,7 +3635,7 @@ test('#30 ERRATA E-007: ssp_ausfuellen gleicht Workspace per sspSha statt update
     frameSrc: document.getElementById('app-frame')?.getAttribute('src') || '',
   }));
   expect(cacheBusters.agentSrc).toContain('gpp-agent.js?v=1.2.3');
-  expect(cacheBusters.frameSrc).toContain('?v=1.12');
+  expect(cacheBusters.frameSrc).toContain('?v=1.13');
 
   // 2. Exakt das Bug-Szenario nachstellen: SSP im Set hat "not-implemented" (aelteres updatedAt),
   //    DANACH wird ein veralteter ssp-editor-workspace.json ("Offen", neueres updatedAt, falsches/fehlendes sspSha, aber mit KI-Cache!) gespeichert!
@@ -3712,6 +3712,389 @@ test('#30 ERRATA E-007: ssp_ausfuellen gleicht Workspace per sspSha statt update
     });
   }, { timeout: 5000 }).toBe('implemented');
 
+  expect(pageErrors).toEqual([]);
+});
+
+test('#31 ERRATA E-008: SSP-Reimport ohne UUID-Explosion, kanonische Praktik-Deduplizierung & loeschbare KI-Prozesse sowie gueltiger OSCAL-Komponententyp bei ohneKategorie', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(e.message));
+  let confirmCalls = 0;
+  page.on('dialog', async d => { if (d.type() === 'confirm') confirmCalls++; await d.accept(); });
+
+  const mockCatalog = {
+    catalog: {
+      uuid: '11111111-1111-4111-8111-111111111111',
+      metadata: { title: 'Mock G++', version: '1.0', 'oscal-version': '1.2.2', 'last-modified': '2026-01-01T00:00:00Z' },
+      groups: [{
+        id: 'GC', title: 'Governance und Compliance',
+        controls: [{
+          id: 'GC.1.1', title: 'Verfahren',
+          props: [{ name: 'alt-identifier', value: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' }],
+          params: [{ id: 'gc.1.1-prm1', label: 'BSI Grundschutz++' }],
+          parts: [{ id: 'GC.1.1_stm', name: 'statement', prose: 'MUSS nach {{ insert: param, gc.1.1-prm1 }} verankern.', props: [{ name: 'modal_verb', value: 'MUSS' }] }]
+        }]
+      }, {
+        id: 'NOT', title: 'Notfallplanung',
+        controls: [{
+          id: 'NOT.2.1', title: 'Notfallkonzept',
+          props: [{ name: 'alt-identifier', value: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb' }],
+          parts: [{ id: 'NOT.2.1_stm', name: 'statement', prose: 'SOLLTE Notfallkonzept pflegen.', props: [{ name: 'modal_verb', value: 'SOLLTE' }] }]
+        }]
+      }]
+    }
+  };
+  const mockCatalogText = JSON.stringify(mockCatalog);
+  const crypto = await import('node:crypto');
+  const mockCatSha = crypto.createHash('sha256').update(mockCatalogText).digest('hex');
+  const mockProfile = ids => JSON.stringify({
+    profile: {
+      uuid: '22222222-2222-4222-8222-222222222222',
+      metadata: { title: 'Mock Profile', version: '1.0', 'oscal-version': '1.2.2', 'last-modified': '2026-01-01T00:00:00Z' },
+      imports: [{ href: '#cat', 'include-controls': [{ 'with-ids': ids }] }]
+    }
+  });
+
+  await page.route('**/*', route => {
+    const url = route.request().url();
+    if (url.startsWith('http://127.0.0.1:') || url.startsWith('http://localhost:')) return route.continue();
+    if (url.includes('Grundschutz%2B%2B-resolved_catalog.json') || url.includes('Grundschutz++-resolved_catalog.json')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: mockCatalogText });
+    }
+    if (url.includes('methodik_process_profile')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: mockProfile(['GC.1.1']) });
+    }
+    if (url.includes('not_process_profile')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: mockProfile(['NOT.2.1']) });
+    }
+    if (url.includes('hostsysteme_profile.json')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: mockProfile(['GC.1.1']) });
+    }
+    if (url.includes('api.github.com/repos') && url.includes('/git/trees/')) {
+      return route.fulfill({
+        status: 200, contentType: 'application/json',
+        body: JSON.stringify({
+          tree: [
+            { path: 'Zielobjektkategorien/profile/process/not_process_profile.json', type: 'blob' },
+            { path: 'Zielobjektkategorien/profile/regular/hostsysteme_profile.json', type: 'blob' },
+          ]
+        })
+      });
+    }
+    return route.abort();
+  });
+
+  await page.addInitScript(sha => {
+    window.__origSubtleDigest = crypto.subtle.digest.bind(crypto.subtle);
+    const hexToBuf = h => new Uint8Array(h.match(/.{2}/g).map(b => parseInt(b, 16))).buffer;
+    const expectedCatSha = '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a';
+    crypto.subtle.digest = async (alg, data) => {
+      const real = await window.__origSubtleDigest(alg, data);
+      const hex = Array.from(new Uint8Array(real)).map(b => b.toString(16).padStart(2, '0')).join('');
+      if (hex === sha) return hexToBuf(expectedCatSha);
+      return real;
+    };
+  }, mockCatSha);
+
+  await page.goto('/ssp_generator.html');
+  await page.evaluate(() => window.__sspGenBootReady);
+
+  const result = await page.evaluate(async () => {
+    const assetUuid = '33333333-3333-4333-8333-333333333333';
+    const ohkUuid = '44444444-4444-4444-8444-444444444444';
+    const procUuid = '55555555-5555-4555-8555-555555555555';
+    const aiResUuid = '66666666-6666-4666-8666-666666666666';
+    const oldNotUrl = 'https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/refs/heads/main/Zielobjektkategorien/profile/process/not_process_profile.json';
+    const hostUrl = 'https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/84fcf68ca039580c2f988ff4c98b29e1c56a63ce/Zielobjektkategorien/profile/regular/hostsysteme_profile.json';
+
+    const aiAnalysis = {
+      schemaVersion: '1.0',
+      summary: 'Test',
+      assets: [
+        { componentUuid: assetUuid, sourceId: 'S001', name: 'Leitstellen-Server', zielobjektkategorie: 'hostsysteme', zielobjektProfileUrl: hostUrl, status: 'operational', schutzbedarf: 'erhöht', componentType: 'Server' },
+        { componentUuid: ohkUuid, sourceId: 'F001', name: 'Einsatzfahrzeuge', zielobjektkategorie: '', status: 'operational', schutzbedarf: 'normal-SdT', componentType: 'Fahrzeuge' },
+      ],
+      processes: [
+        { componentUuid: procUuid, sourceId: 'P001', name: 'Notfall- und Krisenmanagement', praktik: 'NOT', praktikProfileUrl: oldNotUrl },
+      ],
+      risks: [],
+      controls: []
+    };
+
+    const brokenSsp = {
+      uuid: '77777777-7777-4777-8777-777777777777',
+      metadata: { title: 'Leitstelle - Muster-SSP', version: '1.0.0', 'oscal-version': '1.2.2', 'last-modified': '2026-01-01T00:00:00Z' },
+      'import-profile': { href: '#p' },
+      'system-characteristics': { 'system-name': 'Leitstelle' },
+      'system-implementation': {
+        components: [
+          { uuid: '88888888-8888-4888-8888-888888888888', type: 'this-system', title: 'System: Leitstelle', status: { state: 'operational' } },
+          { uuid: '99999999-9999-4999-8999-999999999999', type: 'service', title: 'Basis Methodik (standard)', status: { state: 'operational' }, links: [{ href: METHODIK_URLS.standard, rel: 'profile' }] },
+          { uuid: procUuid, type: 'process-procedure', title: 'Prozess: Notfallplanung (NOT)', status: { state: 'operational' }, links: [{ href: oldNotUrl, rel: 'profile' }] },
+          { uuid: assetUuid, type: 'hardware', title: 'Leitstellen-Server', status: { state: 'operational' }, props: [{ name: 'source-id', ns: OSCAL_NAMESPACES.aiDocumentAnalysis, value: 'S001' }], links: [{ href: hostUrl, rel: 'profile' }] },
+          { uuid: assetUuid, type: 'hardware', title: 'Leitstellen-Server', status: { state: 'operational' }, props: [{ name: 'identified-risk', value: 'Stromausfall Leitstelle', remarks: 'hoch' }], links: [{ href: hostUrl, rel: 'profile' }] },
+        ]
+      },
+      'control-implementation': { description: 'test', 'implemented-requirements': [{ uuid: 'aaaaaaaa-1111-4111-8111-111111111111', 'control-id': 'PLACEHOLDER', remarks: 'Empty' }] },
+      'back-matter': {
+        resources: [{
+          uuid: aiResUuid, title: 'KI-Dokumentanalyse',
+          base64: { filename: 'ai-document-analysis.json', 'media-type': 'application/json', value: base64EncodeUnicode(JSON.stringify(aiAnalysis)) }
+        }]
+      }
+    };
+
+    await importFromSSPAndProfile(brokenSsp, null, null);
+    const gen1 = generateSSP('Leitstelle', '22222222-2222-4222-8222-222222222222', 'Leitstelle_Profile.json', '');
+    await importFromSSPAndProfile(gen1['system-security-plan'], null, null);
+    const gen2 = generateSSP('Leitstelle', '22222222-2222-4222-8222-222222222222', 'Leitstelle_Profile.json', '');
+    const comps2 = gen2['system-security-plan']['system-implementation'].components;
+
+    const uuids = comps2.map(c => c.uuid);
+    const uniqueUuids = new Set(uuids).size;
+    const serverComps = comps2.filter(c => c.uuid === assetUuid);
+    const hasPreservedRisk = (serverComps[0]?.props || []).some(p => p.name === 'identified-risk' && p.value === 'Stromausfall Leitstelle');
+    const notProcessComps = comps2.filter(c => /^Prozess:\s*Notfall/i.test(c.title) || /Notfall- und Krisenmanagement/i.test(c.title));
+    const fahrzeugComp = comps2.find(c => c.title === 'Einsatzfahrzeuge');
+    const fahrzeugOrigProp = (fahrzeugComp?.props || []).find(p => p.name === 'component-type-original');
+
+    const notCb = document.querySelector('#praktiken-container input[type="checkbox"]');
+    const checkedBefore = Boolean(notCb && notCb.checked);
+    if (notCb) {
+      notCb.checked = false;
+      await notCb.onchange();
+    }
+    const genAfterUncheck = generateSSP('Leitstelle', '22222222-2222-4222-8222-222222222222', 'Leitstelle_Profile.json', '');
+    await importFromSSPAndProfile(genAfterUncheck['system-security-plan'], null, null);
+    const praktikenAfterReload = bpState.praktiken.size;
+
+    // 3. Zweistufiges findAIMappingEntry(): gleicher Name ("Webserver"), verschiedene sourceIds (A203 vs S207)
+    const twoWebservers = [
+      { sourceId: 'A203', name: 'Webserver', zielobjektkategorie: '' },
+      { sourceId: 'S207', name: 'Webserver', zielobjektkategorie: '' },
+    ];
+    findAIMappingEntry(twoWebservers, { sourceId: 'A203', name: 'Webserver' }).zielobjektkategorie = 'webserver';
+    findAIMappingEntry(twoWebservers, { sourceId: 'S207', name: 'Webserver' }).zielobjektkategorie = 'hostsysteme';
+    const wrongIdNoOverwrite = findAIMappingEntry(twoWebservers, { sourceId: 'S999', name: 'Webserver' });
+
+    return {
+      totalComps: comps2.length,
+      uniqueUuids,
+      serverCompCount: serverComps.length,
+      hasPreservedRisk,
+      notProcessCompCount: notProcessComps.length,
+      fahrzeugType: fahrzeugComp?.type || null,
+      fahrzeugOrigType: fahrzeugOrigProp?.value || null,
+      checkedBefore,
+      praktikenAfterReload,
+      a203Kat: twoWebservers[0].zielobjektkategorie,
+      s207Kat: twoWebservers[1].zielobjektkategorie,
+      wrongIdNoOverwrite: wrongIdNoOverwrite === undefined,
+      mappingHintsKeys: Object.keys(KATEGORIE_ZUORDNUNGSHINWEISE).sort(),
+      mappingPromptMentionsDocCat: DEFAULT_MAPPING_PROMPT.includes('documentCategory') && DEFAULT_MAPPING_PROMPT.includes('hostsysteme'),
+    };
+  });
+
+  expect(confirmCalls).toBe(0);
+  expect(result.totalComps).toBe(result.uniqueUuids);
+  expect(result.serverCompCount).toBe(1);
+  expect(result.hasPreservedRisk).toBe(true);
+  expect(result.notProcessCompCount).toBe(1);
+  expect(result.fahrzeugType).toBe('physical');
+  expect(result.fahrzeugOrigType).toBe('Fahrzeuge');
+  expect(result.checkedBefore).toBe(true);
+  expect(result.praktikenAfterReload).toBe(0);
+  expect(result.a203Kat).toBe('webserver');
+  expect(result.s207Kat).toBe('hostsysteme');
+  expect(result.wrongIdNoOverwrite).toBe(true);
+  expect(result.mappingHintsKeys).toEqual(['externe_netzanschluesse', 'faxanwendungen', 'hostsysteme', 'interne_netzsegmente', 'it-systeme', 'mobile_endgeraete', 'netze', 'wlans']);
+  expect(result.mappingPromptMentionsDocCat).toBe(true);
+  expect(pageErrors).toEqual([]);
+});
+
+test('#32 ERRATA E-009 / Issue #67: Tailoring-Parameter inline, KI-Zwischenstand ohne confirm(), Asset-Bearbeitung, Custom-CDef aus Set, Prompt-Auto-Registrierung & konsistente Control-Zaehlung', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(e.message));
+  let confirmCalls = 0;
+  page.on('dialog', async d => { if (d.type() === 'confirm') confirmCalls++; await d.accept(); });
+
+  const mockCatalog = {
+    catalog: {
+      uuid: '11111111-1111-4111-8111-111111111111',
+      metadata: { title: 'Mock G++', version: '1.0', 'oscal-version': '1.2.2', 'last-modified': '2026-01-01T00:00:00Z' },
+      groups: [{
+        id: 'GC', title: 'Governance und Compliance',
+        controls: [{
+          id: 'GC.1.1', title: 'Verfahren',
+          props: [{ name: 'alt-identifier', value: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' }],
+          params: [{ id: 'gc.1.1-prm1', label: 'BSI Grundschutz++' }],
+          parts: [{ id: 'GC.1.1_stm', name: 'statement', prose: 'MUSS ein ISMS nach {{ insert: param, gc.1.1-prm1 }} verankern.', props: [{ name: 'modal_verb', value: 'MUSS' }] }]
+        }]
+      }, {
+        id: 'VRB', title: 'Verbesserung',
+        controls: [{
+          id: 'VRB.6.2', title: 'Bewertung der erreichten Verbesserung',
+          props: [{ name: 'alt-identifier', value: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc' }],
+          parts: [{ id: 'VRB.6.2_stm', name: 'statement', prose: 'SOLLTE Verbesserungen bewerten.', props: [{ name: 'modal_verb', value: 'SOLLTE' }] }]
+        }]
+      }]
+    }
+  };
+  const mockCatalogText = JSON.stringify(mockCatalog);
+  const crypto = await import('node:crypto');
+  const mockCatSha = crypto.createHash('sha256').update(mockCatalogText).digest('hex');
+  const mockMethodikText = JSON.stringify({
+    profile: {
+      uuid: '22222222-2222-4222-8222-222222222222',
+      metadata: { title: 'Methodik Prozess Profil', version: '0.0.1', 'oscal-version': '1.2.2', 'last-modified': '2026-12-15T00:00:00Z' },
+      imports: [{ href: '#cat', 'include-controls': [{ 'with-ids': ['GC.1.1', 'VRB.6.2'] }] }]
+    }
+  });
+
+  await page.route('**/*', route => {
+    const url = route.request().url();
+    if (url.startsWith('http://127.0.0.1:') || url.startsWith('http://localhost:')) return route.continue();
+    if (url.includes('Grundschutz%2B%2B-resolved_catalog.json') || url.includes('Grundschutz++-resolved_catalog.json')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: mockCatalogText });
+    }
+    if (url.includes('methodik_process_profile')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: mockMethodikText });
+    }
+    if (url.includes('api.github.com/repos')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ tree: [] }) });
+    }
+    return route.abort();
+  });
+
+  await page.addInitScript(sha => {
+    const orig = crypto.subtle.digest.bind(crypto.subtle);
+    const hexToBuf = h => new Uint8Array(h.match(/.{2}/g).map(b => parseInt(b, 16))).buffer;
+    const expectedCatSha = '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a';
+    crypto.subtle.digest = async (alg, data) => {
+      const real = await orig(alg, data);
+      const hex = Array.from(new Uint8Array(real)).map(b => b.toString(16).padStart(2, '0')).join('');
+      if (hex === sha) return hexToBuf(expectedCatSha);
+      return real;
+    };
+  }, mockCatSha);
+
+  await page.goto('/config.html');
+  await expect.poll(async () => page.evaluate(() => document.querySelectorAll('#prompt-tabs button').length), { timeout: 8000 }).toBeGreaterThanOrEqual(8);
+  const firstTa = page.locator('#prompt-body textarea[data-prompt]').first();
+  const editedText = 'Eigener angepasster Prompt-Text fuer Test #32 {heute}';
+  await firstTa.fill(editedText);
+  await firstTa.blur();
+  await expect(page.locator('#prompt-body [data-state]').first()).toHaveText('angepasst');
+
+  await page.goto('/ssp_generator.html');
+  await page.evaluate(() => window.__sspGenBootReady);
+
+  const genCheck = await page.evaluate(async () => {
+    openModifyModal(encodeURIComponent('GC.1.1'), encodeURIComponent(bpState.methodik.uuid), encodeURIComponent('Basis Methodik'));
+    document.getElementById('m-param-value').value = 'BSI Grundschutz++ (KRITIS)';
+    addModification('param');
+    closeModifyModal();
+    const paramSpanText = document.querySelector('#tailored-list .tailoring-param-set')?.textContent || '';
+
+    const customCdef = {
+      'component-definition': {
+        uuid: 'dddddddd-dddd-4ddd-8ddd-dddddddddddd',
+        metadata: { title: 'Custom Firewall CDef', version: '1.0', 'oscal-version': '1.2.2', 'last-modified': '2026-12-15T00:00:00Z' },
+        components: [{
+          uuid: 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee',
+          type: 'software',
+          title: 'FW-Cluster',
+          description: 'Eigene Firewall-Komponente',
+          'control-implementations': [{
+            uuid: 'ffffffff-ffff-4fff-8fff-ffffffffffff',
+            source: '#cat',
+            description: 'G++ Mapping',
+            'implemented-requirements': [
+              { uuid: '12121212-1212-4212-8212-121212121212', 'control-id': 'GC.1.1', description: 'Direkte G++-ID' },
+              { uuid: '13131313-1313-4313-8313-131313131313', 'control-id': '_cccccccc-cccc-4ccc-8ccc-cccccccccccc', description: 'UUID-ID' },
+            ]
+          }]
+        }]
+      }
+    };
+    const savedCdef = await gppArtefacts.save({
+      stage: 'author', kind: 'component', tool: 'import',
+      title: 'Custom Firewall CDef', filename: 'custom-fw-cdef.json', data: customCdef, meta: { controls: 2 },
+    });
+    await refreshSetSourceOptions();
+    const ddSet = document.getElementById('dd-set-profile');
+    const cdefInDropdown = Array.from(ddSet.options).some(o => o.value === savedCdef.id);
+    ddSet.value = savedCdef.id;
+    await addAssetComponent();
+    const cdefAssetControls = bpState.components[0]?.controls?.size || 0;
+
+    openEditAssetModal(0);
+    document.getElementById('edit-asset-name').value = 'FW-Cluster Prod';
+    document.getElementById('edit-asset-state').value = 'under-development';
+    document.getElementById('edit-asset-schutzbedarf').value = 'erhöht';
+    await saveEditedAsset();
+    const edited = { name: bpState.components[0].name, state: bpState.components[0].state, schutzbedarf: bpState.components[0].schutzbedarf };
+
+    bpState.aiAnalysis = normalizeAIDocumentAnalysis({ summary: 'Zwischenstand-Test', assets: [], processes: [], risks: [], controls: [] });
+    renderAIDocumentResult(bpState.aiAnalysis);
+    await saveAIAnalysisCheckpoint();
+    const wsCheckpoint = await gppArtefacts.latest('workspace', undefined, GPP_TOOL_ID);
+
+    await syncBlueprint();
+    const sspArt = await gppArtefacts.latest('ssp');
+    const profArt = await gppArtefacts.latest('profile', undefined, GPP_TOOL_ID);
+
+    return {
+      paramSpanText,
+      cdefInDropdown,
+      cdefAssetControls,
+      edited,
+      checkpointSaved: wsCheckpoint?.data?._t === 'ai-analysis-checkpoint',
+      sspMetaControls: sspArt?.meta?.controls,
+      profMetaControls: profArt?.meta?.controls,
+    };
+  });
+
+  expect(genCheck.paramSpanText).toBe('BSI Grundschutz++ (KRITIS)');
+  expect(genCheck.cdefInDropdown).toBe(true);
+  expect(genCheck.cdefAssetControls).toBe(2);
+  expect(genCheck.edited).toEqual({ name: 'FW-Cluster Prod', state: 'under-development', schutzbedarf: 'erhöht' });
+  expect(genCheck.checkpointSaved).toBe(true);
+  expect(genCheck.sspMetaControls).toBe(2);
+  expect(genCheck.profMetaControls).toBe(2);
+
+  await page.reload();
+  await page.evaluate(() => window.__sspGenBootReady);
+  expect(confirmCalls).toBe(0);
+  const afterReload = await page.evaluate(() => ({
+    compName: bpState.components[0]?.name || '',
+    cdefControls: bpState.components[0]?.controls?.size || 0,
+  }));
+  expect(afterReload).toEqual({ compName: 'FW-Cluster Prod', cdefControls: 2 });
+
+  await page.goto('/index.html');
+  const idxCounts = await page.evaluate(async () => {
+    await gppArtefacts.save({
+      stage: 'assess', kind: 'ap', tool: 'pruefung_ap_ar', title: 'AP', filename: 'ap.json',
+      data: { 'assessment-plan': { 'reviewed-controls': { 'control-selections': [{ 'include-controls': [{ 'control-id': 'GC.1.1' }, { 'control-id': 'VRB.6.2' }] }] } } },
+      meta: { controls: 2 },
+    });
+    await gppArtefacts.save({
+      stage: 'assess', kind: 'ar', tool: 'pruefung_ap_ar', title: 'AR', filename: 'ar.json',
+      data: { 'assessment-results': { results: [{ findings: [{ target: { 'target-id': 'GC.1.1' } }] }] } },
+      meta: { controls: 1 },
+    });
+    await refreshArtefacts();
+    return {
+      pruefungBadge: document.querySelector('[data-cnt="pruefung"]')?.textContent || '',
+      sspBadge: document.querySelector('[data-cnt="sspgen"]')?.textContent || '',
+      placeholderCount: countControls({ 'system-security-plan': { 'control-implementation': { 'implemented-requirements': [{ 'control-id': 'PLACEHOLDER' }] } } }),
+      dedupProfileCount: countControls({ profile: { imports: [{ 'include-controls': [{ 'with-ids': ['GC.1.1', 'VRB.6.2'] }] }, { 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }] } }),
+    };
+  });
+  expect(idxCounts.pruefungBadge).toBe('2');
+  expect(idxCounts.sspBadge).toBe('2');
+  expect(idxCounts.placeholderCount).toBe(0);
+  expect(idxCounts.dedupProfileCount).toBe(2);
   expect(pageErrors).toEqual([]);
 });
 

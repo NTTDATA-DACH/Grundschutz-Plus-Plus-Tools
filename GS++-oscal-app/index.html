@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grundschutz++ OSCAL Tools · v1.12</title>
+  <title>Grundschutz++ OSCAL Tools · v1.13</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="gpp-core.css?v=4.6">
   <script>/* Farbschema vor dem ersten Rendern (gpp-core.js laedt erst am Ende): Wert aus localStorage, Vorgabe dunkel, "system" = kein Attribut */try{var _t=localStorage.getItem("gpp:cfg:ui:theme")||"dark";if(_t!=="system")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
@@ -246,7 +246,7 @@
         <label for="set-select" style="font-size:.74rem;color:var(--text-quiet)">Aktives Set</label>
         <select id="set-select" style="background:var(--bg-elev-2);color:var(--text-primary);border:1px solid var(--border-2);border-radius:8px;padding:6px 10px;font-size:.78rem"></select>
         <button class="btn" id="btn-set-new">+ Neues Set</button>
-        <button class="btn" id="btn-set-upload" title="JSON-Dateien oder ein exportiertes Set-ZIP in ein Set laden">⤒ Hochladen</button>
+        <button class="btn" id="btn-set-upload" title="OSCAL-JSON-Dateien (z. B. Component Definition / Custom CDef, Profil, Katalog, SSP) oder ein exportiertes Set-ZIP in ein Set hochladen">⤒ Artefakt / Set hochladen</button>
         <input type="file" id="set-upload-input" accept=".json,.zip" multiple hidden>
         <span id="lock-state" style="font-size:.72rem;display:none"></span>
         <button class="btn" id="btn-lock" style="display:none"></button>
@@ -280,7 +280,7 @@
     </section>
   </div>
 
-  <script src="gpp-core.js?v=4.8"></script>
+  <script src="gpp-core.js?v=4.9"></script>
   <script>
     /* Keine Sperr-Pill in der Übersicht: Die Sperr-Verwaltung steht hier selbst
        (Artefakte-Fläche), und jedes eingebettete Werkzeug bringt seine eigene
@@ -307,7 +307,7 @@
     const CORE_OK = typeof gppArtefacts !== "undefined"
       && typeof GPP_CORE_VERSION !== "undefined" && Number(GPP_CORE_VERSION) >= 2;
 
-    const APP_VERSION = "1.12";
+    const APP_VERSION = "1.13";
     document.getElementById("build-pill").textContent = `build ${APP_VERSION}`;
     /* Kein schwebendes Speichermenü in der Übersicht: Sie bettet die Werkzeuge
        als iframe ein, und ein Dock im Elterndokument liegt pixelgenau über dem
@@ -410,12 +410,35 @@
     const _ctrlCache = new Map();
     function countControls(doc) {
       if (!doc) return 0;
-      if (doc.catalog) { let n = 0; const walk = g => { (g.controls || []).forEach(c => { n++; walk(c); }); (g.groups || []).forEach(walk); }; walk(doc.catalog); return n; }
-      if (doc.profile) return (doc.profile.imports || []).reduce((s, i) =>
-        s + (i["include-controls"] || []).reduce((x, c) => x + (c["with-ids"] || []).length, 0), 0);
-      if (doc["system-security-plan"]) return (doc["system-security-plan"]["control-implementation"]?.["implemented-requirements"] || []).length;
-      if (doc["assessment-plan"]) return (doc["assessment-plan"]["reviewed-controls"]?.["control-selections"] || []).reduce((s, cs) => s + (cs["include-controls"] || []).length, 0);
-      if (doc["assessment-results"]) { const ids = new Set(); (doc["assessment-results"].results || []).forEach(r => (r.findings || []).forEach(f => { const t = f.target?.["target-id"]; if (t) ids.add(t); })); return ids.size; }
+      if (doc.catalog) { const ids = new Set(); const walk = g => { (g.controls || []).forEach(c => { if (c.id) ids.add(c.id); walk(c); }); (g.groups || []).forEach(walk); }; walk(doc.catalog); return ids.size; }
+      if (doc.profile) {
+        const ids = new Set();
+        (doc.profile.imports || []).forEach(i =>
+          (i["include-controls"] || []).forEach(c => (c["with-ids"] || []).forEach(id => { if (id && id !== "PLACEHOLDER") ids.add(id); })));
+        return ids.size;
+      }
+      if (doc["component-definition"]) {
+        const ids = new Set();
+        (doc["component-definition"].components || []).forEach(c =>
+          (c["control-implementations"] || []).forEach(ci =>
+            (ci["implemented-requirements"] || []).forEach(r => { if (r["control-id"]) ids.add(r["control-id"]); })));
+        return ids.size;
+      }
+      if (doc["system-security-plan"]) {
+        const ids = new Set();
+        (doc["system-security-plan"]["control-implementation"]?.["implemented-requirements"] || []).forEach(r => {
+          const cid = r && r["control-id"];
+          if (cid && cid !== "PLACEHOLDER") ids.add(cid);
+        });
+        return ids.size;
+      }
+      if (doc["assessment-plan"]) {
+        const ids = new Set();
+        (doc["assessment-plan"]["reviewed-controls"]?.["control-selections"] || []).forEach(cs =>
+          (cs["include-controls"] || []).forEach(ic => { const cid = ic && ic["control-id"]; if (cid && cid !== "PLACEHOLDER") ids.add(cid); }));
+        return ids.size;
+      }
+      if (doc["assessment-results"]) { const ids = new Set(); (doc["assessment-results"].results || []).forEach(r => (r.findings || []).forEach(f => { const t = f.target?.["target-id"]; if (t && t !== "PLACEHOLDER") ids.add(t); })); return ids.size; }
       if (doc["plan-of-action-and-milestones"]) return (doc["plan-of-action-and-milestones"]["poam-items"] || []).length;
       return 0;
     }
@@ -452,25 +475,60 @@
          Validator zählt weiter seine Berichte — dort gibt es kein Control-Maß. */
       const byKind = {};
       artefacts.forEach(a => { byKind[a.kind] = (byKind[a.kind] || 0) + 1; });
-      const CONTROL_KINDS = new Set(["catalog", "profile", "ssp", "ap", "ar", "poam"]);
+      const CONTROL_KINDS = new Set(["catalog", "profile", "ssp", "ap", "ar", "poam", "component"]);
+      const ctrlCounts = new Map();
+      for (const a of artefacts) {
+        if (CONTROL_KINDS.has(a.kind)) ctrlCounts.set(a.id, await controlsOf(a));
+      }
       for (const el of document.querySelectorAll("[data-cnt]")) {
         const app = APPS.find(a => a.id === el.dataset.cnt);
         const kinds = app ? app.kinds : [];
         const misstControls = kinds.some(k => CONTROL_KINDS.has(k));
         let n = 0;
+        let tip = "";
         if (misstControls) {
-          for (const a of artefacts) if (kinds.includes(a.kind)) n += await controlsOf(a);
+          if (app.id === "pruefung") {
+            /* AP = Prüf-Scope, AR = bewertete Teilmenge — niemals AP + AR addieren! */
+            const apArt = artefacts.find(a => a.kind === "ap");
+            const arArt = artefacts.find(a => a.kind === "ar");
+            const apN = apArt ? (ctrlCounts.get(apArt.id) || 0) : 0;
+            const arN = arArt ? (ctrlCounts.get(arArt.id) || 0) : 0;
+            n = apArt ? apN : arN;
+            tip = apArt && arArt ? `${apN} Controls im Prüf-Scope · ${arN} bewertet` : `${n} Controls`;
+          } else {
+            const matching = artefacts.filter(a => kinds.includes(a.kind));
+            if (matching.length === 1) {
+              n = ctrlCounts.get(matching[0].id) || 0;
+            } else if (matching.length > 1 && (kinds.includes("profile") || kinds.includes("catalog"))) {
+              /* Mehrere Profile/Kataloge im Set: über Control-IDs deduplizieren,
+                 statt überlappende Controls doppelt zu zählen. */
+              const uniq = new Set();
+              for (const a of matching) {
+                try {
+                  const rec = await gppArtefacts.get(a.id);
+                  const d = rec && rec.data;
+                  if (d && d.profile) (d.profile.imports || []).forEach(i => (i["include-controls"] || []).forEach(c => (c["with-ids"] || []).forEach(id => { if (id && id !== "PLACEHOLDER") uniq.add(id); })));
+                  else if (d && d.catalog) { const walk = g => { (g.controls || []).forEach(c => { if (c.id) uniq.add(c.id); walk(c); }); (g.groups || []).forEach(walk); }; walk(d.catalog); }
+                } catch (e) { /* Fallback unten */ }
+              }
+              n = uniq.size || matching.reduce((s, a) => s + (ctrlCounts.get(a.id) || 0), 0);
+            } else {
+              for (const a of matching) n += (ctrlCounts.get(a.id) || 0);
+            }
+            tip = `${n} Controls`;
+          }
         } else {
           n = kinds.reduce((s, k) => s + (byKind[k] || 0), 0);
+          tip = `${n} Artefakt(e)`;
         }
         el.textContent = n;
         el.classList.toggle("zero", n === 0);
-        el.title = misstControls ? `${n} Controls` : `${n} Artefakt(e)`;
+        el.title = tip;
       }
       document.getElementById("art-total").textContent = artefacts.length ? " " + artefacts.length : "";
-      renderSheet();
+      renderSheet(ctrlCounts);
     }
-    function renderSheet() {
+    function renderSheet(ctrlCounts = new Map()) {
       const grid = document.getElementById("stage-grid");
       const byStage = {};
       artefacts.forEach(a => { byStage[a.stage] = (byStage[a.stage] || 0) + 1; });
@@ -485,16 +543,18 @@
 
       const list = document.getElementById("art-list");
       if (!artefacts.length) {
-        list.innerHTML = `<div class="empty-art">Noch keine Artefakte. Sobald ein Tool ein OSCAL-Dokument erzeugt, erscheint es hier — zusätzlich zum gewohnten Download.</div>`;
+        list.innerHTML = `<div class="empty-art">Noch keine Artefakte. Sobald ein Tool ein OSCAL-Dokument erzeugt oder du eine Datei (z. B. Profil, Custom CDef, Katalog, SSP) hochlädst, erscheint sie hier — zusätzlich zum gewohnten Download.</div>`;
         return;
       }
       list.innerHTML = artefacts.map(a => {
         const app = APPS.find(x => x.tool === a.tool);
+        const cCount = ctrlCounts.has(a.id) ? ctrlCounts.get(a.id) : (a.meta && Number.isFinite(a.meta.controls) ? a.meta.controls : null);
         return `<div class="art">
           <div class="hd">
             <span class="ti">${escapeHtml(a.title)}</span>
             <span class="tag">${a.kind}</span>
             <span class="tag">${STAGE_LABELS[a.stage] || a.stage}</span>
+            ${cCount !== null ? `<span class="tag">${cCount} Controls</span>` : ""}
             <span class="meta">${fmtBytes(a.size)} · ${(a.updatedAt || "").replace("T", " ").slice(0, 16)} · ${escapeHtml(a.tool)}</span>
           </div>
           <div class="meta" style="margin-top:3px">${escapeHtml(a.filename)} · sha256 ${(a.sha256 || "").slice(0, 12)}</div>
@@ -809,11 +869,15 @@
               imported++;
             }
           } else {
-            let doc; try { doc = JSON.parse(await f.text()); } catch { note.textContent = `Übersprungen (kein JSON): ${f.name}`; continue; }
+            let doc; try { doc = JSON.parse((await f.text()).replace(/^\uFEFF/, "")); } catch { note.textContent = `Übersprungen (kein JSON): ${f.name}`; continue; }
             const g = guessMeta(doc);
+            const oscalRoot = doc && (doc["component-definition"] || doc.profile || doc.catalog || doc["system-security-plan"] || doc["assessment-plan"] || doc["assessment-results"] || doc["plan-of-action-and-milestones"]);
+            const title = (oscalRoot && oscalRoot.metadata && oscalRoot.metadata.title) || f.name.replace(/\.json$/i, "");
+            const nCtrl = countControls(doc);
             await gppArtefacts.save({
               set: target, stage: g.stage, kind: g.kind,
-              title: f.name.replace(/\.json$/i, ""), filename: f.name, tool: "import", data: doc,
+              title, filename: f.name, tool: "import", data: doc,
+              ...(nCtrl > 0 || g.kind === "component" ? { meta: { controls: nCtrl } } : {}),
             });
             imported++;
           }

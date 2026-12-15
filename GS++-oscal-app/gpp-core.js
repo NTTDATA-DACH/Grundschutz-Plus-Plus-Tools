@@ -36,8 +36,11 @@
    container) ein und nutzt Design-Tokens aus gpp-core.css statt position:fixed
    ueber dem ersten Navigationseintrag (ERRATA E-003).
    4.7: Eigener Versions-Cache-Buster fuer gpp-agent.js (ERRATA E-007).
-   4.8: C5:2026-Katalog auf fd0e5273 umgepinnt (Issue #62, ohne gc-undefined). */
-const GPP_CORE_VERSION = "4.8";
+   4.8: C5:2026-Katalog auf fd0e5273 umgepinnt (Issue #62, ohne gc-undefined).
+   4.9: Methodik-Profile auf 84fcf68c (alle 19 SOLLTE-Methodik-Controls inkl.
+   VRB.6.2/VRB.7.1) umgepinnt; gppRegisterPrompts meldet Registrierungen per
+   CustomEvent/postMessage an config.html (Issue #67). */
+const GPP_CORE_VERSION = "4.9";
 const GPP_AGENT_SCRIPT_VERSION = "1.2.3";
 const GPP_CFG_PREFIX = "gpp:cfg:";
 const _GPP_CORE_BASE_URL = (typeof document !== "undefined" && document.currentScript && document.currentScript.src)
@@ -527,6 +530,14 @@ function gppRegisterPrompts(toolId, prompts) {
     })),
   };
   gppWriteIfChanged("promptdefaults:" + toolId, reg);
+  try {
+    window.dispatchEvent(new CustomEvent("gpp:prompts-registered", { detail: { tool: toolId } }));
+  } catch (e) { /* ignore */ }
+  try {
+    if (window.parent && window.parent !== window && String(location.search || "").includes("gpp_register_only=1")) {
+      window.parent.postMessage({ _gppPromptsRegistered: toolId }, "*");
+    }
+  } catch (e) { /* ignore */ }
 }
 /* Nur bei tatsächlicher Änderung schreiben — jeder localStorage-Write feuert
    storage-Events in allen offenen Tabs und ließe sie grundlos neu rendern. */
@@ -553,10 +564,10 @@ const GPP_RELEASE_MANIFEST_NS = "https://github.com/NTT-Data-Deutschland-SE/Grun
 const GPP_RELEASE_MANIFESTS = [
   {
     id: "release-5.2",
-    label: "GS++ Release 5.2 (BSI SdT dc44ea4 · Tools cc6ada4)",
-    date: "2026-11-23",
+    label: "GS++ Release 5.2 (BSI SdT dc44ea4 · Tools 84fcf68)",
+    date: "2026-12-15",
     sdtCommit: "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35",
-    toolsCommit: "cc6ada4bef89f070aaa91d44cddf4be56beac81a",
+    toolsCommit: "84fcf68ca039580c2f988ff4c98b29e1c56a63ce",
     catalog: {
       commit: "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35",
       sha256: "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a",
@@ -571,8 +582,8 @@ const GPP_RELEASE_MANIFESTS = [
     sources: {
       "c5-katalog": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/fd0e52731a8e521d55bc3f779d14f5ebc5ba7809/kataloge/c5-2026-oscal-catalog.json",
       "c3a-katalog": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/kataloge/c3a_oscal_catalog.json",
-      "methodik-profil": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/Zielobjektkategorien/profile/process/methodik_process_profile.json",
-      "methodik-profil-enhanced": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/Zielobjektkategorien/profile/process/methodik_process_profile_enhanced.json",
+      "methodik-profil": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/84fcf68ca039580c2f988ff4c98b29e1c56a63ce/Zielobjektkategorien/profile/process/methodik_process_profile.json",
+      "methodik-profil-enhanced": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/84fcf68ca039580c2f988ff4c98b29e1c56a63ce/Zielobjektkategorien/profile/process/methodik_process_profile_enhanced.json",
       "ed23-anforderungen": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/hilfsdateien/gpp_ed23_anforderungen.json",
       /* Multi-Standard-Mappings (gppMappings). Die Dateien entstehen erst mit dem Live-Lauf der
          Mapping-Pipeline; bis zum Umpinnen liefert dieser Commit 404 — gppMappings zeigt dann
