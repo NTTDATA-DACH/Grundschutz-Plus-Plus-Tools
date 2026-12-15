@@ -14,6 +14,16 @@ from utils.file_utils import json_mapping_is_populated
 
 logger = logging.getLogger(__name__)
 
+# Methodik-Praktiken (BSI-Standard 300-1 / BSI-Methodik-Grundschutz-plus-plus)
+# und Risikomanagement (RISK) haben per Definition keine Zielobjektkategorien:
+# alle ihre Controls — auch SOLLTE wie VRB.6.2, VRB.7.1, GC.3.1.2, PERF.2.1 —
+# gehoeren in das Methodik-Profil und nicht in optionale Praktik-Prozesse.
+METHODIK_PRACTICE_PREFIXES = frozenset({"GC", "STM", "UMS", "VRB", "PERF", "RISK"})
+METHODIK_CONTROL_CLASSES = frozenset({
+    "BSI-Methodik-Grundschutz-plus-plus",
+    "BSI-Anforderungen-zum-Risikomanagement",
+})
+
 
 def _find_prop_value(props_list: List[Dict[str, Any]], prop_name: str) -> Optional[str]:
     """
@@ -60,7 +70,12 @@ def _process_control(control: Dict[str, Any]) -> Optional[Tuple[List[str], str, 
     else:
         control_id = control.get("id", "")
         prefix = control_id.split('.')[0] if '.' in control_id else "GENERAL"
-        if modal_verb == "MUSS":
+        control_class = control.get("class", "")
+        if (
+            modal_verb == "MUSS"
+            or prefix in METHODIK_PRACTICE_PREFIXES
+            or control_class in METHODIK_CONTROL_CLASSES
+        ):
             keys = ["Methodik"]
         else:
             keys = [f"{prefix}_prozesse"]
