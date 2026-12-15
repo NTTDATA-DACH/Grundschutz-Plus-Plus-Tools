@@ -709,7 +709,7 @@
         </section>
 
         <!-- Kein Erzeugen/Abspeichern-Knopf mehr: Profil und SSP werden bei jeder
-             Änderung automatisch ins Set geschrieben (Live-Sync); Editor, Prüfung
+             Änderung automatisch in den Informationsverbund geschrieben (Live-Sync); Editor, Prüfung
              und POA&M lesen dort mit. Dateien lädt man in der Übersicht herunter. -->
         <p class="text-[11px] text-slate-600 text-center pt-2">&copy; 2026 NTT DATA Deutschland SE</p>
     </main>
@@ -1655,10 +1655,10 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     if (ssp || prof || customCat) {
                         await importFromSSPAndProfile(ssp, prof, customCat);
                         _genFp = _genInputs();
-                        aiLog('ok', `Arbeitsstand aus dem Set übernommen (${[ssp && 'SSP', prof && 'Profil', customCat && 'Custom Catalog'].filter(Boolean).join(' + ')}) — Änderungen fließen automatisch zurück.`);
+                        aiLog('ok', `Arbeitsstand aus dem Informationsverbund übernommen (${[ssp && 'SSP', prof && 'Profil', customCat && 'Custom Catalog'].filter(Boolean).join(' + ')}) — Änderungen fließen automatisch zurück.`);
                     }
                 }
-            } catch (e) { aiLog('warn', 'Set-Übernahme fehlgeschlagen: ' + (e && e.message || e)); }
+            } catch (e) { aiLog('warn', 'Informationsverbund-Übernahme fehlgeschlagen: ' + (e && e.message || e)); }
             })();
         });
 
@@ -4293,7 +4293,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             fill(sel, fremd.filter(r => r.kind === 'catalog' || r.kind === 'profile'),
                 '— aus dem Arbeitsstand wählen —', '— Arbeitsstand enthält keine Kataloge/Profile —');
             fill(selAsset, fremd.filter(r => r.kind === 'profile'),
-                '— Profil aus dem Set wählen —', '— Arbeitsstand enthält keine Profile —');
+                '— Profil aus dem Informationsverbund wählen —', '— Arbeitsstand enthält keine Profile —');
         }
 
         /* Alle Control-IDs eines Profils — über ALLE imports und include-controls.
@@ -4349,7 +4349,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             toggleLoader(true, 'Übernehme aus dem Arbeitsstand …');
             try {
                 const rec = await gppArtefacts.get(id);
-                if (!rec) throw new Error('Eintrag nicht mehr im Set');
+                if (!rec) throw new Error('Eintrag nicht mehr im Informationsverbund');
                 const doc = rec.data;
                 const isCatalog = !!doc.catalog;
                 if (!isCatalog && !doc.profile) throw new Error('Weder Catalog noch Profile');
@@ -4806,7 +4806,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                         <select id="set-source-select" class="w-full px-4 py-2 bg-slate-900 border border-slate-600 rounded-lg text-sm text-white outline-none">
                             <option value="">— aus dem Arbeitsstand wählen —</option>
                         </select>
-                        <button onclick="addCatalogFromSet()" class="px-5 py-2 bg-slate-700 text-cyan-300 border border-cyan-700 rounded-lg hover:bg-slate-600 transition-colors text-sm font-semibold">Aus Set übernehmen</button>
+                        <button onclick="addCatalogFromSet()" class="px-5 py-2 bg-slate-700 text-cyan-300 border border-cyan-700 rounded-lg hover:bg-slate-600 transition-colors text-sm font-semibold">Aus Informationsverbund übernehmen</button>
                     </div>
                     <ul id="catalogs-list" class="space-y-2"></ul>
                 </div>
@@ -4850,7 +4850,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Aus dem Arbeitsstand (Profil)</label>
-                            <select id="dd-set-profile" class="w-full px-3 py-2 bg-slate-900 border border-slate-600 rounded-lg text-sm text-white"><option value="">— Profil aus dem Set wählen —</option></select>
+                            <select id="dd-set-profile" class="w-full px-3 py-2 bg-slate-900 border border-slate-600 rounded-lg text-sm text-white"><option value="">— Profil aus dem Informationsverbund wählen —</option></select>
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-400 uppercase mb-1">BSI-Komponente (SdT)</label>
@@ -5364,12 +5364,12 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             const schutzbedarfInput = document.getElementById('asset-schutzbedarf');
             const finalSchutzbedarf = schutzbedarfInput.value;
 
-            toggleLoader(true, `Lade ${customNameInput.value.trim() || originalName || 'Profil aus dem Set'}...`);
+            toggleLoader(true, `Lade ${customNameInput.value.trim() || originalName || 'Profil aus dem Informationsverbund'}...`);
             try {
                 let data, setMods = null;
                 if (setId) {
                     const rec = await gppArtefacts.get(setId);
-                    if (!rec) throw new Error('Eintrag nicht mehr im Set — Liste wird aktualisiert.');
+                    if (!rec) throw new Error('Eintrag nicht mehr im Informationsverbund — Liste wird aktualisiert.');
                     data = rec.data;
                     if (!data?.profile) throw new Error('Der Eintrag ist kein OSCAL-Profil.');
                     url = `set://${rec.id}`;
@@ -6762,7 +6762,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                                 /* Zielobjekt aus dem Arbeitsstand: das Profil liegt im
                                    Artefaktspeicher, nicht im Netz. */
                                 const rec = await gppArtefacts.get(quelle.slice('set://'.length));
-                                if (!rec) throw new Error('Profil nicht mehr im Set');
+                                if (!rec) throw new Error('Profil nicht mehr im Informationsverbund');
                                 data = rec.data;
                             } else {
                                 const res = await fetch(quelle);
@@ -7207,7 +7207,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 await syncGeneratedSSP(t, safeName, profileData, customCatOpts);
                 _genFp = fp;
             } catch (e) {
-                aiLog('warn', 'Blaupause nicht ins Set geschrieben: ' + e.message);
+                aiLog('warn', 'Blaupause nicht in den Informationsverbund geschrieben: ' + e.message);
                 if (typeof gppWriteBlockedBanner === 'function')
                     gppWriteBlockedBanner('Blaupause wird derzeit NICHT gespeichert: ' + e.message + ' — in der Übersicht „Bearbeiten (sperren)" wählen.');
             }
@@ -7239,7 +7239,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                         ...(customCatOpts ? { customCatalog: customCatOpts.customCatFileName, customCatalogSha256: customCatOpts.customCatSha256 } : {})
                     },
                 });
-                aiLog('ok', `Blaupause ins Set geschrieben: ${customCatOpts ? `Custom Catalog (${bpState.customControls.size}) + ` : ''}Profil + SSP mit ${reqs.length} Controls${carried ? ` (${carried} Editor-Einträge übernommen)` : ''} — Editor und Prüfung lesen automatisch mit.`);
+                aiLog('ok', `Blaupause in den Informationsverbund geschrieben: ${customCatOpts ? `Custom Catalog (${bpState.customControls.size}) + ` : ''}Profil + SSP mit ${reqs.length} Controls${carried ? ` (${carried} Editor-Einträge übernommen)` : ''} — Editor und Prüfung lesen automatisch mit.`);
             if (typeof gppWriteBlockedBanner === 'function') gppWriteBlockedBanner.clear();
         }
 
@@ -7373,7 +7373,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 profile.profile["back-matter"].resources.push({
                     uuid: customCatResUuid,
                     title: `${t} – Custom Catalog (${customCatFileName})`,
-                    description: "Organisationseigener OSCAL-Katalog (Custom Catalog) für neue Controls dieser Blaupause — Schwesterdatei dieses Profils im Artefakt-Set.",
+                    description: "Organisationseigener OSCAL-Katalog (Custom Catalog) für neue Controls dieser Blaupause — Schwesterdatei dieses Profils im Informationsverbund.",
                     props: [{ name: 'catalog-role', ns: OSCAL_NAMESPACES.sourceCatalog, value: 'custom-catalog' }],
                     rlinks: [{
                         href: customCatFileName,
@@ -8253,7 +8253,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 backMatterResources.push({
                     uuid: customCatSspResUuid,
                     title: `${t} – Custom Catalog (${customCatFileName})`,
-                    description: 'Organisationseigener OSCAL-Katalog (Custom Catalog) mit allen neu definierten Controls dieser Blaupause — Schwesterdatei im Artefakt-Set.',
+                    description: 'Organisationseigener OSCAL-Katalog (Custom Catalog) mit allen neu definierten Controls dieser Blaupause — Schwesterdatei im Informationsverbund.',
                     props: [{ name: 'catalog-role', ns: OSCAL_NAMESPACES.sourceCatalog, value: 'custom-catalog' }],
                     rlinks: [{
                         href: customCatFileName,

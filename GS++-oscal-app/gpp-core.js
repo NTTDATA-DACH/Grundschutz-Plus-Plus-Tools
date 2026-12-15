@@ -1411,7 +1411,7 @@ const gppRemote = {
                sondern weil die RLS-Policy (Rolle × kind) das Schreiben verwehrt.
                Kein Konflikt, sondern ein Rechteproblem: so melden (bleibt am
                Eintrag, keine Konfliktschleife, kein Datenverlust über „Übernehmen"). */
-            const err = new Error(`keine Schreibberechtigung für Sorte „${rec.kind}" im Set „${rec.set}"`);
+            const err = new Error(`keine Schreibberechtigung für Sorte „${rec.kind}" im Informationsverbund „${rec.set}"`);
             err.status = 403;
             throw err;
           }
@@ -1773,7 +1773,7 @@ const gppRemote = {
        Früher verschluckte _refreshLock den Netzfehler und lieferte den Cache, so
        dass der Zweig unerreichbar war und der Offline-Fall fälschlich blockierte. */
     if (info && !info.transportError && info.set === setName && !info.mine) {
-      throw new Error(`Set „${setName}" ist nicht gesperrt — in der Übersicht „Bearbeiten (sperren)" wählen. Ohne Sperre wird in der Zusammenarbeit nichts geändert.`);
+      throw new Error(`Informationsverbund „${setName}" ist nicht gesperrt — in der Übersicht „Bearbeiten (sperren)" wählen. Ohne Sperre wird in der Zusammenarbeit nichts geändert.`);
     }
   },
 
@@ -1787,7 +1787,7 @@ const gppRemote = {
     let rolle = "";
     try { rolle = ((await this.whoami()) || {}).gpp_role || ""; } catch (e) { return; }
     if (rolle !== "admin") {
-      throw new Error("Ein geteiltes Set löscht nur die Rolle admin. Einzelne Artefakte lassen sich weiterhin entfernen (mit Sperre).");
+      throw new Error("Einen geteilten Informationsverbund löscht nur die Rolle admin. Einzelne Artefakte lassen sich weiterhin entfernen (mit Sperre).");
     }
     await this.requireLock(setName);
   },
@@ -1869,7 +1869,7 @@ function gppRemoteChip() {
     } else if (fremdeSperre) {
       text = `DB · 🔒 ${s.lock.lock.holder_name || "gesperrt"}`;
       farbe = "#fbbf24";
-      hint = `Set „${s.lock.set}" ist seit ${String(s.lock.lock.acquired_at || "").slice(11, 16)} von ${s.lock.lock.holder_name} gesperrt — eigene Änderungen riskieren Konflikte. Die Sperre ist beratend; verwaltet wird sie in der Übersicht.`;
+      hint = `Informationsverbund „${s.lock.set}" ist seit ${String(s.lock.lock.acquired_at || "").slice(11, 16)} von ${s.lock.lock.holder_name} gesperrt — eigene Änderungen riskieren Konflikte. Die Sperre ist beratend; verwaltet wird sie in der Übersicht.`;
     } else if (!s.loggedIn) {
       text = "DB · lokal";
       farbe = "#fbbf24";
@@ -1883,13 +1883,13 @@ function gppRemoteChip() {
          Schreib-Gate scheitern — das soll man sehen, BEVOR man tippt. */
       text = "DB · nur lesen";
       farbe = "#94a3b8";
-      hint = `Set „${s.lock.set}" ist nicht gesperrt — zum Bearbeiten in der Übersicht „Bearbeiten (sperren)" wählen. Lesen und Export gehen immer.`;
+      hint = `Informationsverbund „${s.lock.set}" ist nicht gesperrt — zum Bearbeiten in der Übersicht „Bearbeiten (sperren)" wählen. Lesen und Export gehen immer.`;
     } else {
       const eigene = s.lock && s.lock.mine ? " ✏" : "";
       text = "DB · synchron" + eigene;
       farbe = "#34d399";
       hint = "Alle Änderungen sind in der gemeinsamen Datenbank." +
-        (eigene ? ` Du hältst die Sperre für Set „${s.lock.set}".` : "") +
+        (eigene ? ` Du hältst die Sperre für Informationsverbund „${s.lock.set}".` : "") +
         (s.user && s.user.email ? " Angemeldet: " + s.user.email : "");
     }
     chip.textContent = text;
@@ -1984,13 +1984,13 @@ function gppLockPill() {
     if (s.enabled && s.loggedIn && info && !info.transportError && info.set === set && !info.mine) {
       show = true;
       if (!info.lock) {
-        text.textContent = `🔓 Set „${set}" ist nicht gesperrt — Änderungen werden NICHT gespeichert.` +
+        text.textContent = `🔓 Informationsverbund „${set}" ist nicht gesperrt — Änderungen werden NICHT gespeichert.` +
           (fehler ? " · " + fehler : "");
         btn.style.display = "";
       } else {
         /* Fremde Sperre: nur ansagen. Brechen darf sie der admin — bewusst in
            der Übersicht (mit Rückfrage und Audit), nicht per Ein-Klick hier. */
-        text.textContent = `🔒 Set „${set}" ist von ${info.lock.holder_name || "jemand anderem"} gesperrt — nur lesen.`;
+        text.textContent = `🔒 Informationsverbund „${set}" ist von ${info.lock.holder_name || "jemand anderem"} gesperrt — nur lesen.`;
         btn.style.display = "none";
         fehler = "";
       }

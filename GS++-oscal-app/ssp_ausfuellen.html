@@ -734,7 +734,7 @@
 
             <div id="welcome-msg" class="text-center py-12">
                 <h2 class="text-2xl font-bold text-slate-300 mb-4">Willkommen bei „SSP ausfüllen / Grundschutzcheck“</h2>
-                <p class="text-slate-400 mb-6 max-w-lg mx-auto">Der Editor arbeitet auf dem aktiven Arbeitsstand (Set): sobald dort ein SSP liegt, wird es hier automatisch &uuml;bernommen. Sets verwalten Sie in <code>index.html</code>.</p>
+                <p class="text-slate-400 mb-6 max-w-lg mx-auto">Der Editor arbeitet auf dem aktiven Informationsverbund: sobald dort ein SSP liegt, wird es hier automatisch &uuml;bernommen. Informationsverbünde verwalten Sie in <code>index.html</code>.</p>
             </div>
 
             <div id="ssp-editor" class="hidden space-y-6">
@@ -1438,7 +1438,7 @@ Controls (ID · Titel · Anforderung · Stufen):
                     if (savedSsp?.sha256) _currentSspSha = savedSsp.sha256;
                     if (typeof gppWriteBlockedBanner === 'function') gppWriteBlockedBanner.clear();
                 } catch (e) {
-                    L.warn('SSP nicht ins Set gelegt: ' + e.message);
+                    L.warn('SSP nicht in den Informationsverbund gelegt: ' + e.message);
                     if (typeof gppWriteBlockedBanner === 'function')
                         gppWriteBlockedBanner('Änderungen werden derzeit NICHT gespeichert: ' + e.message + ' — in der Übersicht „Bearbeiten (sperren)" wählen.');
                 }
@@ -1448,7 +1448,7 @@ Controls (ID · Titel · Anforderung · Stufen):
                     stage: 'implement', kind: 'workspace', title: 'Grundschutzcheck Arbeitsstand',
                     filename: 'ssp-editor-workspace.json', tool: GPP_TOOL_ID, data: JSON.parse(ser())
                 });
-                if (wsRec) L.debug(`Arbeitsstand im Set „${gppArtefacts.activeSet()}" gesichert (${(wsRec.size/1024).toFixed(1)} kB).`);
+                if (wsRec) L.debug(`Arbeitsstand im Informationsverbund „${gppArtefacts.activeSet()}" gesichert (${(wsRec.size/1024).toFixed(1)} kB).`);
             } catch (e) {
                 L.warn(`Arbeitsstand nicht gesichert: ${e.message}`);
             }
@@ -1493,7 +1493,7 @@ Controls (ID · Titel · Anforderung · Stufen):
             const wsMatchesSsp = Boolean(wsOk && sspOk && ws.data.sspSha && ws.data.sspSha === ssp.sha256);
             if (wsOk && (!sspOk || wsMatchesSsp)) {
                 _currentSspSha = sspOk ? (ssp.sha256 || '') : (ws.data.sspSha || '');
-                L.info(`Arbeitsstand aus Set „${set}" übernommen.`);
+                L.info(`Arbeitsstand aus Informationsverbund „${set}" übernommen.`);
                 await restoreSession(ws.data);
                 return;
             }
@@ -1516,14 +1516,14 @@ Controls (ID · Titel · Anforderung · Stufen):
                     if (r.filename && r.data) workspaceFiles.set(r.filename, r.data);
                     if (r.id && r.data) workspaceFiles.set(`set://${r.id}`, r.data);
                 });
-                L.ok(`SSP aus Set „${set}" übernommen: ${ssp.title}${refs.length ? ` (+ ${refs.length} Katalog/Profil)` : ''}${wsOk ? ' — SSP-Inhalt hatte sich geändert' : ''}`);
+                L.ok(`SSP aus Informationsverbund „${set}" übernommen: ${ssp.title}${refs.length ? ` (+ ${refs.length} Katalog/Profil)` : ''}${wsOk ? ' — SSP-Inhalt hatte sich geändert' : ''}`);
                 await processWorkspace();
             } else if (ssp) {
-                L.warn(`SSP „${ssp.title}" im Set „${set}" hat keine metadata und wurde nicht geladen.`);
+                L.warn(`SSP „${ssp.title}" im Informationsverbund „${set}" hat keine metadata und wurde nicht geladen.`);
             } else {
-                L.info(`Set „${set}" enthält noch keinen SSP — im SSP-Generator / Editor erzeugen, er erscheint hier automatisch.`);
+                L.info(`Informationsverbund „${set}" enthält noch keinen SSP — im SSP-Generator / Editor erzeugen, er erscheint hier automatisch.`);
             }
-        } catch (e) { L.err(`Set-Übernahme fehlgeschlagen: ${e.message}`); }
+        } catch (e) { L.err(`Informationsverbund-Übernahme fehlgeschlagen: ${e.message}`); }
     }
 
     // Einmalige Übernahme des früheren tool-eigenen Autosaves
@@ -1536,7 +1536,7 @@ Controls (ID · Titel · Anforderung · Stufen):
                 await gppArtefacts.save({
                     stage: 'implement', kind: 'workspace', title: 'Grundschutzcheck Arbeitsstand (übernommen)',
                     filename: 'ssp-editor-workspace.json', tool: GPP_TOOL_ID, data: d });
-                L.info('Früherer Autosave in das Set übernommen.');
+                L.info('Früherer Autosave in den Informationsverbund übernommen.');
             }
             localStorage.removeItem('oscal_ssp_editor_v2');
         } catch (e) { /* Altbestand unlesbar — dann eben nicht */ }
@@ -1874,7 +1874,7 @@ Controls (ID · Titel · Anforderung · Stufen):
                 const rec = await gppArtefacts.get(href.slice(6));
                 if (rec && rec.data && gppSetOf(rec) === gppArtefacts.activeSet()) {
                     workspaceFiles.set(href, rec.data);
-                    L.ok(`Set-Artefakt ${rec.title || rec.filename} (${href}) aus dem aktiven Set geladen.`);
+                    L.ok(`Informationsverbund-Artefakt ${rec.title || rec.filename} (${href}) aus dem aktiven Informationsverbund geladen.`);
                     if (!existingStatus) resourceLoadStatus.push({ href, status: 'success', source: 'workspace' });
                     return rec.data;
                 }

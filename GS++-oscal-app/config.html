@@ -841,7 +841,7 @@ async function renderTrash() {
   box.innerHTML = `
     <div class="row"><b style="font-size:.85rem">Papierkorb</b>
       <span class="pill warn">${entries.length}</span>
-      <span class="note" style="margin:0">Vom Server-Abgleich entfernte Artefakte (fremde Löschung). Wiederherstellen legt sie zurück ins Set und — bei Anmeldung — wieder in die Datenbank.</span>
+      <span class="note" style="margin:0">Vom Server-Abgleich entfernte Artefakte (fremde Löschung). Wiederherstellen legt sie zurück in den Informationsverbund und — bei Anmeldung — wieder in die Datenbank.</span>
       <span style="flex:1"></span>
       <button class="btn" id="btn-trash-clear">Papierkorb leeren</button>
     </div>
@@ -929,8 +929,8 @@ async function renderRemote() {
       await gppRemote.flush();
       const r = await gppRemote.pullAll();
       $("db-sync-note").textContent = r.sets.length
-        ? `Abgeglichen — ${r.pulled} Artefakt(e) aus ${r.sets.length} zugänglichen Set(s) übernommen.`
-        : "Abgeglichen — keine zugänglichen Sets auf dem Server.";
+        ? `Abgeglichen — ${r.pulled} Artefakt(e) aus ${r.sets.length} zugänglichen Informationsverbünden übernommen.`
+        : "Abgeglichen — keine zugänglichen Informationsverbünde auf dem Server.";
     } catch (e) {
       $("db-sync-note").textContent = "Abgleich fehlgeschlagen: " + e.message;
     }
@@ -1024,14 +1024,14 @@ async function renderAdmin(recheck, meldung) {
     <button class="btn" id="db-admin-reload" style="margin-left:8px">⟳</button>
     <div class="note" style="margin:4px 0 10px">Rollen: <b>leser</b> liest alles ·
       <b>bearbeiter</b> schreibt alles außer AP/AR · <b>pruefer</b> schreibt nur AP/AR/POA&amp;M ·
-      <b>admin</b> alles plus Verwaltung. Ein Set-Recht überschreibt die globale Rolle für genau
-      dieses Set. Änderungen greifen <b>sofort</b> — die Rechte liegen in der Datenbank, nicht im Token.</div>
+      <b>admin</b> alles plus Verwaltung. Ein Informationsverbund-Recht überschreibt die globale Rolle für genau
+      diesen Informationsverbund. Änderungen greifen <b>sofort</b> — die Rechte liegen in der Datenbank, nicht im Token.</div>
     <datalist id="db-admin-sets">${[...setNames].sort().map(n => `<option value="${esc(n)}">`).join("")}</datalist>
     ${users.map(u => {
       const selbst = u.user_id === meId;
       const rollen = GPP_ROLLEN.map(r => `<option value="${r}" ${r === u.gpp_role ? "selected" : ""}>${r}</option>`).join("");
       const overrides = Object.entries(u.set_roles || {}).map(([set, rolle]) =>
-        `<span class="pill warn" title="Set-Recht — Klick auf × entfernt">${esc(set)}: ${esc(rolle)}
+        `<span class="pill warn" title="Informationsverbund-Recht — Klick auf × entfernt">${esc(set)}: ${esc(rolle)}
            <a href="#" data-clear="${gppAttrArg(u.user_id)}|${gppAttrArg(set)}" style="color:inherit;text-decoration:none">×</a></span>`).join(" ");
       return `<div class="src">
         <div class="hd">
@@ -1043,11 +1043,11 @@ async function renderAdmin(recheck, meldung) {
         </div>
         <div class="row">
           <input type="text" data-set-input="${gppAttrArg(u.user_id)}" list="db-admin-sets"
-                 placeholder="Set-Name (Vorschlag wählen oder frei eintippen)" title="Auch ein Set, das noch keine Artefakte hat, lässt sich hier berechtigen — der Name genügt." style="width:260px">
+                 placeholder="Informationsverbund-Name (Vorschlag wählen oder frei eintippen)" title="Auch ein Informationsverbund, der noch keine Artefakte hat, lässt sich hier berechtigen — der Name genügt." style="width:260px">
           <select data-set-role="${gppAttrArg(u.user_id)}" style="width:auto">
             <option value="leser">leser</option><option value="bearbeiter" selected>bearbeiter</option><option value="pruefer">pruefer</option>
           </select>
-          <button class="btn" data-grant="${gppAttrArg(u.user_id)}">Set-Recht setzen</button>
+          <button class="btn" data-grant="${gppAttrArg(u.user_id)}">Informationsverbund-Recht setzen</button>
         </div>
       </div>`;
     }).join("")}
@@ -1081,13 +1081,13 @@ async function renderAdmin(recheck, meldung) {
     const uid = decodeURIComponent(el.dataset.grant);
     const set = box.querySelector(`input[data-set-input="${el.dataset.grant}"]`).value.trim();
     const rolle = box.querySelector(`select[data-set-role="${el.dataset.grant}"]`).value;
-    if (!set) { note('<span style="color:var(--amber)">Set-Name fehlt.</span>'); return; }
-    rpc("admin_set_set_role", { p_user_id: uid, p_set_name: set, p_gpp_role: rolle }, `Set-Recht für „${esc(set)}" gesetzt.`);
+    if (!set) { note('<span style="color:var(--amber)">Informationsverbund-Name fehlt.</span>'); return; }
+    rpc("admin_set_set_role", { p_user_id: uid, p_set_name: set, p_gpp_role: rolle }, `Informationsverbund-Recht für „${esc(set)}" gesetzt.`);
   }));
   box.querySelectorAll("a[data-clear]").forEach(el => el.addEventListener("click", ev => {
     ev.preventDefault();
     const [uid, set] = el.dataset.clear.split("|").map(decodeURIComponent);
-    rpc("admin_clear_set_role", { p_user_id: uid, p_set_name: set }, `Set-Recht für „${esc(set)}" entfernt.`);
+    rpc("admin_clear_set_role", { p_user_id: uid, p_set_name: set }, `Informationsverbund-Recht für „${esc(set)}" entfernt.`);
   }));
   box.querySelector("#db-new-create").addEventListener("click", () => {
     const email = box.querySelector("#db-new-email").value.trim();

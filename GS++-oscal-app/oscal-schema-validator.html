@@ -461,7 +461,7 @@ select.inline-sel option { background: oklch(var(--shade)); }
           <button class="btn small" id="btn-rules-export" style="display:none">⤓ Findings JSON</button>
         </div>
         <div class="btn-row" style="margin-top:8px">
-          <button class="btn" id="btn-batch" title="Prüft jedes OSCAL-Artefakt des aktiven Sets deterministisch (Schema + Regeln) und legt den Bericht als Artefakt ab">▦ Alle Artefakte prüfen</button>
+          <button class="btn" id="btn-batch" title="Prüft jedes OSCAL-Artefakt des aktiven Informationsverbunds deterministisch (Schema + Regeln) und legt den Bericht als Artefakt ab">▦ Alle Artefakte prüfen</button>
         </div>
         <div id="batch-summary" style="margin-top:10px"></div>
         <div id="rules-progress-wrap" style="display:none;margin-top:14px">
@@ -2664,8 +2664,8 @@ async function runSetBatch() {
     const all = await gppArtefacts.all();
     const recs = all.filter(r => !BATCH_SKIP_KINDS.has(r.kind));
     if (!recs.length) {
-      l.warn(`Set „${set}" enthält keine prüfbaren OSCAL-Artefakte.`);
-      $("batch-summary").innerHTML = `<div class="hint">Set „${escapeHtml(set)}" enthält keine prüfbaren Artefakte.</div>`;
+      l.warn(`Informationsverbund „${set}" enthält keine prüfbaren OSCAL-Artefakte.`);
+      $("batch-summary").innerHTML = `<div class="hint">Informationsverbund „${escapeHtml(set)}" enthält keine prüfbaren Artefakte.</div>`;
       return;
     }
     // Referenzen: geladene Referenzdokumente + alle Kataloge/Profile des Sets
@@ -2673,7 +2673,7 @@ async function runSetBatch() {
     recs.filter(r => r.kind === "catalog" || r.kind === "profile")
         .forEach(r => refList.push({ label: r.filename, index: extractSourceIndex(r.data) }));
     const refIndex = mergeSourceIndexes(refList);
-    l.info(`Batch-Prüfung im Set „${set}": ${recs.length} Artefakt(e), ${refList.length} Referenzdokument(e) in der Vereinigungsmenge.`);
+    l.info(`Batch-Prüfung im Informationsverbund „${set}": ${recs.length} Artefakt(e), ${refList.length} Referenzdokument(e) in der Vereinigungsmenge.`);
 
     const rows = [];
     const t0 = performance.now();
@@ -2718,10 +2718,10 @@ async function runSetBatch() {
       totals, artefacts: rows,
     };
     await gppArtefacts.save({
-      stage: "validate", kind: "report", title: `Prüfbericht Set „${set}"`,
+      stage: "validate", kind: "report", title: `Prüfbericht Informationsverbund „${set}"`,
       filename: "set-pruefbericht.json", tool: "oscal-schema-validator", data: report,
     });
-    l.ok("Prüfbericht als Artefakt im Set abgelegt (set-pruefbericht.json).");
+    l.ok("Prüfbericht als Artefakt im Informationsverbund abgelegt (set-pruefbericht.json).");
   } catch (e) {
     l.err(`Batch-Prüfung fehlgeschlagen: ${e.message}`);
   } finally {
@@ -2732,7 +2732,7 @@ function renderBatchSummary(set, rows, totals) {
   const box = $("batch-summary");
   const cell = (n, warn) => n === null ? "–" : `<b style="color:${n ? (warn ? "var(--amber,#e0a03a)" : "var(--red,#e06c75)") : "var(--green,#98c379)"}">${n}</b>`;
   box.innerHTML = `
-    <div class="hint" style="margin-bottom:6px">Set <b>${escapeHtml(set)}</b> · ${rows.length} Artefakt(e) ·
+    <div class="hint" style="margin-bottom:6px">Informationsverbund <b>${escapeHtml(set)}</b> · ${rows.length} Artefakt(e) ·
       ${totals.schema} Schema-Fehler · ${totals.errors} Regel-Fehler · ${totals.warnings} Warnungen</div>
     <table style="width:100%;border-collapse:collapse;font-size:.74rem">
       <tr style="text-align:left;color:var(--text-quiet,#94a3b8)">

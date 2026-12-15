@@ -890,7 +890,7 @@ async function fetchDef(u){
                 return rec.data;
             }
         }
-        throw new Error(`Set-Profil "${u}" im aktiven Set nicht gefunden`);
+        throw new Error(`Informationsverbund-Profil "${u}" im aktiven Informationsverbund nicht gefunden`);
     }
     const ln=localName(u);
     if(ln!=null){
@@ -1031,7 +1031,7 @@ async function bootFromSet(){
            Hin- und Herspringen ihren eigenen Stand samt Bewertungen. */
         const ws=await gppArtefacts.latest('workspace',undefined,GPP_TOOL_ID);
         if(ws&&ws.tool===GPP_TOOL_ID&&ws.data&&(ws.data.allCids||[]).length){
-            L.info(`Arbeitsstand aus Set „${set}" übernommen`);
+            L.info(`Arbeitsstand aus Informationsverbund „${set}" übernommen`);
             restoreSession(ws.data);
             await adoptDefsFromSet();
             /* SSP-Änderungen übernehmen — aber nur, wenn sich der INHALT seit
@@ -1053,14 +1053,14 @@ async function bootFromSet(){
         const ssp=await gppArtefacts.latest('ssp');
         if(ssp&&ssp.data&&ssp.data['system-security-plan']){
             S.ssp=ssp.data['system-security-plan'];S.sspFilename=ssp.filename||'ssp.json';
-            L.ok(`SSP aus Set „${set}" übernommen: ${ssp.title}`);
+            L.ok(`SSP aus Informationsverbund „${set}" übernommen: ${ssp.title}`);
             await initSSP();
             S.sspArtSha=ssp.sha256||'';
             await hydrateFromAR();
         }else{
-            L.info(`Set „${set}" enthält noch keinen SSP — im SSP-Generator / Editor erzeugen, er erscheint hier automatisch.`);
+            L.info(`Informationsverbund „${set}" enthält noch keinen SSP — im SSP-Generator / Editor erzeugen, er erscheint hier automatisch.`);
         }
-    }catch(e){L.err(`Set-Übernahme fehlgeschlagen: ${e.message}`)}
+    }catch(e){L.err(`Informationsverbund-Übernahme fehlgeschlagen: ${e.message}`)}
 }
 /* Jüngeren SSP in die laufende Session einarbeiten: Strukturen (Controls,
    Komponenten, Parameter) kommen frisch aus dem SSP, die eigene Prüfarbeit
@@ -1158,7 +1158,7 @@ async function adoptDefsFromSet(){
             customAdded += indexAssessmentCatalogObj(r.data.catalog, false);
         }
     });
-    if(defs.length)L.debug(`${defs.length} Katalog/Profil-Artefakt(e) aus dem Set als Referenz bereit${customAdded ? ` (${customAdded} Custom-Control(s) indiziert)` : ''}`);
+    if(defs.length)L.debug(`${defs.length} Katalog/Profil-Artefakt(e) aus dem Informationsverbund als Referenz bereit${customAdded ? ` (${customAdded} Custom-Control(s) indiziert)` : ''}`);
 }
 // Einmalige Übernahme des alten tool-eigenen Autosaves
 function migrateLegacyAutosave(){
@@ -1169,7 +1169,7 @@ function migrateLegacyAutosave(){
         if(d&&d._v>=9&&(d.allCids||[]).length){
             gppArtefacts.save({stage:'assess',kind:'workspace',title:'Prüfung Arbeitsstand (übernommen)',
                 filename:'pruefung-workspace.json',tool:GPP_TOOL_ID,data:d});
-            L.info('Früherer Autosave in das Set übernommen.');
+            L.info('Früherer Autosave in den Informationsverbund übernommen.');
         }
         localStorage.removeItem('oscal_ap_v9');
     }catch(e){}
@@ -1178,7 +1178,7 @@ function migrateLegacyAutosave(){
 window.addEventListener('storage',e=>{
     if(e.key!=='gpp:cfg:artefacts:touch')return;
     if(S.allCids.size===0)bootFromSet();
-    else L.debug('Set-Änderung erkannt — laufender Stand bleibt unberührt.');
+    else L.debug('Informationsverbund-Änderung erkannt — laufender Stand bleibt unberührt.');
 });
 
 // ============================================================
@@ -2265,8 +2265,8 @@ function syncDocs(){
         const b=buildAP();
         if(b)gppArtefacts.save({stage:'assess',kind:'ap',tool:GPP_TOOL_ID,
             title:`${sn()} — Assessment Plan`,filename:`${sn()}_AP.json`,data:b.doc,meta:{controls:b.controls}})
-            .then(()=>{_apFp=apIn;L.debug(`Assessment Plan im Set aktualisiert (${b.controls} Controls im Scope).`)})
-            .catch(e=>L.warn('AP nicht ins Set gelegt: '+e.message+' — in der Zusammenarbeit dafür die Sperre halten.'));
+            .then(()=>{_apFp=apIn;L.debug(`Assessment Plan im Informationsverbund aktualisiert (${b.controls} Controls im Scope).`)})
+            .catch(e=>L.warn('AP nicht in den Informationsverbund gelegt: '+e.message+' — in der Zusammenarbeit dafür die Sperre halten.'));
         else _apFp=apIn;
     }
     const arIn=_arInputs();
@@ -2274,8 +2274,8 @@ function syncDocs(){
         const b=buildAR();
         if(b)gppArtefacts.save({stage:'assess',kind:'ar',tool:GPP_TOOL_ID,
             title:`${sn()} — Assessment Results`,filename:`${sn()}_AR.json`,data:b.doc,meta:{controls:b.controls}})
-            .then(()=>{_arFp=arIn;L.debug(`Assessment Results im Set aktualisiert: ${b.findings} Befunde zu ${b.controls} Controls — POA&M liest sie beim nächsten Öffnen.`)})
-            .catch(e=>L.warn('AR nicht ins Set gelegt: '+e.message+' — in der Zusammenarbeit dafür die Sperre halten.'));
+            .then(()=>{_arFp=arIn;L.debug(`Assessment Results im Informationsverbund aktualisiert: ${b.findings} Befunde zu ${b.controls} Controls — POA&M liest sie beim nächsten Öffnen.`)})
+            .catch(e=>L.warn('AR nicht in den Informationsverbund gelegt: '+e.message+' — in der Zusammenarbeit dafür die Sperre halten.'));
         else _arFp=arIn;
     }
 }

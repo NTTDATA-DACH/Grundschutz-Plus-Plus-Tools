@@ -586,11 +586,11 @@
         <section class="rail-sec" id="sec-load">
             <span class="section-label"><span class="g">⤓</span>Katalog hinzufügen</span>
 
-            <div class="rail-note" id="setCatalogStatus">Kataloge aus dem aktiven Set werden geladen …</div>
-            <select id="setCatalogSelect" class="filter-select" aria-label="Katalog aus dem aktiven Set auswählen" onchange="updateSetCatalogLoadAvailability()" disabled>
-                <option value="">-- Katalog aus aktivem Set --</option>
+            <div class="rail-note" id="setCatalogStatus">Kataloge aus dem aktiven Informationsverbund werden geladen …</div>
+            <select id="setCatalogSelect" class="filter-select" aria-label="Katalog aus dem aktiven Informationsverbund auswählen" onchange="updateSetCatalogLoadAvailability()" disabled>
+                <option value="">-- Katalog aus aktivem Informationsverbund --</option>
             </select>
-            <button type="button" class="btn-primary" id="loadSetCatalogBtn" onclick="loadCatalogFromSet()" disabled>▶ Katalog aus Set öffnen</button>
+            <button type="button" class="btn-primary" id="loadSetCatalogBtn" onclick="loadCatalogFromSet()" disabled>▶ Katalog aus Informationsverbund öffnen</button>
 
             <div style="text-align:center; padding: 12px 0 8px; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.16em; color: var(--text-quiet);">EXTERNE KATALOGQUELLEN</div>
             <select id="quickSelect" class="filter-select" onchange="updateUrlFromSelect()" style="border-color: oklch(0.7 0.18 300 / 0.4);">
@@ -959,8 +959,8 @@
             const setName = gppArtefacts.activeSet();
             select.disabled = true;
             button.disabled = true;
-            select.replaceChildren(new Option('-- Katalog aus aktivem Set --', ''));
-            status.textContent = `Lade Kataloge aus dem Set „${setName}" …`;
+            select.replaceChildren(new Option('-- Katalog aus aktivem Informationsverbund --', ''));
+            status.textContent = `Lade Kataloge aus dem Informationsverbund „${setName}" …`;
 
             try {
                 const rows = await gppArtefacts.list(setName);
@@ -972,13 +972,13 @@
                     select.add(new Option(`${label}${detail}`, row.id));
                 }
                 status.textContent = catalogs.length
-                    ? `${catalogs.length} Katalog(e) im aktiven Set „${setName}" — einschließlich importierter externer Kataloge`
-                    : `Keine OSCAL-Kataloge im aktiven Set „${setName}"`;
+                    ? `${catalogs.length} Katalog(e) im aktiven Informationsverbund „${setName}" — einschließlich importierter externer Kataloge`
+                    : `Keine OSCAL-Kataloge im aktiven Informationsverbund „${setName}"`;
                 select.disabled = catalogs.length === 0;
                 button.disabled = catalogs.length === 0 || !select.value;
             } catch (error) {
                 if (refreshId !== setCatalogRefreshId) return;
-                status.textContent = `Kataloge aus dem aktiven Set konnten nicht gelesen werden: ${truncateError(error.message)}`;
+                status.textContent = `Kataloge aus dem aktiven Informationsverbund konnten nicht gelesen werden: ${truncateError(error.message)}`;
                 L.err(status.textContent);
             }
         }
@@ -993,10 +993,10 @@
             const id = byId('setCatalogSelect').value;
             if (!id) return;
             try {
-                taskBegin('Katalog aus Set');
+                taskBegin('Katalog aus Informationsverbund');
                 const record = await gppArtefacts.get(id);
                 if (!record || record.kind !== 'catalog' || gppSetOf(record) !== gppArtefacts.activeSet()) {
-                    throw new Error('Der Katalog ist nicht mehr im aktiven Set vorhanden.');
+                    throw new Error('Der Katalog ist nicht mehr im aktiven Informationsverbund vorhanden.');
                 }
                 if (!record.data || !record.data.catalog || !record.data.catalog.metadata) {
                     throw new Error('Das Artefakt enthält keinen gültigen OSCAL-Katalog.');
@@ -1011,11 +1011,11 @@
                     sha256: record.sha256,
                     setArtifactId: record.id,
                 });
-                taskEnd('Katalog aus Set geladen', true);
+                taskEnd('Katalog aus Informationsverbund geladen', true);
             } catch (error) {
-                L.err(`Katalog aus dem aktiven Set konnte nicht geladen werden: ${truncateError(error.message)}`);
+                L.err(`Katalog aus dem aktiven Informationsverbund konnte nicht geladen werden: ${truncateError(error.message)}`);
                 taskEnd('Katalog Fehler', false);
-                alert('Fehler beim Laden des Katalogs aus dem aktiven Set: ' + error.message);
+                alert('Fehler beim Laden des Katalogs aus dem aktiven Informationsverbund: ' + error.message);
             }
         }
 

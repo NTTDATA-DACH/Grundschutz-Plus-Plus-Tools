@@ -448,7 +448,7 @@ select{color-scheme:dark}
             <label style="display:block;font-size:11px;color:var(--text-tertiary);margin-bottom:4px;font-weight:500">Oder: vorhandenes Profil aus dem Arbeitsstand bearbeiten (ohne Pipeline-Lauf)</label>
             <div class="url-row">
               <select id="edit-profile-pick" style="flex:1;background:var(--bg-elev-2);border:1px solid var(--border-1);color:var(--text-primary);font-family:'JetBrains Mono',monospace;font-size:11px;padding:7px 9px;border-radius:7px;outline:none">
-                <option value="">— Profil aus dem Set wählen —</option>
+                <option value="">— Profil aus dem Informationsverbund wählen —</option>
               </select>
               <button class="btn sm" id="btn-edit-profile">✎ Öffnen</button>
             </div>
@@ -542,7 +542,7 @@ select{color-scheme:dark}
               <span class="chip" id="s3-save-chip" title="Änderungen im Editor fließen automatisch in den Arbeitsstand">—</span>
               <button class="btn sm ghost" id="btn-s3-view-editor" title="Controls und Ergänzungen bearbeiten">☰ Controls</button>
               <button class="btn sm ghost" id="btn-s3-view-json" title="Rohes OSCAL-JSON anzeigen und bearbeiten">{ } JSON</button>
-              <button class="btn sm" id="btn-save-set" title="Profil unter einem Namen im aktiven Arbeitsstand ablegen">⌸ Im Set speichern…</button>
+              <button class="btn sm" id="btn-save-set" title="Profil unter einem Namen im aktiven Arbeitsstand ablegen">⌸ Im Informationsverbund speichern…</button>
               <button class="btn sm" id="btn-download">⤓ Profile</button>
               <button class="btn sm hidden" id="btn-download-cat">⤓ Custom-Catalog (C.2)</button>
               <button class="btn sm ghost" id="btn-copy">⌕ copy</button>
@@ -930,7 +930,7 @@ gppCollapsibleLog({ consoleEl: document.querySelector(".console"),
 gppFloatingSave({ buttons: [
     { el: "#btn-download", label: "Profil abspeichern" },
     { el: "#btn-download-cat", label: "Custom-Catalog abspeichern" },
-    { el: "#btn-save-set", label: "Profil im Set abspeichern" }
+    { el: "#btn-save-set", label: "Profil im Informationsverbund abspeichern" }
   ], consoleEl: document.querySelector(".console"), toolId: GPP_TOOL_ID });
 
 const l = {
@@ -2957,7 +2957,7 @@ async function refreshEditProfilePick() {
   try { rows = await gppArtefacts.list(); } catch (e) { return; }
   const profs = rows.filter(r => r.kind === "profile" && r.tool !== "ssp_generator");
   const prev = sel.value;
-  sel.innerHTML = '<option value="">— Profil aus dem Set wählen —</option>' +
+  sel.innerHTML = '<option value="">— Profil aus dem Informationsverbund wählen —</option>' +
     profs.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.title)} · ${escapeHtml(r.tool)}</option>`).join("");
   if (prev && profs.some(r => r.id === prev)) sel.value = prev;
   if (!profs.length) sel.options[0].textContent = "— Arbeitsstand enthält keine Profile —";
@@ -2966,7 +2966,7 @@ async function openProfileFromSet() {
   const id = $("edit-profile-pick").value;
   if (!id) return;
   const rec = await gppArtefacts.get(id);
-  if (!rec) { l.warn("Eintrag nicht mehr im Set — Liste wird aktualisiert."); refreshEditProfilePick(); return; }
+  if (!rec) { l.warn("Eintrag nicht mehr im Informationsverbund — Liste wird aktualisiert."); refreshEditProfilePick(); return; }
   if (!rec.data?.profile) { l.err(`„${rec.title}" ist kein OSCAL-Profil.`); return; }
   state.profileDef = rec.data;
   state.profileName = rec.title || null;
@@ -2994,9 +2994,9 @@ async function openProfileFromSet() {
   s3SetView("editor");
   renderS3Editor();
   s3SyncJson();
-  s3SaveChip(`✓ im Set „${gppArtefacts.activeSet()}"`, "ok");
+  s3SaveChip(`✓ im Informationsverbund „${gppArtefacts.activeSet()}"`, "ok");
   const anzImports = (rec.data.profile.imports || []).length;
-  l.ok(`Profil „${rec.title}" aus dem Set geöffnet (${anzImports} Import${anzImports === 1 ? "" : "s"}) — Änderungen fließen in denselben Eintrag zurück.` +
+  l.ok(`Profil „${rec.title}" aus dem Informationsverbund geöffnet (${anzImports} Import${anzImports === 1 ? "" : "s"}) — Änderungen fließen in denselben Eintrag zurück.` +
     (anzImports > 1 ? " Der Editor bearbeitet den ersten Import; die JSON-Sicht zeigt alles." : ""));
   card.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -3061,12 +3061,12 @@ async function saveProfileToSet({ ask, quiet } = { ask: true }) {
         title: `${name} — eigener Katalog`, filename: `${safe}_catalog.json`, data: state.customCatalog,
       });
     }
-    if (!quiet) l.ok(`Profil „${name}" im Set „${gppArtefacts.activeSet()}" gespeichert.`);
-    s3SaveChip(`✓ im Set „${gppArtefacts.activeSet()}"`, "ok");
+    if (!quiet) l.ok(`Profil „${name}" im Informationsverbund „${gppArtefacts.activeSet()}" gespeichert.`);
+    s3SaveChip(`✓ im Informationsverbund „${gppArtefacts.activeSet()}"`, "ok");
     ablageGelungen();
   } catch (e) {
     s3SaveChip("✕ nicht gespeichert", "err");
-    ablageVerweigert("Profil NICHT ins Set gelegt", e);
+    ablageVerweigert("Profil NICHT in den Informationsverbund gelegt", e);
   }
 }
 
@@ -3110,8 +3110,8 @@ $("btn-download-cat").addEventListener("click", () => {
   gppArtefacts.save({
     stage: "author", kind: "catalog", tool: GPP_TOOL_ID,
     title: `${bId} — eigener Katalog`, filename: a.download, data: state.customCatalog,
-  }).then(() => { l.ok(`Katalog im Set „${gppArtefacts.activeSet()}" abgelegt.`); ablageGelungen(); })
-    .catch(e => ablageVerweigert("Katalog NICHT ins Set gelegt", e));
+  }).then(() => { l.ok(`Katalog im Informationsverbund „${gppArtefacts.activeSet()}" abgelegt.`); ablageGelungen(); })
+    .catch(e => ablageVerweigert("Katalog NICHT in den Informationsverbund gelegt", e));
 });
 
 $("btn-copy").addEventListener("click", async () => {

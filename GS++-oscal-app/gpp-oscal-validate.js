@@ -545,7 +545,7 @@
                 findings.push({
                   artefactId: r.id, filename: label, rule_id: "X1-CONTROL-REF", severity: "error",
                   location: "/assessment-results/results/" + ri + "/findings/" + fi + "/target/target-id",
-                  finding: "Befund verweist auf unbekannte Control-ID \"" + cid + "\" (weder im GS++-Katalog noch in einem Custom Catalog des Sets).",
+                  finding: "Befund verweist auf unbekannte Control-ID \"" + cid + "\" (weder im GS++-Katalog noch in einem Custom Catalog des Informationsverbunds).",
                 });
               }
             });
@@ -573,14 +573,14 @@
             findings.push({
               artefactId: r.id, filename: label, rule_id: "X2-COMPONENT-REF", severity: "error",
               location: ptr + "/value",
-              finding: "component-uuid \"" + n.value + "\" existiert nicht in system-implementation.components des Set-SSP.",
+              finding: "component-uuid \"" + n.value + "\" existiert nicht in system-implementation.components des Informationsverbund-SSP.",
             });
           }
           if (n.type === "component" && typeof n["subject-uuid"] === "string" && !sspCompUuids.has(n["subject-uuid"])) {
             findings.push({
               artefactId: r.id, filename: label, rule_id: "X2-COMPONENT-REF", severity: "error",
               location: ptr + "/subject-uuid",
-              finding: "Beobachtungs-Subjekt \"" + n["subject-uuid"] + "\" existiert nicht im Set-SSP.",
+              finding: "Beobachtungs-Subjekt \"" + n["subject-uuid"] + "\" existiert nicht im Informationsverbund-SSP.",
             });
           }
         });
