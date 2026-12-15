@@ -115,6 +115,41 @@ Chronologisches Fehlerregister nach Knuth-Klassifikation (`algorithm`, `data`, `
   - `forgotten`: `index.html` setzte `frame.src = app.file` ohne `?v=${APP_VERSION}` und `gpp-core.js` lud `gpp-agent.js` mit unveränderter Kern-Versionsnummer, sodass Browser auf GitHub Pages (`max-age=600`) beim Tabwechsel gecachte Vorversionen luden.
 - **Regressionstest:** `tests/regression.spec.mjs` — `#30 ERRATA E-007: ssp_ausfuellen gleicht Workspace per sspSha statt updatedAt ab, aktualisiert bei externem SSP-Touch live und nutzt Cache-Buster`
 
+---
+
+## E-008 · UUID-Explosion beim SSP-Reimport, Prozess-Duplikat bei Commit-Pin-Wechsel und ungültiger OSCAL-Komponententyp bei `ohneKategorie`
+
+- **Datum:** 2026-12-15
+- **Betroffene Versionen:** `ssp_generator.html` ≤ V5.19.3
+- **Behoben in:** `ssp_generator.html` V5.20.0
+- **Klassen:** `forgotten` + `mismatch` + `algorithm`
+- **Symptom:**
+  1. Beim wiederholten Öffnen/Re-Import eines aus der KI-Dokumentanalyse erzeugten SSP wuchs `system-implementation.components` exponentiell an (z. B. 435 Komponenten mit nur 103 eindeutigen UUIDs — Assets 5–6-fach mit identischer UUID dupliziert).
+  2. Wechselte die URL eines Prozess-Profils (z. B. von `main` auf einen gepinnten Commit-SHA oder nach einem Repin), entstand eine zweite `Prozess: …`-Komponente derselben Praktik mit neuer UUID; der Alt-Eintrag besaß unter „Methodik & Assets“ keine passende Checkbox und ließ sich nicht mehr löschen.
+  3. Assets ohne Zielobjektkategorie (`ohneKategorie`) schrieben den deutschen Freitext aus der KI-Analyse (z. B. `"Endgeräte"`, `"Fahrzeuge"`) roh in das OSCAL-Feld `component.type` statt auf das zulässige OSCAL-1.2.2-Typvokabular abzubilden.
+  4. In `mapAIDocumentAnalysis()` ließ `findEntry()` ein zweites Asset mit gleichem `name` und anderer `sourceId` (z. B. `S207 Webserver` nach `A203 Webserver`) über die `||`-Bedingung das erste Asset überschreiben und ließ das zweite ungemappt; zudem fehlten in `DEFAULT_MAPPING_PROMPT` und `KATEGORIE_ZUORDNUNGSHINWEISE` klare Abgrenzungen gegen falsch etikettierte Rohspalten (`documentCategory` wie „Endgeräte“ für Firewalls/Server/Drucker) sowie die GS++-Schichttrennung (Dienst vs. Server-Hardware).
+- **Ursache:**
+  - `forgotten`: `importFromSSPAndProfile()` stellte das Prop `source-id` (Namespace `ai-document-analysis`) bei profilgebundenen Komponenten nicht wieder her und deduplizierte `bpState.components` nicht nach UUID; unmittelbar danach prüfte `applyAIMappingsToWorkspace()` vorhandene Assets nur über `sourceId` (ohne Fallback auf `component.id === asset.componentUuid`), sodass jedes Neuladen alle KI-Assets erneut anhängte.
+  - `mismatch`: `bpState.praktiken` war über die vollständige URL statt das kanonische Praktik-Kürzel indiziert; zudem wurden in „Methodik & Assets“ abgewählte KI-Prozesse nicht in `bpState.aiAnalysis.processes` als entfernt markiert, sodass `applyAIMappingsToWorkspace()` und `appendAIComponent()` sie wieder herstellten bzw. doppelt ausgaben.
+  - `algorithm`: `generateSSP()` nutzte `(c.ohneKategorie && c.aiComponentType)` direkt als `component.type` statt `mapFreeTextComponentType(c.aiComponentType)` samt `component-type-original`-Prop; `findEntry()` kombinierte `sourceId`- und `name`-Treffer in einem einzigen `list.find()` statt zweistufig (`sourceId` über die volle Liste, danach `name` nur ohne abweichende `sourceId`), und `mapAIDocumentAnalysis()` sandte die rohe Tabellenspalte als autoritatives `componentType` statt `documentCategory`.
+- **Regressionstest:** `tests/regression.spec.mjs` — `#31 ERRATA E-008: SSP-Reimport ohne UUID-Explosion, kanonische Praktik-Deduplizierung & loeschbare KI-Prozesse sowie gueltiger OSCAL-Komponententyp bei ohneKategorie`
+
+---
+
+## E-009 · Verzerrte Control-Zählung (`PLACEHOLDER`, AP+AR-Addition, Multi-Import-Doppelzählung, Tailoring-120-Limit) und fehlende Methodik-`SOLLTE`-Controls
+
+- **Datum:** 2026-12-15
+- **Betroffene Versionen:** `index.html` ≤ v1.12, `ssp_generator.html` ≤ V5.19.3, `ssp_ausfuellen.html` ≤ v1.7.12, `pruefung_ap_ar.html` ≤ build 9.7.8, `Gpp-ai-tool/src/pipeline/stage_gpp.py` (Methodik-Profile vor `84fcf68c`)
+- **Behoben in:** `index.html` v1.13, `ssp_generator.html` V5.20.0, `ssp_ausfuellen.html` v1.7.13, `pruefung_ap_ar.html` build 9.7.9, `gpp-core.js` 4.9, `stage_gpp.py` + `methodik_process_profile[_enhanced].json` (`84fcf68c`)
+- **Klassen:** `algorithm` + `data` + `forgotten`
+- **Symptom:**
+  1. Die Reiter-Zähler in `index.html` und Gruppen-Überschriften im Tailoring zeigten unstimmige Control-Zahlen: `Prüfung (AP/AR)` addierte AP und AR zusammen, `SSP-Generator`/`SSP ausfüllen` meldeten nur `implemented-requirements.length` (oft `1` wegen `PLACEHOLDER` statt der über Komponenten-Profile eingebundenen Controls), Mehrfach-Importe in Profilen zählten überlappende Controls doppelt, `pruefung_ap_ar.html` übernahm `PLACEHOLDER` in `S.allCids`, und die Tailoring-Gruppenüberschrift zeigte das Seitenlimit `120` statt der echten Gruppengröße.
+  2. Alle 19 `SOLLTE`-Controls der Methodik-Praktiken (`GC`, `STM`, `UMS`, `VRB`, `PERF`, z. B. `VRB.6.2` und `VRB.7.1`) fehlten in `methodik_process_profile[_enhanced].json` und landeten stattdessen in separaten optionalen `*_process_profile`-Dateien.
+- **Ursache:**
+  - `algorithm`: `countControls()` und `syncBlueprint()` summierten Array-Längen ohne Set-Deduplizierung und ohne Ausschluss von `PLACEHOLDER`; `refreshArtefacts()` summierte `ap` + `ar`; `syncGeneratedSSP()` und `ssp_ausfuellen.html` speicherten nur `implemented-requirements.length` als `meta.controls` statt des gesamten eindeutigen SSP-Scopes; `renderTailoredList()` druckte `visible.length` statt `group.controls.length`.
+  - `data`: `_process_control()` in `stage_gpp.py` leitete Controls ohne `target_object_categories` ausschließlich bei `modal_verb == "MUSS"` nach `Methodik`, obwohl die gesamte Klasse `BSI-Methodik-Grundschutz-plus-plus` (inkl. ihrer 19 `SOLLTE`-Controls) per Definition keine Zielobjektkategorien trägt.
+- **Regressionstest:** `tests/regression.spec.mjs` — `#32 ERRATA E-009 / Issue #67: Tailoring-Parameter inline, KI-Zwischenstand ohne confirm(), Asset-Bearbeitung, Custom-CDef aus Set, Prompt-Auto-Registrierung & konsistente Control-Zaehlung`
+
 
 
 

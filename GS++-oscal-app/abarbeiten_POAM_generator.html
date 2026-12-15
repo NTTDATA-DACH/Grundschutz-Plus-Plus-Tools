@@ -573,7 +573,7 @@ input[type=date].inp{color-scheme:dark}
 
 </div><!-- /app -->
 
-<script src="gpp-core.js?v=4.8"></script>
+<script src="gpp-core.js?v=4.9"></script>
 <script>
 if(typeof gppCfg==='undefined'||typeof GPP_CORE_VERSION==='undefined'||Number(GPP_CORE_VERSION)<2){
     document.body.innerHTML='<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">'+
@@ -740,7 +740,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     l.info(`OSCAL POA&M Generator ${BUILD} gestartet`);
     l.debug(`Katalog-Pin: commit ${GPP_CATALOG_PIN_COMMIT.slice(0,12)}… · SHA-256 ${GPP_CATALOG_PIN_SHA256.slice(0,12)}…`);
     if(location.protocol==='file:')l.warn('Aufruf über file:// — bei CORS-Fehlern das Verzeichnis mit "python -m http.server" ausliefern.');
-    initPrompts();loadAICfg();loadCatalog().then(()=>adoptFromSet()).finally(()=>{if(_poamBootResolve)_poamBootResolve()})});
+    initPrompts();
+    if(new URLSearchParams(location.search).get('gpp_register_only')==='1')return;
+    loadAICfg();loadCatalog().then(()=>adoptFromSet()).finally(()=>{if(_poamBootResolve)_poamBootResolve()})});
 
 // CATALOG
 function indexPoamCatalogObj(catObj, overwrite = true) {
