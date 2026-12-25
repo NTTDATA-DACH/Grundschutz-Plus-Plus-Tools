@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSP ausfüllen / Grundschutzcheck v1.7.13</title>
+    <title>SSP ausfüllen / Grundschutzcheck v1.7.14</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -817,7 +817,7 @@
     <div id="log-body" class="log-body cscroll"></div>
 </section>
 
-<script src="gpp-core.js?v=4.9"></script>
+<script src="gpp-core.js?v=5.0"></script>
 <script>
     if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 4.3) {
         document.body.innerHTML = '<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">' +
@@ -944,7 +944,7 @@
     // CONFIG & STATE
     // ============================================================
     // Build-Version der App (nicht zu verwechseln mit dem Session-Format `_v`).
-    const BUILD_VERSION = 'v1.7.13';
+    const BUILD_VERSION = 'v1.7.14';
 
     // --- G++-Katalog-Pin (Handbuch 3.13/3.14, Katalogarbeit-Skill Grundregel 8) ---
     // Gleiche Werte wie Gpp-ai-tool/src/constants.py und die gepinnten Repo-Profile.
@@ -1807,6 +1807,8 @@ Controls (ID · Titel · Anforderung · Stufen):
             }
 
             progress('Rendern', 5, PHASES);
+            // Mappings (Label- oder id-geschlüsselt) gegen alle geladenen Controls auflösen
+            gppMappings.useCatalog({ controls: [...catalogControlMap.values()] });
             renderSSP(ssp);
             renderResourceStatus();
 
@@ -2033,6 +2035,9 @@ Controls (ID · Titel · Anforderung · Stufen):
         });
     }
 
+    /* Lesbare Kennung eines Controls (SdT ab 6d4a2b8: id = _<uuid>, Label in prop "label"). */
+    function ctlLabel(cid) { const cc = catalogControlMap.get(cid); return cc ? gppControlLabel(cc) : cid; }
+
     function processCatalogData(c) {
         function scan(items) {
             if (!items) return;
@@ -2225,7 +2230,7 @@ Controls (ID · Titel · Anforderung · Stufen):
         } catch(cdErr) { console.warn('Fehler beim Lesen des Profils für', comp.title, cdErr); }
 
         const allKeys = new Set([...sMap.keys(), ...dMap.keys(), ...profileModifications.alters.keys()]);
-        return { profile: tc, sMap, dMap, sorted: Array.from(allKeys).sort() };
+        return { profile: tc, sMap, dMap, sorted: Array.from(allKeys).sort((a, b) => gppCompareLabels(ctlLabel(a), ctlLabel(b))) };
     }
 
     /* Vorschlagsliste fuer das Bearbeiter-Feld (Issue #40): Wer 40 Controls
@@ -2490,7 +2495,7 @@ Controls (ID · Titel · Anforderung · Stufen):
         const pTxt = cc?.parts?.find(p => p && p.name==='statement')?.prose || '';
 
         let fStr = `|status:${currSt}|class:${cc?.class||''}|`;
-        let sStr = `${cid} ${title} ${pTxt}`.toLowerCase();
+        let sStr = `${cid} ${ctlLabel(cid)} ${title} ${pTxt}`.toLowerCase();
 
         // 1. Catalog Props
         const catProps = (cc?.props || []).filter(Boolean);
@@ -2578,7 +2583,7 @@ Controls (ID · Titel · Anforderung · Stufen):
 
         return `<div class="ctrl-entry border border-slate-700 bg-slate-800 rounded-lg p-3 shadow-sm" data-cid="${escV(cid)}" data-comp="${escV(comp.uuid)}" data-filter="${escV(fStr)}" data-search="${escV(sStr)}">
             <div class="flex justify-between items-start mb-2">
-                <h4 class="font-bold text-white text-sm"><span class="text-blue-400 font-mono mr-1">${escV(cid)}</span> ${title}</h4>
+                <h4 class="font-bold text-white text-sm"><span class="text-blue-400 font-mono mr-1">${escV(ctlLabel(cid))}</span> ${title}</h4>
                 <select id="state-${rk}" onchange="updateStatus(this)" class="inp text-xs py-1 px-2 w-32 font-bold ${st==='implemented'?'text-emerald-400':st==='not-implemented'?'text-red-400':st==='not-applicable'?'text-slate-500':'text-amber-400'}">
                     <option value="" ${st===''?'selected':''}>Offen</option>
                     <option value="implemented" ${st==='implemented'?'selected':''}>Umgesetzt</option>
@@ -2708,15 +2713,17 @@ Controls (ID · Titel · Anforderung · Stufen):
         const prose = cc?.parts?.find(p => p && p.name==='statement')?.prose || '';
         const guidance = cc?.parts?.find(p => p && p.name==='guidance')?.prose || '';
 
-        const prefix = cid.substring(0, cid.lastIndexOf('.') + 1);
+        const lbl = ctlLabel(cid);
+        const prefix = lbl.substring(0, lbl.lastIndexOf('.') + 1);
         let relatedControlsText = "";
 
         if (prefix) {
             const siblings = [];
             catalogControlMap.forEach((v, k) => {
-                if (k.startsWith(prefix) && k !== cid) {
+                const kl = gppControlLabel(v);
+                if (kl.startsWith(prefix) && k !== cid) {
                     const sProse = v.parts?.find(p => p && p.name === 'statement')?.prose || '';
-                    siblings.push(`- ${k}: ${sProse}`);
+                    siblings.push(`- ${kl}: ${sProse}`);
                 }
             });
 
@@ -2733,7 +2740,7 @@ Controls (ID · Titel · Anforderung · Stufen):
         const system = buildPrompt('system', { heute });
 
         const promptKind = (type === 'implementation') ? 'implementation' : 'risk';
-        let prompt = buildPrompt(promptKind, { cid, title, prose, guidance: guidanceText });
+        let prompt = buildPrompt(promptKind, { cid: lbl, title, prose, guidance: guidanceText });
 
         prompt += relatedControlsText;
 
@@ -3063,7 +3070,7 @@ Controls (ID · Titel · Anforderung · Stufen):
                     return wert || '[' + (catalogParamMap.get(pid)?.label || pid) + ']';
                 });
                 zeilen.push({
-                    cid, titel: cc?.title || '', text, komp: c.title || '', uuid: c.uuid,
+                    cid, titel: (cc && gppControlLabel(cc) !== cid ? gppControlLabel(cc) + ' · ' : '') + (cc?.title || ''), text, komp: c.title || '', uuid: c.uuid,
                     status: (XLS_STATUS.find(s => s.state === state) || {}).label || state,
                     kommentar: sReq?.description || '',
                     bearbeiter: prop('implementing-user'),
@@ -3802,7 +3809,7 @@ Controls (ID · Titel · Anforderung · Stufen):
                 .replace(/\s+/g, ' ').trim().slice(0, 700);
             const stmts = (model.dMap.get(cid)?.statements || []).filter(Boolean)
                 .map(s => `${s['statement-id']}=${s.description || ''}: ${String(s.statementText || '').replace(/\s+/g, ' ').trim().slice(0, 200)}`);
-            return { cid, text: `- ${cid} · ${cc?.title || ''}\n  Anforderung: ${prose}${stmts.length ? `\n  Stufen: ${stmts.join(' | ')}` : ''}` };
+            return { cid, text: `- ${ctlLabel(cid)} · ${cc?.title || ''}\n  Anforderung: ${prose}${stmts.length ? `\n  Stufen: ${stmts.join(' | ')}` : ''}` };
         });
         return { model, items };
     }
@@ -3865,13 +3872,15 @@ Controls (ID · Titel · Anforderung · Stufen):
         gppAi.cancel.requested = false;
 
         const bekannt = new Set(items.map(i => i.cid));
+        const labelZuId = new Map(items.map(i => [ctlLabel(i.cid), i.cid]));   // Modell sieht Labels
         const merged = new Map();
         const seen = new Map();   // cid -> Set(normalisiertes Zitat)
         jobs.forEach((job, idx) => {
             const r = rohe[idx];
             if (!r || !Array.isArray(r.findings)) return;
             r.findings.forEach(f => {
-                const cid = String(f.controlId || '').trim();
+                const roh = String(f.controlId || '').trim();
+                const cid = bekannt.has(roh) ? roh : (labelZuId.get(roh) || roh);
                 if (!bekannt.has(cid)) { if (cid) L.warn(`Modell nannte ein Control, das nicht zum Zielobjekt gehört: ${cid} — ignoriert.`); return; }
                 const rank = NACHWEIS_RANK[f.confidence] || 0;
                 let m = merged.get(cid);
@@ -3892,7 +3901,7 @@ Controls (ID · Titel · Anforderung · Stufen):
                 }
             });
         });
-        const results = Array.from(merged.values()).sort((a, b) => a.cid.localeCompare(b.cid));
+        const results = Array.from(merged.values()).sort((a, b) => gppCompareLabels(ctlLabel(a.cid), ctlLabel(b.cid)));
         NACHWEIS.results = { results, model, items, probleme, abgebrochen, cacheHits, calls: jobs.length };
         const mitBeleg = results.filter(r => r.evidence.length).length;
         L[abgebrochen ? 'warn' : (probleme.length ? 'warn' : 'ok')](`Nachweis-Abgleich ${abgebrochen ? 'abgebrochen' : 'fertig'} in ${Math.round(performance.now() - t0)}ms: ${jobs.length - probleme.length}/${jobs.length} Aufrufe (${cacheHits} aus Cache), ${results.length} Control(s) genannt, ${mitBeleg} mit Zitat.`);
@@ -3938,7 +3947,7 @@ Controls (ID · Titel · Anforderung · Stufen):
                 </select>` : '';
             return `<tr data-nw-row="${i}">
                 <td><input type="checkbox" data-nw-take="${i}" checked onchange="this.closest('tr').classList.toggle('nw-row-off', !this.checked)"></td>
-                <td class="whitespace-nowrap"><span class="text-blue-400 font-mono font-bold">${nwEsc(r.cid)}</span><div class="text-[10px] text-slate-400 max-w-[14rem] whitespace-normal">${nwEsc(cc?.title || '')}</div></td>
+                <td class="whitespace-nowrap"><span class="text-blue-400 font-mono font-bold">${nwEsc(ctlLabel(r.cid))}</span><div class="text-[10px] text-slate-400 max-w-[14rem] whitespace-normal">${nwEsc(cc?.title || '')}</div></td>
                 <td><div class="text-[10px] text-slate-400">${nwEsc(NACHWEIS_STATUS_LABEL[stBisher] || 'Offen')}</div>${kommentarBisher ? `<div class="text-[10px] text-slate-500 max-w-[14rem] whitespace-normal" title="${nwEsc(kommentarBisher)}">${nwEsc(kommentarBisher.slice(0, 140))}${kommentarBisher.length > 140 ? '…' : ''}</div>` : ''}</td>
                 <td><select class="inp text-[11px] py-0.5 px-1 w-full" data-nw-state="${i}">${XLS_STATUS.filter(s => s.state).map(s => `<option value="${s.state}" ${s.state === r.status ? 'selected' : ''}>${s.label}</option>`).join('')}</select>${stufen}
                     <div class="mt-1"><span class="sb ${konfBadge(r.confidence)}" title="Konfidenz des Modells">${konfLabel[r.confidence] || r.confidence}</span> <span class="text-[10px] text-slate-500">${r.evidence.length} Fundstelle(n)</span></div></td>
@@ -3959,7 +3968,7 @@ Controls (ID · Titel · Anforderung · Stufen):
                 <tbody>${rows}</tbody></table></div>`
               : '<div class="text-sm text-slate-400 p-3 border border-slate-700 rounded">Kein Control erreicht die gewählte Mindest-Konfidenz mit einem Zitat. Schwelle senken oder ein anderes Dokument laden.</div>'}
             ${ohne.length ? `<details class="mt-3 text-xs text-slate-400"><summary class="cursor-pointer">${ohne.length} genannte Control(s) unter der Schwelle oder ohne Zitat</summary>
-                <div class="mt-1 space-y-0.5">${ohne.map(r => `<div><span class="font-mono text-slate-300">${nwEsc(r.cid)}</span> · ${nwEsc(konfLabel[r.confidence] || r.confidence)} · ${r.evidence.length} Zitat(e) · ${nwEsc(r.implementation.slice(0, 120))}</div>`).join('')}</div></details>` : ''}`;
+                <div class="mt-1 space-y-0.5">${ohne.map(r => `<div><span class="font-mono text-slate-300">${nwEsc(ctlLabel(r.cid))}</span> · ${nwEsc(konfLabel[r.confidence] || r.confidence)} · ${r.evidence.length} Zitat(e) · ${nwEsc(r.implementation.slice(0, 120))}</div>`).join('')}</div></details>` : ''}`;
         if (apply) { apply.classList.toggle('hidden', !vorschlaege.length); apply.textContent = `✓ ${vorschlaege.length} Vorschlag/Vorschläge übernehmen`; }
         NACHWEIS.results.vorschlaege = vorschlaege;
     };

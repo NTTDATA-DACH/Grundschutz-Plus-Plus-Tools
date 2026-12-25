@@ -1,4 +1,4 @@
-/* ==GPP-AGENT-START== v1.2.3
+/* ==GPP-AGENT-START== v1.2.4
    In-Browser-Katalogarbeit-Agent fuer die GS++-oscal-app.
 
    Was diese Datei tut:
@@ -37,7 +37,7 @@
   "use strict";
   if (typeof window === "undefined" || window.gppAgent) return;
 
-  const GPP_AGENT_VERSION = "1.2.3";
+  const GPP_AGENT_VERSION = "1.2.4";
   const GPP_AGENT_TOOL_ID = "gpp-agent";
   const EM_DASH = "\u2014";
 
@@ -236,7 +236,10 @@
       if (!cat || !Array.isArray(cat.groups)) throw new Error("Ungültiges OSCAL-Katalogobjekt (groups fehlt).");
       const controls = new Map();
       const byAltId = new Map();
-      const groups = new Map();
+      const byLabel = new Map();   // lesbare Kennung (GC.1.1) → id; SdT ab 6d4a2b8: id = _<uuid>
+      const groups = new Map();    // Schlüssel: volles Gruppen-Label (GC, GC.1)
+      const ctlLabel = c => (typeof gppControlLabel === "function" ? gppControlLabel(c) : String(c.id || ""));
+      const grpLabel = g => (typeof gppGroupLabel === "function" ? gppGroupLabel(g) : String(g.id || ""));
       const topGroups = [];
 
       const countSub = c => {
@@ -272,6 +275,8 @@
         const prose = stmt && stmt.prose ? String(stmt.prose) : "";
         const rec = {
           id: String(ctl.id),
+          label: ctlLabel(ctl),
+          stmtPartId: stmt && stmt.id ? String(stmt.id) : `${ctl.id}_smt`,
           title: String(ctl.title || ""),
           practice: practiceId,
           groupPath,
@@ -293,21 +298,22 @@
           params,
         };
         controls.set(rec.id, rec);
-        if (rec.altId) byAltId.set(rec.altId.toLowerCase(), rec.id);
+        if (rec.altId) byAltId.set(rec.altId.toLowerCase().replace(/^_/, ""), rec.id);
+        if (rec.label && !byLabel.has(rec.label.toUpperCase())) byLabel.set(rec.label.toUpperCase(), rec.id);
         (ctl.controls || []).forEach(sub => walkControl(sub, practiceId, groupPath, depth + 1, rec.id));
       };
 
       const walkGroup = (grp, practiceId, pathArr, depth) => {
-        const gid = String(grp.id || "");
+        const gid = grpLabel(grp);
         const title = String(grp.title || "");
         const nextPath = pathArr.concat(gid ? `${gid} ${title}`.trim() : title);
-        groups.set(gid, { id: gid, title, practice: practiceId, depth, controlCount: countGroup(grp) });
+        groups.set(gid, { id: gid, groupId: String(grp.id || ""), title, practice: practiceId, depth, controlCount: countGroup(grp) });
         (grp.controls || []).forEach(c => walkControl(c, practiceId, nextPath, 0, null));
         (grp.groups || []).forEach(sg => walkGroup(sg, practiceId, nextPath, depth + 1));
       };
 
       (cat.groups || []).forEach(g => {
-        const gid = String(g.id || "");
+        const gid = grpLabel(g);
         topGroups.push({ id: gid, title: String(g.title || ""), count: countGroup(g) });
         walkGroup(g, gid, [], 0);
       });
@@ -324,6 +330,7 @@
         pinned: Boolean(sourceInfo.pinned),
         controls,
         byAltId,
+        byLabel,
         groups,
         topGroups,
         prefixes,
@@ -371,7 +378,9 @@
       if (this._state.controls.has(q)) return this._state.controls.get(q);
       const upper = q.toUpperCase();
       if (this._state.controls.has(upper)) return this._state.controls.get(upper);
-      const viaAlt = this._state.byAltId.get(q.toLowerCase());
+      const viaLabel = this._state.byLabel && this._state.byLabel.get(upper);
+      if (viaLabel) return this._state.controls.get(viaLabel);
+      const viaAlt = this._state.byAltId.get(q.toLowerCase().replace(/^_/, ""));
       return viaAlt ? this._state.controls.get(viaAlt) : null;
     },
   };
@@ -399,7 +408,7 @@
         };
       }
       const pKey = String(practiceId).trim().toUpperCase();
-      const list = [...st.controls.values()].filter(c => c.practice.toUpperCase() === pKey || c.id.toUpperCase().startsWith(pKey + "."));
+      const list = [...st.controls.values()].filter(c => c.practice.toUpperCase() === pKey || c.label.toUpperCase().startsWith(pKey + "."));
       if (!list.length) {
         return { ok: false, error: `Praktik oder Gruppe "${practiceId}" kommt im geladenen Katalog nicht vor.` };
       }
@@ -413,7 +422,7 @@
         if (c.effortLevel !== "") efforts[c.effortLevel] = (efforts[c.effortLevel] || 0) + 1;
         if (c.secLevel) secLevels[c.secLevel] = (secLevels[c.secLevel] || 0) + 1;
         if (c.documentation) {
-          (docs[c.documentation] = docs[c.documentation] || []).push(c.id);
+          (docs[c.documentation] = docs[c.documentation] || []).push(c.label);
         } else {
           withoutDoc++;
         }
@@ -431,6 +440,7 @@
         controlsWithoutDocument: withoutDoc,
         controls: list.map(c => ({
           id: c.id,
+          label: c.label,
           title: c.title,
           depth: c.depth,
           modalVerb: c.modalVerb,
@@ -459,7 +469,9 @@
         return { ok: findings.length === 0, catalogLoaded: false, citedIds: [], findings };
       }
 
-      const validIds = new Set([...st.controls.keys(), ...st.groups.keys(), ...extraMap.keys()]);
+      /* Texte zitieren lesbare Labels (GC.1.1); ids (_<uuid>) bleiben gültig. */
+      const ctlByLabel = cid => st.controls.get(cid) || (st.byLabel && st.byLabel.has(cid) ? st.controls.get(st.byLabel.get(cid)) : null);
+      const validIds = new Set([...st.controls.keys(), ...[...st.controls.values()].map(c => c.label), ...st.groups.keys(), ...extraMap.keys()]);
       const escapedPrefixes = st.prefixes.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
       const citedSet = new Set();
 
@@ -483,7 +495,7 @@
       /* 2. Vollstaendigkeit einer Praktik (optional, wie --praktik) */
       if (opts.practice) {
         const pPrefix = String(opts.practice).trim().toUpperCase() + ".";
-        [...st.controls.keys()].sort().forEach(cid => {
+        [...st.controls.values()].map(c => c.label).sort().forEach(cid => {
           if (cid.startsWith(pPrefix) && !raw.includes(cid)) {
             findings.push(`Control fehlt im Text (Praktik ${opts.practice}): ${cid}`);
           }
@@ -496,7 +508,7 @@
       while ((qm = quoteRe.exec(raw)) !== null) {
         const quote = qm[1];
         const cid = qm[2];
-        const ctl = st.controls.get(cid) || extraMap.get(cid);
+        const ctl = ctlByLabel(cid) || extraMap.get(cid);
         if (!ctl) {
           findings.push(`Blockzitat verweist auf unbekannte ID: ${cid}`);
           continue;
@@ -527,7 +539,7 @@
         const idMatch = firstCell.match(/^`?([A-Z][A-Z0-9_-]*\.[\d.]*\d)`?(?:\b|\s|$)/);
         if (!idMatch) continue;
         const rowCid = idMatch[1];
-        const ctl = st.controls.get(rowCid);
+        const ctl = ctlByLabel(rowCid);
         if (!ctl) continue;
 
         for (let i = 1; i < cells.length; i++) {
@@ -705,7 +717,7 @@
       };
       for (const c of st.controls.values()) {
         Object.keys(c.params || {}).forEach(pid => idx.paramIds.add(pid));
-        idx.perControlParts.set(c.id, new Set([`${c.id}_smt`]));
+        idx.perControlParts.set(c.id, new Set([c.stmtPartId || `${c.id}_smt`]));
         idx.controlNodes.set(c.id, { id: c.id, title: c.title });
       }
       refList.push({ label: "BSI-Grundschutz++-Anwenderkatalog", index: idx });
@@ -3676,12 +3688,13 @@
           ? ctl.childIds
           : ctl.childIds.map(cid => {
               const sub = st.controls.get(cid);
-              return sub ? { id: sub.id, title: sub.title, modalVerb: sub.modalVerb, statement: sub.substitutedProse, documentation: sub.documentation || null } : { id: cid };
+              return sub ? { id: sub.id, label: sub.label, title: sub.title, modalVerb: sub.modalVerb, statement: sub.substitutedProse, documentation: sub.documentation || null } : { id: cid };
             });
         return {
           ok: true,
           control: {
             id: ctl.id,
+            label: ctl.label,
             title: ctl.title,
             practice: ctl.practice,
             groupPath: ctl.groupPath,
@@ -3735,7 +3748,7 @@
         const limit = Math.max(1, Math.min(Number(args.limit) || 25, 80));
         const hits = [];
         for (const c of st.controls.values()) {
-          if (prac && c.practice.toUpperCase() !== prac && !c.id.toUpperCase().startsWith(prac + ".")) continue;
+          if (prac && c.practice.toUpperCase() !== prac && !c.label.toUpperCase().startsWith(prac + ".")) continue;
           if (args.modal_verb && c.modalVerb !== args.modal_verb) continue;
           if (args.sec_level && c.secLevel.toLowerCase() !== String(args.sec_level).toLowerCase()) continue;
           if (args.effort_level != null && String(args.effort_level) !== "" && c.effortLevel !== String(args.effort_level)) continue;
@@ -3744,7 +3757,7 @@
           if (thrQ && !c.threats.some(t => t.toLowerCase().includes(thrQ) || (G0_THREATS[t] || "").toLowerCase().includes(thrQ))) continue;
           if (args.mapped_target && typeof gppMappings !== "undefined" && !gppMappings.matchesTarget(c.id, args.mapped_target)) continue;
           if (q) {
-            const hay = `${c.id} ${c.title} ${c.substitutedProse} ${c.guidance}`.toLowerCase();
+            const hay = `${c.id} ${c.label} ${c.title} ${c.substitutedProse} ${c.guidance}`.toLowerCase();
             if (!hay.includes(q)) continue;
           }
           hits.push(c);
@@ -3755,6 +3768,7 @@
           returned: Math.min(hits.length, limit),
           controls: hits.slice(0, limit).map(c => ({
             id: c.id,
+            label: c.label,
             title: c.title,
             modalVerb: c.modalVerb,
             secLevel: c.secLevel,
@@ -3908,11 +3922,13 @@
           const ctls = [];
           const walkCtl = (c, grpId, grpTitle) => {
             if (!c || !c.id) return;
-            if (!cidQ || String(c.id).toLowerCase().includes(cidQ) || String(c.title || "").toLowerCase().includes(cidQ)) {
+            const cLabel = typeof gppControlLabel === "function" ? gppControlLabel(c) : String(c.id);
+            if (!cidQ || String(c.id).toLowerCase().includes(cidQ) || cLabel.toLowerCase().includes(cidQ) || String(c.title || "").toLowerCase().includes(cidQ)) {
               const stmt = (c.parts || []).find(p => p && p.name === "statement");
               const guid = (c.parts || []).find(p => p && p.name === "guidance");
               ctls.push({
                 id: c.id,
+                label: cLabel,
                 title: c.title || "",
                 groupId: grpId || null,
                 group: grpTitle || null,
@@ -6228,10 +6244,10 @@
       await gppCatalogIndex.ensure();
       const ctl = gppCatalogIndex.resolveControl(raw);
       if (ctl) {
-        return `### ${ctl.id}: ${ctl.title}\n\n` +
+        return `### ${ctl.label || ctl.id}: ${ctl.title}\n\n` +
           `Verbindlichkeit: **${ctl.modalVerb || "–"}** · Niveau: \`${ctl.secLevel || "–"}\` · Aufwand: \`${ctl.effortLevel || "–"}\` · ` +
           `Dokument: **${ctl.documentation || "keines"}** · UUID: \`${ctl.altId || "–"}\`\n\n` +
-          `> „${ctl.substitutedProse}“ (${ctl.id})\n\n` +
+          `> „${ctl.substitutedProse}“ (${ctl.label || ctl.id})\n\n` +
           (ctl.guidance ? `**Guidance (nicht normativ):** ${ctl.guidance}` : "*Keine Guidance im Katalog hinterlegt.*");
       }
     }

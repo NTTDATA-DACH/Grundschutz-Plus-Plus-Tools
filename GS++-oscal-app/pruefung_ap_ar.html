@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSCAL Assessment Plan & Results Generator v9 (build 9.7.9 — Backends Gemini | OpenRouter, editierbare Prompts, Structured Outputs)</title>
+    <title>OSCAL Assessment Plan & Results Generator v9 (build 9.7.10 — Backends Gemini | OpenRouter, editierbare Prompts, Structured Outputs)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -408,7 +408,7 @@ textarea.inp{min-height:80px;line-height:1.55}
         <span class="sub">OSCAL AP &amp; AR — SSP → Prüfung → Assessment Plan + Results</span>
     </div>
     <div class="topbar-meta">
-        <span class="pill">build 9.7.9</span>
+        <span class="pill">build 9.7.10</span>
         <span id="cat-status" class="pill">Katalog wird geladen …</span>
         <span id="ssp-status" class="pill">Kein SSP</span>
         <span id="comp-status" class="pill hidden"></span>
@@ -546,7 +546,7 @@ textarea.inp{min-height:80px;line-height:1.55}
   </section>
 </div>
 
-<script src="gpp-core.js?v=4.9"></script>
+<script src="gpp-core.js?v=5.0"></script>
 <script>
 if(typeof gppCfg==='undefined'||typeof GPP_CORE_VERSION==='undefined'||Number(GPP_CORE_VERSION)<4.3){
     document.body.innerHTML='<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">'+
@@ -721,7 +721,7 @@ let _pruefungBootResolve=null;
 const _pruefungBootReady=new Promise(r=>{_pruefungBootResolve=r});
 document.addEventListener('DOMContentLoaded',()=>{
     initSplitter();
-    L.info('OSCAL AP & AR — build 9.7.9 gestartet');
+    L.info('OSCAL AP & AR — build 9.7.10 gestartet');
     L.debug('Bei CORS-Fehlern: Ordner mit `python -m http.server` bedienen und über http://localhost:8000/ öffnen.');
     initPrompts();
     if(new URLSearchParams(location.search).get('gpp_register_only')==='1')return;
@@ -751,7 +751,8 @@ function indexAssessmentCatalogObj(catObj, overwrite = true) {
                 const secLvl = (i.props || []).find(p => p.name === 'sec_level')?.value || '';
                 const ctrlClass = i.class || '';
                 if (i.title || prose) {
-                    S.catalog.set(i.id, { title: i.title || '', prose, secLevel: secLvl, ctrlClass });
+                    // label: lesbare Kennung (SdT ab 6d4a2b8: id = _<uuid>); paramIds: echte Parameter-ids des Controls
+                    S.catalog.set(i.id, { title: i.title || '', prose, secLevel: secLvl, ctrlClass, label: gppControlLabel(i), paramIds: (i.params || []).map(p => p.id).filter(Boolean) });
                     added++;
                 }
             }
@@ -778,6 +779,7 @@ async function loadCatalog(){
         L.ok(`Katalog-Pin verifiziert (SHA-256 ${hash.slice(0,12)}…)`);
         const d=JSON.parse(new TextDecoder().decode(buf));
         indexAssessmentCatalogObj(d.catalog, true);
+        gppMappings.useCatalog(d);
         setPill('cat-status','ok',`◉ Katalog: ${S.catalog.size} Controls`);
         showProgress('Katalog laden',1,1);
         L.ok(`Katalog indiziert: ${S.catalog.size} Controls in ${Math.round(performance.now()-t0)} ms`);
@@ -790,6 +792,8 @@ async function loadCatalog(){
 }
 
 function catInfo(cid){return S.catalog.get(cid)||{title:'',prose:''}}
+function catLabel(cid){return S.catalog.get(cid)?.label||cid}
+function cmpCid(a,b){return gppCompareLabels(catLabel(a),catLabel(b))}
 
 // UTF-8-sicheres Base64-Decoding (atob liefert latin1) — wie in ssp_ausfuellen.
 function base64DecodeUnicode(str){
@@ -1601,7 +1605,7 @@ function findE(cid,cuuid){
 }
 function matCtx(e){if(!e?.statements?.length)return'';return'\nVorhandene Reifegrade aus Komponentendefinition:\n'+e.statements.map(st=>`- ${st.id} (${st.desc}): ${st.statement}${st.assessMethod?' [Prüfung: '+st.assessMethod+']':''}`).join('\n')}
 function sspCtx(e){if(!e||e.fromDef)return'';let s=`\nSSP-Eintrag der Organisation:\n- Status: ${e.status}`;if(e.date)s+=`\n- Datum: ${e.date}`;if(e.stmtId){s+=`\n- Gewählter Reifegrad: ${e.stmtId}`;const ml=(e.statements||[]).find(st=>st.id===e.stmtId);if(ml)s+=` → "${ml.desc}": ${ml.statement}`}if(e.desc)s+=`\n- Kommentar: "${e.desc}"`;return s}
-function siblingNote(cid){const parts=cid.split('.');if(parts.length<2)return'';const prefix=parts.slice(0,-1).join('.');return`\n\nWICHTIG: Bewerte NUR das Control ${cid} isoliert. Das BSI Grundschutz++ hat sehr granulare, detaillierte Controls. Andere Controls derselben Gruppe (${prefix}.*) werden separat geprüft und sind hier nicht Gegenstand.`}
+function siblingNote(cid){const lbl=catLabel(cid);const parts=lbl.split('.');if(parts.length<2)return'';const prefix=parts.slice(0,-1).join('.');return`\n\nWICHTIG: Bewerte NUR das Control ${lbl} isoliert. Das BSI Grundschutz++ hat sehr granulare, detaillierte Controls. Andere Controls derselben Gruppe (${prefix}.*) werden separat geprüft und sind hier nicht Gegenstand.`}
 
 // ============================================================
 // PROMPTS (editierbar, in der UI unter „◉ KI-Prompts")
@@ -1693,7 +1697,7 @@ function ctxAssess(cid,cuuid){
     const e=findE(cid,cuuid),ci=catInfo(cid),f=getFinding(cid,cuuid)||{};
     return [
         sysCtx(),
-        `Control: ${cid} — ${ci.title||'(Titel unbekannt)'}`,
+        `Control: ${catLabel(cid)} — ${ci.title||'(Titel unbekannt)'}`,
         ci.prose?'Anforderungstext: '+ci.prose.substring(0,500):'',
         `Status laut SSP: ${e?.status||'unbekannt'}`,
         `Komponente: ${e?._comp||'?'}`,
@@ -1710,7 +1714,7 @@ function ctxExplain(cid,cuuid){
     const sts=e?.statements||[];
     const lines=[
         sysCtx(),
-        `Control-ID: ${cid} — ${ci.title||'unbekannt'}`,
+        `Control-ID: ${catLabel(cid)} — ${ci.title||'unbekannt'}`,
         ci.prose?'Anforderungstext: '+ci.prose.substring(0,sts.length?600:800):'',
         sspCtx(e).trim()
     ];
@@ -1874,7 +1878,7 @@ function renderControls(){
     S.compGroups.forEach((ctrls,cuuid)=>{
         const meta=S.compMeta.get(cuuid)||{title:cuuid==='__none'?'Nicht zugewiesen':cuuid,type:'?'};
         const tb={'this-system':'bg-emerald-900 text-emerald-300 border-emerald-700','service':'bg-indigo-900 text-indigo-300 border-indigo-700','process':'bg-purple-900 text-purple-300 border-purple-700'}[meta.type]||'bg-slate-700 text-slate-300 border-slate-600';
-        const sorted=[...ctrls.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+        const sorted=[...ctrls.entries()].sort((a,b)=>cmpCid(a[0],b[0]));
         const sspN=sorted.filter(([,i])=>!i.fromDef).length,defN=sorted.filter(([,i])=>i.fromDef).length;
         nav+=`<div class="border border-slate-700 rounded overflow-hidden">
             <button type="button" data-comp="${cuuid}" onclick="selectApComponent('${cuuid}')" class="w-full flex justify-between items-center p-1.5 bg-slate-900/60 hover:bg-slate-800 text-[10px] font-bold text-slate-300" title="Nur die Controls dieser Komponente zeigen">
@@ -1890,7 +1894,7 @@ function renderControls(){
     S.compGroups.forEach((ctrls,cuuid)=>{
         const meta=S.compMeta.get(cuuid)||{title:cuuid==='__none'?'Nicht zugewiesen':cuuid,type:'?'};
         const tb={'this-system':'bg-emerald-900 text-emerald-300 border-emerald-700','service':'bg-indigo-900 text-indigo-300 border-indigo-700','process':'bg-purple-900 text-purple-300 border-purple-700'}[meta.type]||'bg-slate-700 text-slate-300 border-slate-600';
-        const sorted=[...ctrls.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+        const sorted=[...ctrls.entries()].sort((a,b)=>cmpCid(a[0],b[0]));
         const sspN=sorted.filter(([,i])=>!i.fromDef).length,defN=sorted.filter(([,i])=>i.fromDef).length;
 
         h+=`<div id="comp-${cuuid}" class="border border-slate-700 rounded-xl overflow-hidden mb-3">
@@ -1939,12 +1943,12 @@ function renderControls(){
                 </div>`;
             }
 
-            const params=(S.setParams||[]).filter(p=>p['param-id']?.toLowerCase().startsWith(cid.toLowerCase()));
+            const params=(S.setParams||[]).filter(p=>(ci.paramIds||[]).includes(p['param-id'])||p['param-id']?.toLowerCase().startsWith(cid.toLowerCase()));
 
             rows+=`<div class="ctrl-row bg-slate-900 border border-slate-700 rounded-lg" data-cid="${cid}" data-cuuid="${cuuid}" data-rk="${rk}" data-title="${esc(ci.title).toLowerCase()}" data-modal="${modal}" data-class="${ctrlClass}" data-sec="${secLevel}" data-status="${info.status}">
                 <div class="flex items-center gap-2 p-2 cursor-pointer" onclick="togD('${rk}')">
                     <input type="checkbox" ${excl?'':'checked'} onclick="event.stopPropagation();togSc('${cid}',this.checked)" class="scb form-checkbox h-3.5 w-3.5 text-emerald-500 rounded border-slate-600 bg-slate-700 flex-shrink-0">
-                    <span class="font-mono font-bold text-white text-xs w-24 flex-shrink-0">${cid}</span>
+                    <span class="font-mono font-bold text-white text-xs w-24 flex-shrink-0">${esc(catLabel(cid))}</span>
                     ${modal?`<span class="text-[9px] font-bold flex-shrink-0 ${modal==='MUSS'?'text-red-400':modal==='SOLL'?'text-yellow-400':'text-slate-400'}">${modal}</span>`:''}
                     ${secLevel?`<span class="text-[9px] text-slate-500 flex-shrink-0">${esc(secLevel)}</span>`:''}
                     <span class="ctrl-title flex-shrink-1">${esc(ci.title)||'<span class="text-slate-600 italic">—</span>'}</span>
@@ -2097,7 +2101,7 @@ function _fltApply(){
         let hit=0;
         if(any)for(const [cid,info] of ctrls){
             const fx=_fltFacts(cid,info);
-            if(t&&!cid.toLowerCase().includes(t)&&!fx.title.includes(t))continue;
+            if(t&&!cid.toLowerCase().includes(t)&&!catLabel(cid).toLowerCase().includes(t)&&!fx.title.includes(t))continue;
             if(fm&&fx.modal!==fm)continue;
             if(fc&&fx.cls!==fc)continue;
             if(fsec&&fx.sec!==fsec)continue;
@@ -2114,9 +2118,9 @@ function _fltApply(){
             if(!box.classList.contains('open')){box.classList.add('open');document.getElementById('cc-'+cuuid)?.classList.add('open')}
         }
         if(box&&!box.dataset.lazy)box.querySelectorAll('.ctrl-row').forEach(r=>{
-            const cid=r.dataset.cid?.toLowerCase()||'';const title=r.dataset.title||'';
+            const cid=r.dataset.cid?.toLowerCase()||'';const lbl=catLabel(r.dataset.cid||'').toLowerCase();const title=r.dataset.title||'';
             let show=true;
-            if(t&&!cid.includes(t)&&!title.includes(t))show=false;
+            if(t&&!cid.includes(t)&&!lbl.includes(t)&&!title.includes(t))show=false;
             if(fm&&r.dataset.modal!==fm)show=false;
             if(fc&&r.dataset.class!==fc)show=false;
             if(fsec&&r.dataset.sec!==fsec)show=false;
@@ -2180,7 +2184,7 @@ function buildAR(){
                 const meth=[...(S.methods.get(cid)||[])];
                 obs.push({
                     uuid:ou,
-                    title:`Beobachtung ${cid}${comp ? ' (' + comp.title + ')' : ''}`,
+                    title:`Beobachtung ${catLabel(cid)}${comp ? ' (' + comp.title + ')' : ''}`,
                     description:finding.observation,
                     methods:meth.length?meth:['EXAMINE'],
                     collected:ts,
@@ -2193,7 +2197,7 @@ function buildAR(){
                 ru=crypto.randomUUID();
                 rsk.push({
                     uuid:ru,
-                    title:`Risiko ${cid}${comp ? ' (' + comp.title + ')' : ''}`,
+                    title:`Risiko ${catLabel(cid)}${comp ? ' (' + comp.title + ')' : ''}`,
                     description:finding.risk,
                     statement:finding.risk,
                     status:"open"
@@ -2202,8 +2206,8 @@ function buildAR(){
 
             const fd={
                 uuid:crypto.randomUUID(),
-                title:`Befund ${cid}${comp ? ' (' + comp.title + ')' : ''}`,
-                description:finding.remarks||`Bewertung ${cid}`,
+                title:`Befund ${catLabel(cid)}${comp ? ' (' + comp.title + ')' : ''}`,
+                description:finding.remarks||`Bewertung ${catLabel(cid)}`,
                 ...(comp ? { props: [
                     { name: "component-uuid", ns: NS, value: comp.uuid },
                     { name: "component-title", ns: NS, value: comp.title }

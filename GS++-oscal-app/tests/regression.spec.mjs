@@ -863,7 +863,7 @@ test('#14 Eine Mapping-Logik: alle vier Apps nutzen gppMappings, Quellen sind ge
   for (const id of ['ed23-anforderungen', 'iso27001-mapping', 'c5-mapping', 'enisa-nis2-mapping', 'c5-katalog', 'enisa-nis2-katalog']) {
     expect(cfg.rows, id).toContain(id);
   }
-  expect(cfg.core).toBe('4.9');
+  expect(cfg.core).toBe('5.0');
 });
 
 test('#15 Katalogarbeit-Agent: verify_kapitel-Torture-Suite, 0-Token-Direktbefehle & Live-Filter', async ({ page }) => {
@@ -3634,7 +3634,7 @@ test('#30 ERRATA E-007: ssp_ausfuellen gleicht Workspace per sspSha statt update
     agentSrc: document.getElementById('gpp-agent-script')?.getAttribute('src') || '',
     frameSrc: document.getElementById('app-frame')?.getAttribute('src') || '',
   }));
-  expect(cacheBusters.agentSrc).toContain('gpp-agent.js?v=1.2.3');
+  expect(cacheBusters.agentSrc).toContain('gpp-agent.js?v=1.2.4');
   expect(cacheBusters.frameSrc).toContain('?v=1.13');
 
   // 2. Exakt das Bug-Szenario nachstellen: SSP im Set hat "not-implemented" (aelteres updatedAt),

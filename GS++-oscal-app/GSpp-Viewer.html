@@ -602,7 +602,7 @@
                 <option value="https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Lieferkettensicherheit/Lieferkettensicherheit-resolved_catalog.json">Lieferkettensicherheit (SdT)</option>
                 <option value="https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/DIVA/DIVA-resolved_catalog.json">DIVA – Identitätsprüfung, Verifikation und Absicherung (SdT)</option>
                 <option value="https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/WLAN-Enterprise/WLAN-Enterprise-resolved_catalog.json">WLAN-Enterprise (SdT)</option>
-                <option value="https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/WLAN-Einzelplatz-und-Gastnetze/WLAN-Einzelplatz-und-Gastnetze-resolved_catalog.json">WLAN-Einzelplatz- und Gastnetze (SdT)</option>
+                <option id="qs-wlan-gastnetze" value="https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/WLAN-Einzelplatz-und-Gastnetze/WLAN-Einzelplatz-und-Gastnetze-resolved_catalog.json">WLAN-Einzelplatz- und Gastnetze (SdT)</option>
                 <option value="https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/fd0e52731a8e521d55bc3f779d14f5ebc5ba7809/kataloge/c5-2026-oscal-catalog.json">C5:2026</option>
                 <option value="https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/8f53b428966873cfc3376009899ed680a1b8d792/kataloge/enisa-nis2-2024-2690-oscal-catalog.json">ENISA NIS2 (DVO (EU) 2024/2690)</option>
                 <option value="https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/kataloge/c3a_oscal_catalog.json">C3A - Criteria enabling Cloud Computing Autonomy</option>
@@ -674,7 +674,7 @@
         </div>
     </div>
 
-<script src="gpp-core.js?v=4.9"></script>
+<script src="gpp-core.js?v=5.0"></script>
     <script>
         if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 4.3) {
             document.body.innerHTML = '<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">' +
@@ -692,6 +692,12 @@
            Normalfall (Grundregel 8); die Update-Prüfung sitzt in config.html. */
         const STDT_PIN = 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35';
         const GPPT_PIN = '1880842a9bb07ce5d47cdda929aa31f713bc2cbf';
+        /* SdT 6d4a2b8 hat "WLAN-Einzelplatz-und-Gastnetze" in "WLAN-Personal-und-Gastnetze"
+           umbenannt; der alte Pfad existiert nur bis dc44ea4. Bekannte Alt-Pins stehen hier,
+           jeder andere (neuere) STDT_PIN nutzt den neuen Pfad — Umpinnen bleibt reiner Pin-Wechsel. */
+        const STDT_WLAN_GASTNETZE = ({
+            'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35': { dir: 'WLAN-Einzelplatz-und-Gastnetze', title: 'WLAN-Einzelplatz- und Gastnetze' },
+        })[STDT_PIN] || { dir: 'WLAN-Personal-und-Gastnetze', title: 'WLAN Personal und Gastnetze' };
         const GPP_SOURCES = gppMappings.registerSources(GPP_TOOL_ID, [
             { id: 'methodik-katalog', label: 'G++ Methodik-Katalog', repo: 'BSI-Bund/Stand-der-Technik-Bibliothek',
               path: 'control_layer/Grundschutz++/sources/catalogs/Methodik-Grundschutz++/BSI-Methodik-Grundschutz++-catalog.json',
@@ -711,10 +717,16 @@
             { id: 'wlan-enterprise-katalog', label: 'SdT WLAN-Enterprise', repo: 'BSI-Bund/Stand-der-Technik-Bibliothek',
               path: 'control_layer/WLAN-Enterprise/WLAN-Enterprise-resolved_catalog.json',
               default: `https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/${STDT_PIN}/control_layer/WLAN-Enterprise/WLAN-Enterprise-resolved_catalog.json` },
-            { id: 'wlan-gastnetze-katalog', label: 'SdT WLAN-Einzelplatz- und Gastnetze', repo: 'BSI-Bund/Stand-der-Technik-Bibliothek',
-              path: 'control_layer/WLAN-Einzelplatz-und-Gastnetze/WLAN-Einzelplatz-und-Gastnetze-resolved_catalog.json',
-              default: `https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/${STDT_PIN}/control_layer/WLAN-Einzelplatz-und-Gastnetze/WLAN-Einzelplatz-und-Gastnetze-resolved_catalog.json` },
+            { id: 'wlan-gastnetze-katalog', label: `SdT ${STDT_WLAN_GASTNETZE.title}`, repo: 'BSI-Bund/Stand-der-Technik-Bibliothek',
+              path: `control_layer/${STDT_WLAN_GASTNETZE.dir}/${STDT_WLAN_GASTNETZE.dir}-resolved_catalog.json`,
+              default: `https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/${STDT_PIN}/control_layer/${STDT_WLAN_GASTNETZE.dir}/${STDT_WLAN_GASTNETZE.dir}-resolved_catalog.json` },
         ]);   // + Mapping-Quellen (ED23, ISO 27001/2, C5:2026, ENISA NIS2) samt C5- und NIS2-Katalog aus gppMappings
+        // Schnellauswahl-Eintrag für den WLAN-Gastnetze-Katalog an Pin und Pfad oben koppeln.
+        (() => {
+            const opt = document.getElementById('qs-wlan-gastnetze');
+            const src = GPP_SOURCES.find(s => s.id === 'wlan-gastnetze-katalog');
+            if (opt && src) { opt.value = src.default; opt.textContent = `${STDT_WLAN_GASTNETZE.title} (SdT)`; }
+        })();
         // Default-URL → Quell-ID, damit Repins aus config.html beim Laden greifen
         // (Schnellauswahl und URL-Feld tragen die Default-URLs im Klartext).
         const GPP_SOURCE_ID_BY_URL = Object.fromEntries(GPP_SOURCES.map(s => [s.default, s.id]));
@@ -746,7 +758,7 @@
         };
 
         // Einzige Quelle der Build-Version. Titel und Topbar-Badge werden daraus gesetzt.
-        const BUILD_VERSION = "v9.16";
+        const BUILD_VERSION = "v9.17";
 
         const byId = id => document.getElementById(id);
 
@@ -938,6 +950,9 @@
         let activeProfileIds = null; // Speichert Set mit Control-IDs des aktiven Profils
         let activeProfileMaturity = null; // cid -> [{level, statement, guidance, assessment}] aus enhanced Profilen
         let controlParamsById = {}; // cid -> control.params, für die Auflösung von {{ insert: param }} in Reifegraden
+        /* id ↔ Label über alle geladenen Kataloge (SdT ab 6d4a2b8: id = _<uuid>, Label im Prop "label"). */
+        let loadedCatalogBodies = [];
+        let viewerCtlIndex = gppControlIndex(null);
 
         function updateUrlFromSelect() {
             const select = document.getElementById('quickSelect');
@@ -1520,15 +1535,16 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
             const prose = card.querySelector('.statement-prose')?.textContent || "";
 			const guidance = card.querySelector('.guidance-box')?.textContent || "";
 
-            const prefix = controlId.substring(0, controlId.lastIndexOf('.') + 1);
+            const ownLabel = card.dataset.label || controlId;
+            const prefix = ownLabel.substring(0, ownLabel.lastIndexOf('.') + 1);
             let relatedControlsText = "";
 
             if (prefix) {
                 const siblings = Array.from(document.querySelectorAll('.control-card'))
-                    .filter(c => c.id.startsWith(prefix) && c.id !== controlId)
+                    .filter(c => (c.dataset.label || c.id).startsWith(prefix) && c.id !== controlId)
                     .map(c => {
                         const siblingProse = c.querySelector('.statement-prose')?.textContent || '';
-                        return `- ${c.id}: ${siblingProse}`;
+                        return `- ${c.dataset.label || c.id}: ${siblingProse}`;
                     });
 
                 if (siblings.length > 0) {
@@ -1592,6 +1608,8 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
         const PRACTICE_ABBREVIATIONS = {
             GC: "Governance und Compliance", STM: "Strukturmodellierung", UMS: "Umsetzung",
             VRB: "Verbesserung", PERF: "Monitoring-Evaluation", RISK: "Risikomanagement",
+            RRM: "Rahmenwerk des Risikomanagements", RBU: "Risikobeurteilung", RBT: "Risikobehandlung",
+            RUDK: "Risikoüberwachung, -dokumentation und -kommunikation",
             ASST: "Informationen und Assets", PERS: "Personal", BES: "Beschaffungsmanagement",
             DLS: "Dienstleistersteuerung", TEST: "Änderungen und Tests", GEB: "Gebäudemanagement",
             SENS: "Sensibilisierung", ARCH: "Architektur", BER: "Berechtigung", NOT: "Notfallplanung",
@@ -1907,6 +1925,9 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
             loadedCatalogs = [];
             loadedCatalogSources = [];
             loadedControlIds = new Set();
+            loadedCatalogBodies = [];
+            viewerCtlIndex = gppControlIndex(null);
+            gppMappings.useCatalog(null);
             filterOptions = { class: new Set(), sec_level: new Set(), effort_level: new Set(), modalverb: new Set(), handlung: new Set(), tags: new Set(), threat: new Set() };
             populateFilterUI();
             updateCatalogPill();
@@ -1938,6 +1959,9 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
             const catIds = new Set();
             collectControlIds(data.catalog, catIds);
             catIds.forEach(id => loadedControlIds.add(id));
+            loadedCatalogBodies.push({ groups: data.catalog.groups, controls: data.catalog.controls });
+            viewerCtlIndex = gppControlIndex({ groups: loadedCatalogBodies });
+            gppMappings.useCatalog(viewerCtlIndex);
             if (source) loadedCatalogSources.push({ ...source, controlIds: catIds });
             updateMetaDisplay();
 
@@ -1971,7 +1995,7 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
             wrapper.className = 'group-item filterable-container';
             const header = document.createElement('div');
             header.className = 'group-header';
-            header.innerHTML = `<span><small class="group-id">${group.id}</small> ${escapeHtml(group.title)}</span> <span class="toggle">▼</span>`;
+            header.innerHTML = `<span><small class="group-id">${escapeHtml(gppGroupLabel(group))}</small> ${escapeHtml(group.title)}</span> <span class="toggle">▼</span>`;
             const content = document.createElement('div');
             content.className = 'group-content';
             header.onclick = () => {
@@ -1988,6 +2012,8 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
             const card = document.createElement('div');
             card.className = isNested ? 'control-card nested-card filterable-item' : 'control-card filterable-item';
             card.id = control.id;
+            const ctlLabel = gppControlLabel(control);
+            card.dataset.label = ctlLabel;
             if (control.id) controlParamsById[control.id] = control.params || null;
 
             const cClass = control.class || "";
@@ -2028,7 +2054,7 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
             if(modal) filterOptions.modalverb.add(modal);
             if(action) filterOptions.handlung.add(action);
 
-            card.dataset.searchText = `${control.id} ${uuid} ${control.title} ${stmtPart?.prose || ""} ${modal} ${action} ${targetObj} ${tagsArray.join(' ')} ${threatIds.map(t => `${t} ${G0_THREATS[t] || ''}`).join(' ')}`.toLowerCase();
+            card.dataset.searchText = `${control.id} ${ctlLabel} ${uuid} ${control.title} ${stmtPart?.prose || ""} ${modal} ${action} ${targetObj} ${tagsArray.join(' ')} ${threatIds.map(t => `${t} ${G0_THREATS[t] || ''}`).join(' ')}`.toLowerCase();
             card.dataset.class = cClass;
             card.dataset.sec = sec;
             card.dataset.effort = effort;
@@ -2038,7 +2064,7 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
             card.dataset.threats = JSON.stringify(threatIds);
 
             card.innerHTML = `
-                <div class="id-row"><span class="badge-id">${control.id}</span><span class="badge-class">${escapeHtml(cClass)}</span></div>
+                <div class="id-row"><span class="badge-id">${escapeHtml(ctlLabel)}</span><span class="badge-class">${escapeHtml(cClass)}</span></div>
                 <h3 class="control-title">${escapeHtml(control.title)}</h3>
                 <div class="tag-list">
                     ${sec ? `<span class="tag tag-sec">Niveau: ${sec}</span>` : ''}
@@ -2072,8 +2098,9 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
                 <div class="control-footer">
                     <div class="links-area">
                         ${control.links ? control.links.filter(l => l.rel === 'related').map(l => {
-                            const tid = l.href.startsWith('#') ? l.href.substring(1) : l.href;
-                            return `<a href="${l.href}" class="link-item" onclick="scrollToControl('${tid}', event)">↗ ${tid}</a>`;
+                            const raw = l.href.startsWith('#') ? l.href.substring(1) : l.href;
+                            const tid = viewerCtlIndex.resolveId(raw) || raw;   // id zuerst, dann Label
+                            return `<a href="#${escapeHtml(tid)}" class="link-item" onclick="scrollToControl('${gppAttrArg(tid)}', event)">↗ ${escapeHtml(viewerCtlIndex.label(tid))}</a>`;
                         }).join('') : ''}
                     </div>
                     <button class="btn-json" onclick="openModalById('${control.id}')">JSON Details</button>
