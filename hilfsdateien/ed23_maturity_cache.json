@@ -1496967,6 +1496967,3236 @@
             ]
           }
         ]
+      },
+      "GC.10.1.1": {
+        "by-id": "GC.10.1.1_stm",
+        "parts": [
+          {
+            "id": "GC.10.1.1-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Informeller und unregelmäßiger Informationsaustausch mit externen Stellen.",
+            "parts": [
+              {
+                "id": "GC.10.1.1-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Sammeln Sie sporadisch Informationen aus öffentlichen Quellen oder Mailinglisten."
+              },
+              {
+                "id": "GC.10.1.1-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung von E-Mail-Postfächern auf den Empfang von Sicherheits-Newslettern."
+              }
+            ]
+          },
+          {
+            "id": "GC.10.1.1-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Gelegentliche Teilnahme an regionalen Sicherheitsforen oder Netzwerktreffen.",
+            "parts": [
+              {
+                "id": "GC.10.1.1-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Identifizieren Sie relevante lokale Gruppen für den IT-Sicherheitsaustausch."
+              },
+              {
+                "id": "GC.10.1.1-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Sichtung von Anmeldungen oder Teilnahmebestätigungen für lokale Netzwerktreffen."
+              }
+            ]
+          },
+          {
+            "id": "GC.10.1.1-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Governance und Compliance SOLLTE einen externen Austausch zur Informationssicherheit verankern.",
+            "parts": [
+              {
+                "id": "GC.10.1.1-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Etablieren Sie feste Kommunikationskanäle zu CERTs oder Branchenarbeitskreisen."
+              },
+              {
+                "id": "GC.10.1.1-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Protokolle regelmäßiger Sitzungen mit externen Sicherheitsgremien."
+              }
+            ]
+          },
+          {
+            "id": "GC.10.1.1-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Aktive Mitwirkung in Fachgremien und proaktive Verwertung externer Threat Intelligence.",
+            "parts": [
+              {
+                "id": "GC.10.1.1-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Integrieren Sie externe Warnmeldungen in den internen Incident-Response-Prozess."
+              },
+              {
+                "id": "GC.10.1.1-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Check: `grep 'external-alert' /var/log/syslog` zur Prüfung der Meldungsverarbeitung."
+              }
+            ]
+          },
+          {
+            "id": "GC.10.1.1-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Automatisierter Echtzeit-Austausch von Bedrohungsinformationen über standardisierte Schnittstellen.",
+            "parts": [
+              {
+                "id": "GC.10.1.1-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Nutzen Sie Open-Source-Plattformen wie MISP für den Austausch via STIX/TAXII."
+              },
+              {
+                "id": "GC.10.1.1-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Check: `curl -H 'Authorization: <KEY>' https://misp/events` prüft den Status des Feeds."
+              }
+            ]
+          }
+        ]
+      },
+      "GC.3.1.2": {
+        "by-id": "GC.3.1.2_stm",
+        "parts": [
+          {
+            "id": "GC.3.1.2-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Assessment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Ad-hoc Anfragen bei rechtlichen Fragestellungen ohne festen Prozess.",
+            "parts": [
+              {
+                "id": "GC.3.1.2-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Kontaktieren Sie bei offensichtlichen Problemen die Rechtsabteilung."
+              },
+              {
+                "id": "GC.3.1.2-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Stichprobenartige Prüfung, ob bei Projekten juristischer Rat eingeholt wurde."
+              }
+            ]
+          },
+          {
+            "id": "GC.3.1.2-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Assessment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Identifikation der zuständigen Stellen und Bereitstellung von Kontaktdaten.",
+            "parts": [
+              {
+                "id": "GC.3.1.2-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Erstellen Sie eine Liste der Ansprechpartner für Recht, Datenschutz und Personal."
+              },
+              {
+                "id": "GC.3.1.2-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Aktualität und Verfügbarkeit der Kontaktliste im Intranet."
+              }
+            ]
+          },
+          {
+            "id": "GC.3.1.2-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Assessment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Governance und Compliance SOLLTE für die Einhaltung gesetzlicher Verpflichtungen in der Informationsverarbeitung zuständige Stellen in der Institution anhören.",
+            "parts": [
+              {
+                "id": "GC.3.1.2-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Führen Sie strukturierte Interviews oder Anhörungen mit den Fachabteilungen durch."
+              },
+              {
+                "id": "GC.3.1.2-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Sichtung der Dokumentation über die Anhörung der zuständigen Stellen."
+              }
+            ]
+          },
+          {
+            "id": "GC.3.1.2-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Assessment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Standardisierte Einbindung der Stellen in alle IT-bezogenen Veränderungsprozesse.",
+            "parts": [
+              {
+                "id": "GC.3.1.2-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Implementieren Sie ein Genehmigungsverfahren (z.B. in Redmine), das Fachstellen einbindet."
+              },
+              {
+                "id": "GC.3.1.2-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Check: `redmine-cli issues list --status 'waiting for legal'` zur Workflow-Prüfung."
+              }
+            ]
+          },
+          {
+            "id": "GC.3.1.2-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Assessment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Vollständig integrierter Compliance-Workflow mit digitaler Signatur und Freigabe-Automation.",
+            "parts": [
+              {
+                "id": "GC.3.1.2-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Nutzen Sie automatisierte Compliance-Management-Systeme zur Überwachung der Anhörungen."
+              },
+              {
+                "id": "GC.3.1.2-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Check: Audit-Trail im ERP/Grc-Tool auf lückenlose Freigaben prüfen."
+              }
+            ]
+          }
+        ]
+      },
+      "GC.3.1.3": {
+        "by-id": "GC.3.1.3_stm",
+        "parts": [
+          {
+            "id": "GC.3.1.3-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Assessment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Manuelle Ablage von Verträgen ohne systematische Inhaltsanalyse.",
+            "parts": [
+              {
+                "id": "GC.3.1.3-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Speichern Sie Verträge an einem zentralen Ort ab."
+              },
+              {
+                "id": "GC.3.1.3-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Sichtung des Verzeichnisses, in dem IT-Dienstleisterverträge abgelegt sind."
+              }
+            ]
+          },
+          {
+            "id": "GC.3.1.3-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Assessment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Erfassung wesentlicher IT-Verträge und Identifikation von Sicherheitsklauseln.",
+            "parts": [
+              {
+                "id": "GC.3.1.3-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Markieren Sie in bestehenden Verträgen die Abschnitte zur Informationssicherheit."
+              },
+              {
+                "id": "GC.3.1.3-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung einer Übersichtstabelle (Excel/Calc) mit extrahierten Sicherheitsanforderungen."
+              }
+            ]
+          },
+          {
+            "id": "GC.3.1.3-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Assessment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Governance und Compliance SOLLTE vertragliche Verpflichtungen, welche die Verarbeitung von Informationen durch die Institution betreffen, analysieren.",
+            "parts": [
+              {
+                "id": "GC.3.1.3-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Führen Sie eine detaillierte Gap-Analyse zwischen Verträgen und Sicherheitsleitlinie durch."
+              },
+              {
+                "id": "GC.3.1.3-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung des Analyseberichts zu den vertraglichen Sicherheitsverpflichtungen."
+              }
+            ]
+          },
+          {
+            "id": "GC.3.1.3-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Assessment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Regelmäßige Überprüfung der Einhaltung vertraglicher Pflichten mittels Audits.",
+            "parts": [
+              {
+                "id": "GC.3.1.3-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Fordern Sie regelmäßig Nachweise (SOC2, ISO 27001) von Dienstleistern an."
+              },
+              {
+                "id": "GC.3.1.3-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Check: Vorhandensein aktueller Zertifikate im Dienstleisterverzeichnis prüfen."
+              }
+            ]
+          },
+          {
+            "id": "GC.3.1.3-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Assessment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Automatisierte Überwachung der Service Level Agreements (SLAs) und Vertragskonformität.",
+            "parts": [
+              {
+                "id": "GC.3.1.3-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Verknüpfen Sie Monitoring-Daten direkt mit den vertraglichen Zielvorgaben."
+              },
+              {
+                "id": "GC.3.1.3-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Check: `check_mk` oder Zabbix Dashboard auf SLA-Verletzungen gegenüber Verträgen prüfen."
+              }
+            ]
+          }
+        ]
+      },
+      "GC.3.1.4": {
+        "by-id": "GC.3.1.4_stm",
+        "parts": [
+          {
+            "id": "GC.3.1.4-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Implementation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Gelegentliche mündliche Ermahnungen bei Verstößen gegen IT-Vorgaben.",
+            "parts": [
+              {
+                "id": "GC.3.1.4-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Informieren Sie Mitarbeiter bei offensichtlichem Fehlverhalten."
+              },
+              {
+                "id": "GC.3.1.4-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Befragung von Vorgesetzten zu informellen Disziplinarmaßnahmen."
+              }
+            ]
+          },
+          {
+            "id": "GC.3.1.4-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Implementation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Schriftliche Fixierung von Verhaltensregeln in der Mitarbeiterordnung.",
+            "parts": [
+              {
+                "id": "GC.3.1.4-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Veröffentlichen Sie eine IT-Benutzungsordnung mit klaren Verbotshinweisen."
+              },
+              {
+                "id": "GC.3.1.4-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der unterzeichneten Kenntnisnahme der IT-Richtlinie durch Mitarbeiter."
+              }
+            ]
+          },
+          {
+            "id": "GC.3.1.4-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Implementation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Governance und Compliance SOLLTE Verfahren zur Prävention gegen Verstöße verankern.",
+            "parts": [
+              {
+                "id": "GC.3.1.4-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Implementieren Sie präventive Maßnahmen wie Funktionstrennung und Berechtigungskonzepte."
+              },
+              {
+                "id": "GC.3.1.4-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der dokumentierten Verfahrensbeschreibung zur Prävention von Verstößen."
+              }
+            ]
+          },
+          {
+            "id": "GC.3.1.4-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Implementation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Einsatz technischer Kontrollen zur automatisierten Verhinderung von Richtlinienverstößen.",
+            "parts": [
+              {
+                "id": "GC.3.1.4-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Nutzen Sie Tools zur Durchsetzung von Sicherheitskonfigurationen (z.B. Ansible)."
+              },
+              {
+                "id": "GC.3.1.4-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Check: `ansible-playbook --check compliance.yml` zur Prüfung der Systemhärtung."
+              }
+            ]
+          },
+          {
+            "id": "GC.3.1.4-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Implementation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Kontinuierliches Compliance-Monitoring und 'Policy as Code' zur Echtzeit-Prävention.",
+            "parts": [
+              {
+                "id": "GC.3.1.4-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Integrieren Sie Open Policy Agent (OPA) zur Validierung aller Infrastruktur-Änderungen."
+              },
+              {
+                "id": "GC.3.1.4-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Check: `opa test ./policies` zur Verifizierung der automatisierten Regelprüfung."
+              }
+            ]
+          }
+        ]
+      },
+      "PERF.2.1": {
+        "by-id": "PERF.2.1_stm",
+        "parts": [
+          {
+            "id": "PERF.2.1-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Verpflichtungen werden nur sporadisch oder bei konkreten Vorfällen auf ihre Einhaltung hin überprüft.",
+            "parts": [
+              {
+                "id": "PERF.2.1-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Die Prüfung erfolgt ad-hoc ohne festen Prozess."
+              },
+              {
+                "id": "PERF.2.1-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung von Protokollen über unregelmäßige Kontrollen."
+              }
+            ]
+          },
+          {
+            "id": "PERF.2.1-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Die Einhaltung von Verpflichtungen wird manuell in festen, aber weiten Zeitabständen kontrolliert.",
+            "parts": [
+              {
+                "id": "PERF.2.1-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Es existiert eine Liste von Pflichten, die zyklisch abgehakt wird."
+              },
+              {
+                "id": "PERF.2.1-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Einsicht in manuelle Checklisten der Compliance-Prüfungen."
+              }
+            ]
+          },
+          {
+            "id": "PERF.2.1-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Monitoring-Evaluation SOLLTE die Einhaltung von Verpflichtungen {{ insert: param, perf.2.1-prm1 }} sowie anlassbezogen überprüfen.",
+            "parts": [
+              {
+                "id": "PERF.2.1-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Halten Sie den vorgegebenen Turnus strikt ein und dokumentieren Sie Abweichungen sofort."
+              },
+              {
+                "id": "PERF.2.1-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Abgleich der Prüfprotokolle mit dem definierten Intervall {{ insert: param, perf.2.1-prm1 }}."
+              }
+            ]
+          },
+          {
+            "id": "PERF.2.1-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Die Überprüfung erfolgt softwaregestützt mit automatisierter Erinnerungsfunktion und Eskalationsmanagement.",
+            "parts": [
+              {
+                "id": "PERF.2.1-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Einsatz eines Workflow-Tools zur Überwachung der Fristen."
+              },
+              {
+                "id": "PERF.2.1-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Demonstration des Workflow-Systems; `grep -i \"overdue\" compliance_log.csv`."
+              }
+            ]
+          },
+          {
+            "id": "PERF.2.1-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Ein kontinuierliches Compliance-Monitoring-System validiert Verpflichtungen in Echtzeit durch technische Schnittstellen.",
+            "parts": [
+              {
+                "id": "PERF.2.1-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Integration von 'Policy as Code' zur automatischen Verifikation."
+              },
+              {
+                "id": "PERF.2.1-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Validierung der API-Schnittstellen zum Monitoring-Tool; `curl -s https://compliance-api/status`."
+              }
+            ]
+          }
+        ]
+      },
+      "PERF.3.1.1": {
+        "by-id": "PERF.3.1.1_stm",
+        "parts": [
+          {
+            "id": "PERF.3.1.1-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Audit",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Audits werden ohne detaillierte schriftliche Planung durchgeführt.",
+            "parts": [
+              {
+                "id": "PERF.3.1.1-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Grobe Zielsetzung reicht für die Durchführung aus."
+              },
+              {
+                "id": "PERF.3.1.1-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Befragung der Auditoren zu ihrem Vorgehen ohne Dokumentationspflicht."
+              }
+            ]
+          },
+          {
+            "id": "PERF.3.1.1-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Audit",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Für Audits werden einfache Checklisten als rudimentäre Planung genutzt.",
+            "parts": [
+              {
+                "id": "PERF.3.1.1-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Nutzung von Standardvorlagen ohne spezifische Anpassung."
+              },
+              {
+                "id": "PERF.3.1.1-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Einsicht in die verwendeten Standard-Audit-Checklisten."
+              }
+            ]
+          },
+          {
+            "id": "PERF.3.1.1-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Audit",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Monitoring-Evaluation SOLLTE für jedes durchzuführende Audit einen Auditplan festlegen.",
+            "parts": [
+              {
+                "id": "PERF.3.1.1-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Der Plan muss Scope, Kriterien und Zeitplan für jedes Audit individuell definieren."
+              },
+              {
+                "id": "PERF.3.1.1-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Auditpläne auf Vollständigkeit bezüglich Scope und Zeitplan."
+              }
+            ]
+          },
+          {
+            "id": "PERF.3.1.1-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Audit",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Auditpläne werden risikobasiert unter Einbeziehung von Vorjahresergebnissen dynamisch angepasst.",
+            "parts": [
+              {
+                "id": "PERF.3.1.1-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Verwendung einer Risikomatrix zur Priorisierung von Audit-Schwerpunkten."
+              },
+              {
+                "id": "PERF.3.1.1-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Nachweis der Verknüpfung zwischen Risikomanagement und Auditplanung."
+              }
+            ]
+          },
+          {
+            "id": "PERF.3.1.1-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Audit",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Auditpläne werden automatisiert aus einem zentralen GRC-System generiert und mit Ressourcenkapazitäten abgeglichen.",
+            "parts": [
+              {
+                "id": "PERF.3.1.1-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Vollintegrierte Planung im ISMS-Tool."
+              },
+              {
+                "id": "PERF.3.1.1-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Live-Prüfung der Planungssoftware; Abfrage der Datenbank: `SELECT * FROM audit_schedule`."
+              }
+            ]
+          }
+        ]
+      },
+      "PERF.3.2.1": {
+        "by-id": "PERF.3.2.1_stm",
+        "parts": [
+          {
+            "id": "PERF.3.2.1-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Audit",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Feststellungen werden nach subjektivem Ermessen des Auditors bewertet.",
+            "parts": [
+              {
+                "id": "PERF.3.2.1-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Keine festen Kriterien für die Schweregrad-Einstufung."
+              },
+              {
+                "id": "PERF.3.2.1-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung von Auditberichten auf inkonsistente Bewertungen."
+              }
+            ]
+          },
+          {
+            "id": "PERF.3.2.1-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Audit",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Es existiert eine einfache Kategorisierung (z.B. kritisch/unkritisch) ohne detaillierte Definition.",
+            "parts": [
+              {
+                "id": "PERF.3.2.1-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Grundlegende Unterscheidung der Schwere von Mängeln."
+              },
+              {
+                "id": "PERF.3.2.1-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Einsicht in die Definition der zwei Basiskategorien."
+              }
+            ]
+          },
+          {
+            "id": "PERF.3.2.1-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Audit",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Monitoring-Evaluation SOLLTE für Feststellungen in Audits ein einheitliches Bewertungsschema festlegen.",
+            "parts": [
+              {
+                "id": "PERF.3.2.1-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Das Schema muss klare Kriterien für verschiedene Reifegrade oder Schweregrade enthalten."
+              },
+              {
+                "id": "PERF.3.2.1-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung des schriftlich fixierten Bewertungsschemas auf Konsistenz."
+              }
+            ]
+          },
+          {
+            "id": "PERF.3.2.1-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Audit",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Das Bewertungsschema ist mit dem organisationsweiten Risikomanagement-Framework harmonisiert.",
+            "parts": [
+              {
+                "id": "PERF.3.2.1-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Feststellungen korrelieren direkt mit Schadensausmaßen im Risikomanagement."
+              },
+              {
+                "id": "PERF.3.2.1-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Abgleich der Audit-Metriken mit dem Risk-Management-Handbuch."
+              }
+            ]
+          },
+          {
+            "id": "PERF.3.2.1-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Audit",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Feststellungen werden über ein algorithmisches Scoring-Modell objektiv bewertet und gewichtet.",
+            "parts": [
+              {
+                "id": "PERF.3.2.1-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Automatisierte Berechnung der Kritikalität basierend auf Asset-Werten."
+              },
+              {
+                "id": "PERF.3.2.1-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Berechnungslogik im GRC-Tool; `cat scoring_logic.js`."
+              }
+            ]
+          }
+        ]
+      },
+      "PERF.4.1.1": {
+        "by-id": "PERF.4.1.1_stm",
+        "parts": [
+          {
+            "id": "PERF.4.1.1-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Folgemaßnahmen werden mündlich im Management besprochen.",
+            "parts": [
+              {
+                "id": "PERF.4.1.1-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Keine formale Dokumentation der Erledigung."
+              },
+              {
+                "id": "PERF.4.1.1-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Befragung der Management-Ebene zu vergangenen Maßnahmen."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.1-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Der Status von Folgemaßnahmen wird in einfachen Listen ohne Detailtiefe geführt.",
+            "parts": [
+              {
+                "id": "PERF.4.1.1-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Manuelle Pflege einer Aufgabenliste."
+              },
+              {
+                "id": "PERF.4.1.1-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Sichtung der Excel-Liste für Follow-ups."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.1-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Monitoring-Evaluation SOLLTE den Status von Folgemaßnahmen vorangegangener Managementbewertungen als Ergebnis der Überprüfung in einem Managementbericht dokumentieren.",
+            "parts": [
+              {
+                "id": "PERF.4.1.1-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Jeder Bericht muss explizit auf die Fortschritte alter Maßnahmen eingehen."
+              },
+              {
+                "id": "PERF.4.1.1-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Managementberichte auf das Kapitel 'Status Folgemaßnahmen'."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.1-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Ein Dashboard bietet jederzeit Einblick in den Echtzeit-Status aller Folgemaßnahmen für das Management.",
+            "parts": [
+              {
+                "id": "PERF.4.1.1-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Integration des Maßnahmen-Trackings in ein BI-Tool."
+              },
+              {
+                "id": "PERF.4.1.1-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Demonstration des Dashboards; Prüfung der Datenquelle auf Aktualität."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.1-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Ein automatisiertes Eskalationssystem informiert bei Verzug von Folgemaßnahmen direkt die verantwortliche Leitungsebene.",
+            "parts": [
+              {
+                "id": "PERF.4.1.1-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Workflow-Automation mit SLA-Tracking."
+              },
+              {
+                "id": "PERF.4.1.1-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Test der Eskalationskette durch Manipulation eines Test-Status; `git log follow-ups.json`."
+              }
+            ]
+          }
+        ]
+      },
+      "PERF.4.1.2": {
+        "by-id": "PERF.4.1.2_stm",
+        "parts": [
+          {
+            "id": "PERF.4.1.2-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Assessment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Rahmenbedingungen werden nur bei gravierenden Änderungen ad-hoc erwähnt.",
+            "parts": [
+              {
+                "id": "PERF.4.1.2-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Informelles Update ohne festes Format."
+              },
+              {
+                "id": "PERF.4.1.2-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung auf Notizen zu Umfeldänderungen in Protokollen."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.2-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Assessment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Geänderte Rahmenbedingungen werden in einer einfachen Liste ohne Analyse der Auswirkungen gesammelt.",
+            "parts": [
+              {
+                "id": "PERF.4.1.2-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Dokumentation von externen Einflüssen."
+              },
+              {
+                "id": "PERF.4.1.2-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Einsicht in die Liste der Umfeldänderungen."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.2-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Assessment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Monitoring-Evaluation SOLLTE veränderte Rahmenbedingungen mit Auswirkungen auf das Informationssicherheitsmanagement als Ergebnis der Überprüfung in einem Managementbericht dokumentieren.",
+            "parts": [
+              {
+                "id": "PERF.4.1.2-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Analysieren Sie die Auswirkung jeder Änderung auf das ISMS explizit im Bericht."
+              },
+              {
+                "id": "PERF.4.1.2-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Managementberichte auf Vollständigkeit der Umfeldanalyse."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.2-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Assessment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Die Analyse der Rahmenbedingungen erfolgt unter Nutzung von PESTEL- oder SWOT-Methodiken im Bericht.",
+            "parts": [
+              {
+                "id": "PERF.4.1.2-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Systematische Erfassung politischer, rechtlicher und technischer Trends."
+              },
+              {
+                "id": "PERF.4.1.2-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der angewandten Analysemethodik in den Berichtsunterlagen."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.2-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Assessment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Ein automatisiertes Horizon-Scanning-Tool speist Änderungen in regulatorischen Anforderungen direkt in den Managementbericht ein.",
+            "parts": [
+              {
+                "id": "PERF.4.1.2-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Integration externer Feed-Quellen für Compliance-Updates."
+              },
+              {
+                "id": "PERF.4.1.2-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Feed-Konfiguration; `curl -s https://legal-feed/v1/updates`."
+              }
+            ]
+          }
+        ]
+      },
+      "PERF.4.1.3": {
+        "by-id": "PERF.4.1.3_stm",
+        "parts": [
+          {
+            "id": "PERF.4.1.3-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Sicherheitsvorfälle werden nur berichtet, wenn sie den Betrieb unterbrechen.",
+            "parts": [
+              {
+                "id": "PERF.4.1.3-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Fokus liegt auf großen Störungen."
+              },
+              {
+                "id": "PERF.4.1.3-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Abgleich gemeldeter Vorfälle mit der Berichterstattung."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.3-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Erfolge und Probleme werden summarisch ohne detaillierte Ursachenanalyse aufgeführt.",
+            "parts": [
+              {
+                "id": "PERF.4.1.3-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Grobe Zusammenfassung der ISMS-Performance."
+              },
+              {
+                "id": "PERF.4.1.3-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Einsicht in die tabellarische Übersicht der Vorfälle."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.3-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Monitoring-Evaluation SOLLTE bisherige Erfolge und Probleme (z. B. Sicherheitsvorfälle) beim Informationssicherheitsprozess als Ergebnis der Überprüfung in einem Managementbericht dokumentieren.",
+            "parts": [
+              {
+                "id": "PERF.4.1.3-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Nutzen Sie Kennzahlen (KPIs), um Erfolge und Probleme quantifizierbar zu machen."
+              },
+              {
+                "id": "PERF.4.1.3-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung des Berichts auf KPI-Diagramme zu Vorfällen."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.3-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Berichte enthalten eine detaillierte 'Lessons Learned'-Sektion für alle relevanten Sicherheitsereignisse.",
+            "parts": [
+              {
+                "id": "PERF.4.1.3-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Aktive Ableitung von Prozessverbesserungen aus Problemen."
+              },
+              {
+                "id": "PERF.4.1.3-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Nachweis der Umsetzung von Verbesserungen aus dem Bericht."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.3-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "KI-gestützte Trenderkennung analysiert Vorfälle auf Muster und prognostiziert potenzielle zukünftige Probleme im Bericht.",
+            "parts": [
+              {
+                "id": "PERF.4.1.3-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Nutzung von Predictive Analytics für Sicherheitskennzahlen."
+              },
+              {
+                "id": "PERF.4.1.3-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Analyse-Algorithmen im Reporting-Tool; `python check_trends.py`."
+              }
+            ]
+          }
+        ]
+      },
+      "PERF.4.1.4": {
+        "by-id": "PERF.4.1.4_stm",
+        "parts": [
+          {
+            "id": "PERF.4.1.4-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Audit",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Audit-Ergebnisse werden mündlich zusammengefasst.",
+            "parts": [
+              {
+                "id": "PERF.4.1.4-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Keine strukturierte schriftliche Weitergabe an das Management."
+              },
+              {
+                "id": "PERF.4.1.4-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Befragung der Geschäftsführung zu Audit-Kenntnissen."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.4-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Audit",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Auditberichte werden als lose Dateisammlung an den Managementbericht angehängt.",
+            "parts": [
+              {
+                "id": "PERF.4.1.4-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Einfache Ablage ohne Synthese der Kernaussagen."
+              },
+              {
+                "id": "PERF.4.1.4-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung des E-Mail-Verteilers für Auditberichte."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.4-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Audit",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Monitoring-Evaluation SOLLTE Auditberichte als Ergebnis der Überprüfung in einem Managementbericht dokumentieren.",
+            "parts": [
+              {
+                "id": "PERF.4.1.4-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Fassen Sie die wichtigsten Audit-Ergebnisse und kritischen Abweichungen prägnant zusammen."
+              },
+              {
+                "id": "PERF.4.1.4-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Managementberichte auf zusammenfassende Audit-Sektionen."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.4-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Audit",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Auditberichte werden in Form einer Executive Summary mit grafischer Darstellung der Reifegrade aufbereitet.",
+            "parts": [
+              {
+                "id": "PERF.4.1.4-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Visualisierung von Compliance-Quoten."
+              },
+              {
+                "id": "PERF.4.1.4-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Visualisierungen im Managementbericht."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.4-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Audit",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Auditberichte sind interaktiv im Management-Portal abrufbar und erlauben Drill-Downs in Einzelaspekte.",
+            "parts": [
+              {
+                "id": "PERF.4.1.4-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Nutzung eines Audit-Management-Systems mit Web-Frontend."
+              },
+              {
+                "id": "PERF.4.1.4-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Demonstration des Portals; `grep \"drilldown\" portal_logs.txt`."
+              }
+            ]
+          }
+        ]
+      },
+      "PERF.4.1.5": {
+        "by-id": "PERF.4.1.5_stm",
+        "parts": [
+          {
+            "id": "PERF.4.1.5-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Treatment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Maßnahmen werden nur bei offensichtlichem Versagen hinterfragt.",
+            "parts": [
+              {
+                "id": "PERF.4.1.5-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Reaktive Prüfung der Angemessenheit."
+              },
+              {
+                "id": "PERF.4.1.5-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Befragung zur Wirksamkeitsprüfung nach Vorfällen."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.5-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Treatment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Es erfolgt eine jährliche Bestätigung, dass Maßnahmen 'grundsätzlich okay' sind.",
+            "parts": [
+              {
+                "id": "PERF.4.1.5-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Pauschale Bewertung ohne Einzelprüfung."
+              },
+              {
+                "id": "PERF.4.1.5-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Einsicht in die jährliche Pauschalbestätigung."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.5-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Treatment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Monitoring-Evaluation SOLLTE eine Evaluation der Eignung umgesetzter Sicherheitsmaßnahmen zur Erreichung der Sicherheitsziele oder ob Maßnahmen geändert oder ergänzt werden müssen als Ergebnis der Überprüfung in einem Managementbericht dokumentieren.",
+            "parts": [
+              {
+                "id": "PERF.4.1.5-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Bewerten Sie jede Maßnahme gegen die definierten Schutzziele C-I-A."
+              },
+              {
+                "id": "PERF.4.1.5-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Eignungsmatrix im Managementbericht."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.5-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Treatment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Die Evaluation nutzt Wirksamkeitsmetriken (Key Effectiveness Indicators), um Maßnahmen objektiv zu bewerten.",
+            "parts": [
+              {
+                "id": "PERF.4.1.5-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Definition von Messgrößen für jede Sicherheitsmaßnahme."
+              },
+              {
+                "id": "PERF.4.1.5-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Abgleich der Metriken mit den Evaluationsergebnissen."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.5-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Treatment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Automatisierte Continuous-Security-Testing-Systeme liefern Daten zur tatsächlichen Wirksamkeit für die Evaluation.",
+            "parts": [
+              {
+                "id": "PERF.4.1.5-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Einsatz von Breach-and-Attack-Simulation (BAS) Tools (Open Source)."
+              },
+              {
+                "id": "PERF.4.1.5-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Simulationsberichte; `cat /var/log/bas_results.json`."
+              }
+            ]
+          }
+        ]
+      },
+      "PERF.4.1.6": {
+        "by-id": "PERF.4.1.6_stm",
+        "parts": [
+          {
+            "id": "PERF.4.1.6-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Rückmeldungen werden nur informell gesammelt und selten berichtet.",
+            "parts": [
+              {
+                "id": "PERF.4.1.6-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Kein systematischer Feedback-Kanal."
+              },
+              {
+                "id": "PERF.4.1.6-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung auf zufällige Feedback-E-Mails."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.6-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Es existiert ein Postfach für Feedback, dessen Inhalte jährlich zusammengefasst werden.",
+            "parts": [
+              {
+                "id": "PERF.4.1.6-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Manuelle Sammlung von Stakeholder-Meinungen."
+              },
+              {
+                "id": "PERF.4.1.6-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Einsicht in die jährliche Feedback-Liste."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.6-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Monitoring-Evaluation SOLLTE die Bewertung von Rückmeldungen von Kunden, Geschäftspartnern, Mitarbeitern oder der Öffentlichkeit zu Sicherheitsaspekten als Ergebnis der Überprüfung in einem Managementbericht dokumentieren.",
+            "parts": [
+              {
+                "id": "PERF.4.1.6-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Gliedern Sie das Feedback nach Stakeholdergruppen und bewerten Sie die Relevanz."
+              },
+              {
+                "id": "PERF.4.1.6-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Stakeholder-Sektion im Managementbericht."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.6-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Feedback wird mittels strukturierter Umfragen erhoben und statistisch im Bericht ausgewertet.",
+            "parts": [
+              {
+                "id": "PERF.4.1.6-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Systematische Zufriedenheitsmessung zur IT-Sicherheit."
+              },
+              {
+                "id": "PERF.4.1.6-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Umfragedesigns und Ergebnisgrafiken."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.6-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Operation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Eine automatisierte Sentiment-Analyse wertet Rückmeldungen in Echtzeit aus und integriert Trends in den Bericht.",
+            "parts": [
+              {
+                "id": "PERF.4.1.6-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Nutzung von NLP-Tools zur Klassifizierung von Feedbacks."
+              },
+              {
+                "id": "PERF.4.1.6-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Analyse-Pipeline; `python -m spacy evaluate feedback.txt`."
+              }
+            ]
+          }
+        ]
+      },
+      "PERF.4.1.7": {
+        "by-id": "PERF.4.1.7_stm",
+        "parts": [
+          {
+            "id": "PERF.4.1.7-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Implementation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Der Umsetzungsstatus wird grob geschätzt mitgeteilt.",
+            "parts": [
+              {
+                "id": "PERF.4.1.7-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Keine exakte Verfolgung einzelner Maßnahmenpakete."
+              },
+              {
+                "id": "PERF.4.1.7-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Befragung der Projektleitung zum Schätzverfahren."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.7-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Implementation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Der Umsetzungsplan wird manuell als statische Liste (z.B. PDF) dem Bericht beigelegt.",
+            "parts": [
+              {
+                "id": "PERF.4.1.7-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Fortschreibung durch händisches Markieren."
+              },
+              {
+                "id": "PERF.4.1.7-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Aktualität der beigefügten Liste."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.7-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Implementation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Monitoring-Evaluation SOLLTE die erfolgreiche Umsetzung von Maßnahmen und des damit verringerten Risikos (Status des Umsetzungsplans) als Ergebnis der Überprüfung in einem Managementbericht dokumentieren.",
+            "parts": [
+              {
+                "id": "PERF.4.1.7-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Verknüpfen Sie den Fortschritt direkt mit der Reduktion des Restrisikos."
+              },
+              {
+                "id": "PERF.4.1.7-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Abgleich zwischen Umsetzungsplan und Risikoregister im Bericht."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.7-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Implementation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Der Status wird mittels Burn-Down-Charts oder ähnlichen agilen Metriken visualisiert.",
+            "parts": [
+              {
+                "id": "PERF.4.1.7-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Einsatz von Projektmanagement-Methodik zur Statusverfolgung."
+              },
+              {
+                "id": "PERF.4.1.7-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung der Fortschrittsgrafiken im Bericht."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.7-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Implementation",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Der Realisierungsstatus wird vollautomatisch aus dem Ticketing- oder GRC-System in den Bericht synchronisiert.",
+            "parts": [
+              {
+                "id": "PERF.4.1.7-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Integration von JIRA/Gitlab-Issues in das Reporting-Tool."
+              },
+              {
+                "id": "PERF.4.1.7-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung des Sync-Skripts; `crontab -l | grep sync_status`."
+              }
+            ]
+          }
+        ]
+      },
+      "PERF.4.1.8": {
+        "by-id": "PERF.4.1.8_stm",
+        "parts": [
+          {
+            "id": "PERF.4.1.8-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Verbesserungsbedarf wird nur ad-hoc und ohne formale Struktur erkannt und selten schriftlich festgehalten.",
+            "parts": [
+              {
+                "id": "PERF.4.1.8-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Es existiert kein festgelegter Prozess zur Identifikation oder Berichterstattung von Optimierungspotenzialen im ISMS."
+              },
+              {
+                "id": "PERF.4.1.8-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Stichprobenartige Befragung der Beteiligten zu informellen Wegen der Fehlerkorrektur ohne Dokumentationszwang."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.8-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Es existieren grundlegende Listen zur Erfassung von ISMS-Mängeln, die jedoch nicht regelmäßig an das Management berichtet werden.",
+            "parts": [
+              {
+                "id": "PERF.4.1.8-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Die Dokumentation erfolgt manuell, z.B. in einfachen Tabellen, ohne tiefergehende Evaluation der Ursachen."
+              },
+              {
+                "id": "PERF.4.1.8-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Einsichtnahme in vorhandene Mängellisten oder Protokolle und Prüfung auf Aktualität der Einträge."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.8-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Monitoring-Evaluation SOLLTE die aufgrund der Überprüfung abgeleitete Verbesserungen des ISMS als Ergebnis der Überprüfung in einem Managementbericht dokumentieren.",
+            "parts": [
+              {
+                "id": "PERF.4.1.8-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Dieser Prozess stellt sicher, dass Schwachstellen im ISMS erkannt und dokumentiert werden, um die Grundlage für Managemententscheidungen zu bilden."
+              },
+              {
+                "id": "PERF.4.1.8-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung des Managementberichts auf enthaltene Verbesserungsvorschläge. Abgleich mit den Ergebnissen der Monitoring-Evaluation."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.8-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Ein strukturierter Prozess mit Tool-Unterstützung stellt sicher, dass alle Verbesserungen dokumentiert und dem Management berichtet werden.",
+            "parts": [
+              {
+                "id": "PERF.4.1.8-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Der Bericht enthält Trendanalysen und priorisierte Maßnahmenpakete, deren Umsetzung automatisch nachverfolgt wird."
+              },
+              {
+                "id": "PERF.4.1.8-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Audit des Tracking-Systems; Prüfung der Berichtsintervalle und Maßnahmenstatus via Datenbankabfrage oder API-Export."
+              }
+            ]
+          },
+          {
+            "id": "PERF.4.1.8-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Verbesserungen werden kontinuierlich durch automatisierte Analysen identifiziert und in einem integrierten KVP-System proaktiv gesteuert.",
+            "parts": [
+              {
+                "id": "PERF.4.1.8-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Echtzeit-Dashboards visualisieren den Status der ISMS-Optimierung; Korrekturmaßnahmen werden bei Schwellwertüberschreitung getriggert."
+              },
+              {
+                "id": "PERF.4.1.8-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Validierung der automatisierten Feedback-Schleifen und Integritätsprüfung der Echtzeit-Reporting-Schnittstellen per Skript."
+              }
+            ]
+          }
+        ]
+      },
+      "STM.3.1": {
+        "by-id": "STM.3.1_stm",
+        "parts": [
+          {
+            "id": "STM.3.1-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Treatment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Vereinzelte, ad-hoc durchgeführte Überprüfungen der Sicherheitsniveaus bei offensichtlichen Kontextänderungen.",
+            "parts": [
+              {
+                "id": "STM.3.1-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Sicherheitsniveaus werden nur stichprobenartig oder bei gravierenden Vorfällen ohne festen Prozess hinterfragt."
+              },
+              {
+                "id": "STM.3.1-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung vorhandener Dokumente auf manuelle Anpassungen. Check: 'grep -i \"Sicherheitsniveau\" dokumentation.txt'."
+              }
+            ]
+          },
+          {
+            "id": "STM.3.1-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Treatment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Grundlegende manuelle Überprüfung der Einstufungen im Rahmen jährlicher oder bei größeren organisatorischen Änderungen.",
+            "parts": [
+              {
+                "id": "STM.3.1-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Verwendung einfacher Checklisten, um die Relevanz der Anforderungen grob gegen den Kontext zu validieren."
+              },
+              {
+                "id": "STM.3.1-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Einsicht in Protokolle der letzten Modellierungsanpassung. Check: 'git log --grep=\"Niveau\"'."
+              }
+            ]
+          },
+          {
+            "id": "STM.3.1-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Treatment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Strukturmodellierung SOLLTE die initiale Einstufung der Sicherheitsniveaus der Anforderungen im Anforderungspaket bei Abweichungen des Kontextes der Institution überprüfen.",
+            "parts": [
+              {
+                "id": "STM.3.1-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Systematische Validierung der Einstufung basierend auf dem spezifischen Institutionskontext gemäß BSI-Standards."
+              },
+              {
+                "id": "STM.3.1-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Abgleich der Modellierung mit dem aktuellen IT-Verbund. Check: Abgleich von Inventarlisten mit der Modellierungssoftware."
+              }
+            ]
+          },
+          {
+            "id": "STM.3.1-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Treatment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Proaktive und regelmäßige Überprüfung der Sicherheitsniveaus mit Tool-Unterstützung zur Erkennung von Abweichungen.",
+            "parts": [
+              {
+                "id": "STM.3.1-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Einführung eines Feedback-Loops zwischen Asset-Management und Modellierung zur zeitnahen Anpassung der Niveaus."
+              },
+              {
+                "id": "STM.3.1-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Review der automatisierten Benachrichtigungen bei Asset-Änderungen. Check: API-Abfrage der Asset-Datenbank gegen das ISMS-Tool."
+              }
+            ]
+          },
+          {
+            "id": "STM.3.1-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Treatment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Vollautomatisierte Validierung der Sicherheitsniveaus mittels Policy-as-Code und Integration in die CI/CD-Pipelines.",
+            "parts": [
+              {
+                "id": "STM.3.1-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Einsatz von Open-Source-Frameworks wie OPA zur kontinuierlichen Prüfung der Konformität des Kontextes."
+              },
+              {
+                "id": "STM.3.1-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Verifizierung der automatisierten Ablehnung von Konfigurationsänderungen bei Regelbruch. Check: 'opa eval -d policy.rego'."
+              }
+            ]
+          }
+        ]
+      },
+      "UMS.1.2": {
+        "by-id": "UMS.1.2_stm",
+        "parts": [
+          {
+            "id": "UMS.1.2-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Treatment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Restrisiken werden sporadisch und informell wahrgenommen.",
+            "parts": [
+              {
+                "id": "UMS.1.2-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Es erfolgt keine systematische Erfassung, sondern lediglich eine ad-hoc Betrachtung bei kritischen Vorfällen ohne formale Dokumentation."
+              },
+              {
+                "id": "UMS.1.2-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Befragung der Verantwortlichen zu bekannten, aber nicht behobenen Schwachstellen ohne Prüfung schriftlicher Nachweise."
+              }
+            ]
+          },
+          {
+            "id": "UMS.1.2-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Treatment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Restrisiken werden für einzelne Kernsysteme manuell in Listen geführt.",
+            "parts": [
+              {
+                "id": "UMS.1.2-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Die Bewertung erfolgt unregelmäßig ohne festen Prozess, meist nach Abschluss von Teilprojekten in einfachen Tabellen."
+              },
+              {
+                "id": "UMS.1.2-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Einsichtnahme in vorhandene Listen oder einfache Dokumente (z. B. Markdown-Dateien), die bekannte Restrisiken führen."
+              }
+            ]
+          },
+          {
+            "id": "UMS.1.2-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Treatment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Umsetzung SOLLTE das bestehende Restrisiko durch die nicht umgesetzten Anforderungen festlegen.",
+            "parts": [
+              {
+                "id": "UMS.1.2-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Dokumentieren Sie alle nicht erfüllten Sicherheitsanforderungen und bewerten Sie die daraus resultierenden Gefährdungen für den Geschäftsbetrieb."
+              },
+              {
+                "id": "UMS.1.2-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfung des Risikoregisters auf Vollständigkeit. Automatisierter Check: Abgleich offener Maßnahmen-IDs mit dem Risikobericht via Script."
+              }
+            ]
+          },
+          {
+            "id": "UMS.1.2-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Treatment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Restrisiken werden kontinuierlich überwacht und proaktiv mit aktuellen Bedrohungsdaten abgeglichen.",
+            "parts": [
+              {
+                "id": "UMS.1.2-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Nutzung von Scoring-Modellen (z.B. CVSS), um das Restrisiko dynamisch an die aktuelle Bedrohungslage (z.B. via MISP) anzupassen."
+              },
+              {
+                "id": "UMS.1.2-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Validierung der Anbindung an Open-Source Threat Intel Feeds. Test: 'curl -X GET https://misp-local/attributes/restSearch'."
+              }
+            ]
+          },
+          {
+            "id": "UMS.1.2-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Risk Treatment",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Vollautomatisierte Restrisiko-Ermittlung durch Echtzeit-Scans und Integration in GRC-Prozesse.",
+            "parts": [
+              {
+                "id": "UMS.1.2-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Restrisiken werden als 'Risk-as-Code' definiert und bei jeder Infrastrukturänderung in der CI/CD-Pipeline automatisch neu bewertet."
+              },
+              {
+                "id": "UMS.1.2-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Audit der automatisierten Risk-Gates in der Pipeline. Prüfung der API-Integration zwischen Scannern und dem GRC-System."
+              }
+            ]
+          }
+        ]
+      },
+      "VRB.6.2": {
+        "by-id": "VRB.6.2_stm",
+        "parts": [
+          {
+            "id": "VRB.6.2-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Vereinzelt werden Verbesserungen informell betrachtet, ohne standardisiertes Bewertungsverfahren oder strukturierte Analyse von Vor- und Nachteilen.",
+            "parts": [
+              {
+                "id": "VRB.6.2-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Identifizieren Sie Ad-hoc-Besprechungen, in denen Änderungen im Nachgang formlos diskutiert wurden."
+              },
+              {
+                "id": "VRB.6.2-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Sichten Sie E-Mails oder Protokolle auf Hinweise zu formlosen Bewertungen. Führen Sie 'find /docs -name *meeting*' aus, um Dokumente zu finden."
+              }
+            ]
+          },
+          {
+            "id": "VRB.6.2-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Es existieren grundlegende, manuell durchgeführte Prüfungen zur Bewertung von Verbesserungen, meist beschränkt auf einzelne IT-Projekte.",
+            "parts": [
+              {
+                "id": "VRB.6.2-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Etablieren Sie eine einfache Checkliste zur Erfassung der Auswirkungen von Prozessänderungen in den Fachbereichen."
+              },
+              {
+                "id": "VRB.6.2-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfen Sie das Vorhandensein ausgefüllter Checklisten in den Projektakten."
+              }
+            ]
+          },
+          {
+            "id": "VRB.6.2-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Verbesserung SOLLTE ein Verfahren zur Bewertung der erreichten Verbesserung unter Berücksichtigung der damit verbundenen Vor- und Nachteile verankern.",
+            "parts": [
+              {
+                "id": "VRB.6.2-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Nutzen Sie das definierte Verfahren zur systematischen Analyse der Vor- und Nachteile jeder umgesetzten Verbesserung."
+              },
+              {
+                "id": "VRB.6.2-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Verifizieren Sie die Existenz des Verfahrens zur Bewertung. Prüfen Sie, ob Vor- und Nachteile dokumentiert werden. 'ls /var/lib/isms/evaluations/'"
+              }
+            ]
+          },
+          {
+            "id": "VRB.6.2-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Ein automatisiertes Kennzahlensystem unterstützt die Bewertung der Verbesserungsmaßnahmen proaktiv und quantitativ über Dashboards.",
+            "parts": [
+              {
+                "id": "VRB.6.2-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Nutzen Sie Open-Source-Monitoring-Tools zur Aggregation von Performance-Metriken nach Änderungen."
+              },
+              {
+                "id": "VRB.6.2-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Validieren Sie die Datenquelle der Metriken im GRC-System. Nutzen Sie 'curl -X GET http://localhost/api/metrics' zur Abfrage."
+              }
+            ]
+          },
+          {
+            "id": "VRB.6.2-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Die Bewertung erfolgt kontinuierlich und integriert durch KI-gestützte Analysen der Prozessleistung und automatische Risiko-Re-Evaluation.",
+            "parts": [
+              {
+                "id": "VRB.6.2-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Implementieren Sie eine Continuous Improvement Pipeline mit einem automatisierten Feedback-Loop für alle IT-Services."
+              },
+              {
+                "id": "VRB.6.2-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Überprüfen Sie die Integration der Feedback-Logik im zentralen GRC-Repository mittels Code-Audit."
+              }
+            ]
+          }
+        ]
+      },
+      "VRB.7.1": {
+        "by-id": "VRB.7.1_stm",
+        "parts": [
+          {
+            "id": "VRB.7.1-m1_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m1"
+              }
+            ],
+            "prose": "Compliance-Verstöße werden nur in Einzelfällen und ohne definierten Prozess oder systematische Rücksicht auf Betroffenenrechte behandelt.",
+            "parts": [
+              {
+                "id": "VRB.7.1-m1_custom_gdn",
+                "name": "guidance",
+                "prose": "Ermitteln Sie, wie in der Vergangenheit mit bekannt gewordenen, schwerwiegenden Fehlern umgegangen wurde."
+              },
+              {
+                "id": "VRB.7.1-m1_custom_asm",
+                "name": "assessment",
+                "prose": "Befragen Sie die IT-Leitung nach dokumentierten Vorfällen der letzten 12 Monate."
+              }
+            ]
+          },
+          {
+            "id": "VRB.7.1-m2_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m2"
+              }
+            ],
+            "prose": "Ein Basis-Verfahren zur Meldung von Verstößen ist vorhanden, die Bearbeitung erfolgt jedoch meist reaktiv und ohne standardisierte Dokumentation.",
+            "parts": [
+              {
+                "id": "VRB.7.1-m2_custom_gdn",
+                "name": "guidance",
+                "prose": "Erstellen Sie ein einfaches Meldeformular für Sicherheitsverstöße im Intranet der Organisation."
+              },
+              {
+                "id": "VRB.7.1-m2_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfen Sie, ob Meldewege im Intranet kommuniziert wurden und ob ein Eingangskorb für Meldungen existiert."
+              }
+            ]
+          },
+          {
+            "id": "VRB.7.1-m3_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m3"
+              }
+            ],
+            "prose": "Verbesserung SOLLTE ein Verfahren zur Behandlung von Verstößen unter Berücksichtigung der Betroffenenrechte verankern.",
+            "parts": [
+              {
+                "id": "VRB.7.1-m3_custom_gdn",
+                "name": "guidance",
+                "prose": "Folgen Sie dem verankerten Prozess zur Behandlung von Verstößen und stellen Sie sicher, dass Betroffenenrechte gewahrt bleiben."
+              },
+              {
+                "id": "VRB.7.1-m3_custom_asm",
+                "name": "assessment",
+                "prose": "Prüfen Sie die Dokumentation des Verfahrens zur Verstossbehandlung. Kontrollieren Sie die Einhaltung der Betroffenenrechte. 'cat /etc/security/compliance_policy'"
+              }
+            ]
+          },
+          {
+            "id": "VRB.7.1-m4_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m4"
+              }
+            ],
+            "prose": "Verstöße werden über ein zentrales Ticketing-System mit automatisierten Eskalationspfaden und digitaler Prüfung der Betroffenenrechte verwaltet.",
+            "parts": [
+              {
+                "id": "VRB.7.1-m4_custom_gdn",
+                "name": "guidance",
+                "prose": "Verknüpfen Sie das Ticketsystem mit dem Identitätsmanagement zur automatischen Rechteprüfung bei Datenpannen."
+              },
+              {
+                "id": "VRB.7.1-m4_custom_asm",
+                "name": "assessment",
+                "prose": "Testen Sie den Eskalationsmechanismus durch einen Test-Case. Führen Sie 'grep incident /var/log/tickets.log' aus."
+              }
+            ]
+          },
+          {
+            "id": "VRB.7.1-m5_custom",
+            "name": "statement",
+            "props": [
+              {
+                "name": "control_class",
+                "value": "Management",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "phase",
+                "value": "Improvement",
+                "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
+              },
+              {
+                "name": "label",
+                "value": "m5"
+              }
+            ],
+            "prose": "Ein voll integriertes Compliance-Monitoring erkennt Verstöße in Echtzeit und leitet automatisierte Schutzmaßnahmen für Betroffene ein.",
+            "parts": [
+              {
+                "id": "VRB.7.1-m5_custom_gdn",
+                "name": "guidance",
+                "prose": "Setzen Sie auf Policy-as-Code (z.B. OPA) zur automatischen Durchsetzung von Compliance-Regeln in der Cloud-Infrastruktur."
+              },
+              {
+                "id": "VRB.7.1-m5_custom_asm",
+                "name": "assessment",
+                "prose": "Audit der Policy-Definitionen in der CI/CD-Pipeline. Führen Sie 'opa test ./policies' zur Validierung aus."
+              }
+            ]
+          }
+        ]
       }
     },
     "prozess:not_process_profile": {
