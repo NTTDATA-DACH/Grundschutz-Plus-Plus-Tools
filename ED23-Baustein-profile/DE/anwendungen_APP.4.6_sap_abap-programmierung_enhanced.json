@@ -49,27 +49,27 @@
           "text": "Baustein APP.4.6 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581) und dem NG Ergänzungskatalog (NG-ergaenzungskatalog.json, nutzergeneriert). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9) und dem NG Ergänzungskatalog (NG-ergaenzungskatalog.json, nutzergeneriert). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ASST.3.12",
-              "BES.4.5.2",
-              "DEV.1.1",
-              "DEV.1.1.1",
-              "DEV.2.1",
-              "DEV.2.6",
-              "DEV.2.6.1",
-              "DEV.2.6.2",
-              "DEV.4.11",
-              "KONF.12.1",
-              "KONF.6.6.1",
-              "KONF.6.7",
-              "UMS.5.2"
+              "_523f8482-4664-41ac-b131-6525c5cfa255",
+              "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743",
+              "_1ab03687-f510-4fc1-86c1-484135aa354b",
+              "_4bfbd4a1-d915-45f4-9654-dfd721933f03",
+              "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e",
+              "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148",
+              "_467ae9d3-922b-44eb-9527-d617416e5330",
+              "_dee85b12-b7f9-445e-802a-bbe13d67538e",
+              "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97",
+              "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63",
+              "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d",
+              "_91968d63-7ef1-4625-a3a5-039c340577b1",
+              "_df054b8b-955d-42fa-9f35-111b4ac72e98"
             ]
           }
         ]
@@ -142,7 +142,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.6.7"
+                          "_91968d63-7ef1-4625-a3a5-039c340577b1"
                         ]
                       }
                     ]
@@ -344,8 +344,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.1.1",
-                          "DEV.1.1.1"
+                          "_1ab03687-f510-4fc1-86c1-484135aa354b",
+                          "_4bfbd4a1-d915-45f4-9654-dfd721933f03"
                         ]
                       }
                     ]
@@ -389,7 +389,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "UMS.5.2"
+                          "_df054b8b-955d-42fa-9f35-111b4ac72e98"
                         ]
                       }
                     ]
@@ -439,7 +439,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.2.6"
+                          "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148"
                         ]
                       }
                     ]
@@ -483,8 +483,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.2.6.1",
-                          "KONF.12.1"
+                          "_467ae9d3-922b-44eb-9527-d617416e5330",
+                          "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63"
                         ]
                       }
                     ]
@@ -534,7 +534,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.2.1"
+                          "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e"
                         ]
                       }
                     ]
@@ -575,12 +575,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.2.6.1",
+                    "href": "#_467ae9d3-922b-44eb-9527-d617416e5330",
                     "rel": "related",
                     "text": "DEV.2.6.1 steht unter APP.4.6.A8"
                   },
                   {
-                    "href": "#KONF.6.7",
+                    "href": "#_91968d63-7ef1-4625-a3a5-039c340577b1",
                     "rel": "related",
                     "text": "KONF.6.7 steht unter APP.4.6.A1"
                   }
@@ -620,7 +620,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.2.6",
+                    "href": "#_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148",
                     "rel": "related",
                     "text": "DEV.2.6 steht unter APP.4.6.A7"
                   }
@@ -660,17 +660,17 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.2.6.1",
+                    "href": "#_467ae9d3-922b-44eb-9527-d617416e5330",
                     "rel": "related",
                     "text": "DEV.2.6.1 steht unter APP.4.6.A8"
                   },
                   {
-                    "href": "#KONF.12.1",
+                    "href": "#_4cf4ca7f-0b09-4777-83dc-5569c8e08f63",
                     "rel": "related",
                     "text": "KONF.12.1 steht unter APP.4.6.A8"
                   },
                   {
-                    "href": "#UMS.5.2",
+                    "href": "#_df054b8b-955d-42fa-9f35-111b4ac72e98",
                     "rel": "related",
                     "text": "UMS.5.2 steht unter APP.4.6.A6"
                   }
@@ -710,17 +710,17 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.2.6.1",
+                    "href": "#_467ae9d3-922b-44eb-9527-d617416e5330",
                     "rel": "related",
                     "text": "DEV.2.6.1 steht unter APP.4.6.A8"
                   },
                   {
-                    "href": "#KONF.12.1",
+                    "href": "#_4cf4ca7f-0b09-4777-83dc-5569c8e08f63",
                     "rel": "related",
                     "text": "KONF.12.1 steht unter APP.4.6.A8"
                   },
                   {
-                    "href": "#UMS.5.2",
+                    "href": "#_df054b8b-955d-42fa-9f35-111b4ac72e98",
                     "rel": "related",
                     "text": "UMS.5.2 steht unter APP.4.6.A6"
                   }
@@ -760,7 +760,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.2.6",
+                    "href": "#_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148",
                     "rel": "related",
                     "text": "DEV.2.6 steht unter APP.4.6.A7"
                   }
@@ -803,7 +803,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ASST.3.12"
+                          "_523f8482-4664-41ac-b131-6525c5cfa255"
                         ]
                       }
                     ]
@@ -844,7 +844,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#UMS.5.2",
+                    "href": "#_df054b8b-955d-42fa-9f35-111b4ac72e98",
                     "rel": "related",
                     "text": "UMS.5.2 steht unter APP.4.6.A6"
                   }
@@ -937,7 +937,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.2.6.2"
+                          "_dee85b12-b7f9-445e-802a-bbe13d67538e"
                         ]
                       }
                     ]
@@ -945,17 +945,17 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.2.6",
+                    "href": "#_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148",
                     "rel": "related",
                     "text": "DEV.2.6 steht unter APP.4.6.A7"
                   },
                   {
-                    "href": "#DEV.2.6.1",
+                    "href": "#_467ae9d3-922b-44eb-9527-d617416e5330",
                     "rel": "related",
                     "text": "DEV.2.6.1 steht unter APP.4.6.A8"
                   },
                   {
-                    "href": "#KONF.12.1",
+                    "href": "#_4cf4ca7f-0b09-4777-83dc-5569c8e08f63",
                     "rel": "related",
                     "text": "KONF.12.1 steht unter APP.4.6.A8"
                   }
@@ -995,7 +995,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.2.6",
+                    "href": "#_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148",
                     "rel": "related",
                     "text": "DEV.2.6 steht unter APP.4.6.A7"
                   }
@@ -1038,8 +1038,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BES.4.5.2",
-                          "KONF.6.6.1"
+                          "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743",
+                          "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d"
                         ]
                       }
                     ]
@@ -1146,7 +1146,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.4.11"
+                          "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97"
                         ]
                       }
                     ]
@@ -1161,15 +1161,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -1203,7 +1203,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "23b9a008dfc85ef8836e03335e06dbb435fe43852b215430db991d19b16ffc0b"
+                  "value": "4f0f354a536a3232b9adb46c794a314c07f305ced55c7713d02b2127b471569d"
                 }
               ]
             }
@@ -1214,14 +1214,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ASST.3.12",
+          "control-id": "_523f8482-4664-41ac-b131-6525c5cfa255",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.3.12_stm",
+              "by-id": "_523f8482-4664-41ac-b131-6525c5cfa255_smt",
               "parts": [
                 {
-                  "id": "ASST.3.12-m1_custom",
+                  "id": "_523f8482-4664-41ac-b131-6525c5cfa255-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1242,7 +1242,7 @@
                   "prose": "Berechtigungsprüfungen für den Zugriff auf Daten und Assets in Eigenentwicklungen erfolgen nur sporadisch und ohne festen Bezug zu einem zentralen Berechtigungskonzept."
                 },
                 {
-                  "id": "ASST.3.12-m2_custom",
+                  "id": "_523f8482-4664-41ac-b131-6525c5cfa255-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1263,7 +1263,7 @@
                   "prose": "Grundlegende Autorisierungsmechanismen für den Datenzugriff sind implementiert, basieren jedoch oft auf Standardprofilen oder werden manuell ohne konsistente Richtlinien gepflegt."
                 },
                 {
-                  "id": "ASST.3.12-m3_custom",
+                  "id": "_523f8482-4664-41ac-b131-6525c5cfa255-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1284,7 +1284,7 @@
                   "prose": "Informationen und Assets für Daten SOLLTE den Zugriff von Personen oder Institutionen im Einklang mit den zugehörigen Anforderungen zum Identitäts- und Berechtigungsmanagement autorisieren."
                 },
                 {
-                  "id": "ASST.3.12-m4_custom",
+                  "id": "_523f8482-4664-41ac-b131-6525c5cfa255-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1305,7 +1305,7 @@
                   "prose": "Die Autorisierung für den Datenzugriff ist vollständig in das zentrale Identitäts- und Berechtigungsmanagement integriert; Programmcode wird automatisiert auf fehlende Berechtigungsprüfungen analysiert."
                 },
                 {
-                  "id": "ASST.3.12-m5_custom",
+                  "id": "_523f8482-4664-41ac-b131-6525c5cfa255-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1341,14 +1341,14 @@
           ]
         },
         {
-          "control-id": "BES.4.5.2",
+          "control-id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BES.4.5.2_stm",
+              "by-id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743_smt",
               "parts": [
                 {
-                  "id": "BES.4.5.2-m1_custom",
+                  "id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1369,19 +1369,19 @@
                   "prose": "Mandantentrennung wird nicht explizit gefordert.",
                   "parts": [
                     {
-                      "id": "BES.4.5.2-m1_custom_gdn",
+                      "id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Es besteht das Risiko von Datenabfluss zwischen Kunden."
                     },
                     {
-                      "id": "BES.4.5.2-m1_custom_asm",
+                      "id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Systemarchitektur auf Shared-Resources ohne Trennung."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.5.2-m2_custom",
+                  "id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1402,19 +1402,19 @@
                   "prose": "Logische Trennung auf Applikationsebene wird vereinbart.",
                   "parts": [
                     {
-                      "id": "BES.4.5.2-m2_custom_gdn",
+                      "id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Einfache Mechanismen wie Mandanten-IDs werden genutzt."
                     },
                     {
-                      "id": "BES.4.5.2-m2_custom_asm",
+                      "id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Review der Datenbank-Schemata auf Mandantenspalten."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.5.2-m3_custom",
+                  "id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1435,19 +1435,19 @@
                   "prose": "Beschaffungsmanagement für Outsourcing KANN eine festgelegte Mandantentrennung vereinbaren.",
                   "parts": [
                     {
-                      "id": "BES.4.5.2-m3_custom_gdn",
+                      "id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Definieren Sie klare Grenzen zwischen verschiedenen Nutzerumgebungen."
                     },
                     {
-                      "id": "BES.4.5.2-m3_custom_asm",
+                      "id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Nachweis der vertraglichen Vereinbarung zur Mandatentrennung."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.5.2-m4_custom",
+                  "id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1468,19 +1468,19 @@
                   "prose": "Strikte Isolation auf Netzwerk- und Storage-Ebene (VPC/VLAN).",
                   "parts": [
                     {
-                      "id": "BES.4.5.2-m4_custom_gdn",
+                      "id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Virtualisierung zur physisch nahen Trennung der Instanzen."
                     },
                     {
-                      "id": "BES.4.5.2-m4_custom_asm",
+                      "id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Konfigurations-Audit: `virsh list --all` und Netzwerkanalyse."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.5.2-m5_custom",
+                  "id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1501,12 +1501,12 @@
                   "prose": "Zero-Trust-Architektur mit kryptografischer Mandantentrennung.",
                   "parts": [
                     {
-                      "id": "BES.4.5.2-m5_custom_gdn",
+                      "id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Jeder Mandant verfügt über eigene Verschlüsselungs-Keys (BYOK)."
                     },
                     {
-                      "id": "BES.4.5.2-m5_custom_asm",
+                      "id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des Key-Management-Systems auf mandantenspezifische Keys."
                     }
@@ -1528,14 +1528,14 @@
           ]
         },
         {
-          "control-id": "DEV.1.1",
+          "control-id": "_1ab03687-f510-4fc1-86c1-484135aa354b",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DEV.1.1_stm",
+              "by-id": "_1ab03687-f510-4fc1-86c1-484135aa354b_smt",
               "parts": [
                 {
-                  "id": "DEV.1.1-m1_custom",
+                  "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1556,19 +1556,19 @@
                   "prose": "Entwicklung erfolgt individuell ohne einheitliche Vorgaben.",
                   "parts": [
                     {
-                      "id": "DEV.1.1-m1_custom_gdn",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Keine formalen Prozesse für die Softwareentwicklung vorhanden."
                     },
                     {
-                      "id": "DEV.1.1-m1_custom_asm",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung der Entwickler zu genutzten Standards."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.1.1-m2_custom",
+                  "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1589,19 +1589,19 @@
                   "prose": "Es gibt lose Vereinbarungen über den Entwicklungsprozess.",
                   "parts": [
                     {
-                      "id": "DEV.1.1-m2_custom_gdn",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Grundlegende Workflows (z. B. Coding Styles) werden informell genutzt."
                     },
                     {
-                      "id": "DEV.1.1-m2_custom_asm",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung von Beispiel-Repositories auf konsistente Struktur."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.1.1-m3_custom",
+                  "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1622,19 +1622,19 @@
                   "prose": "Entwicklung MUSS Verfahren und Regelungen zur Entwicklung von IT-Produkten verankern.",
                   "parts": [
                     {
-                      "id": "DEV.1.1-m3_custom_gdn",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Definition und Verankerung eines verbindlichen Prozesses für die Softwareentwicklung."
                     },
                     {
-                      "id": "DEV.1.1-m3_custom_asm",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des Software Development Life Cycle (SDLC) Handbuchs."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.1.1-m4_custom",
+                  "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1655,19 +1655,19 @@
                   "prose": "Der Entwicklungsprozess beinhaltet Security-Gates (Secure SDLC).",
                   "parts": [
                     {
-                      "id": "DEV.1.1-m4_custom_gdn",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Sicherheitsprüfungen sind fester Bestandteil jeder Entwicklungsphase."
                     },
                     {
-                      "id": "DEV.1.1-m4_custom_asm",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Check der Build-Konfiguration. Check: 'cat .gitlab-ci.yml | grep security'."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.1.1-m5_custom",
+                  "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1688,7 +1688,7 @@
                   "prose": "Vollautomatisierte DevSecOps-Pipeline mit Policy-Enforcement.",
                   "parts": [
                     {
-                      "id": "DEV.1.1-m5_custom_asm",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Pipeline-Logs auf automatische Abbrüche bei Policy-Verstoß."
                     }
@@ -1710,14 +1710,14 @@
           ]
         },
         {
-          "control-id": "DEV.1.1.1",
+          "control-id": "_4bfbd4a1-d915-45f4-9654-dfd721933f03",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DEV.1.1.1_stm",
+              "by-id": "_4bfbd4a1-d915-45f4-9654-dfd721933f03_smt",
               "parts": [
                 {
-                  "id": "DEV.1.1.1-m1_custom",
+                  "id": "_4bfbd4a1-d915-45f4-9654-dfd721933f03-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1738,14 +1738,14 @@
                   "prose": "Entwicklungsprozesse sind nicht dokumentiert.",
                   "parts": [
                     {
-                      "id": "DEV.1.1.1-m1_custom_asm",
+                      "id": "_4bfbd4a1-d915-45f4-9654-dfd721933f03-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Suche nach Dokumentation im Entwickler-Verzeichnis schlägt fehl."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.1.1.1-m2_custom",
+                  "id": "_4bfbd4a1-d915-45f4-9654-dfd721933f03-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1766,14 +1766,14 @@
                   "prose": "Dokumentation existiert rudimentär in README-Dateien.",
                   "parts": [
                     {
-                      "id": "DEV.1.1.1-m2_custom_asm",
+                      "id": "_4bfbd4a1-d915-45f4-9654-dfd721933f03-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Prüfung von README.md in Repositories."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.1.1.1-m3_custom",
+                  "id": "_4bfbd4a1-d915-45f4-9654-dfd721933f03-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1794,19 +1794,19 @@
                   "prose": "Entwicklung MUSS die Verfahren und Regelungen dokumentieren.",
                   "parts": [
                     {
-                      "id": "DEV.1.1.1-m3_custom_gdn",
+                      "id": "_4bfbd4a1-d915-45f4-9654-dfd721933f03-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Vollständige schriftliche Fixierung aller Entwicklungsverfahren."
                     },
                     {
-                      "id": "DEV.1.1.1-m3_custom_asm",
+                      "id": "_4bfbd4a1-d915-45f4-9654-dfd721933f03-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des zentralen Entwicklerportals oder Handbuchs."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.1.1.1-m4_custom",
+                  "id": "_4bfbd4a1-d915-45f4-9654-dfd721933f03-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1827,14 +1827,14 @@
                   "prose": "Dokumentation ist versioniert und mit Architekturdiagrammen verknüpft.",
                   "parts": [
                     {
-                      "id": "DEV.1.1.1-m4_custom_asm",
+                      "id": "_4bfbd4a1-d915-45f4-9654-dfd721933f03-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Historie im Dokumentationssystem (z. B. GitBook)."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.1.1.1-m5_custom",
+                  "id": "_4bfbd4a1-d915-45f4-9654-dfd721933f03-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1855,7 +1855,7 @@
                   "prose": "Self-documenting Code und automatisierte Architektur-Validierung.",
                   "parts": [
                     {
-                      "id": "DEV.1.1.1-m5_custom_asm",
+                      "id": "_4bfbd4a1-d915-45f4-9654-dfd721933f03-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Check der Tools zur automatischen Doku-Generierung (z. B. Sphinx)."
                     }
@@ -1877,14 +1877,14 @@
           ]
         },
         {
-          "control-id": "DEV.2.1",
+          "control-id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DEV.2.1_stm",
+              "by-id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e_smt",
               "parts": [
                 {
-                  "id": "DEV.2.1-m1_custom",
+                  "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1905,19 +1905,19 @@
                   "prose": "Sicherheitsaspekte werden sporadisch bei der Architekturgestaltung berücksichtigt.",
                   "parts": [
                     {
-                      "id": "DEV.2.1-m1_custom_gdn",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Sicherheitsrelevante Merkmale werden fallweise und ohne standardisierten Prozess in die Softwarearchitektur integriert."
                     },
                     {
-                      "id": "DEV.2.1-m1_custom_asm",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung von Architekturdokumenten auf Erwähnung von Sicherheitsfunktionen. Interview mit Entwicklern zur Berücksichtigung von Sicherheit."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.1-m2_custom",
+                  "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1938,19 +1938,19 @@
                   "prose": "Grundlegende Sicherheitsvorgaben werden manuell in der Architekturplanung geprüft.",
                   "parts": [
                     {
-                      "id": "DEV.2.1-m2_custom_gdn",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Es existieren initiale Checklisten für Sicherheitsanforderungen, die bei Entwurf neuer Komponenten manuell abgeglichen werden."
                     },
                     {
-                      "id": "DEV.2.1-m2_custom_asm",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in ausgefüllte Sicherheitschecklisten für aktuelle Projekte. Stichprobenartige Prüfung der Umsetzung von Verschlüsselung."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.1-m3_custom",
+                  "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1971,19 +1971,19 @@
                   "prose": "Entwicklung SOLLTE die Architektur nach dem Prinzip \"Security by Design\" verankern.",
                   "parts": [
                     {
-                      "id": "DEV.2.1-m3_custom_gdn",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Architekturplanung muss Sicherheitsprinzipien wie Least Privilege und Defense in Depth von Beginn an als integralen Bestandteil einbeziehen."
                     },
                     {
-                      "id": "DEV.2.1-m3_custom_asm",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Review der Architekturvorgaben. Prüfung, ob Bedrohungsanalysen (Threat Modeling) für neue Architekturkomponenten vorliegen."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.1-m4_custom",
+                  "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2004,14 +2004,14 @@
                   "prose": "Automatisierte Prüfung von Architekturvorgaben und standardisiertes Threat Modeling.",
                   "parts": [
                     {
-                      "id": "DEV.2.1-m4_custom_gdn",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwendung von Standard-Sicherheitsmustern. Threat Modeling ist fest in den Sprint-Zyklus integriert und wird durch Tools unterstützt."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.1-m5_custom",
+                  "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2032,12 +2032,12 @@
                   "prose": "Kontinuierliche Validierung der Architektur mittels Policy-as-Code.",
                   "parts": [
                     {
-                      "id": "DEV.2.1-m5_custom_gdn",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Sicherheitsarchitektur wird als Code definiert und in Echtzeit gegen Verstöße in der Infrastruktur und im Code geprüft."
                     },
                     {
-                      "id": "DEV.2.1-m5_custom_asm",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Policy-as-Code Repositorys (z.B. OPA Rego Files). Auswertung automatisierter Architektur-Compliance-Berichte."
                     }
@@ -2059,14 +2059,14 @@
           ]
         },
         {
-          "control-id": "DEV.2.6",
+          "control-id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DEV.2.6_stm",
+              "by-id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148_smt",
               "parts": [
                 {
-                  "id": "DEV.2.6-m1_custom",
+                  "id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2087,19 +2087,19 @@
                   "prose": "Sicherheitsmechanismen gegen Angriffsmuster werden nur sporadisch implementiert.",
                   "parts": [
                     {
-                      "id": "DEV.2.6-m1_custom_gdn",
+                      "id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Fokussieren Sie sich auf die kritischsten Einstiegspunkte der Anwendung."
                     },
                     {
-                      "id": "DEV.2.6-m1_custom_asm",
+                      "id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige manuelle Code-Prüfung auf Sicherheitslücken."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.6-m2_custom",
+                  "id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2120,19 +2120,19 @@
                   "prose": "Es werden grundlegende, oft standardisierte Sicherheitsfunktionen genutzt.",
                   "parts": [
                     {
-                      "id": "DEV.2.6-m2_custom_gdn",
+                      "id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie eingebaute Sicherheitsfeatures Ihres Web-Frameworks."
                     },
                     {
-                      "id": "DEV.2.6-m2_custom_asm",
+                      "id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfung der Framework-Konfiguration auf aktive Sicherheitsmodule."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.6-m3_custom",
+                  "id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2153,19 +2153,19 @@
                   "prose": "Entwicklung für Anwendungen SOLLTE Schutzfunktionen gegen gängige Angriffsmuster installieren.",
                   "parts": [
                     {
-                      "id": "DEV.2.6-m3_custom_gdn",
+                      "id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie gezielte Abwehrmittel gegen OWASP Top 10 Bedrohungen."
                     },
                     {
-                      "id": "DEV.2.6-m3_custom_asm",
+                      "id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Architekturvorgaben. Automatisch: 'semgrep --config p/owasp-top-ten'."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.6-m4_custom",
+                  "id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2186,19 +2186,19 @@
                   "prose": "Automatisierte Schutzmechanismen und SAST sind integraler Bestandteil.",
                   "parts": [
                     {
-                      "id": "DEV.2.6-m4_custom_gdn",
+                      "id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie statische Code-Analyse direkt in die CI/CD-Pipeline."
                     },
                     {
-                      "id": "DEV.2.6-m4_custom_asm",
+                      "id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizierung der Pipeline-Berichte. Automatisch: Auswertung von 'sonarqube' Ergebnissen."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.6-m5_custom",
+                  "id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2219,12 +2219,12 @@
                   "prose": "Adaptive Schutzsysteme und RASP überwachen die Anwendung in Echtzeit.",
                   "parts": [
                     {
-                      "id": "DEV.2.6-m5_custom_gdn",
+                      "id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Runtime Application Self-Protection zur dynamischen Abwehr."
                     },
                     {
-                      "id": "DEV.2.6-m5_custom_asm",
+                      "id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Test der RASP-Reaktion auf Testangriffe. Automatisch: Monitoring-Alert-Validierung."
                     }
@@ -2270,14 +2270,14 @@
           ]
         },
         {
-          "control-id": "DEV.2.6.1",
+          "control-id": "_467ae9d3-922b-44eb-9527-d617416e5330",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DEV.2.6.1_stm",
+              "by-id": "_467ae9d3-922b-44eb-9527-d617416e5330_smt",
               "parts": [
                 {
-                  "id": "DEV.2.6.1-m1_custom",
+                  "id": "_467ae9d3-922b-44eb-9527-d617416e5330-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2298,19 +2298,19 @@
                   "prose": "Eingaben werden nur an besonders kritischen Stellen validiert.",
                   "parts": [
                     {
-                      "id": "DEV.2.6.1-m1_custom_gdn",
+                      "id": "_467ae9d3-922b-44eb-9527-d617416e5330-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Validieren Sie zumindest Nutzer-Eingaben in Webformularen."
                     },
                     {
-                      "id": "DEV.2.6.1-m1_custom_asm",
+                      "id": "_467ae9d3-922b-44eb-9527-d617416e5330-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Test der Anwendung mit einfachen SQL-Injection-Strings in Textfeldern."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.6.1-m2_custom",
+                  "id": "_467ae9d3-922b-44eb-9527-d617416e5330-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2331,19 +2331,19 @@
                   "prose": "Standard-Eingabevalidierung erfolgt auf Basis von Datentypen.",
                   "parts": [
                     {
-                      "id": "DEV.2.6.1-m2_custom_gdn",
+                      "id": "_467ae9d3-922b-44eb-9527-d617416e5330-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Typ-Prüfungen und Längenbeschränkungen für alle Parameter."
                     },
                     {
-                      "id": "DEV.2.6.1-m2_custom_asm",
+                      "id": "_467ae9d3-922b-44eb-9527-d617416e5330-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Validierungslogik im Code. Automatisch: 'grep' nach fehlenden Typ-Checks."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.6.1-m3_custom",
+                  "id": "_467ae9d3-922b-44eb-9527-d617416e5330-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2364,19 +2364,19 @@
                   "prose": "Entwicklung für Anwendungen SOLLTE Eingabedaten auf eingeschleuste Befehle testen.",
                   "parts": [
                     {
-                      "id": "DEV.2.6.1-m3_custom_gdn",
+                      "id": "_467ae9d3-922b-44eb-9527-d617416e5330-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwenden Sie Whitelisting für erlaubte Zeichen und Formate."
                     },
                     {
-                      "id": "DEV.2.6.1-m3_custom_asm",
+                      "id": "_467ae9d3-922b-44eb-9527-d617416e5330-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Review der Validierungsklassen. Automatisch: Security-Scans mit 'OWASP ZAP'."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.6.1-m4_custom",
+                  "id": "_467ae9d3-922b-44eb-9527-d617416e5330-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2397,19 +2397,19 @@
                   "prose": "Zentralisierte Validierungs-Frameworks sichern alle Schnittstellen ab.",
                   "parts": [
                     {
-                      "id": "DEV.2.6.1-m4_custom_gdn",
+                      "id": "_467ae9d3-922b-44eb-9527-d617416e5330-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie ein zentrales Modul für alle Eingabeprüfungen."
                     },
                     {
-                      "id": "DEV.2.6.1-m4_custom_asm",
+                      "id": "_467ae9d3-922b-44eb-9527-d617416e5330-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der zentralen Validierung. Automatisch: Unit-Tests mit ungültigen Payloads."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.6.1-m5_custom",
+                  "id": "_467ae9d3-922b-44eb-9527-d617416e5330-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2430,7 +2430,7 @@
                   "prose": "Kontextsensitive Validierung und automatisiertes Fuzzing sind etabliert.",
                   "parts": [
                     {
-                      "id": "DEV.2.6.1-m5_custom_asm",
+                      "id": "_467ae9d3-922b-44eb-9527-d617416e5330-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Fuzzing-Abdeckung. Automatisch: Ausführung von 'AFL++' oder ähnlichen Tools."
                     }
@@ -2476,14 +2476,14 @@
           ]
         },
         {
-          "control-id": "DEV.2.6.2",
+          "control-id": "_dee85b12-b7f9-445e-802a-bbe13d67538e",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DEV.2.6.2_stm",
+              "by-id": "_dee85b12-b7f9-445e-802a-bbe13d67538e_smt",
               "parts": [
                 {
-                  "id": "DEV.2.6.2-m1_custom",
+                  "id": "_dee85b12-b7f9-445e-802a-bbe13d67538e-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2504,19 +2504,19 @@
                   "prose": "Ausgaben werden nur manuell und unsystematisch kodiert.",
                   "parts": [
                     {
-                      "id": "DEV.2.6.2-m1_custom_gdn",
+                      "id": "_dee85b12-b7f9-445e-802a-bbe13d67538e-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Kodieren Sie Ausgaben in HTML-Seiten, um XSS zu vermeiden."
                     },
                     {
-                      "id": "DEV.2.6.2-m1_custom_asm",
+                      "id": "_dee85b12-b7f9-445e-802a-bbe13d67538e-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Manuelle Suche nach 'echo' oder 'print' Befehlen ohne Encoding-Funktion."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.6.2-m2_custom",
+                  "id": "_dee85b12-b7f9-445e-802a-bbe13d67538e-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2537,19 +2537,19 @@
                   "prose": "Standard-Encoding wird für die wichtigsten Ausgabekanäle genutzt.",
                   "parts": [
                     {
-                      "id": "DEV.2.6.2-m2_custom_gdn",
+                      "id": "_dee85b12-b7f9-445e-802a-bbe13d67538e-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Funktionen wie htmlspecialchars() konsequent."
                     },
                     {
-                      "id": "DEV.2.6.2-m2_custom_asm",
+                      "id": "_dee85b12-b7f9-445e-802a-bbe13d67538e-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der genutzten Template-Engine auf aktives Auto-Escaping."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.6.2-m3_custom",
+                  "id": "_dee85b12-b7f9-445e-802a-bbe13d67538e-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2570,19 +2570,19 @@
                   "prose": "Entwicklung für Anwendungen SOLLTE eine Ausgabekodierung ausführen.",
                   "parts": [
                     {
-                      "id": "DEV.2.6.2-m3_custom_gdn",
+                      "id": "_dee85b12-b7f9-445e-802a-bbe13d67538e-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Wenden Sie kontextgerechte Kodierung (HTML, JS, CSS) an."
                     },
                     {
-                      "id": "DEV.2.6.2-m3_custom_asm",
+                      "id": "_dee85b12-b7f9-445e-802a-bbe13d67538e-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Code-Review der Ausgabefunktionen. Automatisch: Check mit 'eslint-plugin-security'."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.6.2-m4_custom",
+                  "id": "_dee85b12-b7f9-445e-802a-bbe13d67538e-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2603,19 +2603,19 @@
                   "prose": "Automatisches kontextsensitives Encoding ist durchgehend aktiv.",
                   "parts": [
                     {
-                      "id": "DEV.2.6.2-m4_custom_gdn",
+                      "id": "_dee85b12-b7f9-445e-802a-bbe13d67538e-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Erzwingen Sie Auto-Escaping in allen Template-Engines per Richtlinie."
                     },
                     {
-                      "id": "DEV.2.6.2-m4_custom_asm",
+                      "id": "_dee85b12-b7f9-445e-802a-bbe13d67538e-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der Template-Konfiguration. Automatisch: Prüfung der Compiler-Optionen."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.6.2-m5_custom",
+                  "id": "_dee85b12-b7f9-445e-802a-bbe13d67538e-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2636,7 +2636,7 @@
                   "prose": "Ausgabekodierung wird durch Policy-as-Code und CSP ergänzt.",
                   "parts": [
                     {
-                      "id": "DEV.2.6.2-m5_custom_asm",
+                      "id": "_dee85b12-b7f9-445e-802a-bbe13d67538e-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Audit der CSP-Header. Automatisch: Abfrage der Header via 'curl' und CSP-Evaluator."
                     }
@@ -2658,14 +2658,14 @@
           ]
         },
         {
-          "control-id": "DEV.4.11",
+          "control-id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DEV.4.11_stm",
+              "by-id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97_smt",
               "parts": [
                 {
-                  "id": "DEV.4.11-m1_custom",
+                  "id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2686,19 +2686,19 @@
                   "prose": "Tests erfolgen unregelmäßig durch die Entwickler selbst.",
                   "parts": [
                     {
-                      "id": "DEV.4.11-m1_custom_gdn",
+                      "id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie einfache Funktionstests nach Änderungen durch."
                     },
                     {
-                      "id": "DEV.4.11-m1_custom_asm",
+                      "id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung der Entwickler zu ihren Testaktivitäten."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.4.11-m2_custom",
+                  "id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2719,19 +2719,19 @@
                   "prose": "Es existieren einfache, manuell geführte Testprotokolle.",
                   "parts": [
                     {
-                      "id": "DEV.4.11-m2_custom_gdn",
+                      "id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Dokumentieren Sie die Durchführung von Abnahmetests schriftlich."
                     },
                     {
-                      "id": "DEV.4.11-m2_custom_asm",
+                      "id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsichtnahme in die Testprotokolle der letzten Releases."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.4.11-m3_custom",
+                  "id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2752,19 +2752,19 @@
                   "prose": "Entwicklung für Anwendungen SOLLTE Änderungen am Quellcode im Einklang mit den Verfahren und Regelungen für Änderungen und Tests testen.",
                   "parts": [
                     {
-                      "id": "DEV.4.11-m3_custom_gdn",
+                      "id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Definieren Sie Standard-Testverfahren für jede Code-Änderung."
                     },
                     {
-                      "id": "DEV.4.11-m3_custom_asm",
+                      "id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des Testkonzepts. Automatisch: Abgleich von Code-Delta und Test-Logs."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.4.11-m4_custom",
+                  "id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2785,19 +2785,19 @@
                   "prose": "Automatisierte Regressionstests sichern jede Code-Änderung ab.",
                   "parts": [
                     {
-                      "id": "DEV.4.11-m4_custom_gdn",
+                      "id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie Unit-Tests in den Build-Prozess (CI)."
                     },
                     {
-                      "id": "DEV.4.11-m4_custom_asm",
+                      "id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Testabdeckung (Coverage). Automatisch: 'pytest --cov'."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.4.11-m5_custom",
+                  "id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2818,7 +2818,7 @@
                   "prose": "Continuous Testing mit Quality-Gates verhindert unsichere Deployments.",
                   "parts": [
                     {
-                      "id": "DEV.4.11-m5_custom_asm",
+                      "id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Audit der Quality-Gate-Definitionen. Automatisch: API-Check des Pipeline-Status."
                     }
@@ -2840,14 +2840,14 @@
           ]
         },
         {
-          "control-id": "KONF.12.1",
+          "control-id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.12.1_stm",
+              "by-id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63_smt",
               "parts": [
                 {
-                  "id": "KONF.12.1-m1_custom",
+                  "id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2868,19 +2868,19 @@
                   "prose": "Clientseitige Validierung von Benutzereingaben.",
                   "parts": [
                     {
-                      "id": "KONF.12.1-m1_custom_gdn",
+                      "id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Validierung erfolgt nur im Frontend (z.B. JavaScript), leicht umgehbar."
                     },
                     {
-                      "id": "KONF.12.1-m1_custom_asm",
+                      "id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Manuelle Eingabe von Sonderzeichen im Browser und Beobachtung der Reaktion."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.12.1-m2_custom",
+                  "id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2901,14 +2901,14 @@
                   "prose": "Serverseitige Prüfung von Datentypen und Längen.",
                   "parts": [
                     {
-                      "id": "KONF.12.1-m2_custom_asm",
+                      "id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Fuzzing-Tests der Input-Felder mit ungültigen Datentypen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.12.1-m3_custom",
+                  "id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2926,22 +2926,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Konfiguration für Anwendungen SOLLTE die Validierung von Eingabedaten durch {{ insert: param, konf.12.1-prm1 }} aktivieren.",
+                  "prose": "Konfiguration für Anwendungen SOLLTE die Validierung von Eingabedaten durch {{ insert: param, _483fee57-77a8-4cf7-86c8-53afd4558ee3 }} aktivieren.",
                   "parts": [
                     {
-                      "id": "KONF.12.1-m3_custom_gdn",
+                      "id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Validierung von Eingabedaten durch den definierten Parameter muss aktiviert sein."
                     },
                     {
-                      "id": "KONF.12.1-m3_custom_asm",
+                      "id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63-m3_custom_asm",
                       "name": "assessment",
-                      "prose": "Prüfung, ob der Parameter {{ insert: param, konf.12.1-prm1 }} korrekt in der Konfiguration gesetzt ist."
+                      "prose": "Prüfung, ob der Parameter {{ insert: param, _483fee57-77a8-4cf7-86c8-53afd4558ee3 }} korrekt in der Konfiguration gesetzt ist."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.12.1-m4_custom",
+                  "id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2962,19 +2962,19 @@
                   "prose": "Kontextsensitive Validierung und Allow-Listing.",
                   "parts": [
                     {
-                      "id": "KONF.12.1-m4_custom_gdn",
+                      "id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Regex-Patterns und Whitelists für alle Eingabefelder."
                     },
                     {
-                      "id": "KONF.12.1-m4_custom_asm",
+                      "id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Automatisierter Scan der Code-Basis auf konsistente Nutzung der Validierungs-Library."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.12.1-m5_custom",
+                  "id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2995,12 +2995,12 @@
                   "prose": "Semantische Deep-Packet-Inspection der Anwendungsdaten.",
                   "parts": [
                     {
-                      "id": "KONF.12.1-m5_custom_gdn",
+                      "id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung einer Web Application Firewall (WAF) zur Echtzeit-Validierung."
                     },
                     {
-                      "id": "KONF.12.1-m5_custom_asm",
+                      "id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Angriffssimulation (SQLi, XSS) gegen die Anwendung und Prüfung der WAF-Logs."
                     }
@@ -3040,14 +3040,14 @@
           ]
         },
         {
-          "control-id": "KONF.6.6.1",
+          "control-id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.6.6.1_stm",
+              "by-id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d_smt",
               "parts": [
                 {
-                  "id": "KONF.6.6.1-m1_custom",
+                  "id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3068,19 +3068,19 @@
                   "prose": "Mandanten werden über eine einfache ID-Spalte in Tabellen unterschieden.",
                   "parts": [
                     {
-                      "id": "KONF.6.6.1-m1_custom_gdn",
+                      "id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Entwickler müssen Mandanten-ID in jeder Abfrage manuell angeben."
                     },
                     {
-                      "id": "KONF.6.6.1-m1_custom_asm",
+                      "id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Code-Audit auf korrekte Verwendung der Mandanten-ID in WHERE-Klauseln."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.6.1-m2_custom",
+                  "id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3101,19 +3101,19 @@
                   "prose": "Die Anwendung nutzt ein zentrales Repository für Mandantenkonfigurationen.",
                   "parts": [
                     {
-                      "id": "KONF.6.6.1-m2_custom_gdn",
+                      "id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Zentrale Verwaltung der Mandanteneinstellungen in einer Konfig-Tabelle."
                     },
                     {
-                      "id": "KONF.6.6.1-m2_custom_asm",
+                      "id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Konsistenz der Mandanten-Tabelle."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.6.1-m3_custom",
+                  "id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3134,19 +3134,19 @@
                   "prose": "Konfiguration für Anwendungen SOLLTE wenn die Anwendung mehrere Mandaten bedient, für jeden Mandanten eine eigene Berechtigungskonfiguration aktivieren.",
                   "parts": [
                     {
-                      "id": "KONF.6.6.1-m3_custom_gdn",
+                      "id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass Mandanten voneinander isolierte Berechtigungssätze haben."
                     },
                     {
-                      "id": "KONF.6.6.1-m3_custom_asm",
+                      "id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Vergleich der Berechtigungsprofile zweier unterschiedlicher Mandanten."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.6.1-m4_custom",
+                  "id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3167,14 +3167,14 @@
                   "prose": "Mandantenisolation wird auf Datenbank-Schemaebene automatisiert erzwungen.",
                   "parts": [
                     {
-                      "id": "KONF.6.6.1-m4_custom_asm",
+                      "id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Audit der Datenbank-Policies (z.B. Row Level Security). Check: `SELECT * FROM pg_policies`."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.6.1-m5_custom",
+                  "id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3195,12 +3195,12 @@
                   "prose": "Vollständige Automatisierung der Mandanten-Provisionierung inkl. isolierter Infrastruktur.",
                   "parts": [
                     {
-                      "id": "KONF.6.6.1-m5_custom_gdn",
+                      "id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Infrastructure-as-Code zur Erstellung pro Mandant."
                     },
                     {
-                      "id": "KONF.6.6.1-m5_custom_asm",
+                      "id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Review der CI/CD-Pipelines für die Mandantenerstellung."
                     }
@@ -3222,14 +3222,14 @@
           ]
         },
         {
-          "control-id": "KONF.6.7",
+          "control-id": "_91968d63-7ef1-4625-a3a5-039c340577b1",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.6.7_stm",
+              "by-id": "_91968d63-7ef1-4625-a3a5-039c340577b1_smt",
               "parts": [
                 {
-                  "id": "KONF.6.7-m1_custom",
+                  "id": "_91968d63-7ef1-4625-a3a5-039c340577b1-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3250,19 +3250,19 @@
                   "prose": "Privilegierte Funktionen sind durch einfache Passwörter geschützt.",
                   "parts": [
                     {
-                      "id": "KONF.6.7-m1_custom_gdn",
+                      "id": "_91968d63-7ef1-4625-a3a5-039c340577b1-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung von Administrator-Kennworten."
                     },
                     {
-                      "id": "KONF.6.7-m1_custom_asm",
+                      "id": "_91968d63-7ef1-4625-a3a5-039c340577b1-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Passwortrichtlinien für administrative Accounts."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.7-m2_custom",
+                  "id": "_91968d63-7ef1-4625-a3a5-039c340577b1-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3283,19 +3283,19 @@
                   "prose": "Zugriff auf privilegierte Funktionen erfordert eine Mehrfaktor-Authentisierung (MFA).",
                   "parts": [
                     {
-                      "id": "KONF.6.7-m2_custom_gdn",
+                      "id": "_91968d63-7ef1-4625-a3a5-039c340577b1-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementierung von MFA für alle administrativen Einstiegspunkte."
                     },
                     {
-                      "id": "KONF.6.7-m2_custom_asm",
+                      "id": "_91968d63-7ef1-4625-a3a5-039c340577b1-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Test der MFA-Anforderung beim Aufruf privilegierter Transaktionen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.7-m3_custom",
+                  "id": "_91968d63-7ef1-4625-a3a5-039c340577b1-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3316,19 +3316,19 @@
                   "prose": "Konfiguration für Anwendungen SOLLTE privilegierte Funktionen einschränken.",
                   "parts": [
                     {
-                      "id": "KONF.6.7-m3_custom_gdn",
+                      "id": "_91968d63-7ef1-4625-a3a5-039c340577b1-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Limitieren Sie den Kreis der Berechtigten auf das absolute Minimum (Need-to-know)."
                     },
                     {
-                      "id": "KONF.6.7-m3_custom_asm",
+                      "id": "_91968d63-7ef1-4625-a3a5-039c340577b1-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Review der Benutzerliste mit administrativen Berechtigungen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.7-m4_custom",
+                  "id": "_91968d63-7ef1-4625-a3a5-039c340577b1-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3349,19 +3349,19 @@
                   "prose": "Privilegierte Zugriffe erfolgen über Just-in-Time (JIT) Genehmigungsverfahren.",
                   "parts": [
                     {
-                      "id": "KONF.6.7-m4_custom_gdn",
+                      "id": "_91968d63-7ef1-4625-a3a5-039c340577b1-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Temporäre Freischaltung von Rechten nach dem Vier-Augen-Prinzip."
                     },
                     {
-                      "id": "KONF.6.7-m4_custom_asm",
+                      "id": "_91968d63-7ef1-4625-a3a5-039c340577b1-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Freigabe-Workflows und Log-Einträge der JIT-Anforderungen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.7-m5_custom",
+                  "id": "_91968d63-7ef1-4625-a3a5-039c340577b1-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3382,12 +3382,12 @@
                   "prose": "Ein PAM-System überwacht und protokolliert alle privilegierten Sitzungen in Echtzeit.",
                   "parts": [
                     {
-                      "id": "KONF.6.7-m5_custom_gdn",
+                      "id": "_91968d63-7ef1-4625-a3a5-039c340577b1-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Zentrale Steuerung über Privileged Access Management."
                     },
                     {
-                      "id": "KONF.6.7-m5_custom_asm",
+                      "id": "_91968d63-7ef1-4625-a3a5-039c340577b1-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Audit der Video-Logs oder Session-Aufzeichnungen im PAM-System."
                     }
@@ -3415,14 +3415,14 @@
           ]
         },
         {
-          "control-id": "UMS.5.2",
+          "control-id": "_df054b8b-955d-42fa-9f35-111b4ac72e98",
           "adds": [
             {
               "position": "ending",
-              "by-id": "UMS.5.2_stm",
+              "by-id": "_df054b8b-955d-42fa-9f35-111b4ac72e98_smt",
               "parts": [
                 {
-                  "id": "UMS.5.2-m1_custom",
+                  "id": "_df054b8b-955d-42fa-9f35-111b4ac72e98-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3443,19 +3443,19 @@
                   "prose": "Ausnahmen werden lediglich stichpunktartig ohne tiefergehende Begründung notiert.",
                   "parts": [
                     {
-                      "id": "UMS.5.2-m1_custom_gdn",
+                      "id": "_df054b8b-955d-42fa-9f35-111b4ac72e98-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Notieren Sie kurz den Grund der Abweichung."
                     },
                     {
-                      "id": "UMS.5.2-m1_custom_asm",
+                      "id": "_df054b8b-955d-42fa-9f35-111b4ac72e98-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung von Notizblöcken oder Wiki-Einträgen. Automatisierung: `grep -r 'Abweichung' ./wiki/`."
                     }
                   ]
                 },
                 {
-                  "id": "UMS.5.2-m2_custom",
+                  "id": "_df054b8b-955d-42fa-9f35-111b4ac72e98-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3476,19 +3476,19 @@
                   "prose": "Es existiert eine Liste, in der jede Ausnahme mit einem kurzen Begründungstext aufgeführt ist.",
                   "parts": [
                     {
-                      "id": "UMS.5.2-m2_custom_gdn",
+                      "id": "_df054b8b-955d-42fa-9f35-111b4ac72e98-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwenden Sie eine Excel-Tabelle für die Dokumentation."
                     },
                     {
-                      "id": "UMS.5.2-m2_custom_asm",
+                      "id": "_df054b8b-955d-42fa-9f35-111b4ac72e98-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in die Ausnahmeliste. Automatisierung: `csvlook exceptions.csv | grep 'Begründung'`."
                     }
                   ]
                 },
                 {
-                  "id": "UMS.5.2-m3_custom",
+                  "id": "_df054b8b-955d-42fa-9f35-111b4ac72e98-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3509,19 +3509,19 @@
                   "prose": "Umsetzung MUSS Ausnahmegenehmigungen mit Begründung dokumentieren.",
                   "parts": [
                     {
-                      "id": "UMS.5.2-m3_custom_gdn",
+                      "id": "_df054b8b-955d-42fa-9f35-111b4ac72e98-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Begründung muss den geschäftlichen Nutzen und das akzeptierte Risiko klar darlegen."
                     },
                     {
-                      "id": "UMS.5.2-m3_custom_asm",
+                      "id": "_df054b8b-955d-42fa-9f35-111b4ac72e98-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Inhaltliche Prüfung der Begründungen auf Nachvollziehbarkeit. Automatisierung: `find ./exceptions -type f -name '*.md'`."
                     }
                   ]
                 },
                 {
-                  "id": "UMS.5.2-m4_custom",
+                  "id": "_df054b8b-955d-42fa-9f35-111b4ac72e98-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3542,19 +3542,19 @@
                   "prose": "Die Dokumentation umfasst eine detaillierte Risikobewertung und alternative Kompensationmaßnahmen.",
                   "parts": [
                     {
-                      "id": "UMS.5.2-m4_custom_gdn",
+                      "id": "_df054b8b-955d-42fa-9f35-111b4ac72e98-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Verknüpfen Sie jede Ausnahme mit einem Eintrag im Risikoregister."
                     },
                     {
-                      "id": "UMS.5.2-m4_custom_asm",
+                      "id": "_df054b8b-955d-42fa-9f35-111b4ac72e98-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich zwischen Ausnahme und Risikoregister. Automatisierung: `join exceptions.csv risks.csv`."
                     }
                   ]
                 },
                 {
-                  "id": "UMS.5.2-m5_custom",
+                  "id": "_df054b8b-955d-42fa-9f35-111b4ac72e98-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3575,12 +3575,12 @@
                   "prose": "Alle Ausnahmen werden in einem revisionssicheren Logbuch mit kryptografischer Signatur dokumentiert.",
                   "parts": [
                     {
-                      "id": "UMS.5.2-m5_custom_gdn",
+                      "id": "_df054b8b-955d-42fa-9f35-111b4ac72e98-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Git-Commits mit GPG-Signatur zur Dokumentation von Ausnahmen."
                     },
                     {
-                      "id": "UMS.5.2-m5_custom_asm",
+                      "id": "_df054b8b-955d-42fa-9f35-111b4ac72e98-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizierung der Signaturen im Log. Automatisierung: `git log --show-signature`."
                     }

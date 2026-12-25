@@ -49,32 +49,32 @@
           "text": "Baustein NET.2.2 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ARCH.1.2",
-              "ARCH.2.2.1",
-              "ARCH.3.4",
-              "ASST.3.1",
-              "ASST.4.2",
-              "DET.2.1",
-              "DET.2.1.1",
-              "DET.6.1.3",
-              "KONF.2.4",
-              "PERS.4.2",
-              "SENS.1.1",
-              "SENS.1.1.3",
-              "SENS.2.4.1",
-              "SENS.2.6",
-              "SENS.2.8",
-              "SENS.7.1",
-              "SENS.7.12",
-              "UMS.1.1"
+              "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1",
+              "_56a54bba-30a4-478f-8464-bc5194cae49f",
+              "_45bb11ba-1018-430e-be4f-7cae54407f3c",
+              "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f",
+              "_5ac7299f-708d-4a07-886f-1dd1228526c7",
+              "_d1646dc3-5cdb-44a5-999a-d41785bdd34b",
+              "_89191db5-45b5-4e35-91b6-eb277d2427ac",
+              "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869",
+              "_24c072af-d71b-4d57-8b8f-119194e5cb8a",
+              "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4",
+              "_445eea0b-00dd-46b6-88f1-6fc12c56335b",
+              "_13bf93c2-4f1e-48dd-ab88-61baaa958a41",
+              "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90",
+              "_875e5c3d-64e7-403c-bfc7-456200e5e661",
+              "_fd77e4dd-401d-4b06-a297-bfeded7d53ef",
+              "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6",
+              "_172adca9-01ae-4e68-815d-eff8157dab27",
+              "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9"
             ]
           }
         ]
@@ -139,10 +139,10 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ARCH.1.2",
-                          "ASST.3.1",
-                          "SENS.2.4.1",
-                          "UMS.1.1"
+                          "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1",
+                          "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f",
+                          "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90",
+                          "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9"
                         ]
                       }
                     ]
@@ -191,12 +191,12 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "PERS.4.2",
-                          "SENS.1.1",
-                          "SENS.1.1.3",
-                          "SENS.2.6",
-                          "SENS.7.1",
-                          "SENS.7.12"
+                          "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4",
+                          "_445eea0b-00dd-46b6-88f1-6fc12c56335b",
+                          "_13bf93c2-4f1e-48dd-ab88-61baaa958a41",
+                          "_875e5c3d-64e7-403c-bfc7-456200e5e661",
+                          "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6",
+                          "_172adca9-01ae-4e68-815d-eff8157dab27"
                         ]
                       }
                     ]
@@ -245,10 +245,10 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ARCH.2.2.1",
-                          "ARCH.3.4",
-                          "ASST.4.2",
-                          "KONF.2.4"
+                          "_56a54bba-30a4-478f-8464-bc5194cae49f",
+                          "_45bb11ba-1018-430e-be4f-7cae54407f3c",
+                          "_5ac7299f-708d-4a07-886f-1dd1228526c7",
+                          "_24c072af-d71b-4d57-8b8f-119194e5cb8a"
                         ]
                       }
                     ]
@@ -256,7 +256,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#SENS.7.12",
+                    "href": "#_172adca9-01ae-4e68-815d-eff8157dab27",
                     "rel": "related",
                     "text": "SENS.7.12 steht unter NET.2.2.A2"
                   }
@@ -312,10 +312,10 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DET.2.1",
-                          "DET.2.1.1",
-                          "DET.6.1.3",
-                          "SENS.2.8"
+                          "_d1646dc3-5cdb-44a5-999a-d41785bdd34b",
+                          "_89191db5-45b5-4e35-91b6-eb277d2427ac",
+                          "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869",
+                          "_fd77e4dd-401d-4b06-a297-bfeded7d53ef"
                         ]
                       }
                     ]
@@ -330,15 +330,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -366,7 +366,7 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ARCH.1.2",
+          "control-id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1",
           "adds": [
             {
               "position": "ending",
@@ -382,7 +382,7 @@
           ]
         },
         {
-          "control-id": "ARCH.2.2.1",
+          "control-id": "_56a54bba-30a4-478f-8464-bc5194cae49f",
           "adds": [
             {
               "position": "ending",
@@ -398,7 +398,7 @@
           ]
         },
         {
-          "control-id": "ARCH.3.4",
+          "control-id": "_45bb11ba-1018-430e-be4f-7cae54407f3c",
           "adds": [
             {
               "position": "ending",
@@ -414,7 +414,7 @@
           ]
         },
         {
-          "control-id": "ASST.3.1",
+          "control-id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f",
           "adds": [
             {
               "position": "ending",
@@ -430,7 +430,7 @@
           ]
         },
         {
-          "control-id": "ASST.4.2",
+          "control-id": "_5ac7299f-708d-4a07-886f-1dd1228526c7",
           "adds": [
             {
               "position": "ending",
@@ -446,7 +446,7 @@
           ]
         },
         {
-          "control-id": "DET.2.1",
+          "control-id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b",
           "adds": [
             {
               "position": "ending",
@@ -462,7 +462,7 @@
           ]
         },
         {
-          "control-id": "DET.2.1.1",
+          "control-id": "_89191db5-45b5-4e35-91b6-eb277d2427ac",
           "adds": [
             {
               "position": "ending",
@@ -478,7 +478,7 @@
           ]
         },
         {
-          "control-id": "DET.6.1.3",
+          "control-id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869",
           "adds": [
             {
               "position": "ending",
@@ -494,7 +494,7 @@
           ]
         },
         {
-          "control-id": "KONF.2.4",
+          "control-id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a",
           "adds": [
             {
               "position": "ending",
@@ -510,7 +510,7 @@
           ]
         },
         {
-          "control-id": "PERS.4.2",
+          "control-id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4",
           "adds": [
             {
               "position": "ending",
@@ -526,7 +526,7 @@
           ]
         },
         {
-          "control-id": "SENS.1.1",
+          "control-id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b",
           "adds": [
             {
               "position": "ending",
@@ -542,7 +542,7 @@
           ]
         },
         {
-          "control-id": "SENS.1.1.3",
+          "control-id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41",
           "adds": [
             {
               "position": "ending",
@@ -558,7 +558,7 @@
           ]
         },
         {
-          "control-id": "SENS.2.4.1",
+          "control-id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90",
           "adds": [
             {
               "position": "ending",
@@ -574,7 +574,7 @@
           ]
         },
         {
-          "control-id": "SENS.2.6",
+          "control-id": "_875e5c3d-64e7-403c-bfc7-456200e5e661",
           "adds": [
             {
               "position": "ending",
@@ -590,7 +590,7 @@
           ]
         },
         {
-          "control-id": "SENS.2.8",
+          "control-id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef",
           "adds": [
             {
               "position": "ending",
@@ -606,7 +606,7 @@
           ]
         },
         {
-          "control-id": "SENS.7.1",
+          "control-id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6",
           "adds": [
             {
               "position": "ending",
@@ -622,7 +622,7 @@
           ]
         },
         {
-          "control-id": "SENS.7.12",
+          "control-id": "_172adca9-01ae-4e68-815d-eff8157dab27",
           "adds": [
             {
               "position": "ending",
@@ -644,7 +644,7 @@
           ]
         },
         {
-          "control-id": "UMS.1.1",
+          "control-id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9",
           "adds": [
             {
               "position": "ending",

@@ -49,17 +49,17 @@
           "text": "Baustein IND.2.3 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581) und dem NG Ergänzungskatalog (NG-ergaenzungskatalog.json, nutzergeneriert). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9) und dem NG Ergänzungskatalog (NG-ergaenzungskatalog.json, nutzergeneriert). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ASST.5.2",
-              "ASST.5.7",
-              "KONF.2.4"
+              "_f4508940-fad1-49ff-b7f7-d6612790f145",
+              "_a2ecedcb-3515-4d40-b4d3-b745142af15b",
+              "_24c072af-d71b-4d57-8b8f-119194e5cb8a"
             ]
           }
         ]
@@ -202,8 +202,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ASST.5.2",
-                          "ASST.5.7"
+                          "_f4508940-fad1-49ff-b7f7-d6612790f145",
+                          "_a2ecedcb-3515-4d40-b4d3-b745142af15b"
                         ]
                       }
                     ]
@@ -260,7 +260,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.2.4"
+                          "_24c072af-d71b-4d57-8b8f-119194e5cb8a"
                         ]
                       }
                     ]
@@ -275,15 +275,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -317,7 +317,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "23b9a008dfc85ef8836e03335e06dbb435fe43852b215430db991d19b16ffc0b"
+                  "value": "4f0f354a536a3232b9adb46c794a314c07f305ced55c7713d02b2127b471569d"
                 }
               ]
             }
@@ -328,14 +328,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ASST.5.2",
+          "control-id": "_f4508940-fad1-49ff-b7f7-d6612790f145",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.5.2_stm",
+              "by-id": "_f4508940-fad1-49ff-b7f7-d6612790f145_smt",
               "parts": [
                 {
-                  "id": "ASST.5.2-m1_custom",
+                  "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -356,19 +356,19 @@
                   "prose": "Wartungen erfolgen nach Bedarf oder bei Systemausfall.",
                   "parts": [
                     {
-                      "id": "ASST.5.2-m1_custom_gdn",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie Wartungsmaßnahmen reaktiv bei Störungen durch."
                     },
                     {
-                      "id": "ASST.5.2-m1_custom_asm",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie Incident-Logs auf korrelierende Wartungstätigkeiten."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.2-m2_custom",
+                  "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -389,19 +389,19 @@
                   "prose": "Wartungen werden in festen, groben Zeitabständen durchgeführt.",
                   "parts": [
                     {
-                      "id": "ASST.5.2-m2_custom_gdn",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Planen Sie regelmäßige Termine für Routinechecks ein."
                     },
                     {
-                      "id": "ASST.5.2-m2_custom_asm",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in den Terminkalender des Betriebsteams."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.2-m3_custom",
+                  "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -419,22 +419,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Informationen und Assets für IT-Systeme SOLLTE die Wartung {{ insert: param, asst.5.2-prm1 }} ausführen.",
+                  "prose": "Informationen und Assets für IT-Systeme SOLLTE die Wartung {{ insert: param, _d64ac2bd-34c0-4bef-8d16-ce59d4626072 }} ausführen.",
                   "parts": [
                     {
-                      "id": "ASST.5.2-m3_custom_gdn",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass Wartungsarbeiten gemäß dem im Parameter definierten Rhythmus oder Standard erfolgen."
                     },
                     {
-                      "id": "ASST.5.2-m3_custom_asm",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der durchgeführten Wartungen mit den Vorgaben des Parameters."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.2-m4_custom",
+                  "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -455,19 +455,19 @@
                   "prose": "Wartungsprozesse folgen standardisierten Checklisten und Workflow-Vorgaben.",
                   "parts": [
                     {
-                      "id": "ASST.5.2-m4_custom_gdn",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Verpflichten Sie Techniker zur Nutzung digitaler Protokolle bei der Durchführung."
                     },
                     {
-                      "id": "ASST.5.2-m4_custom_asm",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Prüfung abgeschlossener Wartungs-Workflows im Ticketsystem."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.2-m5_custom",
+                  "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -488,12 +488,12 @@
                   "prose": "Vollständig integrierte und automatisierte Wartungssteuerung.",
                   "parts": [
                     {
-                      "id": "ASST.5.2-m5_custom_gdn",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Koppeln Sie die Wartungsausführung an automatisierte Zustandsberichte der Assets."
                     },
                     {
-                      "id": "ASST.5.2-m5_custom_asm",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der End-to-End Automatisierung vom Alarm bis zum Wartungsabschluss."
                     }
@@ -515,14 +515,14 @@
           ]
         },
         {
-          "control-id": "ASST.5.7",
+          "control-id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.5.7_stm",
+              "by-id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b_smt",
               "parts": [
                 {
-                  "id": "ASST.5.7-m1_custom",
+                  "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -543,19 +543,19 @@
                   "prose": "Wartungsarbeiten werden formlos in Arbeitsberichten festgehalten.",
                   "parts": [
                     {
-                      "id": "ASST.5.7-m1_custom_gdn",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Notieren Sie Datum und durchgeführte Tätigkeit des Technikers."
                     },
                     {
-                      "id": "ASST.5.7-m1_custom_asm",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der vorhandenen Arbeitsberichte."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.7-m2_custom",
+                  "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -576,19 +576,19 @@
                   "prose": "Wartungslogs enthalten Asset-ID und Namen des Ausführenden.",
                   "parts": [
                     {
-                      "id": "ASST.5.7-m2_custom_gdn",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwenden Sie eine strukturierte Vorlage für die Dokumentation."
                     },
                     {
-                      "id": "ASST.5.7-m2_custom_asm",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Vollständigkeit der Einträge in der Vorlage."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.7-m3_custom",
+                  "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -609,19 +609,19 @@
                   "prose": "Informationen und Assets für IT-Systeme SOLLTE Wartungen mit Asset, Anlass, Zeitpunkt, Beteiligten, durchgefürten Maßnahmen und Ergebnissen dokumentieren.",
                   "parts": [
                     {
-                      "id": "ASST.5.7-m3_custom_gdn",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass alle im Anforderungstext genannten Details pro Wartungsvorgang erfasst werden."
                     },
                     {
-                      "id": "ASST.5.7-m3_custom_asm",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Auditierung der Wartungsprotokolle auf Konformität mit allen Pflichtfeldern."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.7-m4_custom",
+                  "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -642,19 +642,19 @@
                   "prose": "Digitale Revisionssicherheit der Wartungsdokumentation durch Log-Locking.",
                   "parts": [
                     {
-                      "id": "ASST.5.7-m4_custom_gdn",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Speichern Sie Berichte in einem System, das nachträgliche Änderungen verhindert."
                     },
                     {
-                      "id": "ASST.5.7-m4_custom_asm",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Versuch, ein abgeschlossenes Wartungsprotokoll zu editieren."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.7-m5_custom",
+                  "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -675,12 +675,12 @@
                   "prose": "Vollautomatische Generierung von Wartungsberichten inkl. technischer Audit-Logs.",
                   "parts": [
                     {
-                      "id": "ASST.5.7-m5_custom_gdn",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Koppeln Sie die Dokumentation direkt an die technischen Ausführungsprotokolle (z.B. SSH-Logs)."
                     },
                     {
-                      "id": "ASST.5.7-m5_custom_asm",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Automatischer Abgleich zwischen Ticketinhalt und System-Audit-Log via Skript."
                     }
@@ -702,14 +702,14 @@
           ]
         },
         {
-          "control-id": "KONF.2.4",
+          "control-id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.2.4_stm",
+              "by-id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a_smt",
               "parts": [
                 {
-                  "id": "KONF.2.4-m1_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -730,19 +730,19 @@
                   "prose": "Offensichtlich unnötige Dienste (z.B. Spiele, Test-Tools) werden ad-hoc entfernt.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m1_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Deaktivieren Sie Funktionen, die direkt als Sicherheitsrisiko erkannt werden."
                     },
                     {
-                      "id": "KONF.2.4-m1_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der installierten Pakete auf einem Test-Sensor."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m2_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -763,19 +763,19 @@
                   "prose": "Nicht benötigte Standarddienste werden nach Herstellervorgaben manuell deaktiviert.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m2_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie eine Liste erlaubter Dienste und deaktivieren Sie den Rest manuell."
                     },
                     {
-                      "id": "KONF.2.4-m2_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Ausführung von 'systemctl list-unit-files --state=enabled' und Abgleich mit Liste."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m3_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -796,19 +796,19 @@
                   "prose": "Konfiguration für IT-Systeme SOLLTE nicht benötigte Systemfunktionen deaktivieren.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m3_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Konfiguration für IT-Systeme sollte nicht benötigte Systemfunktionen deaktivieren."
                     },
                     {
-                      "id": "KONF.2.4-m3_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der aktuell laufenden Systemfunktionen mit der Liste der betrieblich notwendigen Funktionen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m4_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -829,19 +829,19 @@
                   "prose": "Ein Hardening-Profil definiert minimal notwendige Funktionen für jeden Sensortyp.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m4_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwenden Sie Infrastructure as Code (IaC), um nur definierte Rollen auszurollen."
                     },
                     {
-                      "id": "KONF.2.4-m4_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der IaC-Definitionen (z.B. Terraform/Ansible) auf Deaktivierung von Services."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m5_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -862,12 +862,12 @@
                   "prose": "Systeme nutzen minimale Runtimes (z.B. Distroless-Container) ohne Shell oder Paketmanager.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m5_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Reduzieren Sie die Angriffsfläche durch den Einsatz minimalster Betriebssystem-Images."
                     },
                     {
-                      "id": "KONF.2.4-m5_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Scan des Dateisystems auf unnötige Binärdateien; Versuch, eine Shell zu starten."
                     }

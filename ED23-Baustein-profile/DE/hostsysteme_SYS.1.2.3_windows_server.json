@@ -49,38 +49,38 @@
           "text": "Baustein SYS.1.2.3 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ARCH.2.2.12",
-              "BER.3.20",
-              "BER.3.21",
-              "BER.4.1",
-              "BER.4.1.2",
-              "DET.3.1.2",
-              "DET.3.2.2",
-              "DET.4.2",
-              "DET.6.1",
-              "KONF.10.4",
-              "KONF.14.1",
-              "KONF.2.2",
-              "KONF.2.4",
-              "KONF.2.4.2",
-              "KONF.4.1",
-              "KONF.4.1.1",
-              "KONF.4.4",
-              "KONF.6.4.1",
-              "KONF.7.12",
-              "KONF.7.15",
-              "KONF.7.16",
-              "KONF.7.16.1",
-              "TEST.2.2",
-              "UMS.5.2"
+              "_c907e5e0-bccc-4467-9962-7f4972b0ad8f",
+              "_13d83a70-bce9-4027-8d4b-d16ee051cfd5",
+              "_403fac1f-a78a-4548-858e-a06168253dea",
+              "_0e1f4190-44ad-48f0-9504-781aef585ba0",
+              "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf",
+              "_e7d500ff-393c-4c14-baed-c87b676efe5c",
+              "_cd3be1eb-6b18-4e69-98c5-a584e7daa9f2",
+              "_d1691e68-55a6-4b71-8d55-08a10eaeb4a5",
+              "_a8c7d445-54b4-40e2-aab5-b46e30549ec5",
+              "_990f4798-6926-41be-b09d-ee0162c530a0",
+              "_99806244-514d-43e2-be34-4ac7ab0517ad",
+              "_e4570c64-4790-4a5c-95e4-4c168d447566",
+              "_24c072af-d71b-4d57-8b8f-119194e5cb8a",
+              "_35875b35-0c23-473e-b1d6-1741c315dc88",
+              "_99b370b9-b48c-4f68-b88c-d44ef31f83e0",
+              "_6089e247-2518-4c90-b991-df8cbb24585f",
+              "_2e782e35-d708-49c3-b022-76616ae204be",
+              "_b20ab43c-96f3-4bc4-8a4c-1dca837bb41f",
+              "_f835dc6a-5af1-424d-994a-219141d268d7",
+              "_73cfb678-122c-4bca-a8b0-70673e70d285",
+              "_6056a588-6f3c-402e-a0ac-f1f169030659",
+              "_1ce9e25d-e51a-453a-8383-ecdbac044b7a",
+              "_fcba1d19-78ec-4d60-8760-f34c081c2386",
+              "_df054b8b-955d-42fa-9f35-111b4ac72e98"
             ]
           }
         ]
@@ -140,9 +140,9 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.2.4",
-                          "KONF.2.4.2",
-                          "KONF.4.1"
+                          "_24c072af-d71b-4d57-8b8f-119194e5cb8a",
+                          "_35875b35-0c23-473e-b1d6-1741c315dc88",
+                          "_99b370b9-b48c-4f68-b88c-d44ef31f83e0"
                         ]
                       }
                     ]
@@ -186,7 +186,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "UMS.5.2"
+                          "_df054b8b-955d-42fa-9f35-111b4ac72e98"
                         ]
                       }
                     ]
@@ -194,7 +194,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#KONF.2.4",
+                    "href": "#_24c072af-d71b-4d57-8b8f-119194e5cb8a",
                     "rel": "related",
                     "text": "KONF.2.4 steht unter SYS.1.2.3.A1"
                   }
@@ -234,7 +234,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#KONF.2.4",
+                    "href": "#_24c072af-d71b-4d57-8b8f-119194e5cb8a",
                     "rel": "related",
                     "text": "KONF.2.4 steht unter SYS.1.2.3.A1"
                   }
@@ -290,8 +290,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.7.16",
-                          "KONF.7.16.1"
+                          "_6056a588-6f3c-402e-a0ac-f1f169030659",
+                          "_1ce9e25d-e51a-453a-8383-ecdbac044b7a"
                         ]
                       }
                     ]
@@ -335,8 +335,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.3.20",
-                          "BER.3.21"
+                          "_13d83a70-bce9-4027-8d4b-d16ee051cfd5",
+                          "_403fac1f-a78a-4548-858e-a06168253dea"
                         ]
                       }
                     ]
@@ -380,14 +380,14 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ARCH.2.2.12",
-                          "BER.4.1",
-                          "KONF.10.4",
-                          "KONF.14.1",
-                          "KONF.2.2",
-                          "KONF.4.1.1",
-                          "KONF.4.4",
-                          "KONF.7.15"
+                          "_c907e5e0-bccc-4467-9962-7f4972b0ad8f",
+                          "_0e1f4190-44ad-48f0-9504-781aef585ba0",
+                          "_990f4798-6926-41be-b09d-ee0162c530a0",
+                          "_99806244-514d-43e2-be34-4ac7ab0517ad",
+                          "_e4570c64-4790-4a5c-95e4-4c168d447566",
+                          "_6089e247-2518-4c90-b991-df8cbb24585f",
+                          "_2e782e35-d708-49c3-b022-76616ae204be",
+                          "_73cfb678-122c-4bca-a8b0-70673e70d285"
                         ]
                       }
                     ]
@@ -395,7 +395,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#KONF.2.4",
+                    "href": "#_24c072af-d71b-4d57-8b8f-119194e5cb8a",
                     "rel": "related",
                     "text": "KONF.2.4 steht unter SYS.1.2.3.A1"
                   }
@@ -451,13 +451,13 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.4.1.2",
-                          "DET.3.1.2",
-                          "DET.3.2.2",
-                          "DET.4.2",
-                          "DET.6.1",
-                          "KONF.6.4.1",
-                          "KONF.7.12"
+                          "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf",
+                          "_e7d500ff-393c-4c14-baed-c87b676efe5c",
+                          "_cd3be1eb-6b18-4e69-98c5-a584e7daa9f2",
+                          "_d1691e68-55a6-4b71-8d55-08a10eaeb4a5",
+                          "_a8c7d445-54b4-40e2-aab5-b46e30549ec5",
+                          "_b20ab43c-96f3-4bc4-8a4c-1dca837bb41f",
+                          "_f835dc6a-5af1-424d-994a-219141d268d7"
                         ]
                       }
                     ]
@@ -465,7 +465,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#KONF.2.4",
+                    "href": "#_24c072af-d71b-4d57-8b8f-119194e5cb8a",
                     "rel": "related",
                     "text": "KONF.2.4 steht unter SYS.1.2.3.A1"
                   }
@@ -514,7 +514,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "TEST.2.2"
+                          "_fcba1d19-78ec-4d60-8760-f34c081c2386"
                         ]
                       }
                     ]
@@ -529,15 +529,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -565,7 +565,7 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ARCH.2.2.12",
+          "control-id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f",
           "adds": [
             {
               "position": "ending",
@@ -581,7 +581,7 @@
           ]
         },
         {
-          "control-id": "BER.3.20",
+          "control-id": "_13d83a70-bce9-4027-8d4b-d16ee051cfd5",
           "adds": [
             {
               "position": "ending",
@@ -597,7 +597,7 @@
           ]
         },
         {
-          "control-id": "BER.3.21",
+          "control-id": "_403fac1f-a78a-4548-858e-a06168253dea",
           "adds": [
             {
               "position": "ending",
@@ -606,14 +606,14 @@
                   "name": "ed23-anforderung",
                   "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                   "value": "SYS.1.2.3.A5",
-                  "remarks": "Herkunft: gpp_ed23_anforderungen (superset-of, Teilanforderung 3): BER.3.21 empfiehlt die generische automatische Verwaltung von Zugangsdaten für Dienstekonten und umfasst damit die Windows-spezifische Nutzung von Managed Service Accounts als technologische Ausprägung vollständig. [auch: satz_abdeckung]"
+                  "remarks": "Herkunft: gpp_ed23_anforderungen (superset-of, Teilanforderung 3): BER.3.17 empfiehlt die generische automatische Verwaltung von Zugangsdaten für Dienstekonten und umfasst damit die Windows-spezifische Nutzung von Managed Service Accounts als technologische Ausprägung vollständig. [auch: satz_abdeckung]"
                 }
               ]
             }
           ]
         },
         {
-          "control-id": "BER.4.1",
+          "control-id": "_0e1f4190-44ad-48f0-9504-781aef585ba0",
           "adds": [
             {
               "position": "ending",
@@ -629,7 +629,7 @@
           ]
         },
         {
-          "control-id": "BER.4.1.2",
+          "control-id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf",
           "adds": [
             {
               "position": "ending",
@@ -645,7 +645,7 @@
           ]
         },
         {
-          "control-id": "DET.3.1.2",
+          "control-id": "_e7d500ff-393c-4c14-baed-c87b676efe5c",
           "adds": [
             {
               "position": "ending",
@@ -661,7 +661,7 @@
           ]
         },
         {
-          "control-id": "DET.3.2.2",
+          "control-id": "_cd3be1eb-6b18-4e69-98c5-a584e7daa9f2",
           "adds": [
             {
               "position": "ending",
@@ -677,7 +677,7 @@
           ]
         },
         {
-          "control-id": "DET.4.2",
+          "control-id": "_d1691e68-55a6-4b71-8d55-08a10eaeb4a5",
           "adds": [
             {
               "position": "ending",
@@ -693,7 +693,7 @@
           ]
         },
         {
-          "control-id": "DET.6.1",
+          "control-id": "_a8c7d445-54b4-40e2-aab5-b46e30549ec5",
           "adds": [
             {
               "position": "ending",
@@ -709,7 +709,7 @@
           ]
         },
         {
-          "control-id": "KONF.10.4",
+          "control-id": "_990f4798-6926-41be-b09d-ee0162c530a0",
           "adds": [
             {
               "position": "ending",
@@ -725,7 +725,7 @@
           ]
         },
         {
-          "control-id": "KONF.14.1",
+          "control-id": "_99806244-514d-43e2-be34-4ac7ab0517ad",
           "adds": [
             {
               "position": "ending",
@@ -741,7 +741,7 @@
           ]
         },
         {
-          "control-id": "KONF.2.2",
+          "control-id": "_e4570c64-4790-4a5c-95e4-4c168d447566",
           "adds": [
             {
               "position": "ending",
@@ -757,7 +757,7 @@
           ]
         },
         {
-          "control-id": "KONF.2.4",
+          "control-id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a",
           "adds": [
             {
               "position": "ending",
@@ -797,7 +797,7 @@
           ]
         },
         {
-          "control-id": "KONF.2.4.2",
+          "control-id": "_35875b35-0c23-473e-b1d6-1741c315dc88",
           "adds": [
             {
               "position": "ending",
@@ -813,7 +813,7 @@
           ]
         },
         {
-          "control-id": "KONF.4.1",
+          "control-id": "_99b370b9-b48c-4f68-b88c-d44ef31f83e0",
           "adds": [
             {
               "position": "ending",
@@ -829,7 +829,7 @@
           ]
         },
         {
-          "control-id": "KONF.4.1.1",
+          "control-id": "_6089e247-2518-4c90-b991-df8cbb24585f",
           "adds": [
             {
               "position": "ending",
@@ -845,7 +845,7 @@
           ]
         },
         {
-          "control-id": "KONF.4.4",
+          "control-id": "_2e782e35-d708-49c3-b022-76616ae204be",
           "adds": [
             {
               "position": "ending",
@@ -861,7 +861,7 @@
           ]
         },
         {
-          "control-id": "KONF.6.4.1",
+          "control-id": "_b20ab43c-96f3-4bc4-8a4c-1dca837bb41f",
           "adds": [
             {
               "position": "ending",
@@ -877,7 +877,7 @@
           ]
         },
         {
-          "control-id": "KONF.7.12",
+          "control-id": "_f835dc6a-5af1-424d-994a-219141d268d7",
           "adds": [
             {
               "position": "ending",
@@ -893,7 +893,7 @@
           ]
         },
         {
-          "control-id": "KONF.7.15",
+          "control-id": "_73cfb678-122c-4bca-a8b0-70673e70d285",
           "adds": [
             {
               "position": "ending",
@@ -909,7 +909,7 @@
           ]
         },
         {
-          "control-id": "KONF.7.16",
+          "control-id": "_6056a588-6f3c-402e-a0ac-f1f169030659",
           "adds": [
             {
               "position": "ending",
@@ -925,7 +925,7 @@
           ]
         },
         {
-          "control-id": "KONF.7.16.1",
+          "control-id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a",
           "adds": [
             {
               "position": "ending",
@@ -941,7 +941,7 @@
           ]
         },
         {
-          "control-id": "TEST.2.2",
+          "control-id": "_fcba1d19-78ec-4d60-8760-f34c081c2386",
           "adds": [
             {
               "position": "ending",
@@ -957,7 +957,7 @@
           ]
         },
         {
-          "control-id": "UMS.5.2",
+          "control-id": "_df054b8b-955d-42fa-9f35-111b4ac72e98",
           "adds": [
             {
               "position": "ending",

@@ -49,27 +49,27 @@
           "text": "Baustein APP.4.6 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581) und dem NG Ergänzungskatalog (NG-ergaenzungskatalog.json, nutzergeneriert). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9) und dem NG Ergänzungskatalog (NG-ergaenzungskatalog.json, nutzergeneriert). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ASST.3.12",
-              "BES.4.5.2",
-              "DEV.1.1",
-              "DEV.1.1.1",
-              "DEV.2.1",
-              "DEV.2.6",
-              "DEV.2.6.1",
-              "DEV.2.6.2",
-              "DEV.4.11",
-              "KONF.12.1",
-              "KONF.6.6.1",
-              "KONF.6.7",
-              "UMS.5.2"
+              "_523f8482-4664-41ac-b131-6525c5cfa255",
+              "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743",
+              "_1ab03687-f510-4fc1-86c1-484135aa354b",
+              "_4bfbd4a1-d915-45f4-9654-dfd721933f03",
+              "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e",
+              "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148",
+              "_467ae9d3-922b-44eb-9527-d617416e5330",
+              "_dee85b12-b7f9-445e-802a-bbe13d67538e",
+              "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97",
+              "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63",
+              "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d",
+              "_91968d63-7ef1-4625-a3a5-039c340577b1",
+              "_df054b8b-955d-42fa-9f35-111b4ac72e98"
             ]
           }
         ]
@@ -142,7 +142,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.6.7"
+                          "_91968d63-7ef1-4625-a3a5-039c340577b1"
                         ]
                       }
                     ]
@@ -344,8 +344,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.1.1",
-                          "DEV.1.1.1"
+                          "_1ab03687-f510-4fc1-86c1-484135aa354b",
+                          "_4bfbd4a1-d915-45f4-9654-dfd721933f03"
                         ]
                       }
                     ]
@@ -389,7 +389,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "UMS.5.2"
+                          "_df054b8b-955d-42fa-9f35-111b4ac72e98"
                         ]
                       }
                     ]
@@ -439,7 +439,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.2.6"
+                          "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148"
                         ]
                       }
                     ]
@@ -483,8 +483,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.2.6.1",
-                          "KONF.12.1"
+                          "_467ae9d3-922b-44eb-9527-d617416e5330",
+                          "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63"
                         ]
                       }
                     ]
@@ -534,7 +534,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.2.1"
+                          "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e"
                         ]
                       }
                     ]
@@ -575,12 +575,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.2.6.1",
+                    "href": "#_467ae9d3-922b-44eb-9527-d617416e5330",
                     "rel": "related",
                     "text": "DEV.2.6.1 steht unter APP.4.6.A8"
                   },
                   {
-                    "href": "#KONF.6.7",
+                    "href": "#_91968d63-7ef1-4625-a3a5-039c340577b1",
                     "rel": "related",
                     "text": "KONF.6.7 steht unter APP.4.6.A1"
                   }
@@ -620,7 +620,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.2.6",
+                    "href": "#_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148",
                     "rel": "related",
                     "text": "DEV.2.6 steht unter APP.4.6.A7"
                   }
@@ -660,17 +660,17 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.2.6.1",
+                    "href": "#_467ae9d3-922b-44eb-9527-d617416e5330",
                     "rel": "related",
                     "text": "DEV.2.6.1 steht unter APP.4.6.A8"
                   },
                   {
-                    "href": "#KONF.12.1",
+                    "href": "#_4cf4ca7f-0b09-4777-83dc-5569c8e08f63",
                     "rel": "related",
                     "text": "KONF.12.1 steht unter APP.4.6.A8"
                   },
                   {
-                    "href": "#UMS.5.2",
+                    "href": "#_df054b8b-955d-42fa-9f35-111b4ac72e98",
                     "rel": "related",
                     "text": "UMS.5.2 steht unter APP.4.6.A6"
                   }
@@ -710,17 +710,17 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.2.6.1",
+                    "href": "#_467ae9d3-922b-44eb-9527-d617416e5330",
                     "rel": "related",
                     "text": "DEV.2.6.1 steht unter APP.4.6.A8"
                   },
                   {
-                    "href": "#KONF.12.1",
+                    "href": "#_4cf4ca7f-0b09-4777-83dc-5569c8e08f63",
                     "rel": "related",
                     "text": "KONF.12.1 steht unter APP.4.6.A8"
                   },
                   {
-                    "href": "#UMS.5.2",
+                    "href": "#_df054b8b-955d-42fa-9f35-111b4ac72e98",
                     "rel": "related",
                     "text": "UMS.5.2 steht unter APP.4.6.A6"
                   }
@@ -760,7 +760,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.2.6",
+                    "href": "#_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148",
                     "rel": "related",
                     "text": "DEV.2.6 steht unter APP.4.6.A7"
                   }
@@ -803,7 +803,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ASST.3.12"
+                          "_523f8482-4664-41ac-b131-6525c5cfa255"
                         ]
                       }
                     ]
@@ -844,7 +844,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#UMS.5.2",
+                    "href": "#_df054b8b-955d-42fa-9f35-111b4ac72e98",
                     "rel": "related",
                     "text": "UMS.5.2 steht unter APP.4.6.A6"
                   }
@@ -937,7 +937,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.2.6.2"
+                          "_dee85b12-b7f9-445e-802a-bbe13d67538e"
                         ]
                       }
                     ]
@@ -945,17 +945,17 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.2.6",
+                    "href": "#_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148",
                     "rel": "related",
                     "text": "DEV.2.6 steht unter APP.4.6.A7"
                   },
                   {
-                    "href": "#DEV.2.6.1",
+                    "href": "#_467ae9d3-922b-44eb-9527-d617416e5330",
                     "rel": "related",
                     "text": "DEV.2.6.1 steht unter APP.4.6.A8"
                   },
                   {
-                    "href": "#KONF.12.1",
+                    "href": "#_4cf4ca7f-0b09-4777-83dc-5569c8e08f63",
                     "rel": "related",
                     "text": "KONF.12.1 steht unter APP.4.6.A8"
                   }
@@ -995,7 +995,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.2.6",
+                    "href": "#_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148",
                     "rel": "related",
                     "text": "DEV.2.6 steht unter APP.4.6.A7"
                   }
@@ -1038,8 +1038,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BES.4.5.2",
-                          "KONF.6.6.1"
+                          "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743",
+                          "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d"
                         ]
                       }
                     ]
@@ -1146,7 +1146,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.4.11"
+                          "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97"
                         ]
                       }
                     ]
@@ -1161,15 +1161,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -1203,7 +1203,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "23b9a008dfc85ef8836e03335e06dbb435fe43852b215430db991d19b16ffc0b"
+                  "value": "4f0f354a536a3232b9adb46c794a314c07f305ced55c7713d02b2127b471569d"
                 }
               ]
             }
@@ -1214,7 +1214,7 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ASST.3.12",
+          "control-id": "_523f8482-4664-41ac-b131-6525c5cfa255",
           "adds": [
             {
               "position": "ending",
@@ -1230,7 +1230,7 @@
           ]
         },
         {
-          "control-id": "BES.4.5.2",
+          "control-id": "_ffafe5ae-04e1-4aef-ae3f-2a3eeb193743",
           "adds": [
             {
               "position": "ending",
@@ -1246,7 +1246,7 @@
           ]
         },
         {
-          "control-id": "DEV.1.1",
+          "control-id": "_1ab03687-f510-4fc1-86c1-484135aa354b",
           "adds": [
             {
               "position": "ending",
@@ -1262,7 +1262,7 @@
           ]
         },
         {
-          "control-id": "DEV.1.1.1",
+          "control-id": "_4bfbd4a1-d915-45f4-9654-dfd721933f03",
           "adds": [
             {
               "position": "ending",
@@ -1278,7 +1278,7 @@
           ]
         },
         {
-          "control-id": "DEV.2.1",
+          "control-id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e",
           "adds": [
             {
               "position": "ending",
@@ -1294,7 +1294,7 @@
           ]
         },
         {
-          "control-id": "DEV.2.6",
+          "control-id": "_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148",
           "adds": [
             {
               "position": "ending",
@@ -1334,7 +1334,7 @@
           ]
         },
         {
-          "control-id": "DEV.2.6.1",
+          "control-id": "_467ae9d3-922b-44eb-9527-d617416e5330",
           "adds": [
             {
               "position": "ending",
@@ -1374,7 +1374,7 @@
           ]
         },
         {
-          "control-id": "DEV.2.6.2",
+          "control-id": "_dee85b12-b7f9-445e-802a-bbe13d67538e",
           "adds": [
             {
               "position": "ending",
@@ -1390,7 +1390,7 @@
           ]
         },
         {
-          "control-id": "DEV.4.11",
+          "control-id": "_080fdbcd-0a91-4374-9d1a-c7a1eb078e97",
           "adds": [
             {
               "position": "ending",
@@ -1406,7 +1406,7 @@
           ]
         },
         {
-          "control-id": "KONF.12.1",
+          "control-id": "_4cf4ca7f-0b09-4777-83dc-5569c8e08f63",
           "adds": [
             {
               "position": "ending",
@@ -1440,7 +1440,7 @@
           ]
         },
         {
-          "control-id": "KONF.6.6.1",
+          "control-id": "_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d",
           "adds": [
             {
               "position": "ending",
@@ -1456,7 +1456,7 @@
           ]
         },
         {
-          "control-id": "KONF.6.7",
+          "control-id": "_91968d63-7ef1-4625-a3a5-039c340577b1",
           "adds": [
             {
               "position": "ending",
@@ -1478,7 +1478,7 @@
           ]
         },
         {
-          "control-id": "UMS.5.2",
+          "control-id": "_df054b8b-955d-42fa-9f35-111b4ac72e98",
           "adds": [
             {
               "position": "ending",

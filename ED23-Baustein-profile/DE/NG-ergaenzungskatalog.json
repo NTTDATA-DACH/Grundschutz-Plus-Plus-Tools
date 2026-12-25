@@ -34,12 +34,12 @@
           "text": "BSI IT-Grundschutz Edition 2023 als OSCAL, nur BSI-Bausteine (NTT DATA DACH)"
         },
         {
-          "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+          "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
           "rel": "reference",
           "text": "Anwenderkatalog Grundschutz++ (BSI)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ed23_baustein_abgleich, stage_ng_katalog). Enthält 69 Controls für Anforderungen der ED23-Bausteine, für die der Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581) keine Entsprechung bietet, gruppiert nach Schicht und Baustein. Die Statements sind Formulierungen des Modells (Modell gemini-4-argon (Maker thinking medium, Checker thinking medium)), vom Checker beurteilt, keine amtlichen Texte des BSI; jedes Control nennt seine Anforderung, Herkunft und Praktik als Props. Nutzergenerierte Inhalte (NG): kein Dokument des BSI. ED23-Katalog Pin 62f080393956."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ed23_baustein_abgleich, stage_ng_katalog). Enthält 69 Controls für Anforderungen der ED23-Bausteine, für die der Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9) keine Entsprechung bietet, gruppiert nach Schicht und Baustein. Die Statements sind Formulierungen des Modells (Modell gemini-4-argon (Maker thinking medium, Checker thinking medium)), vom Checker beurteilt, keine amtlichen Texte des BSI; jedes Control nennt seine Anforderung, Herkunft und Praktik als Props. Nutzergenerierte Inhalte (NG): kein Dokument des BSI. ED23-Katalog Pin 62f080393956."
     },
     "groups": [
       {
@@ -73,7 +73,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.2.1.A8",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -105,7 +105,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.2.1.A8_stm",
+                    "id": "NG-APP.2.1.A8_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -129,17 +129,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.10.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_23571325-0e60-4d28-96e1-ed57f794f790",
                     "rel": "related",
                     "text": "KONF.10.1 Grundkonfiguration für Anwendungen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.6.6",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_55e2c264-c09d-4967-83ab-f4430f898099",
                     "rel": "related",
                     "text": "KONF.6.6 Getrennte Datenhaltung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#PERS.2.3.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_8cfe386c-0e94-4926-b82d-07d24441e434",
                     "rel": "related",
                     "text": "PERS.2.3.1 Rollentrennung - Verzeichnisdienst (Anwenderkatalog Grundschutz++)"
                   }
@@ -173,7 +173,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.2.3.A5",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -205,7 +205,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.2.3.A5_stm",
+                    "id": "NG-APP.2.3.A5_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -229,17 +229,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BER.4.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_0e1f4190-44ad-48f0-9504-781aef585ba0",
                     "rel": "related",
                     "text": "BER.4.1 Prinzip der geringsten Berechtigungen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.6.6",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_55e2c264-c09d-4967-83ab-f4430f898099",
                     "rel": "related",
                     "text": "KONF.6.6 Getrennte Datenhaltung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.10.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_23571325-0e60-4d28-96e1-ed57f794f790",
                     "rel": "related",
                     "text": "KONF.10.1 Grundkonfiguration für Anwendungen (Anwenderkatalog Grundschutz++)"
                   }
@@ -258,7 +258,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.2.3.A9",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -290,7 +290,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.2.3.A9_stm",
+                    "id": "NG-APP.2.3.A9_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -314,12 +314,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.8.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d1a0c0ac-dc2e-4d90-b67d-b76eec256915",
                     "rel": "related",
                     "text": "ARCH.8.3 Redundante Server (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.10.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_23571325-0e60-4d28-96e1-ed57f794f790",
                     "rel": "related",
                     "text": "KONF.10.1 Grundkonfiguration für Anwendungen (Anwenderkatalog Grundschutz++)"
                   }
@@ -353,7 +353,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.3.6.A21",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -385,7 +385,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.3.6.A21_stm",
+                    "id": "NG-APP.3.6.A21_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -409,17 +409,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.11.7.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_cf0655b0-3c6a-48a5-8f29-4445c26c3659",
                     "rel": "related",
                     "text": "KONF.11.7.1 Einschränkung von Zonentransfers (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.5.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_b94287af-31a1-4500-a8da-89583fdaef92",
                     "rel": "related",
                     "text": "ARCH.5.2 Blockieren direkter öffentlicher Verbindungen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.2.2.6",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_f9e8c80d-0043-42ac-a71b-73ff1e6cad50",
                     "rel": "related",
                     "text": "ARCH.2.2.6 Demilitarisierte Zone (Anwenderkatalog Grundschutz++)"
                   }
@@ -453,7 +453,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.4.4.A6",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -485,7 +485,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.4.4.A6_stm",
+                    "id": "NG-APP.4.4.A6_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -509,17 +509,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.6.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8",
                     "rel": "related",
                     "text": "KONF.6.1 Minimal erforderliche Berechtigungen für Anwendungen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.6.1.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d380c6d8-1ab0-4e4b-bcca-2e620b40d934",
                     "rel": "related",
                     "text": "KONF.6.1.2 Isolierung von Anwendungen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.10.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_23571325-0e60-4d28-96e1-ed57f794f790",
                     "rel": "related",
                     "text": "KONF.10.1 Grundkonfiguration für Anwendungen (Anwenderkatalog Grundschutz++)"
                   }
@@ -538,7 +538,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.4.4.A11",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -570,7 +570,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.4.4.A11_stm",
+                    "id": "NG-APP.4.4.A11_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -594,17 +594,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DET.4.14",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_170aaef0-d7a1-49be-a219-7ef13c8be738",
                     "rel": "related",
-                    "text": "DET.4.14 Verfügbarkeit der Anwendung (Anwenderkatalog Grundschutz++)"
+                    "text": "DET.4.15 Verfügbarkeit der Anwendung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.9.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_50e54872-271e-41b4-b54a-50e9ebab82bd",
                     "rel": "related",
                     "text": "ARCH.9.2 Lastverteilung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.9.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_bbfa749a-99a4-4ff3-9cce-5ceeb3162596",
                     "rel": "related",
                     "text": "ARCH.9.3 Automatische Skalierung (Anwenderkatalog Grundschutz++)"
                   }
@@ -623,7 +623,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.4.4.A16",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -655,7 +655,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.4.4.A16_stm",
+                    "id": "NG-APP.4.4.A16_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -679,12 +679,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.2.5.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_fceb6b0b-2cf9-4644-9f48-c6b307b2d0ad",
                     "rel": "related",
                     "text": "KONF.2.5.1 Automatische Konfigurationsverwaltung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.10.5.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_9e53c0f8-53e0-439b-a4ce-ee321f55ac52",
                     "rel": "related",
                     "text": "KONF.10.5.1 Automatisierte Überprüfung der Konfiguration (Anwenderkatalog Grundschutz++)"
                   }
@@ -703,7 +703,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.4.4.A21",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -735,7 +735,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.4.4.A21_stm",
+                    "id": "NG-APP.4.4.A21_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -759,17 +759,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.6.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_1b90a130-be97-42bf-8d30-8458a1d743ee",
                     "rel": "related",
                     "text": "KONF.6.3 Kiosk-Modus (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.8.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d1a0c0ac-dc2e-4d90-b67d-b76eec256915",
                     "rel": "related",
                     "text": "ARCH.8.3 Redundante Server (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.9.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_50e54872-271e-41b4-b54a-50e9ebab82bd",
                     "rel": "related",
                     "text": "ARCH.9.2 Lastverteilung (Anwenderkatalog Grundschutz++)"
                   }
@@ -803,7 +803,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.4.6.A2",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -835,7 +835,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.4.6.A2_stm",
+                    "id": "NG-APP.4.6.A2_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -859,17 +859,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.2.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e",
                     "rel": "related",
                     "text": "DEV.2.1 Security by Design Architektur (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.2.6",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148",
                     "rel": "related",
                     "text": "DEV.2.6 Widerstandsfähigkeit gegen gängige Angriffsmuster (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.3.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_e06f7f69-4c90-4e39-b6be-a9428548e824",
                     "rel": "related",
                     "text": "DEV.3.2 Routinen zur Fehlerbehandlung (Anwenderkatalog Grundschutz++)"
                   }
@@ -888,7 +888,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.4.6.A3",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -920,7 +920,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.4.6.A3_stm",
+                    "id": "NG-APP.4.6.A3_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -944,17 +944,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.2.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e",
                     "rel": "related",
                     "text": "DEV.2.1 Security by Design Architektur (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.2.6",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148",
                     "rel": "related",
                     "text": "DEV.2.6 Widerstandsfähigkeit gegen gängige Angriffsmuster (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.6.7",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_91968d63-7ef1-4625-a3a5-039c340577b1",
                     "rel": "related",
                     "text": "KONF.6.7 Privilegierte Funktionen der Anwendung (Anwenderkatalog Grundschutz++)"
                   }
@@ -973,7 +973,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.4.6.A17",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -1005,7 +1005,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.4.6.A17_stm",
+                    "id": "NG-APP.4.6.A17_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -1029,17 +1029,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.2.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e",
                     "rel": "related",
                     "text": "DEV.2.1 Security by Design Architektur (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.2.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3",
                     "rel": "related",
                     "text": "DEV.2.2 Dokumentation der (Software-)Architektur (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.6.6.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d",
                     "rel": "related",
                     "text": "KONF.6.6.1 Mandantenfähigkeit (Anwenderkatalog Grundschutz++)"
                   }
@@ -1058,7 +1058,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.4.6.A21",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -1090,7 +1090,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.4.6.A21_stm",
+                    "id": "NG-APP.4.6.A21_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -1114,17 +1114,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.2.4",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_37367710-3072-43af-a7bf-6c6cec49db0f",
                     "rel": "related",
                     "text": "DEV.2.4 Einschränkung Zugriffs auf Quellcode (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.4.10",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_e2458854-ad5a-433f-896c-e3eef23b6952",
                     "rel": "related",
                     "text": "DEV.4.10 Protokollierung von Codeänderungen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.4.11",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_080fdbcd-0a91-4374-9d1a-c7a1eb078e97",
                     "rel": "related",
                     "text": "DEV.4.11 Test bei Änderungen am Quellcode (Anwenderkatalog Grundschutz++)"
                   }
@@ -1158,7 +1158,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.4.9.A9",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -1190,7 +1190,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.4.9.A9_stm",
+                    "id": "NG-APP.4.9.A9_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -1214,12 +1214,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#NOT.4.7",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_7c3570d6-8230-42ca-a79e-d198cc7e7744",
                     "rel": "related",
                     "text": "NOT.4.7 Versionierte Datensicherung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.10.1.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_cb46badf-b942-4007-ab50-e941711b3c58",
                     "rel": "related",
                     "text": "KONF.10.1.1 Versionierung der Anwendungskonfiguration (Anwenderkatalog Grundschutz++)"
                   }
@@ -1238,7 +1238,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.4.9.A12",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -1270,7 +1270,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.4.9.A12_stm",
+                    "id": "NG-APP.4.9.A12_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -1294,17 +1294,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.10.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_23571325-0e60-4d28-96e1-ed57f794f790",
                     "rel": "related",
                     "text": "KONF.10.1 Grundkonfiguration für Anwendungen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.10.5.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_9e53c0f8-53e0-439b-a4ce-ee321f55ac52",
                     "rel": "related",
                     "text": "KONF.10.5.1 Automatisierte Überprüfung der Konfiguration (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BER.4.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_0e1f4190-44ad-48f0-9504-781aef585ba0",
                     "rel": "related",
                     "text": "BER.4.1 Prinzip der geringsten Berechtigungen (Anwenderkatalog Grundschutz++)"
                   }
@@ -1323,7 +1323,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.4.9.A14",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -1355,7 +1355,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.4.9.A14_stm",
+                    "id": "NG-APP.4.9.A14_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -1379,17 +1379,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.7.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_2574ffa3-fa96-4eed-8a9a-e67216d499d9",
                     "rel": "related",
                     "text": "ASST.7.2 Aufbewahrungs- und Löschfristen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.7.2.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d26539e6-62c3-469a-87f3-87ab15fd9213",
                     "rel": "related",
                     "text": "ASST.7.2.1 Langfristige Archivierung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DET.3.7",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_1cd947a7-70a2-41c9-b3fd-90f3ef75838c",
                     "rel": "related",
                     "text": "DET.3.7 Revisionssicherheit (Anwenderkatalog Grundschutz++)"
                   }
@@ -1423,7 +1423,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.4.10.A10",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -1455,7 +1455,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.4.10.A10_stm",
+                    "id": "NG-APP.4.10.A10_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -1479,12 +1479,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DET.4.6",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_e0194ca3-39a2-4c07-9e7e-c4aad16597c6",
                     "rel": "related",
-                    "text": "DET.4.6 Anomale Nutzung der Anwendung (Anwenderkatalog Grundschutz++)"
+                    "text": "DET.4.7 Anomale Nutzung der Anwendung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.3.6",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_fdf57ca0-77d0-4725-9709-19c0f1082a31",
                     "rel": "related",
                     "text": "ASST.3.6 Verifikation (Anwenderkatalog Grundschutz++)"
                   }
@@ -1518,7 +1518,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "APP.7.A8",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -1550,7 +1550,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-APP.7.A8_stm",
+                    "id": "NG-APP.7.A8_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -1574,17 +1574,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GC.10.1.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_6ccbc3f1-0984-4b12-86f2-708d40e9b635",
                     "rel": "related",
                     "text": "GC.10.1.2 Kommunikation im Projektmanagement (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.4.11",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_080fdbcd-0a91-4374-9d1a-c7a1eb078e97",
                     "rel": "related",
                     "text": "DEV.4.11 Test bei Änderungen am Quellcode (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BES.7.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_abea6f59-f58b-47c3-b908-7ae68410fde3",
                     "rel": "related",
                     "text": "BES.7.1 Eingangskontrolle (Anwenderkatalog Grundschutz++)"
                   }
@@ -1625,7 +1625,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "CON.11.1.A3",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -1657,7 +1657,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-CON.11.1.A3_stm",
+                    "id": "NG-CON.11.1.A3_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -1681,17 +1681,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BES.4.8.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_6cecab39-d08d-49a1-922e-b3f9ea7d5af4",
                     "rel": "related",
                     "text": "BES.4.8.1 Zertifizierung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BES.7.4.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_17260753-9f50-4480-bfbc-226a362b0ab6",
                     "rel": "related",
                     "text": "BES.7.4.3 Empfohlene Konfiguration (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.2.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_8bd05aba-b395-43cf-a38e-f4e8656df7c4",
                     "rel": "related",
                     "text": "KONF.2.1 Grundkonfiguration für Systeme (Anwenderkatalog Grundschutz++)"
                   }
@@ -1732,7 +1732,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "DER.2.2.A7",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -1764,7 +1764,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-DER.2.2.A7_stm",
+                    "id": "NG-DER.2.2.A7_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -1788,17 +1788,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#REA.2.5",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_6de9ac83-2280-4fbd-ac54-f570faa7b211",
                     "rel": "related",
                     "text": "REA.2.5 IT-Forensik (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#REA.2.5.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_73f6c601-3d1c-464f-9728-2e58b819dd3e",
                     "rel": "related",
                     "text": "REA.2.5.1 Rechtssichere Beweissicherung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#TEST.3.1.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_f59da6fb-9fb8-4eaa-b338-1081e9094029",
                     "rel": "related",
                     "text": "TEST.3.1.3 Integritätstest (Anwenderkatalog Grundschutz++)"
                   }
@@ -1832,7 +1832,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "DER.3.1.A12",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -1864,7 +1864,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-DER.3.1.A12_stm",
+                    "id": "NG-DER.3.1.A12_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -1883,12 +1883,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#PERF.3.1.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_e81de2b1-c4fd-47b7-86a6-f858db31306e",
                     "rel": "related",
                     "text": "PERF.3.1.1 Erstellen eines Auditsplans (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#PERF.3.1.4",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_dd98f0ad-e27d-44dd-8a44-1fee1657b714",
                     "rel": "related",
                     "text": "PERF.3.1.4 Umfang von Audits (Anwenderkatalog Grundschutz++)"
                   }
@@ -1907,7 +1907,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "DER.3.1.A18",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -1939,7 +1939,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-DER.3.1.A18_stm",
+                    "id": "NG-DER.3.1.A18_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -1958,12 +1958,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#PERF.3.1.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_9c848e6f-ba7e-49de-9655-e95c57acafa3",
                     "rel": "related",
                     "text": "PERF.3.1.3 Auswahl des Auditteams (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#PERF.3.1.4",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_dd98f0ad-e27d-44dd-8a44-1fee1657b714",
                     "rel": "related",
                     "text": "PERF.3.1.4 Umfang von Audits (Anwenderkatalog Grundschutz++)"
                   }
@@ -1997,7 +1997,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "DER.3.2.A11",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -2029,7 +2029,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-DER.3.2.A11_stm",
+                    "id": "NG-DER.3.2.A11_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -2048,12 +2048,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#PERF.3.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_26cebd96-ae1b-46e8-9d1c-95f969b769dc",
                     "rel": "related",
                     "text": "PERF.3.1 Aufbau und Pflege eines Auditprogramms (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#PERF.3.1.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_e81de2b1-c4fd-47b7-86a6-f858db31306e",
                     "rel": "related",
                     "text": "PERF.3.1.1 Erstellen eines Auditsplans (Anwenderkatalog Grundschutz++)"
                   }
@@ -2072,7 +2072,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "DER.3.2.A18",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -2104,7 +2104,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-DER.3.2.A18_stm",
+                    "id": "NG-DER.3.2.A18_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -2123,17 +2123,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#PERF.3.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_26cebd96-ae1b-46e8-9d1c-95f969b769dc",
                     "rel": "related",
                     "text": "PERF.3.1 Aufbau und Pflege eines Auditprogramms (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#PERF.3.1.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_9c848e6f-ba7e-49de-9655-e95c57acafa3",
                     "rel": "related",
                     "text": "PERF.3.1.3 Auswahl des Auditteams (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#PERF.3.1.4",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_dd98f0ad-e27d-44dd-8a44-1fee1657b714",
                     "rel": "related",
                     "text": "PERF.3.1.4 Umfang von Audits (Anwenderkatalog Grundschutz++)"
                   }
@@ -2174,7 +2174,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "IND.2.3.A1",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -2206,7 +2206,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-IND.2.3.A1_stm",
+                    "id": "NG-IND.2.3.A1_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -2230,17 +2230,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.1.4",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6",
                     "rel": "related",
                     "text": "GEB.1.4 Exponierte Bereiche (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.6.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_4bd461c1-265d-4823-8b2c-4c435af0943a",
                     "rel": "related",
                     "text": "GEB.6.2 Geschützte Aufstellung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BES.2.1.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_84f323b8-6090-4c5c-9ca4-48869567d624",
                     "rel": "related",
                     "text": "BES.2.1.3 Systemvoraussetzungen (Anwenderkatalog Grundschutz++)"
                   }
@@ -2274,7 +2274,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "IND.2.7.A11",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -2306,7 +2306,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-IND.2.7.A11_stm",
+                    "id": "NG-IND.2.7.A11_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -2330,17 +2330,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.2.2.5",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_43badc07-0172-4666-9a72-0c0289b7f540",
                     "rel": "related",
                     "text": "ARCH.2.2.5 OT-Systeme (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.1.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_b3a2e5a0-380a-4770-86e6-ea1d8d586ad7",
                     "rel": "related",
                     "text": "ASST.1.1 Verfahren und Regelungen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.1.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_88097b92-337f-4adf-b7b9-ebd62e78ce7f",
                     "rel": "related",
                     "text": "KONF.1.1 Verfahren und Regelungen (Anwenderkatalog Grundschutz++)"
                   }
@@ -2381,7 +2381,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.1.A31",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -2413,7 +2413,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.1.A31_stm",
+                    "id": "NG-INF.1.A31_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -2437,17 +2437,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.1.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_4b6dfe84-071c-4b8a-94d9-83faa99b8ee8",
                     "rel": "related",
                     "text": "GEB.1.1 Verfahren und Regelungen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.2.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_c07f7e22-1641-41e2-a29c-f1180ff9f601",
                     "rel": "related",
                     "text": "ASST.2.1 Inventar der Informationen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.2.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_b10fc10c-a3be-4b30-977a-6a2d020760d6",
                     "rel": "related",
                     "text": "ASST.2.2 Inventar der Systeme (Anwenderkatalog Grundschutz++)"
                   }
@@ -2466,7 +2466,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.1.A32",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -2498,7 +2498,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.1.A32_stm",
+                    "id": "NG-INF.1.A32_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -2522,17 +2522,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.1.5",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_e51b3488-c9ce-4709-b2d1-c995eee3336a",
                     "rel": "related",
                     "text": "GEB.1.5 Strukturpläne (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.10.2.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d2545c9e-2476-4841-a9a6-dafa9b471f1b",
                     "rel": "related",
                     "text": "GEB.10.2.1 Baulicher Brandschutz (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.10.2.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_9bba280a-5874-46eb-bbc5-4696d3ee5ed6",
                     "rel": "related",
                     "text": "GEB.10.2.2 Brandabschnitte (Anwenderkatalog Grundschutz++)"
                   }
@@ -2566,7 +2566,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.2.A22",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -2598,7 +2598,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.2.A22_stm",
+                    "id": "NG-INF.2.A22_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -2622,12 +2622,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.8.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_219884d2-ef52-4103-bd5f-b5d76bab03d7",
                     "rel": "related",
                     "text": "GEB.8.2 Staub und Schmutz (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#PERS.2.3.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_e105f038-c2ae-4411-b7bd-26d6b0188e5e",
                     "rel": "related",
                     "text": "PERS.2.3.3 Rollentrennung - Audits (Anwenderkatalog Grundschutz++)"
                   }
@@ -2661,7 +2661,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.5.A11",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -2693,7 +2693,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.5.A11_stm",
+                    "id": "NG-INF.5.A11_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -2717,12 +2717,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.9.7",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_efa82caa-8318-4679-a865-48cc380ac9d2",
                     "rel": "related",
                     "text": "GEB.9.7 Zweckentfremdung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.10.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_6f00e3ab-1053-42c0-8c40-0a9d79b0656d",
                     "rel": "related",
                     "text": "GEB.10.3 Wasserschutz (Anwenderkatalog Grundschutz++)"
                   }
@@ -2741,7 +2741,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.5.A26",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -2773,7 +2773,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.5.A26_stm",
+                    "id": "NG-INF.5.A26_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -2797,17 +2797,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.9.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
                     "rel": "related",
                     "text": "GEB.9.1 Normgerechte Stromversorgung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.9.1.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_a73bc9c8-bd58-4816-9e18-d41e94c20341",
                     "rel": "related",
                     "text": "GEB.9.1.1 Vorausschauende Lastanalyse (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.9.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_56b79b13-09ed-4d7a-adea-bc8cb2cf97dd",
                     "rel": "related",
                     "text": "GEB.9.2 Lasttest (Anwenderkatalog Grundschutz++)"
                   }
@@ -2841,7 +2841,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.11.A8",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -2873,7 +2873,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.11.A8_stm",
+                    "id": "NG-INF.11.A8_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -2897,17 +2897,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.10.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_6f00e3ab-1053-42c0-8c40-0a9d79b0656d",
                     "rel": "related",
                     "text": "GEB.10.3 Wasserschutz (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.10.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_dfdda615-4afc-4889-b7a0-95c91240add7",
                     "rel": "related",
                     "text": "GEB.10.1 Klimatisierung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#SENS.7.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d988364a-6e20-4f5f-ae5c-dacae6b26cd6",
                     "rel": "related",
                     "text": "SENS.7.1 Spezifische Sensibilisierung (Anwenderkatalog Grundschutz++)"
                   }
@@ -2926,7 +2926,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.11.A9",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -2958,7 +2958,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.11.A9_stm",
+                    "id": "NG-INF.11.A9_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -2982,12 +2982,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.9.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
                     "rel": "related",
                     "text": "GEB.9.1 Normgerechte Stromversorgung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.5.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_432cc626-f971-493b-b983-9bad32ed84e0",
                     "rel": "related",
                     "text": "ASST.5.1 Wartungsbedarf dokumentieren (Anwenderkatalog Grundschutz++)"
                   }
@@ -3006,7 +3006,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.11.A12",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -3038,7 +3038,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.11.A12_stm",
+                    "id": "NG-INF.11.A12_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -3062,17 +3062,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.6.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_4bd461c1-265d-4823-8b2c-4c435af0943a",
                     "rel": "related",
                     "text": "GEB.6.2 Geschützte Aufstellung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.3.6",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_01193c74-a4fc-4669-816c-651fcdca362e",
                     "rel": "related",
                     "text": "GEB.3.6 Einbruchmeldeanlagen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.3.4",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_0984599f-2227-4f74-befe-5a1e11b656b0",
                     "rel": "related",
                     "text": "KONF.3.4 Physischer Diebstahlschutz (Anwenderkatalog Grundschutz++)"
                   }
@@ -3091,7 +3091,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.11.A13",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -3123,7 +3123,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.11.A13_stm",
+                    "id": "NG-INF.11.A13_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -3147,17 +3147,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.2.4",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_9835ce0d-94a4-4acc-96cf-489f20750808",
                     "rel": "related",
                     "text": "GEB.2.4 Elektromagnetische Abschirmung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.5.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_59810143-17bf-49b6-91d0-1266cb7eb9da",
                     "rel": "related",
                     "text": "GEB.5.2 Schutz gegen Manipulation (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.1.4",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6",
                     "rel": "related",
                     "text": "GEB.1.4 Exponierte Bereiche (Anwenderkatalog Grundschutz++)"
                   }
@@ -3176,7 +3176,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.11.A16",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -3208,7 +3208,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.11.A16_stm",
+                    "id": "NG-INF.11.A16_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -3232,17 +3232,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.10.2.6",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_7520aa89-9296-4ae3-a60d-5c781dd06732",
                     "rel": "related",
                     "text": "GEB.10.2.6 Brandunterdrückung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.10.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_56c85ba9-d534-4b2a-b895-06b24de6ab92",
                     "rel": "related",
                     "text": "GEB.10.2 Brandschutz (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#SENS.8.11",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_37823d46-59ad-487b-bba1-5917c017c625",
                     "rel": "related",
                     "text": "SENS.8.11 Verwendung von Brandschutmitteln (Anwenderkatalog Grundschutz++)"
                   }
@@ -3276,7 +3276,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.12.A8",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -3308,7 +3308,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.12.A8_stm",
+                    "id": "NG-INF.12.A8_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -3332,17 +3332,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.9.5",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_3324eb2a-6548-46c1-9d15-96192fdae5a9",
                     "rel": "related",
                     "text": "GEB.9.5 Strukturierte Datenverkabelung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.9.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
                     "rel": "related",
                     "text": "GEB.9.1 Normgerechte Stromversorgung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.10.2.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d2545c9e-2476-4841-a9a6-dafa9b471f1b",
                     "rel": "related",
                     "text": "GEB.10.2.1 Baulicher Brandschutz (Anwenderkatalog Grundschutz++)"
                   }
@@ -3376,7 +3376,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.13.A7",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -3408,7 +3408,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.13.A7_stm",
+                    "id": "NG-INF.13.A7_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -3432,19 +3432,19 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.1.5",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_e51b3488-c9ce-4709-b2d1-c995eee3336a",
                     "rel": "related",
                     "text": "GEB.1.5 Strukturpläne (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.2.4",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_7b2381fe-9617-4b2a-a8da-7972b81a3909",
                     "rel": "related",
                     "text": "ARCH.2.4 Inventar der Netze (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DET.4.19",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d85d0d64-bc5c-4a11-91d8-7c567abd5b21",
                     "rel": "related",
-                    "text": "DET.4.19 Unautorisierte Sendeanlagen (Anwenderkatalog Grundschutz++)"
+                    "text": "DET.4.20 Unautorisierte Sendeanlagen (Anwenderkatalog Grundschutz++)"
                   }
                 ]
               }
@@ -3476,7 +3476,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.14.A21",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -3508,7 +3508,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.14.A21_stm",
+                    "id": "NG-INF.14.A21_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -3532,7 +3532,7 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DET.6.1.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_f45e08b7-8f42-469a-aa22-63b93daba60e",
                     "rel": "related",
                     "text": "DET.6.1.2 Automatische Alarmierung (Anwenderkatalog Grundschutz++)"
                   }
@@ -3551,7 +3551,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.14.A22",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -3583,7 +3583,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.14.A22_stm",
+                    "id": "NG-INF.14.A22_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -3607,12 +3607,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#NOT.3.6",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_f0645a33-62db-46f5-9153-1ee8833eba34",
                     "rel": "related",
-                    "text": "NOT.3.6 Sicherheitsmechanismen (Anwenderkatalog Grundschutz++)"
+                    "text": "NOT.3.3 Sicherheitsmechanismen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.2.2.5",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_43badc07-0172-4666-9a72-0c0289b7f540",
                     "rel": "related",
                     "text": "ARCH.2.2.5 OT-Systeme (Anwenderkatalog Grundschutz++)"
                   }
@@ -3631,7 +3631,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.14.A23",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -3663,7 +3663,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.14.A23_stm",
+                    "id": "NG-INF.14.A23_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -3687,17 +3687,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BES.2.1.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_84f323b8-6090-4c5c-9ca4-48869567d624",
                     "rel": "related",
                     "text": "BES.2.1.3 Systemvoraussetzungen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.5.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_59810143-17bf-49b6-91d0-1266cb7eb9da",
                     "rel": "related",
                     "text": "GEB.5.2 Schutz gegen Manipulation (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.10.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_6f00e3ab-1053-42c0-8c40-0a9d79b0656d",
                     "rel": "related",
                     "text": "GEB.10.3 Wasserschutz (Anwenderkatalog Grundschutz++)"
                   }
@@ -3716,7 +3716,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "INF.14.A30",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -3748,7 +3748,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-INF.14.A30_stm",
+                    "id": "NG-INF.14.A30_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -3772,7 +3772,7 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.4.5",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_92eee157-2b9b-4a80-8f17-4b124590d72f",
                     "rel": "related",
                     "text": "KONF.4.5 Zeitquellen (Anwenderkatalog Grundschutz++)"
                   }
@@ -3813,7 +3813,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "NET.2.1.A15",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -3845,7 +3845,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-NET.2.1.A15_stm",
+                    "id": "NG-NET.2.1.A15_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -3869,12 +3869,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.3.4",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_45bb11ba-1018-430e-be4f-7cae54407f3c",
                     "rel": "related",
                     "text": "ARCH.3.4 Verschlüsselte Netzanbindung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.6.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_1999335e-7d66-4dc5-8960-8115234e8e23",
                     "rel": "related",
                     "text": "ARCH.6.2 Verschlüsselung von Weiterverkehrsverbindungen (Anwenderkatalog Grundschutz++)"
                   }
@@ -3908,7 +3908,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "NET.3.1.A27",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -3940,7 +3940,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-NET.3.1.A27_stm",
+                    "id": "NG-NET.3.1.A27_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -3964,17 +3964,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.9.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_82cfd8da-b3d8-4b87-8770-f39aaf7de728",
                     "rel": "related",
                     "text": "ARCH.9.1 Dimensionierung der Netzanbindung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DET.4.12.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_c17dd877-0922-4ca8-a38b-1d2f9ae04f0d",
                     "rel": "related",
-                    "text": "DET.4.12.1 Auslastung des Netzes (Anwenderkatalog Grundschutz++)"
+                    "text": "DET.4.13.1 Auslastung des Netzes (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.9.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_3b0eb166-07b9-4b51-a1f5-75513b28015c",
                     "rel": "related",
                     "text": "KONF.9.2 Begrenzung der Hostleistung (Anwenderkatalog Grundschutz++)"
                   }
@@ -4008,7 +4008,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "NET.3.2.A30",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -4040,7 +4040,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-NET.3.2.A30_stm",
+                    "id": "NG-NET.3.2.A30_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -4064,17 +4064,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.9.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_82cfd8da-b3d8-4b87-8770-f39aaf7de728",
                     "rel": "related",
                     "text": "ARCH.9.1 Dimensionierung der Netzanbindung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.2.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_6ff2de76-4a01-42cc-a794-1a6ec9313f46",
                     "rel": "related",
                     "text": "ARCH.2.2 Einschränkung von Verbindungen zwischen Segmenten (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.9.5",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_ac441ef0-08de-40c4-b600-8be20d8a55b1",
                     "rel": "related",
                     "text": "ARCH.9.5 Schutz gegen volumetrische DoS-Angriffe (Anwenderkatalog Grundschutz++)"
                   }
@@ -4115,7 +4115,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "OPS.1.1.8.A9",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -4147,7 +4147,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-OPS.1.1.8.A9_stm",
+                    "id": "NG-OPS.1.1.8.A9_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -4171,17 +4171,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.2.4",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_37367710-3072-43af-a7bf-6c6cec49db0f",
                     "rel": "related",
                     "text": "DEV.2.4 Einschränkung Zugriffs auf Quellcode (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#TEST.3.1.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_f59da6fb-9fb8-4eaa-b338-1081e9094029",
                     "rel": "related",
                     "text": "TEST.3.1.3 Integritätstest (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.11.8",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d3e4416f-e997-4aec-a45b-eade4316d896",
                     "rel": "related",
                     "text": "KONF.11.8 Verschlüsselung schützenswerter Daten (at-rest) (Anwenderkatalog Grundschutz++)"
                   }
@@ -4200,7 +4200,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "OPS.1.1.8.A21",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -4232,7 +4232,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-OPS.1.1.8.A21_stm",
+                    "id": "NG-OPS.1.1.8.A21_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -4256,17 +4256,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.1.1.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_4bfbd4a1-d915-45f4-9654-dfd721933f03",
                     "rel": "related",
                     "text": "DEV.1.1.1 Dokumentation (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.4.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_54b5a504-5b17-4fea-8514-079d99eb0102",
                     "rel": "related",
                     "text": "DEV.4.2 Einbindung externer Software (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.4.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_5b695087-3a35-441a-b8c9-9937a681a996",
                     "rel": "related",
                     "text": "DEV.4.3 Softwarebestandteile (SBOM) (Anwenderkatalog Grundschutz++)"
                   }
@@ -4300,7 +4300,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "OPS.1.2.2.A4",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -4332,7 +4332,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-OPS.1.2.2.A4_stm",
+                    "id": "NG-OPS.1.2.2.A4_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -4356,12 +4356,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#NOT.4.5",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_90012325-5827-4ad9-bee7-6877a37cecfe",
                     "rel": "related",
                     "text": "NOT.4.5 Archivierung langfristig benötigter Daten (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.3.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_627d3364-806b-4ea0-8ef0-43dfefd0b027",
                     "rel": "related",
                     "text": "ASST.3.3 Kennzeichnung (Anwenderkatalog Grundschutz++)"
                   }
@@ -4380,7 +4380,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "OPS.1.2.2.A9",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -4412,7 +4412,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-OPS.1.2.2.A9_stm",
+                    "id": "NG-OPS.1.2.2.A9_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -4436,17 +4436,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#NOT.4.5",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_90012325-5827-4ad9-bee7-6877a37cecfe",
                     "rel": "related",
                     "text": "NOT.4.5 Archivierung langfristig benötigter Daten (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#NOT.4.5.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_5fda3188-8ad6-4981-953c-975696be1bfc",
                     "rel": "related",
                     "text": "NOT.4.5.1 Zum Archiv gehörende Assets (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.7.2.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d26539e6-62c3-469a-87f3-87ab15fd9213",
                     "rel": "related",
                     "text": "ASST.7.2.1 Langfristige Archivierung (Anwenderkatalog Grundschutz++)"
                   }
@@ -4465,7 +4465,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "OPS.1.2.2.A15",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -4497,7 +4497,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-OPS.1.2.2.A15_stm",
+                    "id": "NG-OPS.1.2.2.A15_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -4521,17 +4521,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#NOT.4.5",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_90012325-5827-4ad9-bee7-6877a37cecfe",
                     "rel": "related",
                     "text": "NOT.4.5 Archivierung langfristig benötigter Daten (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BER.7.8",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_efea2ba5-e5b5-4344-9341-b87340dab114",
                     "rel": "related",
                     "text": "BER.7.8 Etablierte Algorithmen bei der Schlüsselnutzung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DET.5.8",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_2134a13a-50a6-44b7-8df1-3ce041ef376a",
                     "rel": "related",
                     "text": "DET.5.8 Bedrohungsanalyse (Anwenderkatalog Grundschutz++)"
                   }
@@ -4550,7 +4550,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "OPS.1.2.2.A21",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -4582,7 +4582,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-OPS.1.2.2.A21_stm",
+                    "id": "NG-OPS.1.2.2.A21_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -4606,12 +4606,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#NOT.4.5",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_90012325-5827-4ad9-bee7-6877a37cecfe",
                     "rel": "related",
                     "text": "NOT.4.5 Archivierung langfristig benötigter Daten (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.3.6",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_fdf57ca0-77d0-4725-9709-19c0f1082a31",
                     "rel": "related",
                     "text": "ASST.3.6 Verifikation (Anwenderkatalog Grundschutz++)"
                   }
@@ -4645,7 +4645,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "OPS.2.3.A12",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -4677,7 +4677,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-OPS.2.3.A12_stm",
+                    "id": "NG-OPS.2.3.A12_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -4701,17 +4701,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BES.7.4.9",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_ca2e05d8-da09-45f2-b9e7-48e3ef4b032c",
                     "rel": "related",
                     "text": "BES.7.4.9 Auslagerungsregister (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DLS.3.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_5b17bd9b-ff38-46eb-a1ef-7b38429f128b",
                     "rel": "related",
                     "text": "DLS.3.1 Einhaltung der Sicherheitsvorgaben (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#PERF.4.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_5d8dccb2-5fea-43c1-a804-0b49f481a1ca",
                     "rel": "related",
                     "text": "PERF.4.2 Bericht an die Institutionsleitung (Anwenderkatalog Grundschutz++)"
                   }
@@ -4752,7 +4752,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.1.1.A38",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -4784,7 +4784,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.1.1.A38_stm",
+                    "id": "NG-SYS.1.1.A38_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -4808,17 +4808,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.2.9",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_8d460d82-f7db-42c5-b213-625df4381ff3",
                     "rel": "related",
                     "text": "KONF.2.9 Abgesicherter und authentisierter Bootprozess (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.6.1.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_6bb18861-0616-4cde-afed-7929b71ba16c",
                     "rel": "related",
                     "text": "KONF.6.1.1 Datenkapselung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.7.16",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_6056a588-6f3c-402e-a0ac-f1f169030659",
                     "rel": "related",
                     "text": "KONF.7.16 Anti-Exploit (Anwenderkatalog Grundschutz++)"
                   }
@@ -4852,7 +4852,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.1.3.A6",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -4884,7 +4884,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.1.3.A6_stm",
+                    "id": "NG-SYS.1.3.A6_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -4908,17 +4908,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BER.3.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_0aec1964-0172-4194-836b-90fa6d8002ba",
                     "rel": "related",
                     "text": "BER.3.1 Zentrales Management (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BER.3.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_6b065020-06dc-4be4-86f7-12371499a6c0",
                     "rel": "related",
                     "text": "BER.3.3 Einschränkung des Managements (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.1.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_b7e62d50-22e1-4900-a24e-33a3b84af297",
                     "rel": "related",
                     "text": "KONF.1.3 Management von Werkzeugen (Anwenderkatalog Grundschutz++)"
                   }
@@ -4952,7 +4952,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.1.5.A25",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -4984,7 +4984,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.1.5.A25_stm",
+                    "id": "NG-SYS.1.5.A25_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -5008,17 +5008,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.4.4",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_2e782e35-d708-49c3-b022-76616ae204be",
                     "rel": "related",
                     "text": "KONF.4.4 Einschränkung von Fernwartungsfunktionen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.6.7",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_91968d63-7ef1-4625-a3a5-039c340577b1",
                     "rel": "related",
                     "text": "KONF.6.7 Privilegierte Funktionen der Anwendung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#SENS.7.10",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_2e5be22a-6fc5-49b3-ae53-66dc4105e058",
                     "rel": "related",
                     "text": "SENS.7.10 Trennen nicht benötigter Anschlüsse (Anwenderkatalog Grundschutz++)"
                   }
@@ -5052,7 +5052,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.1.7.A27",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -5084,7 +5084,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.1.7.A27_stm",
+                    "id": "NG-SYS.1.7.A27_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -5108,12 +5108,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.4.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_5ac7299f-708d-4a07-886f-1dd1228526c7",
                     "rel": "related",
                     "text": "ASST.4.2 Vertraulichkeit und Integrität beim Transport (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.4.5",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_c419af7f-3559-42d5-bb68-be72eac2c509",
                     "rel": "related",
                     "text": "ASST.4.5 Vereinbarungen zum Austausch (Anwenderkatalog Grundschutz++)"
                   }
@@ -5132,7 +5132,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.1.7.A36",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -5164,7 +5164,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.1.7.A36_stm",
+                    "id": "NG-SYS.1.7.A36_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -5188,17 +5188,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.2.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_6ff2de76-4a01-42cc-a794-1a6ec9313f46",
                     "rel": "related",
                     "text": "ARCH.2.2 Einschränkung von Verbindungen zwischen Segmenten (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.5.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_025c298a-7c8d-441d-b9d5-a1422556c6e1",
                     "rel": "related",
                     "text": "ARCH.5.1 Einschränkung und Inspektion von Verbindungen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.6.16",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_55db7b45-c04c-42c6-b803-eacd27aee6c7",
                     "rel": "related",
                     "text": "KONF.6.16 Datenaustausch in der Virtualisierung (Anwenderkatalog Grundschutz++)"
                   }
@@ -5232,7 +5232,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.1.8.A21",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -5264,7 +5264,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.1.8.A21_stm",
+                    "id": "NG-SYS.1.8.A21_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -5288,17 +5288,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.6.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_ec10cb70-9101-4293-ab4c-92d57f84af77",
                     "rel": "related",
                     "text": "KONF.6.2 Gemeinsam genutzte Verzeichnisse (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.6.6",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_55e2c264-c09d-4967-83ab-f4430f898099",
                     "rel": "related",
                     "text": "KONF.6.6 Getrennte Datenhaltung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.6.6.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d",
                     "rel": "related",
                     "text": "KONF.6.6.1 Mandantenfähigkeit (Anwenderkatalog Grundschutz++)"
                   }
@@ -5332,7 +5332,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.1.9.A16",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -5364,7 +5364,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.1.9.A16_stm",
+                    "id": "NG-SYS.1.9.A16_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -5388,12 +5388,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.2.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_8bd05aba-b395-43cf-a38e-f4e8656df7c4",
                     "rel": "related",
                     "text": "KONF.2.1 Grundkonfiguration für Systeme (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.9.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_82cfd8da-b3d8-4b87-8770-f39aaf7de728",
                     "rel": "related",
                     "text": "ARCH.9.1 Dimensionierung der Netzanbindung (Anwenderkatalog Grundschutz++)"
                   }
@@ -5427,7 +5427,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.2.4.A6",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -5459,7 +5459,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.2.4.A6_stm",
+                    "id": "NG-SYS.2.4.A6_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -5483,17 +5483,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.7.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_dd5c811a-37c3-450f-b391-029bbe503afa",
                     "rel": "related",
                     "text": "ASST.7.1 Nicht mehr benötigte Anwendungen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BES.2.1.6",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_0cdd35ea-188d-4731-99e3-27b5dbe8eca6",
                     "rel": "related",
                     "text": "BES.2.1.6 Support- und Wartungsverträge (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DET.5.11",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d652bc78-8f87-42ef-a52a-7bdd9a43212f",
                     "rel": "related",
                     "text": "DET.5.11 Automatisierte Überwachung von Systemupdates (Anwenderkatalog Grundschutz++)"
                   }
@@ -5527,7 +5527,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.2.6.A3",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -5559,7 +5559,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.2.6.A3_stm",
+                    "id": "NG-SYS.2.6.A3_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -5583,12 +5583,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.2.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_8bd05aba-b395-43cf-a38e-f4e8656df7c4",
                     "rel": "related",
                     "text": "KONF.2.1 Grundkonfiguration für Systeme (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.2.5.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_fceb6b0b-2cf9-4644-9f48-c6b307b2d0ad",
                     "rel": "related",
                     "text": "KONF.2.5.1 Automatische Konfigurationsverwaltung (Anwenderkatalog Grundschutz++)"
                   }
@@ -5607,7 +5607,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.2.6.A7",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -5639,7 +5639,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.2.6.A7_stm",
+                    "id": "NG-SYS.2.6.A7_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -5663,17 +5663,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.2.4",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_24c072af-d71b-4d57-8b8f-119194e5cb8a",
                     "rel": "related",
                     "text": "KONF.2.4 Deaktivierung nicht benötigter Systemfunktionen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.2.5.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_fceb6b0b-2cf9-4644-9f48-c6b307b2d0ad",
                     "rel": "related",
                     "text": "KONF.2.5.1 Automatische Konfigurationsverwaltung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#TEST.1.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_85d5939d-b2e4-419f-9205-ad1e2a61cb7c",
                     "rel": "related",
                     "text": "TEST.1.3 Einschränkung von Änderungen (Anwenderkatalog Grundschutz++)"
                   }
@@ -5692,7 +5692,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.2.6.A13",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -5724,7 +5724,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.2.6.A13_stm",
+                    "id": "NG-SYS.2.6.A13_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -5748,17 +5748,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.7.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_dbc89a40-82e3-48c7-9422-ce8f874ca1cf",
                     "rel": "related",
                     "text": "ARCH.7.1 Dedizierte Hostsysteme für Server (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.7.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_15bdb341-c907-4daa-9e39-1dc3777ef9bc",
                     "rel": "related",
                     "text": "ARCH.7.3 Entwicklungs- und Testumgebungen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.6.6.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_2f0d27ba-6f8f-4f1e-9f5b-29cd79d7b08d",
                     "rel": "related",
                     "text": "KONF.6.6.1 Mandantenfähigkeit (Anwenderkatalog Grundschutz++)"
                   }
@@ -5792,7 +5792,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.3.3.A9",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker fraglich); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -5824,7 +5824,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.3.3.A9_stm",
+                    "id": "NG-SYS.3.3.A9_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -5848,12 +5848,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.3.14",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10",
                     "rel": "related",
                     "text": "ASST.3.14 Reserve physischer Assets (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GEB.9.1.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd",
                     "rel": "related",
                     "text": "GEB.9.1.3 Redundante Stromversorgung (Anwenderkatalog Grundschutz++)"
                   }
@@ -5887,7 +5887,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.4.3.A17",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -5919,7 +5919,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.4.3.A17_stm",
+                    "id": "NG-SYS.4.3.A17_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -5943,17 +5943,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.2.9",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_8d460d82-f7db-42c5-b213-625df4381ff3",
                     "rel": "related",
                     "text": "KONF.2.9 Abgesicherter und authentisierter Bootprozess (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DET.4.9",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_77b66ddb-2066-47f6-b6f7-b5b447287b59",
                     "rel": "related",
-                    "text": "DET.4.9 Manipulations-Checkup (Anwenderkatalog Grundschutz++)"
+                    "text": "DET.4.10 Manipulations-Checkup (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BES.4.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_91319f26-75c0-476c-b544-aedd4dbf6e14",
                     "rel": "related",
                     "text": "BES.4.2 Dokumentation der Beschaffungskriterien (Anwenderkatalog Grundschutz++)"
                   }
@@ -5987,7 +5987,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.5.1.A1",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -6019,7 +6019,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.5.1.A1_stm",
+                    "id": "NG-SYS.5.1.A1_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -6043,12 +6043,12 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ARCH.8.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d1a0c0ac-dc2e-4d90-b67d-b76eec256915",
                     "rel": "related",
                     "text": "ARCH.8.3 Redundante Server (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.10.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_23571325-0e60-4d28-96e1-ed57f794f790",
                     "rel": "related",
                     "text": "KONF.10.1 Grundkonfiguration für Anwendungen (Anwenderkatalog Grundschutz++)"
                   }
@@ -6067,7 +6067,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.5.1.A2",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -6099,7 +6099,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.5.1.A2_stm",
+                    "id": "NG-SYS.5.1.A2_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -6123,17 +6123,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.7.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_2574ffa3-fa96-4eed-8a9a-e67216d499d9",
                     "rel": "related",
                     "text": "ASST.7.2 Aufbewahrungs- und Löschfristen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#ASST.7.3",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_7dc77e01-b62b-4e7f-bb4c-d9c67551d8fa",
                     "rel": "related",
                     "text": "ASST.7.3 Geregeltes Löschen oder Vernichten (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#GC.3.1.4",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_6874056a-4f01-497d-8ef4-0411a55671e7",
                     "rel": "related",
                     "text": "GC.3.1.4 Prävention von Verstößen (Anwenderkatalog Grundschutz++)"
                   }
@@ -6152,7 +6152,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.5.1.A10",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -6184,7 +6184,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.5.1.A10_stm",
+                    "id": "NG-SYS.5.1.A10_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -6208,17 +6208,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#NOT.4.5",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_90012325-5827-4ad9-bee7-6877a37cecfe",
                     "rel": "related",
                     "text": "NOT.4.5 Archivierung langfristig benötigter Daten (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BER.7.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d9e08db0-484e-4cce-89de-2f29f1a52e4e",
                     "rel": "related",
                     "text": "BER.7.1 Etablierte Algorithmen bei der Schlüsselerzeugung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.10.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_94aac721-fbe3-44d0-a0ce-55ebded001ab",
                     "rel": "related",
                     "text": "KONF.10.2 Kryptographische Verfahren in Anwendungen (Anwenderkatalog Grundschutz++)"
                   }
@@ -6237,7 +6237,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.5.1.A14",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -6269,7 +6269,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.5.1.A14_stm",
+                    "id": "NG-SYS.5.1.A14_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -6293,17 +6293,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.2.6",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_65ec8cf9-f2aa-4eb5-85a6-914c3da3e148",
                     "rel": "related",
                     "text": "DEV.2.6 Widerstandsfähigkeit gegen gängige Angriffsmuster (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#DEV.3.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_2eeb41fa-2354-4ea3-a641-c7e5a33a3087",
                     "rel": "related",
                     "text": "DEV.3.1 Replay-Angriffe (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.10.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_23571325-0e60-4d28-96e1-ed57f794f790",
                     "rel": "related",
                     "text": "KONF.10.1 Grundkonfiguration für Anwendungen (Anwenderkatalog Grundschutz++)"
                   }
@@ -6322,7 +6322,7 @@
                     "name": "ed23-anforderung",
                     "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                     "value": "SYS.5.1.A19",
-                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581)"
+                    "remarks": "Herkunft: vom Modell formuliert (Konfidenz n/a, Checker bestaetigt); kein passendes Control im Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9)"
                   },
                   {
                     "name": "herkunft",
@@ -6354,7 +6354,7 @@
                 ],
                 "parts": [
                   {
-                    "id": "NG-SYS.5.1.A19_stm",
+                    "id": "NG-SYS.5.1.A19_smt",
                     "name": "statement",
                     "props": [
                       {
@@ -6378,17 +6378,17 @@
                 ],
                 "links": [
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#KONF.10.2",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_94aac721-fbe3-44d0-a0ce-55ebded001ab",
                     "rel": "related",
                     "text": "KONF.10.2 Kryptographische Verfahren in Anwendungen (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BER.7.1",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_d9e08db0-484e-4cce-89de-2f29f1a52e4e",
                     "rel": "related",
                     "text": "BER.7.1 Etablierte Algorithmen bei der Schlüsselerzeugung (Anwenderkatalog Grundschutz++)"
                   },
                   {
-                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#BER.7.8",
+                    "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json#_efea2ba5-e5b5-4344-9341-b87340dab114",
                     "rel": "related",
                     "text": "BER.7.8 Etablierte Algorithmen bei der Schlüsselnutzung (Anwenderkatalog Grundschutz++)"
                   }
@@ -6402,15 +6402,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }

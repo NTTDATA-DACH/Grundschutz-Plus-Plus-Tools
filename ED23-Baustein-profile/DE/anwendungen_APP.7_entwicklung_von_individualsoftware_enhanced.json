@@ -49,27 +49,27 @@
           "text": "Baustein APP.7 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581) und dem NG Ergänzungskatalog (NG-ergaenzungskatalog.json, nutzergeneriert). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9) und dem NG Ergänzungskatalog (NG-ergaenzungskatalog.json, nutzergeneriert). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "BES.1.1",
-              "BES.1.1.2",
-              "BES.2.1.4.1",
-              "BES.3.2",
-              "BES.3.2.1",
-              "BES.4.3",
-              "BES.4.5.1",
-              "BES.4.8.1",
-              "BES.5.4",
-              "BES.8.5",
-              "DEV.1.1",
-              "DEV.2.2",
-              "TEST.2.2.2"
+              "_ee4c5028-8cf8-44b6-b154-ea870db33a13",
+              "_6412af95-f83a-4b0c-ba66-edcecfaafd85",
+              "_c6743b13-6c1b-4706-94ba-c185e4839d35",
+              "_3f92f682-56ae-447b-996e-a4b5f4bd8963",
+              "_66e8a313-c8cf-48e2-b04e-98013c2c9243",
+              "_f8089693-7d13-4f0e-b9a0-98102f685d74",
+              "_e6a52543-165f-4465-a59f-1928482a96c5",
+              "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4",
+              "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b",
+              "_a5f72086-9f22-4376-9b24-25ca429542d6",
+              "_1ab03687-f510-4fc1-86c1-484135aa354b",
+              "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3",
+              "_474497ca-0e99-4f0a-8f84-abdea042aa80"
             ]
           }
         ]
@@ -139,7 +139,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.1.1"
+                          "_1ab03687-f510-4fc1-86c1-484135aa354b"
                         ]
                       }
                     ]
@@ -183,7 +183,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BES.5.4"
+                          "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b"
                         ]
                       }
                     ]
@@ -191,7 +191,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.1.1",
+                    "href": "#_1ab03687-f510-4fc1-86c1-484135aa354b",
                     "rel": "related",
                     "text": "DEV.1.1 steht unter APP.7.A1"
                   }
@@ -239,7 +239,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BES.2.1.4.1"
+                          "_c6743b13-6c1b-4706-94ba-c185e4839d35"
                         ]
                       }
                     ]
@@ -247,7 +247,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.1.1",
+                    "href": "#_1ab03687-f510-4fc1-86c1-484135aa354b",
                     "rel": "related",
                     "text": "DEV.1.1 steht unter APP.7.A1"
                   }
@@ -295,8 +295,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BES.4.3",
-                          "BES.4.5.1"
+                          "_f8089693-7d13-4f0e-b9a0-98102f685d74",
+                          "_e6a52543-165f-4465-a59f-1928482a96c5"
                         ]
                       }
                     ]
@@ -304,7 +304,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.1.1",
+                    "href": "#_1ab03687-f510-4fc1-86c1-484135aa354b",
                     "rel": "related",
                     "text": "DEV.1.1 steht unter APP.7.A1"
                   }
@@ -357,7 +357,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DEV.1.1",
+                    "href": "#_1ab03687-f510-4fc1-86c1-484135aa354b",
                     "rel": "related",
                     "text": "DEV.1.1 steht unter APP.7.A1"
                   }
@@ -400,8 +400,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.2.2",
-                          "TEST.2.2.2"
+                          "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3",
+                          "_474497ca-0e99-4f0a-8f84-abdea042aa80"
                         ]
                       }
                     ]
@@ -445,9 +445,9 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BES.1.1",
-                          "BES.1.1.2",
-                          "BES.3.2"
+                          "_ee4c5028-8cf8-44b6-b154-ea870db33a13",
+                          "_6412af95-f83a-4b0c-ba66-edcecfaafd85",
+                          "_3f92f682-56ae-447b-996e-a4b5f4bd8963"
                         ]
                       }
                     ]
@@ -554,7 +554,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BES.8.5"
+                          "_a5f72086-9f22-4376-9b24-25ca429542d6"
                         ]
                       }
                     ]
@@ -598,8 +598,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BES.3.2.1",
-                          "BES.4.8.1"
+                          "_66e8a313-c8cf-48e2-b04e-98013c2c9243",
+                          "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4"
                         ]
                       }
                     ]
@@ -614,15 +614,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -656,7 +656,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "23b9a008dfc85ef8836e03335e06dbb435fe43852b215430db991d19b16ffc0b"
+                  "value": "4f0f354a536a3232b9adb46c794a314c07f305ced55c7713d02b2127b471569d"
                 }
               ]
             }
@@ -667,14 +667,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "BES.1.1",
+          "control-id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BES.1.1_stm",
+              "by-id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13_smt",
               "parts": [
                 {
-                  "id": "BES.1.1-m1_custom",
+                  "id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -695,19 +695,19 @@
                   "prose": "Beschaffung erfolgt ohne zentrale IT-Sicherheitsprüfung.",
                   "parts": [
                     {
-                      "id": "BES.1.1-m1_custom_gdn",
+                      "id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Bitten Sie Abteilungen, geplante IT-Käufe kurz zu melden."
                     },
                     {
-                      "id": "BES.1.1-m1_custom_asm",
+                      "id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung von Stichproben bei Rechnungen gegen IT-Bestandsliste."
                     }
                   ]
                 },
                 {
-                  "id": "BES.1.1-m2_custom",
+                  "id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -728,19 +728,19 @@
                   "prose": "Es gibt eine Checkliste für die Beschaffung von IT-Produkten.",
                   "parts": [
                     {
-                      "id": "BES.1.1-m2_custom_gdn",
+                      "id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie eine Word-Vorlage für Beschaffungsanträge."
                     },
                     {
-                      "id": "BES.1.1-m2_custom_asm",
+                      "id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung ausgefüllter Beschaffungsanträge der letzten 6 Monate."
                     }
                   ]
                 },
                 {
-                  "id": "BES.1.1-m3_custom",
+                  "id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -761,19 +761,19 @@
                   "prose": "Beschaffungsmanagement MUSS Verfahren und Regelungen zur Beschaffung von IT-Produkten und Dienstleistungen verankern.",
                   "parts": [
                     {
-                      "id": "BES.1.1-m3_custom_gdn",
+                      "id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Etablieren Sie einen standardisierten Beschaffungsprozess mit Sicherheitskriterien."
                     },
                     {
-                      "id": "BES.1.1-m3_custom_asm",
+                      "id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Audit des Beschaffungshandbuchs und der Prozessbeschreibungen."
                     }
                   ]
                 },
                 {
-                  "id": "BES.1.1-m4_custom",
+                  "id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -794,19 +794,19 @@
                   "prose": "Integrierte Risikobewertung bei jedem Beschaffungsvorgang.",
                   "parts": [
                     {
-                      "id": "BES.1.1-m4_custom_gdn",
+                      "id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie ein Workflow-Tool zur Freigabe von IT-Investitionen."
                     },
                     {
-                      "id": "BES.1.1-m4_custom_asm",
+                      "id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Check der Freigabestempel im Workflow-Tool: 'grep \"SEC_APPROVED\" procurement.log'."
                     }
                   ]
                 },
                 {
-                  "id": "BES.1.1-m5_custom",
+                  "id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -827,12 +827,12 @@
                   "prose": "Automatisierte Lieferketten-Sicherheitsanalyse (SBOM-Prüfung).",
                   "parts": [
                     {
-                      "id": "BES.1.1-m5_custom_gdn",
+                      "id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie automatisierte SBOM-Scanner in den Beschaffungsprozess."
                     },
                     {
-                      "id": "BES.1.1-m5_custom_asm",
+                      "id": "_ee4c5028-8cf8-44b6-b154-ea870db33a13-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der Scan-Reports: 'syft packages list results.json'."
                     }
@@ -854,14 +854,14 @@
           ]
         },
         {
-          "control-id": "BES.1.1.2",
+          "control-id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BES.1.1.2_stm",
+              "by-id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85_smt",
               "parts": [
                 {
-                  "id": "BES.1.1.2-m1_custom",
+                  "id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -882,19 +882,19 @@
                   "prose": "Verantwortliche für Beschaffung wechseln häufig ohne Übergabe.",
                   "parts": [
                     {
-                      "id": "BES.1.1.2-m1_custom_gdn",
+                      "id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Benennen Sie eine feste Kontaktperson für IT-Einkauf."
                     },
                     {
-                      "id": "BES.1.1.2-m1_custom_asm",
+                      "id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung der Mitarbeiter nach ihrem Ansprechpartner für Einkauf."
                     }
                   ]
                 },
                 {
-                  "id": "BES.1.1.2-m2_custom",
+                  "id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -915,19 +915,19 @@
                   "prose": "Aufgaben im Einkauf sind in Rollenbeschreibungen erwähnt.",
                   "parts": [
                     {
-                      "id": "BES.1.1.2-m2_custom_gdn",
+                      "id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Ergänzen Sie Stellenbeschreibungen um Einkaufskompetenzen."
                     },
                     {
-                      "id": "BES.1.1.2-m2_custom_asm",
+                      "id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung von 3 zufälligen Stellenbeschreibungen im Einkauf."
                     }
                   ]
                 },
                 {
-                  "id": "BES.1.1.2-m3_custom",
+                  "id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -945,22 +945,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Beschaffungsmanagement MUSS die mit den Verfahren und Regelungen verbundenen Aufgaben {{ insert: param, bes.1.1.2-prm1 }} zuweisen.",
+                  "prose": "Beschaffungsmanagement MUSS die mit den Verfahren und Regelungen verbundenen Aufgaben {{ insert: param, _17de7346-fa29-4f0f-95a2-d458d1abab2d }} zuweisen.",
                   "parts": [
                     {
-                      "id": "BES.1.1.2-m3_custom_gdn",
+                      "id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Weisen Sie Aufgaben gemäß Parameter an spezifische Rollen zu (z.B. IT-Einkäufer)."
                     },
                     {
-                      "id": "BES.1.1.2-m3_custom_asm",
+                      "id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung des Organigramms und der Aufgabenverteilungsmatrix."
                     }
                   ]
                 },
                 {
-                  "id": "BES.1.1.2-m4_custom",
+                  "id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -981,19 +981,19 @@
                   "prose": "Zentralisiertes Procurement-Team mit spezialisierten IT-Auditoren.",
                   "parts": [
                     {
-                      "id": "BES.1.1.2-m4_custom_gdn",
+                      "id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Bilden Sie eine Taskforce aus Einkauf und IT-Security."
                     },
                     {
-                      "id": "BES.1.1.2-m4_custom_asm",
+                      "id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Team-Zusammensetzung und Meeting-Protokolle der Taskforce."
                     }
                   ]
                 },
                 {
-                  "id": "BES.1.1.2-m5_custom",
+                  "id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1014,12 +1014,12 @@
                   "prose": "Vollautomatisierte Rollenzuweisung im ERP-System für Einkaufsaufgaben.",
                   "parts": [
                     {
-                      "id": "BES.1.1.2-m5_custom_gdn",
+                      "id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Steuern Sie Berechtigungen im ERP basierend auf der HR-Rolle."
                     },
                     {
-                      "id": "BES.1.1.2-m5_custom_asm",
+                      "id": "_6412af95-f83a-4b0c-ba66-edcecfaafd85-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Abfrage im ERP-System: 'SELECT users FROM role_mapping WHERE role='IT_PURCHASER''."
                     }
@@ -1041,14 +1041,14 @@
           ]
         },
         {
-          "control-id": "BES.2.1.4.1",
+          "control-id": "_c6743b13-6c1b-4706-94ba-c185e4839d35",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BES.2.1.4.1_stm",
+              "by-id": "_c6743b13-6c1b-4706-94ba-c185e4839d35_smt",
               "parts": [
                 {
-                  "id": "BES.2.1.4.1-m1_custom",
+                  "id": "_c6743b13-6c1b-4706-94ba-c185e4839d35-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1069,19 +1069,19 @@
                   "prose": "Schnittstellenbedarfe werden nur sporadisch oder bei akuten Problemen informell betrachtet.",
                   "parts": [
                     {
-                      "id": "BES.2.1.4.1-m1_custom_gdn",
+                      "id": "_c6743b13-6c1b-4706-94ba-c185e4839d35-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Erfassen Sie Schnittstellenanforderungen formlos bei der Beschaffung."
                     },
                     {
-                      "id": "BES.2.1.4.1-m1_custom_asm",
+                      "id": "_c6743b13-6c1b-4706-94ba-c185e4839d35-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie E-Mails oder Gesprächsprotokolle auf Hinweise zu Schnittstellendiskussionen."
                     }
                   ]
                 },
                 {
-                  "id": "BES.2.1.4.1-m2_custom",
+                  "id": "_c6743b13-6c1b-4706-94ba-c185e4839d35-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1102,19 +1102,19 @@
                   "prose": "Es existiert eine grundlegende Liste notwendiger Schnittstellen für neue IT-Systeme.",
                   "parts": [
                     {
-                      "id": "BES.2.1.4.1-m2_custom_gdn",
+                      "id": "_c6743b13-6c1b-4706-94ba-c185e4839d35-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie eine einfache Liste der benötigten Schnittstellenformate."
                     },
                     {
-                      "id": "BES.2.1.4.1-m2_custom_asm",
+                      "id": "_c6743b13-6c1b-4706-94ba-c185e4839d35-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichten Sie die Beschaffungsunterlagen auf einfache Auflistungen von Schnittstellen."
                     }
                   ]
                 },
                 {
-                  "id": "BES.2.1.4.1-m3_custom",
+                  "id": "_c6743b13-6c1b-4706-94ba-c185e4839d35-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1135,19 +1135,19 @@
                   "prose": "Beschaffungsmanagement für Einkäufe SOLLTE den Bedarf für die Kompatibilität im Hinblick auf Schnittstellen dokumentieren.",
                   "parts": [
                     {
-                      "id": "BES.2.1.4.1-m3_custom_gdn",
+                      "id": "_c6743b13-6c1b-4706-94ba-c185e4839d35-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass alle Schnittstellenanforderungen strukturiert in den Beschaffungsunterlagen erfasst werden."
                     },
                     {
-                      "id": "BES.2.1.4.1-m3_custom_asm",
+                      "id": "_c6743b13-6c1b-4706-94ba-c185e4839d35-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Auditieren Sie die Beschaffungsdokumentation auf das Vorhandensein des Abschnitts 'Schnittstellenkompatibilität'."
                     }
                   ]
                 },
                 {
-                  "id": "BES.2.1.4.1-m4_custom",
+                  "id": "_c6743b13-6c1b-4706-94ba-c185e4839d35-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1168,19 +1168,19 @@
                   "prose": "Die Schnittstellenkompatibilität wird anhand standardisierter Kriterienkataloge pro Systemtyp geprüft.",
                   "parts": [
                     {
-                      "id": "BES.2.1.4.1-m4_custom_gdn",
+                      "id": "_c6743b13-6c1b-4706-94ba-c185e4839d35-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie standardisierte Vorlagen für die Definition von API- und Datenschnittstellen."
                     },
                     {
-                      "id": "BES.2.1.4.1-m4_custom_asm",
+                      "id": "_c6743b13-6c1b-4706-94ba-c185e4839d35-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Vergleichen Sie die Dokumentation mit den internen Standard-Checklisten für Interoperabilität."
                     }
                   ]
                 },
                 {
-                  "id": "BES.2.1.4.1-m5_custom",
+                  "id": "_c6743b13-6c1b-4706-94ba-c185e4839d35-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1201,12 +1201,12 @@
                   "prose": "Automatisierte Prüfung der Schnittstellenkompatibilität gegen eine zentrale Enterprise-Architecture-Repository.",
                   "parts": [
                     {
-                      "id": "BES.2.1.4.1-m5_custom_gdn",
+                      "id": "_c6743b13-6c1b-4706-94ba-c185e4839d35-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie die Beschaffungsprüfung in das Enterprise Architecture Management System."
                     },
                     {
-                      "id": "BES.2.1.4.1-m5_custom_asm",
+                      "id": "_c6743b13-6c1b-4706-94ba-c185e4839d35-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie den Export aus dem EAM-Tool: `curl -X GET https://eam.local/api/v1/compatibility/check?id=PROJ123`."
                     }
@@ -1228,14 +1228,14 @@
           ]
         },
         {
-          "control-id": "BES.3.2",
+          "control-id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BES.3.2_stm",
+              "by-id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963_smt",
               "parts": [
                 {
-                  "id": "BES.3.2-m1_custom",
+                  "id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1256,19 +1256,19 @@
                   "prose": "Lieferanten werden vereinzelt ohne formale Kriterien ausgewählt.",
                   "parts": [
                     {
-                      "id": "BES.3.2-m1_custom_gdn",
+                      "id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Beschaffungen erfolgen ad-hoc, oft basierend auf dem niedrigsten Preis ohne Sicherheitsprüfung."
                     },
                     {
-                      "id": "BES.3.2-m1_custom_asm",
+                      "id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung von Rechnungen auf unbekannte Lieferanten ohne vorherige Due Diligence."
                     }
                   ]
                 },
                 {
-                  "id": "BES.3.2-m2_custom",
+                  "id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1289,19 +1289,19 @@
                   "prose": "Es existieren grundlegende, manuell geprüfte Zuverlässigkeitskriterien.",
                   "parts": [
                     {
-                      "id": "BES.3.2-m2_custom_gdn",
+                      "id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Mindestanforderungen an die finanzielle Stabilität und Marktpräsenz werden informell geprüft."
                     },
                     {
-                      "id": "BES.3.2-m2_custom_asm",
+                      "id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung von Lieferantenakten auf Vorhandensein von Selbstauskünften."
                     }
                   ]
                 },
                 {
-                  "id": "BES.3.2-m3_custom",
+                  "id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1322,19 +1322,19 @@
                   "prose": "Beschaffungsmanagement für Einkäufe SOLLTE die Auswahl von Lieferanten anhand von Kriterien zu ihrer Verlässlichkeit verankern.",
                   "parts": [
                     {
-                      "id": "BES.3.2-m3_custom_gdn",
+                      "id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass Verlässlichkeit ein fester Bestandteil des Auswahlprozesses ist."
                     },
                     {
-                      "id": "BES.3.2-m3_custom_asm",
+                      "id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Prüfung der Auswahlprotokolle auf Einhaltung der Verlässigkeitskriterien."
                     }
                   ]
                 },
                 {
-                  "id": "BES.3.2-m4_custom",
+                  "id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1355,19 +1355,19 @@
                   "prose": "Standardisierte Scoring-Modelle bewerten die Lieferantenverlässlichkeit proaktiv.",
                   "parts": [
                     {
-                      "id": "BES.3.2-m4_custom_gdn",
+                      "id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Erweitern Sie die Kriterien um historische Performance-Daten und Sicherheitsvorfälle."
                     },
                     {
-                      "id": "BES.3.2-m4_custom_asm",
+                      "id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des Scoring-Systems; Check: `ls /procurement/scoring_v3.csv` auf Vollständigkeit."
                     }
                   ]
                 },
                 {
-                  "id": "BES.3.2-m5_custom",
+                  "id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1388,12 +1388,12 @@
                   "prose": "Ein integriertes Vendor-Risk-Management überwacht die Lieferanten in Echtzeit.",
                   "parts": [
                     {
-                      "id": "BES.3.2-m5_custom_gdn",
+                      "id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie automatisierte Feeds zur Überwachung von Sicherheitsbewertungen der Lieferanten."
                     },
                     {
-                      "id": "BES.3.2-m5_custom_asm",
+                      "id": "_3f92f682-56ae-447b-996e-a4b5f4bd8963-m5_custom_asm",
                       "name": "assessment",
                       "prose": "API-Abfrage des GRC-Tools: `curl -H \"Auth: Bearer\" https://grc.local/api/vendors/alerts`."
                     }
@@ -1415,14 +1415,14 @@
           ]
         },
         {
-          "control-id": "BES.3.2.1",
+          "control-id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BES.3.2.1_stm",
+              "by-id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243_smt",
               "parts": [
                 {
-                  "id": "BES.3.2.1-m1_custom",
+                  "id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1443,19 +1443,19 @@
                   "prose": "Zertifikate werden nur in Ausnahmefällen angefragt.",
                   "parts": [
                     {
-                      "id": "BES.3.2.1-m1_custom_gdn",
+                      "id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Es gibt keinen Prozess zur systematischen Prüfung von Zertifikaten."
                     },
                     {
-                      "id": "BES.3.2.1-m1_custom_asm",
+                      "id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Abfrage bei Einkäufern, ob Zertifikate bei der letzten Bestellung vorlagen."
                     }
                   ]
                 },
                 {
-                  "id": "BES.3.2.1-m2_custom",
+                  "id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1476,19 +1476,19 @@
                   "prose": "Zertifikate werden bei kritischen Lieferanten manuell gesammelt.",
                   "parts": [
                     {
-                      "id": "BES.3.2.1-m2_custom_gdn",
+                      "id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nachweise wie ISO 27001 werden in Papierform oder als PDF abgelegt."
                     },
                     {
-                      "id": "BES.3.2.1-m2_custom_asm",
+                      "id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Manuelle Prüfung des Verzeichnisses `/shares/procurement/certs/` auf Aktualität."
                     }
                   ]
                 },
                 {
-                  "id": "BES.3.2.1-m3_custom",
+                  "id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1509,19 +1509,19 @@
                   "prose": "Beschaffungsmanagement für Einkäufe KANN die Auswahl von Lieferanten anhand von Zertifikaten, Testaten oder Vergleichbarem verankern.",
                   "parts": [
                     {
-                      "id": "BES.3.2.1-m3_custom_gdn",
+                      "id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie anerkannte Zertifikate als Nachweis für die Eignung des Lieferanten."
                     },
                     {
-                      "id": "BES.3.2.1-m3_custom_asm",
+                      "id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Dokumentenprüfung der Ausschreibungsunterlagen auf geforderte Testate."
                     }
                   ]
                 },
                 {
-                  "id": "BES.3.2.1-m4_custom",
+                  "id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1542,19 +1542,19 @@
                   "prose": "Die Gültigkeit von Zertifikaten wird proaktiv überwacht und angemahnt.",
                   "parts": [
                     {
-                      "id": "BES.3.2.1-m4_custom_gdn",
+                      "id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Ablaufende Zertifikate lösen automatisch Workflows zur Neuanforderung aus."
                     },
                     {
-                      "id": "BES.3.2.1-m4_custom_asm",
+                      "id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Benachrichtigungslogs im ERP-System für ablaufende Zertifikate."
                     }
                   ]
                 },
                 {
-                  "id": "BES.3.2.1-m5_custom",
+                  "id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1575,12 +1575,12 @@
                   "prose": "Automatisierter Abgleich von Zertifikaten mit Datenbanken der Akkreditierungsstellen.",
                   "parts": [
                     {
-                      "id": "BES.3.2.1-m5_custom_gdn",
+                      "id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integration von Trust-Portalen zur kontinuierlichen Validierung der Lieferantenzertifikate."
                     },
                     {
-                      "id": "BES.3.2.1-m5_custom_asm",
+                      "id": "_66e8a313-c8cf-48e2-b04e-98013c2c9243-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Skriptprüfung: `python3 check_cert_validity.py --vendor-all` gegen Online-Register."
                     }
@@ -1602,14 +1602,14 @@
           ]
         },
         {
-          "control-id": "BES.4.3",
+          "control-id": "_f8089693-7d13-4f0e-b9a0-98102f685d74",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BES.4.3_stm",
+              "by-id": "_f8089693-7d13-4f0e-b9a0-98102f685d74_smt",
               "parts": [
                 {
-                  "id": "BES.4.3-m1_custom",
+                  "id": "_f8089693-7d13-4f0e-b9a0-98102f685d74-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1630,19 +1630,19 @@
                   "prose": "Kriterien werden bei der Auswahl oft ignoriert.",
                   "parts": [
                     {
-                      "id": "BES.4.3-m1_custom_gdn",
+                      "id": "_f8089693-7d13-4f0e-b9a0-98102f685d74-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Subjektive Entscheidungen dominieren trotz vorhandener Listen."
                     },
                     {
-                      "id": "BES.4.3-m1_custom_asm",
+                      "id": "_f8089693-7d13-4f0e-b9a0-98102f685d74-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Vergleich der Soll-Kriterien mit der Ist-Auswahl bei Stichproben."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.3-m2_custom",
+                  "id": "_f8089693-7d13-4f0e-b9a0-98102f685d74-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1663,19 +1663,19 @@
                   "prose": "Die Einhaltung der Kriterien wird stichprobenartig geprüft.",
                   "parts": [
                     {
-                      "id": "BES.4.3-m2_custom_gdn",
+                      "id": "_f8089693-7d13-4f0e-b9a0-98102f685d74-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Vier-Augen-Prinzip bei der finalen Freigabe wird angewandt."
                     },
                     {
-                      "id": "BES.4.3-m2_custom_asm",
+                      "id": "_f8089693-7d13-4f0e-b9a0-98102f685d74-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Freigabestempel auf den Auswahlprotokollen."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.3-m3_custom",
+                  "id": "_f8089693-7d13-4f0e-b9a0-98102f685d74-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1696,19 +1696,19 @@
                   "prose": "Beschaffungsmanagement für Einkäufe SOLLTE die Beschaffung anhand der festgelegten Kriterien verankern.",
                   "parts": [
                     {
-                      "id": "BES.4.3-m3_custom_gdn",
+                      "id": "_f8089693-7d13-4f0e-b9a0-98102f685d74-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Verpflichten Sie den Einkauf auf die Anwendung der Kriterien."
                     },
                     {
-                      "id": "BES.4.3-m3_custom_asm",
+                      "id": "_f8089693-7d13-4f0e-b9a0-98102f685d74-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Review der Entscheidungsvorlagen auf Bezugnahme zu den Kriterien."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.3-m4_custom",
+                  "id": "_f8089693-7d13-4f0e-b9a0-98102f685d74-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1729,19 +1729,19 @@
                   "prose": "Automatisierte Prüfung der Kriterienkonformität im Workflow.",
                   "parts": [
                     {
-                      "id": "BES.4.3-m4_custom_gdn",
+                      "id": "_f8089693-7d13-4f0e-b9a0-98102f685d74-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Systeme verhindern den Abschluss ohne Erfüllungsnachweis der Kriterien."
                     },
                     {
-                      "id": "BES.4.3-m4_custom_asm",
+                      "id": "_f8089693-7d13-4f0e-b9a0-98102f685d74-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Test der Workflow-Sperren bei Nichterfüllung eines Pflichtkriteriums."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.3-m5_custom",
+                  "id": "_f8089693-7d13-4f0e-b9a0-98102f685d74-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1762,12 +1762,12 @@
                   "prose": "Data-Driven Procurement gleicht Angebote objektiv gegen Kriterien ab.",
                   "parts": [
                     {
-                      "id": "BES.4.3-m5_custom_gdn",
+                      "id": "_f8089693-7d13-4f0e-b9a0-98102f685d74-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Algorithmen berechnen den Erfüllungsgrad der Angebote automatisiert."
                     },
                     {
-                      "id": "BES.4.3-m5_custom_asm",
+                      "id": "_f8089693-7d13-4f0e-b9a0-98102f685d74-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfung des Log-Files der automatischen Angebotsauswertung."
                     }
@@ -1789,14 +1789,14 @@
           ]
         },
         {
-          "control-id": "BES.4.5.1",
+          "control-id": "_e6a52543-165f-4465-a59f-1928482a96c5",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BES.4.5.1_stm",
+              "by-id": "_e6a52543-165f-4465-a59f-1928482a96c5_smt",
               "parts": [
                 {
-                  "id": "BES.4.5.1-m1_custom",
+                  "id": "_e6a52543-165f-4465-a59f-1928482a96c5-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1817,19 +1817,19 @@
                   "prose": "Das Beschaffungsmanagement fragt bei Lieferanten vereinzelt und ad-hoc nach Informationen zu deren Software-Entwicklungsprozess.",
                   "parts": [
                     {
-                      "id": "BES.4.5.1-m1_custom_gdn",
+                      "id": "_e6a52543-165f-4465-a59f-1928482a96c5-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Fragen Sie bei kritischen Softwarebeschaffungen zumindest informell nach, ob der Lieferant sichere Entwicklungspraktiken nutzt."
                     },
                     {
-                      "id": "BES.4.5.1-m1_custom_asm",
+                      "id": "_e6a52543-165f-4465-a59f-1928482a96c5-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Prüfung von Beschaffungsakten auf informelle Anfragen zum Entwicklungsprozess des Auftragnehmers."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.5.1-m2_custom",
+                  "id": "_e6a52543-165f-4465-a59f-1928482a96c5-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1850,19 +1850,19 @@
                   "prose": "Das Beschaffungsmanagement fordert bei großen Projekten standardmäßig eine Selbstauskunft zur Nutzung eines Sicherheitslebenszyklus an.",
                   "parts": [
                     {
-                      "id": "BES.4.5.1-m2_custom_gdn",
+                      "id": "_e6a52543-165f-4465-a59f-1928482a96c5-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Standardfragebögen in der Beschaffung, um grundlegende Praktiken zur sicheren Softwareentwicklung beim Hersteller abzufragen."
                     },
                     {
-                      "id": "BES.4.5.1-m2_custom_asm",
+                      "id": "_e6a52543-165f-4465-a59f-1928482a96c5-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Manuelle Sichtung der Ausschreibungsunterlagen und Verträge auf Standardklauseln bezüglich eines sicheren Entwicklungsprozesses."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.5.1-m3_custom",
+                  "id": "_e6a52543-165f-4465-a59f-1928482a96c5-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1883,19 +1883,19 @@
                   "prose": "Beschaffungsmanagement für IT-Produkte KANN Nachweise zur Entwicklung nach einem Sicherheitslebenszyklus vereinbaren.",
                   "parts": [
                     {
-                      "id": "BES.4.5.1-m3_custom_gdn",
+                      "id": "_e6a52543-165f-4465-a59f-1928482a96c5-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Definieren Sie Kriterien, wann bei der Beschaffung von IT-Produkten formale Nachweise für einen Secure SDLC vertraglich vereinbart werden."
                     },
                     {
-                      "id": "BES.4.5.1-m3_custom_asm",
+                      "id": "_e6a52543-165f-4465-a59f-1928482a96c5-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Vergaberichtlinien und Verträge (z. B. per Grep-Skript auf Dokumenten-Repositories), ob SSDLC-Nachweise vereinbart wurden."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.5.1-m4_custom",
+                  "id": "_e6a52543-165f-4465-a59f-1928482a96c5-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1916,19 +1916,19 @@
                   "prose": "Das Beschaffungsmanagement MUSS für alle sicherheitskritischen IT-Produkte belastbare Nachweise eines etablierten Secure SDLC vertraglich fordern.",
                   "parts": [
                     {
-                      "id": "BES.4.5.1-m4_custom_gdn",
+                      "id": "_e6a52543-165f-4465-a59f-1928482a96c5-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Verankern Sie die Pflicht zur Vorlage von SSDLC-Nachweisen (z. B. nach OWASP SAMM) fest in den Einkaufsbedingungen für Individualsoftware."
                     },
                     {
-                      "id": "BES.4.5.1-m4_custom_asm",
+                      "id": "_e6a52543-165f-4465-a59f-1928482a96c5-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Auditierung des Beschaffungsportals per API-Abfrage auf hinterlegte, validierte SSDLC-Zertifikate und Prüfberichte vor Vertragsabschluss."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.5.1-m5_custom",
+                  "id": "_e6a52543-165f-4465-a59f-1928482a96c5-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1949,12 +1949,12 @@
                   "prose": "Das Beschaffungsmanagement erzwingt vertraglich und technisch kontinuierliche, automatisierte Nachweise (SLSA/in-toto) über den gesamten SSDLC.",
                   "parts": [
                     {
-                      "id": "BES.4.5.1-m5_custom_gdn",
+                      "id": "_e6a52543-165f-4465-a59f-1928482a96c5-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Fordern Sie maschinenlesbare Echtzeit-Nachweise (z. B. SLSA-Provenance, SBOMs, kryptografische Attestierungen) direkt aus der Pipeline des Lieferanten."
                     },
                     {
-                      "id": "BES.4.5.1-m5_custom_asm",
+                      "id": "_e6a52543-165f-4465-a59f-1928482a96c5-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Automatisierte Prüfung der CI/CD-Verifikationsdaten (z. B. Verifikation von in-toto-Metadaten per CLI-Skript) und Vertrags-Compliance-Metriken."
                     }
@@ -1976,14 +1976,14 @@
           ]
         },
         {
-          "control-id": "BES.4.8.1",
+          "control-id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BES.4.8.1_stm",
+              "by-id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4_smt",
               "parts": [
                 {
-                  "id": "BES.4.8.1-m1_custom",
+                  "id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2004,19 +2004,19 @@
                   "prose": "Zertifikate werden nur beachtet, wenn sie ohne Zusatzaufwand verfügbar sind.",
                   "parts": [
                     {
-                      "id": "BES.4.8.1-m1_custom_gdn",
+                      "id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Prüfen Sie, ob der Anbieter auf seiner Webseite mit Zertifizierungen wirbt."
                     },
                     {
-                      "id": "BES.4.8.1-m1_custom_asm",
+                      "id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung: Sichtung öffentlich zugänglicher Informationen des Anbieters."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.8.1-m2_custom",
+                  "id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2037,19 +2037,19 @@
                   "prose": "Es wird bevorzugt bei Anbietern eingekauft, die allgemein bekannte IT-Sicherheitszertifikate besitzen.",
                   "parts": [
                     {
-                      "id": "BES.4.8.1-m2_custom_gdn",
+                      "id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erfassen Sie vorhandene Zertifikate in der Lieferantendatenbank."
                     },
                     {
-                      "id": "BES.4.8.1-m2_custom_asm",
+                      "id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung: Liste der Lieferanten mit zugeordneten Zertifikaten."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.8.1-m3_custom",
+                  "id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2067,22 +2067,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Beschaffungsmanagement für Einkäufe KANN ein Zertifikat oder Testat nach {{ insert: param, bes.4.8.1-prm1 }} vereinbaren.",
+                  "prose": "Beschaffungsmanagement für Einkäufe KANN ein Zertifikat oder Testat nach {{ insert: param, _dec8b5a1-ae65-4cab-b684-148774c0555e }} vereinbaren.",
                   "parts": [
                     {
-                      "id": "BES.4.8.1-m3_custom_gdn",
+                      "id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Prüfen Sie, ob ein spezifisches Zertifikat für den Anwendungsfall einen Mehrwert bietet."
                     },
                     {
-                      "id": "BES.4.8.1-m3_custom_asm",
+                      "id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Audit: Nachweis der Abstimmung über die Notwendigkeit des Zertifikats im Beschaffungsprozess."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.8.1-m4_custom",
+                  "id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2103,19 +2103,19 @@
                   "prose": "Die Vorlage eines spezifischen Zertifikats ist als hartes Auswahlkriterium definiert.",
                   "parts": [
                     {
-                      "id": "BES.4.8.1-m4_custom_gdn",
+                      "id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Gleichen Sie den Geltungsbereich (Scope) des Zertifikats exakt mit der geplanten Nutzung ab."
                     },
                     {
-                      "id": "BES.4.8.1-m4_custom_asm",
+                      "id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Audit: Vergleich des Zertifikat-Scopes mit der Leistungsbeschreibung im Vertrag."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.8.1-m5_custom",
+                  "id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2136,12 +2136,12 @@
                   "prose": "Kontinuierliche Überwachung des Zertifizierungsstatus über automatisierte Benachrichtigungsdienste.",
                   "parts": [
                     {
-                      "id": "BES.4.8.1-m5_custom_gdn",
+                      "id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Abonnieren Sie Updates der Zertifizierungsstellen, um bei Entzug sofort informiert zu werden."
                     },
                     {
-                      "id": "BES.4.8.1-m5_custom_asm",
+                      "id": "_6cecab39-d08d-49a1-922e-b3f9ea7d5af4-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Technik: Prüfung der Konfiguration des Monitoring-Tools für Zertifikatsabläufe."
                     }
@@ -2163,14 +2163,14 @@
           ]
         },
         {
-          "control-id": "BES.5.4",
+          "control-id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BES.5.4_stm",
+              "by-id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b_smt",
               "parts": [
                 {
-                  "id": "BES.5.4-m1_custom",
+                  "id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2191,19 +2191,19 @@
                   "prose": "Sicherheitskontrollen werden nur rudimentär erwähnt.",
                   "parts": [
                     {
-                      "id": "BES.5.4-m1_custom_gdn",
+                      "id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Fokus liegt auf funktionalen Anforderungen."
                     },
                     {
-                      "id": "BES.5.4-m1_custom_asm",
+                      "id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Durchsicht des Vertrags auf IT-Security Schlagworte."
                     }
                   ]
                 },
                 {
-                  "id": "BES.5.4-m2_custom",
+                  "id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2224,19 +2224,19 @@
                   "prose": "Standard-Sicherheitspaket des Anbieters ist vereinbart.",
                   "parts": [
                     {
-                      "id": "BES.5.4-m2_custom_gdn",
+                      "id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung der vom Anbieter vordefinierten Sicherheitsfeatures."
                     },
                     {
-                      "id": "BES.5.4-m2_custom_asm",
+                      "id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Auflistung der im Standard enthaltenen Kontrollmechanismen."
                     }
                   ]
                 },
                 {
-                  "id": "BES.5.4-m3_custom",
+                  "id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2257,19 +2257,19 @@
                   "prose": "Beschaffungsmanagement für Einkäufe SOLLTE Informationssicherheitskontrollmechanismen vereinbaren.",
                   "parts": [
                     {
-                      "id": "BES.5.4-m3_custom_gdn",
+                      "id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Individuelle Sicherheitskriterien werden Teil des Vertrags."
                     },
                     {
-                      "id": "BES.5.4-m3_custom_asm",
+                      "id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der vereinbarten Kontrollen mit dem IT-Sicherheitskonzept."
                     }
                   ]
                 },
                 {
-                  "id": "BES.5.4-m4_custom",
+                  "id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2290,19 +2290,19 @@
                   "prose": "Regelmäßige SOC-Berichte (Typ 2) werden vereinbart.",
                   "parts": [
                     {
-                      "id": "BES.5.4-m4_custom_gdn",
+                      "id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nachweis der Wirksamkeit durch externe Audit-Berichte."
                     },
                     {
-                      "id": "BES.5.4-m4_custom_asm",
+                      "id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Review der aktuellen SOC-Auditberichte des Anbieters."
                     }
                   ]
                 },
                 {
-                  "id": "BES.5.4-m5_custom",
+                  "id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2323,12 +2323,12 @@
                   "prose": "Geteilte Verantwortung wird über Security-as-Code abgebildet.",
                   "parts": [
                     {
-                      "id": "BES.5.4-m5_custom_gdn",
+                      "id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Kontinuierliche Überwachung der Kontrollen per Monitoring-API."
                     },
                     {
-                      "id": "BES.5.4-m5_custom_asm",
+                      "id": "_d2df7724-3a8a-4125-bd43-fa78cfe61d7b-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Abfrage der Sicherheits-Telemetrie: `security-cli get-controls-state`."
                     }
@@ -2350,14 +2350,14 @@
           ]
         },
         {
-          "control-id": "BES.8.5",
+          "control-id": "_a5f72086-9f22-4376-9b24-25ca429542d6",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BES.8.5_stm",
+              "by-id": "_a5f72086-9f22-4376-9b24-25ca429542d6_smt",
               "parts": [
                 {
-                  "id": "BES.8.5-m1_custom",
+                  "id": "_a5f72086-9f22-4376-9b24-25ca429542d6-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2378,19 +2378,19 @@
                   "prose": "Die Option einer Treuhandhinterlegung wurde informell diskutiert, aber nicht verfolgt.",
                   "parts": [
                     {
-                      "id": "BES.8.5-m1_custom_gdn",
+                      "id": "_a5f72086-9f22-4376-9b24-25ca429542d6-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Informieren Sie sich über die Kosten und den Nutzen von Software-Escrow-Lösungen."
                     },
                     {
-                      "id": "BES.8.5-m1_custom_asm",
+                      "id": "_a5f72086-9f22-4376-9b24-25ca429542d6-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie Meeting-Protokolle auf Diskussionen zum Thema Quellcode-Hinterlegung."
                     }
                   ]
                 },
                 {
-                  "id": "BES.8.5-m2_custom",
+                  "id": "_a5f72086-9f22-4376-9b24-25ca429542d6-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2411,19 +2411,19 @@
                   "prose": "In den Standardverträgen ist eine einfache Escrow-Klausel ohne Prüfpflicht enthalten.",
                   "parts": [
                     {
-                      "id": "BES.8.5-m2_custom_gdn",
+                      "id": "_a5f72086-9f22-4376-9b24-25ca429542d6-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nehmen Sie eine Standardklausel zur Hinterlegung des Quellcodes in den Cloud-Vertrag auf."
                     },
                     {
-                      "id": "BES.8.5-m2_custom_asm",
+                      "id": "_a5f72086-9f22-4376-9b24-25ca429542d6-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie den Vertragstext auf das Vorhandensein einer Escrow-Verpflichtung."
                     }
                   ]
                 },
                 {
-                  "id": "BES.8.5-m3_custom",
+                  "id": "_a5f72086-9f22-4376-9b24-25ca429542d6-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2444,19 +2444,19 @@
                   "prose": "Beschaffungsmanagement für Dienstleistungen KANN ESCROW- bzw. Treuhandverträge vereinbaren.",
                   "parts": [
                     {
-                      "id": "BES.8.5-m3_custom_gdn",
+                      "id": "_a5f72086-9f22-4376-9b24-25ca429542d6-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Vereinbaren Sie ESCROW- oder Treuhandverträge im Rahmen des Beschaffungsmanagements."
                     },
                     {
-                      "id": "BES.8.5-m3_custom_asm",
+                      "id": "_a5f72086-9f22-4376-9b24-25ca429542d6-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfen Sie die abgeschlossenen Treuhandverträge auf rechtliche Wirksamkeit."
                     }
                   ]
                 },
                 {
-                  "id": "BES.8.5-m4_custom",
+                  "id": "_a5f72086-9f22-4376-9b24-25ca429542d6-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2477,19 +2477,19 @@
                   "prose": "Hinterlegte Artefakte werden regelmäßig durch einen unabhängigen Dritten auf Vollständigkeit geprüft.",
                   "parts": [
                     {
-                      "id": "BES.8.5-m4_custom_gdn",
+                      "id": "_a5f72086-9f22-4376-9b24-25ca429542d6-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Lassen Sie jährlich die Kompilierbarkeit und Integrität des hinterlegten Codes verifizieren."
                     },
                     {
-                      "id": "BES.8.5-m4_custom_asm",
+                      "id": "_a5f72086-9f22-4376-9b24-25ca429542d6-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie den aktuellen Prüfbericht des Escrow-Agenten auf Mängel oder Bestätigungen."
                     }
                   ]
                 },
                 {
-                  "id": "BES.8.5-m5_custom",
+                  "id": "_a5f72086-9f22-4376-9b24-25ca429542d6-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2510,12 +2510,12 @@
                   "prose": "Der Quellcode wird automatisiert bei jedem Release in das Treuhand-Repository übertragen.",
                   "parts": [
                     {
-                      "id": "BES.8.5-m5_custom_gdn",
+                      "id": "_a5f72086-9f22-4376-9b24-25ca429542d6-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Richten Sie eine automatisierte Pipeline ein, die Code und Build-Umgebung zum Treuhänder spiegelt."
                     },
                     {
-                      "id": "BES.8.5-m5_custom_asm",
+                      "id": "_a5f72086-9f22-4376-9b24-25ca429542d6-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizieren Sie die Logfiles der automatisierten Übertragung zum Escrow-System auf Fehlerfreiheit."
                     }
@@ -2537,14 +2537,14 @@
           ]
         },
         {
-          "control-id": "DEV.1.1",
+          "control-id": "_1ab03687-f510-4fc1-86c1-484135aa354b",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DEV.1.1_stm",
+              "by-id": "_1ab03687-f510-4fc1-86c1-484135aa354b_smt",
               "parts": [
                 {
-                  "id": "DEV.1.1-m1_custom",
+                  "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2565,19 +2565,19 @@
                   "prose": "Entwicklung erfolgt individuell ohne einheitliche Vorgaben.",
                   "parts": [
                     {
-                      "id": "DEV.1.1-m1_custom_gdn",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Keine formalen Prozesse für die Softwareentwicklung vorhanden."
                     },
                     {
-                      "id": "DEV.1.1-m1_custom_asm",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung der Entwickler zu genutzten Standards."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.1.1-m2_custom",
+                  "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2598,19 +2598,19 @@
                   "prose": "Es gibt lose Vereinbarungen über den Entwicklungsprozess.",
                   "parts": [
                     {
-                      "id": "DEV.1.1-m2_custom_gdn",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Grundlegende Workflows (z. B. Coding Styles) werden informell genutzt."
                     },
                     {
-                      "id": "DEV.1.1-m2_custom_asm",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung von Beispiel-Repositories auf konsistente Struktur."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.1.1-m3_custom",
+                  "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2631,19 +2631,19 @@
                   "prose": "Entwicklung MUSS Verfahren und Regelungen zur Entwicklung von IT-Produkten verankern.",
                   "parts": [
                     {
-                      "id": "DEV.1.1-m3_custom_gdn",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Definition und Verankerung eines verbindlichen Prozesses für die Softwareentwicklung."
                     },
                     {
-                      "id": "DEV.1.1-m3_custom_asm",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des Software Development Life Cycle (SDLC) Handbuchs."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.1.1-m4_custom",
+                  "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2664,19 +2664,19 @@
                   "prose": "Der Entwicklungsprozess beinhaltet Security-Gates (Secure SDLC).",
                   "parts": [
                     {
-                      "id": "DEV.1.1-m4_custom_gdn",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Sicherheitsprüfungen sind fester Bestandteil jeder Entwicklungsphase."
                     },
                     {
-                      "id": "DEV.1.1-m4_custom_asm",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Check der Build-Konfiguration. Check: 'cat .gitlab-ci.yml | grep security'."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.1.1-m5_custom",
+                  "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2697,7 +2697,7 @@
                   "prose": "Vollautomatisierte DevSecOps-Pipeline mit Policy-Enforcement.",
                   "parts": [
                     {
-                      "id": "DEV.1.1-m5_custom_asm",
+                      "id": "_1ab03687-f510-4fc1-86c1-484135aa354b-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Pipeline-Logs auf automatische Abbrüche bei Policy-Verstoß."
                     }
@@ -2743,14 +2743,14 @@
           ]
         },
         {
-          "control-id": "DEV.2.2",
+          "control-id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DEV.2.2_stm",
+              "by-id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3_smt",
               "parts": [
                 {
-                  "id": "DEV.2.2-m1_custom",
+                  "id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2771,19 +2771,19 @@
                   "prose": "Vorhandensein einfacher Skizzen oder informeller Notizen zur Grobstruktur der Software.",
                   "parts": [
                     {
-                      "id": "DEV.2.2-m1_custom_gdn",
+                      "id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie eine kurze Übersicht der wichtigsten Module der Anwendung."
                     },
                     {
-                      "id": "DEV.2.2-m1_custom_asm",
+                      "id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung vorhandener Dokumente oder Readme-Dateien auf Architektur-Informationen."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.2-m2_custom",
+                  "id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2804,19 +2804,19 @@
                   "prose": "Strukturierte Dokumentation der Software-Komponenten und ihrer wesentlichen Schnittstellen.",
                   "parts": [
                     {
-                      "id": "DEV.2.2-m2_custom_gdn",
+                      "id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Vorlagen, um die Interaktion zwischen Datenbank, Backend und Frontend zu beschreiben."
                     },
                     {
-                      "id": "DEV.2.2-m2_custom_asm",
+                      "id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Architekturbeschreibung auf Vollständigkeit der Komponentenliste."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.2-m3_custom",
+                  "id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2837,19 +2837,19 @@
                   "prose": "Entwicklung für Anwendungen SOLLTE die Architektur dokumentieren.",
                   "parts": [
                     {
-                      "id": "DEV.2.2-m3_custom_gdn",
+                      "id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen und pflegen Sie eine detaillierte Architekturdokumentation, die alle sicherheitsrelevanten Aspekte umfasst."
                     },
                     {
-                      "id": "DEV.2.2-m3_custom_asm",
+                      "id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Vollständigkeitsprüfung der Dokumentation gegen das aktuelle Release. Check: git ls-files | grep -i 'docs/architecture'"
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.2-m4_custom",
+                  "id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2870,19 +2870,19 @@
                   "prose": "Versionierte Architekturdokumentation unter Nutzung von Standards wie dem C4-Modell.",
                   "parts": [
                     {
-                      "id": "DEV.2.2-m4_custom_gdn",
+                      "id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwenden Sie standardisierte Diagrammformen, um die Architektur auf verschiedenen Abstraktionsebenen darzustellen."
                     },
                     {
-                      "id": "DEV.2.2-m4_custom_asm",
+                      "id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Review der Diagramme auf Einhaltung des C4-Standards (Context, Container, Component, Code)."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.2-m5_custom",
+                  "id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2903,12 +2903,12 @@
                   "prose": "Automatisierte Generierung der Architekturdiagramme direkt aus dem Quellcode (Architecture-as-Code).",
                   "parts": [
                     {
-                      "id": "DEV.2.2-m5_custom_gdn",
+                      "id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Tools, die aus dem Code oder der Konfiguration stets aktuelle Diagramme generieren."
                     },
                     {
-                      "id": "DEV.2.2-m5_custom_asm",
+                      "id": "_79eb639b-25ed-4ce3-9d8f-c57b573c1ee3-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Vergleich zwischen generiertem Diagramm und tatsächlicher Code-Struktur auf Synchronität."
                     }
@@ -2930,14 +2930,14 @@
           ]
         },
         {
-          "control-id": "TEST.2.2.2",
+          "control-id": "_474497ca-0e99-4f0a-8f84-abdea042aa80",
           "adds": [
             {
               "position": "ending",
-              "by-id": "TEST.2.2.2_stm",
+              "by-id": "_474497ca-0e99-4f0a-8f84-abdea042aa80_smt",
               "parts": [
                 {
-                  "id": "TEST.2.2.2-m1_custom",
+                  "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2958,19 +2958,19 @@
                   "prose": "Änderungen werden sporadisch in persönlichen Notizen festgehalten.",
                   "parts": [
                     {
-                      "id": "TEST.2.2.2-m1_custom_gdn",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Es gibt keine zentrale Ablage für die Dokumentation von geplanten Änderungen."
                     },
                     {
-                      "id": "TEST.2.2.2-m1_custom_asm",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung von E-Mail-Verläufen oder persönlichen Notizen zu Changes."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.2.2-m2_custom",
+                  "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2991,19 +2991,19 @@
                   "prose": "Zentrale, aber lückenhafte Dokumentation geplanter Änderungen.",
                   "parts": [
                     {
-                      "id": "TEST.2.2.2-m2_custom_gdn",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Änderungen werden in einem gemeinsamen Dokument gelistet, oft fehlen Details."
                     },
                     {
-                      "id": "TEST.2.2.2-m2_custom_asm",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenprüfung des zentralen Dokumentations-Ordners."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.2.2-m3_custom",
+                  "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3024,19 +3024,19 @@
                   "prose": "Änderungen und Tests SOLLTE die geplanten Änderungen dokumentieren.",
                   "parts": [
                     {
-                      "id": "TEST.2.2.2-m3_custom_gdn",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellung eines standardisierten Change-Dokuments für jedes Vorhaben inklusive Zielsetzung."
                     },
                     {
-                      "id": "TEST.2.2.2-m3_custom_asm",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der durchgeführten Änderungen mit den vorhandenen Dokumenten im Ticketsystem."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.2.2-m4_custom",
+                  "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3057,19 +3057,19 @@
                   "prose": "Detaillierte Dokumentation inklusive Rollback-Plan und Erfolgskriterien.",
                   "parts": [
                     {
-                      "id": "TEST.2.2.2-m4_custom_gdn",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Jede Dokumentation muss zwingend Schritte zur Wiederherstellung enthalten."
                     },
                     {
-                      "id": "TEST.2.2.2-m4_custom_asm",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Dokumente auf Vollständigkeit der Rollback-Sektion."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.2.2-m5_custom",
+                  "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3090,12 +3090,12 @@
                   "prose": "Automatisierte Generierung der Dokumentation aus Infrastructure-as-Code (IaC).",
                   "parts": [
                     {
-                      "id": "TEST.2.2.2-m5_custom_gdn",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Dokumentation ist integraler Bestandteil des Codes und wird automatisch exportiert."
                     },
                     {
-                      "id": "TEST.2.2.2-m5_custom_asm",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des generierten Wiki-Eintrags aus der CI/CD-Pipeline via API."
                     }

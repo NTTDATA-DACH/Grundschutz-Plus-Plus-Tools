@@ -49,41 +49,41 @@
           "text": "Baustein ORP.6 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe, NG-Baustein)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (Text des nutzergenerierten Bausteins (NG, NTT DATA), kein BSI-Text); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls. Prozess-Baustein ohne eigene Praktik in Grundschutz++; die Zielobjektkategorie ist nur informativ."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (Text des nutzergenerierten Bausteins (NG, NTT DATA), kein BSI-Text); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls. Prozess-Baustein ohne eigene Praktik in Grundschutz++; die Zielobjektkategorie ist nur informativ."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "BER.1.1",
-              "BER.1.1.1",
-              "BER.3.1",
-              "BER.3.16",
-              "BER.3.21",
-              "BER.3.22",
-              "BER.3.3",
-              "BER.3.4",
-              "BER.3.7",
-              "BER.4.1",
-              "BER.4.1.1",
-              "BER.4.1.2",
-              "BER.4.4",
-              "BER.4.4.1",
-              "BER.5.8",
-              "BER.5.9",
-              "BER.6.4",
-              "DET.3.1.2",
-              "DET.3.2.1",
-              "DET.3.4",
-              "DET.3.7",
-              "DLS.2.1",
-              "KONF.10.5",
-              "KONF.11.1",
-              "KONF.11.1.2",
-              "KONF.6.13",
-              "KONF.6.5"
+              "_16d497ce-da97-4c76-89a6-33f53a71d381",
+              "_552ed210-7580-4b3e-91f3-72f46b75406c",
+              "_0aec1964-0172-4194-836b-90fa6d8002ba",
+              "_78e70d76-b423-4707-a3c4-27f416fa7d14",
+              "_403fac1f-a78a-4548-858e-a06168253dea",
+              "_abdd8f32-ec02-491a-a39b-7b0b25a597ca",
+              "_6b065020-06dc-4be4-86f7-12371499a6c0",
+              "_744a1a50-616b-4092-91f6-b2b4b1b0aa01",
+              "_494391e7-774c-4cc4-b9ed-dc8ab652e83b",
+              "_0e1f4190-44ad-48f0-9504-781aef585ba0",
+              "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f",
+              "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf",
+              "_4123f246-95b2-4785-9714-17a5e68462c5",
+              "_4e815b01-7a59-4e8c-bbcc-e4998f342e68",
+              "_2b9ddd3e-5233-46f5-abca-1793b89e2809",
+              "_55b70084-f446-42af-908b-0f514a72f380",
+              "_af5ba77a-8d77-4a4f-8842-23ba9dedb829",
+              "_e7d500ff-393c-4c14-baed-c87b676efe5c",
+              "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84",
+              "_681494bd-8d1d-4b34-84f6-abab2f4ea751",
+              "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c",
+              "_8bbca369-db4c-421d-b930-f4257acc1b83",
+              "_7f01dfb0-75b6-4248-a852-16ebca5f1c45",
+              "_6bcd486c-909c-424c-9f78-35ed96588a5c",
+              "_7bf1392f-5c43-43da-bb36-498b8a678e28",
+              "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654",
+              "_ced10fd0-a74e-4376-8dac-f3381c6a9482"
             ]
           }
         ]
@@ -149,8 +149,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.1.1",
-                          "BER.1.1.1"
+                          "_16d497ce-da97-4c76-89a6-33f53a71d381",
+                          "_552ed210-7580-4b3e-91f3-72f46b75406c"
                         ]
                       }
                     ]
@@ -197,12 +197,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.1.1",
+                    "href": "#_16d497ce-da97-4c76-89a6-33f53a71d381",
                     "rel": "related",
                     "text": "BER.1.1 steht unter ORP.6.A1"
                   },
                   {
-                    "href": "#BER.1.1.1",
+                    "href": "#_552ed210-7580-4b3e-91f3-72f46b75406c",
                     "rel": "related",
                     "text": "BER.1.1.1 steht unter ORP.6.A1"
                   }
@@ -251,10 +251,10 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.3.22",
-                          "BER.5.9",
-                          "BER.6.4",
-                          "BER.3.16"
+                          "_abdd8f32-ec02-491a-a39b-7b0b25a597ca",
+                          "_55b70084-f446-42af-908b-0f514a72f380",
+                          "_af5ba77a-8d77-4a4f-8842-23ba9dedb829",
+                          "_78e70d76-b423-4707-a3c4-27f416fa7d14"
                         ]
                       }
                     ]
@@ -304,8 +304,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.4.1.1",
-                          "BER.4.1"
+                          "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f",
+                          "_0e1f4190-44ad-48f0-9504-781aef585ba0"
                         ]
                       }
                     ]
@@ -355,8 +355,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DLS.2.1",
-                          "BER.5.8"
+                          "_8bbca369-db4c-421d-b930-f4257acc1b83",
+                          "_2b9ddd3e-5233-46f5-abca-1793b89e2809"
                         ]
                       }
                     ]
@@ -364,7 +364,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.5.9",
+                    "href": "#_55b70084-f446-42af-908b-0f514a72f380",
                     "rel": "related",
                     "text": "BER.5.9 steht unter ORP.6.A3"
                   }
@@ -413,11 +413,11 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.3.4",
-                          "DET.3.2.1",
-                          "DET.3.1.2",
-                          "DET.3.4",
-                          "DET.3.7"
+                          "_744a1a50-616b-4092-91f6-b2b4b1b0aa01",
+                          "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84",
+                          "_e7d500ff-393c-4c14-baed-c87b676efe5c",
+                          "_681494bd-8d1d-4b34-84f6-abab2f4ea751",
+                          "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c"
                         ]
                       }
                     ]
@@ -477,12 +477,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.4.1",
+                    "href": "#_0e1f4190-44ad-48f0-9504-781aef585ba0",
                     "rel": "related",
                     "text": "BER.4.1 steht unter ORP.6.A4"
                   },
                   {
-                    "href": "#BER.4.1.1",
+                    "href": "#_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f",
                     "rel": "related",
                     "text": "BER.4.1.1 steht unter ORP.6.A4"
                   }
@@ -531,8 +531,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.3.7",
-                          "BER.3.1"
+                          "_494391e7-774c-4cc4-b9ed-dc8ab652e83b",
+                          "_0aec1964-0172-4194-836b-90fa6d8002ba"
                         ]
                       }
                     ]
@@ -582,8 +582,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.3.21",
-                          "KONF.11.1.2"
+                          "_403fac1f-a78a-4548-858e-a06168253dea",
+                          "_7bf1392f-5c43-43da-bb36-498b8a678e28"
                         ]
                       }
                     ]
@@ -633,7 +633,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.4.4"
+                          "_4123f246-95b2-4785-9714-17a5e68462c5"
                         ]
                       }
                     ]
@@ -683,8 +683,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.6.13",
-                          "KONF.6.5"
+                          "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654",
+                          "_ced10fd0-a74e-4376-8dac-f3381c6a9482"
                         ]
                       }
                     ]
@@ -747,7 +747,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.4.1.2"
+                          "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf"
                         ]
                       }
                     ]
@@ -755,12 +755,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.4.1",
+                    "href": "#_0e1f4190-44ad-48f0-9504-781aef585ba0",
                     "rel": "related",
                     "text": "BER.4.1 steht unter ORP.6.A4"
                   },
                   {
-                    "href": "#DET.3.1.2",
+                    "href": "#_e7d500ff-393c-4c14-baed-c87b676efe5c",
                     "rel": "related",
                     "text": "DET.3.1.2 steht unter ORP.6.A6"
                   }
@@ -809,8 +809,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.4.4.1",
-                          "KONF.10.5"
+                          "_4e815b01-7a59-4e8c-bbcc-e4998f342e68",
+                          "_7f01dfb0-75b6-4248-a852-16ebca5f1c45"
                         ]
                       }
                     ]
@@ -818,7 +818,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.4.4",
+                    "href": "#_4123f246-95b2-4785-9714-17a5e68462c5",
                     "rel": "related",
                     "text": "BER.4.4 steht unter ORP.6.A10"
                   }
@@ -867,7 +867,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.3.3"
+                          "_6b065020-06dc-4be4-86f7-12371499a6c0"
                         ]
                       }
                     ]
@@ -875,7 +875,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.4.1",
+                    "href": "#_0e1f4190-44ad-48f0-9504-781aef585ba0",
                     "rel": "related",
                     "text": "BER.4.1 steht unter ORP.6.A4"
                   }
@@ -921,7 +921,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.3.1",
+                    "href": "#_0aec1964-0172-4194-836b-90fa6d8002ba",
                     "rel": "related",
                     "text": "BER.3.1 steht unter ORP.6.A8"
                   }
@@ -970,7 +970,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.11.1"
+                          "_6bcd486c-909c-424c-9f78-35ed96588a5c"
                         ]
                       }
                     ]
@@ -978,12 +978,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.3.21",
+                    "href": "#_403fac1f-a78a-4548-858e-a06168253dea",
                     "rel": "related",
-                    "text": "BER.3.21 steht unter ORP.6.A9"
+                    "text": "BER.3.17 steht unter ORP.6.A9"
                   },
                   {
-                    "href": "#KONF.11.1.2",
+                    "href": "#_7bf1392f-5c43-43da-bb36-498b8a678e28",
                     "rel": "related",
                     "text": "KONF.11.1.2 steht unter ORP.6.A9"
                   }
@@ -997,15 +997,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -1033,14 +1033,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "BER.1.1",
+          "control-id": "_16d497ce-da97-4c76-89a6-33f53a71d381",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.1.1_stm",
+              "by-id": "_16d497ce-da97-4c76-89a6-33f53a71d381_smt",
               "parts": [
                 {
-                  "id": "BER.1.1-m1_custom",
+                  "id": "_16d497ce-da97-4c76-89a6-33f53a71d381-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1061,19 +1061,19 @@
                   "prose": "Es existieren informelle Absprachen zur Vergabe von Berechtigungen.",
                   "parts": [
                     {
-                      "id": "BER.1.1-m1_custom_gdn",
+                      "id": "_16d497ce-da97-4c76-89a6-33f53a71d381-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Dokumentieren Sie erste mündliche Absprachen in einfachen Textdateien."
                     },
                     {
-                      "id": "BER.1.1-m1_custom_asm",
+                      "id": "_16d497ce-da97-4c76-89a6-33f53a71d381-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung der Administratoren zu gelebten Praktiken. Manueller Check einzelner User-Rechte."
                     }
                   ]
                 },
                 {
-                  "id": "BER.1.1-m2_custom",
+                  "id": "_16d497ce-da97-4c76-89a6-33f53a71d381-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1094,19 +1094,19 @@
                   "prose": "Es gibt einfache, schriftlich fixierte Grundregeln für das IAM.",
                   "parts": [
                     {
-                      "id": "BER.1.1-m2_custom_gdn",
+                      "id": "_16d497ce-da97-4c76-89a6-33f53a71d381-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Office-Dokumente zur Festhaltung von Rollendefinitionen."
                     },
                     {
-                      "id": "BER.1.1-m2_custom_asm",
+                      "id": "_16d497ce-da97-4c76-89a6-33f53a71d381-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der vorhandenen IAM-Leitlinien. Abgleich mit einer Stichprobe an Nutzerkonten."
                     }
                   ]
                 },
                 {
-                  "id": "BER.1.1-m3_custom",
+                  "id": "_16d497ce-da97-4c76-89a6-33f53a71d381-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1127,19 +1127,19 @@
                   "prose": "Berechtigung MUSS Verfahren und Regelungen zum Identitäts- und Berechtigungsmanagement verankern.",
                   "parts": [
                     {
-                      "id": "BER.1.1-m3_custom_gdn",
+                      "id": "_16d497ce-da97-4c76-89a6-33f53a71d381-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Etablieren Sie formale Prozesse für die Beantragung, Genehmigung und Entzug von Rechten."
                     },
                     {
-                      "id": "BER.1.1-m3_custom_asm",
+                      "id": "_16d497ce-da97-4c76-89a6-33f53a71d381-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des IAM-Konzepts. Check: 'find /policies -name iam_concept.pdf'."
                     }
                   ]
                 },
                 {
-                  "id": "BER.1.1-m4_custom",
+                  "id": "_16d497ce-da97-4c76-89a6-33f53a71d381-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1160,19 +1160,19 @@
                   "prose": "Das IAM-Verfahren ist toolgestützt und sieht regelmäßige Rezertifizierungen vor.",
                   "parts": [
                     {
-                      "id": "BER.1.1-m4_custom_gdn",
+                      "id": "_16d497ce-da97-4c76-89a6-33f53a71d381-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie ein IAM-System zur Workflow-Steuerung."
                     },
                     {
-                      "id": "BER.1.1-m4_custom_asm",
+                      "id": "_16d497ce-da97-4c76-89a6-33f53a71d381-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Workflow-Logs im IAM-Tool. Skript: 'grep \"rezertifiziert\" /var/log/iam_audit.log'."
                     }
                   ]
                 },
                 {
-                  "id": "BER.1.1-m5_custom",
+                  "id": "_16d497ce-da97-4c76-89a6-33f53a71d381-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1193,12 +1193,12 @@
                   "prose": "IAM-Regelungen werden als 'Policy-as-Code' automatisiert durchgesetzt.",
                   "parts": [
                     {
-                      "id": "BER.1.1-m5_custom_gdn",
+                      "id": "_16d497ce-da97-4c76-89a6-33f53a71d381-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie IAM in Ihre CI/CD-Pipelines mittels Open Policy Agent (OPA)."
                     },
                     {
-                      "id": "BER.1.1-m5_custom_asm",
+                      "id": "_16d497ce-da97-4c76-89a6-33f53a71d381-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der Git-Historie der Policies. Automatisierter Test gegen OPA-Regelsätze."
                     }
@@ -1226,14 +1226,14 @@
           ]
         },
         {
-          "control-id": "BER.1.1.1",
+          "control-id": "_552ed210-7580-4b3e-91f3-72f46b75406c",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.1.1.1_stm",
+              "by-id": "_552ed210-7580-4b3e-91f3-72f46b75406c_smt",
               "parts": [
                 {
-                  "id": "BER.1.1.1-m1_custom",
+                  "id": "_552ed210-7580-4b3e-91f3-72f46b75406c-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1254,19 +1254,19 @@
                   "prose": "Verfahren sind lückenhaft auf verschiedenen Datenträgern skizziert.",
                   "parts": [
                     {
-                      "id": "BER.1.1.1-m1_custom_gdn",
+                      "id": "_552ed210-7580-4b3e-91f3-72f46b75406c-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Sammeln Sie alle vorhandenen Notizen in einem zentralen Ordner."
                     },
                     {
-                      "id": "BER.1.1.1-m1_custom_asm",
+                      "id": "_552ed210-7580-4b3e-91f3-72f46b75406c-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Suche nach IAM-bezogenen Dokumenten auf Filesharen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.1.1.1-m2_custom",
+                  "id": "_552ed210-7580-4b3e-91f3-72f46b75406c-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1287,19 +1287,19 @@
                   "prose": "Die Dokumentation liegt strukturiert, aber manuell gepflegt vor.",
                   "parts": [
                     {
-                      "id": "BER.1.1.1-m2_custom_gdn",
+                      "id": "_552ed210-7580-4b3e-91f3-72f46b75406c-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie ein Wiki-System zur Pflege der IAM-Dokumentation."
                     },
                     {
-                      "id": "BER.1.1.1-m2_custom_asm",
+                      "id": "_552ed210-7580-4b3e-91f3-72f46b75406c-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Aktualität der Wiki-Einträge via Versionshistorie."
                     }
                   ]
                 },
                 {
-                  "id": "BER.1.1.1-m3_custom",
+                  "id": "_552ed210-7580-4b3e-91f3-72f46b75406c-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1320,19 +1320,19 @@
                   "prose": "Berechtigung MUSS die Verfahren und Regelungen dokumentieren.",
                   "parts": [
                     {
-                      "id": "BER.1.1.1-m3_custom_gdn",
+                      "id": "_552ed210-7580-4b3e-91f3-72f46b75406c-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Sicherstellen, dass alle IAM-Prozesse schriftlich und nachvollziehbar dokumentiert sind."
                     },
                     {
-                      "id": "BER.1.1.1-m3_custom_asm",
+                      "id": "_552ed210-7580-4b3e-91f3-72f46b75406c-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Vollständigkeitsprüfung der Dokumentation gegen die BSI-Anforderungen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.1.1.1-m4_custom",
+                  "id": "_552ed210-7580-4b3e-91f3-72f46b75406c-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1353,19 +1353,19 @@
                   "prose": "Die Dokumentation ist versioniert und mit dem Change-Management verknüpft.",
                   "parts": [
                     {
-                      "id": "BER.1.1.1-m4_custom_gdn",
+                      "id": "_552ed210-7580-4b3e-91f3-72f46b75406c-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Versionsverwaltungssysteme wie Git für die Dokumentenablage."
                     },
                     {
-                      "id": "BER.1.1.1-m4_custom_asm",
+                      "id": "_552ed210-7580-4b3e-91f3-72f46b75406c-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Commit-Logs: 'git log -- /docs/iam_prozesse.md'."
                     }
                   ]
                 },
                 {
-                  "id": "BER.1.1.1-m5_custom",
+                  "id": "_552ed210-7580-4b3e-91f3-72f46b75406c-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1386,12 +1386,12 @@
                   "prose": "Maschinenlesbare Dokumentation ermöglicht automatisierte Compliance-Checks.",
                   "parts": [
                     {
-                      "id": "BER.1.1.1-m5_custom_gdn",
+                      "id": "_552ed210-7580-4b3e-91f3-72f46b75406c-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwenden Sie NIST OSCAL zur Modellierung der IAM-Verfahren."
                     },
                     {
-                      "id": "BER.1.1.1-m5_custom_asm",
+                      "id": "_552ed210-7580-4b3e-91f3-72f46b75406c-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der OSCAL-Dateien gegen JSON-Schemas: 'oscal-cli validate iam_doc.json'."
                     }
@@ -1419,14 +1419,14 @@
           ]
         },
         {
-          "control-id": "BER.3.1",
+          "control-id": "_0aec1964-0172-4194-836b-90fa6d8002ba",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.3.1_stm",
+              "by-id": "_0aec1964-0172-4194-836b-90fa6d8002ba_smt",
               "parts": [
                 {
-                  "id": "BER.3.1-m1_custom",
+                  "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1447,19 +1447,19 @@
                   "prose": "Die Verwaltung von Zugangskonten erfolgt dezentral in jedem einzelnen System.",
                   "parts": [
                     {
-                      "id": "BER.3.1-m1_custom_gdn",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Minimieren Sie die Anzahl unterschiedlicher Administrationsstellen."
                     },
                     {
-                      "id": "BER.3.1-m1_custom_asm",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Anzahl der unabh&auml;ngigen Nutzerwaltungen ermitteln."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.1-m2_custom",
+                  "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1480,19 +1480,19 @@
                   "prose": "Einige Systeme nutzen einen gemeinsamen LDAP-Verzeichnisdienst.",
                   "parts": [
                     {
-                      "id": "BER.3.1-m2_custom_gdn",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Binden Sie m&ouml;glichst viele Systeme an ein zentrales Verzeichnis an."
                     },
                     {
-                      "id": "BER.3.1-m2_custom_asm",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Pr&uuml;fung der LDAP-Anbindungseinstellungen in Stichproben."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.1-m3_custom",
+                  "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1513,19 +1513,19 @@
                   "prose": "Berechtigung SOLLTE ein zentrales Managementsystem für Zugangskonten installieren.",
                   "parts": [
                     {
-                      "id": "BER.3.1-m3_custom_gdn",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Setzen Sie ein zentrales IAM-System f&uuml;r alle wesentlichen IT-Systeme ein."
                     },
                     {
-                      "id": "BER.3.1-m3_custom_asm",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Pr&uuml;fung der Architektur des zentralen Managementsystems."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.1-m4_custom",
+                  "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1546,19 +1546,19 @@
                   "prose": "Das zentrale Management umfasst SSO und Multi-Faktor-Authentifizierung.",
                   "parts": [
                     {
-                      "id": "BER.3.1-m4_custom_gdn",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie Single-Sign-On (SSO) zur Reduktion der Passwortlast."
                     },
                     {
-                      "id": "BER.3.1-m4_custom_asm",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Verifikation der SSO-Funktionalit&auml;t &uuml;ber verschiedene Applikationen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.1-m5_custom",
+                  "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1579,12 +1579,12 @@
                   "prose": "Eine Unified Identity Fabric bietet zentrale Kontrolle &uuml;ber alle Cloud- und On-Prem-Systeme.",
                   "parts": [
                     {
-                      "id": "BER.3.1-m5_custom_gdn",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie moderne Standards wie SCIM zur system&uuml;bergreifenden Provisionierung."
                     },
                     {
-                      "id": "BER.3.1-m5_custom_asm",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Pr&uuml;fung der SCIM-Endpunkte und Synchronisationslatenz."
                     }
@@ -1612,14 +1612,14 @@
           ]
         },
         {
-          "control-id": "BER.3.16",
+          "control-id": "_78e70d76-b423-4707-a3c4-27f416fa7d14",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.3.16_stm",
+              "by-id": "_78e70d76-b423-4707-a3c4-27f416fa7d14_smt",
               "parts": [
                 {
-                  "id": "BER.3.16-m1_custom",
+                  "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1640,19 +1640,19 @@
                   "prose": "Gruppenkonten existieren informell für geteilte Aufgabenbereiche.",
                   "parts": [
                     {
-                      "id": "BER.3.16-m1_custom_gdn",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Dokumentieren Sie die aktuell genutzten Gruppenkonten."
                     },
                     {
-                      "id": "BER.3.16-m1_custom_asm",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der Passwortliste auf generische Konten."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.16-m2_custom",
+                  "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1673,19 +1673,19 @@
                   "prose": "Gruppenkonten sind offiziell nur in Ausnahmefällen gestattet.",
                   "parts": [
                     {
-                      "id": "BER.3.16-m2_custom_gdn",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie eine Liste erlaubter Ausnahmen für Gruppenkonten."
                     },
                     {
-                      "id": "BER.3.16-m2_custom_asm",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Ausnahmegenehmigungen. Check: 'getent passwd' nach Aliasen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.16-m3_custom",
+                  "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1706,19 +1706,19 @@
                   "prose": "Berechtigung SOLLTE Gruppenkonten im Regelbetrieb untersagen.",
                   "parts": [
                     {
-                      "id": "BER.3.16-m3_custom_gdn",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Vermeiden Sie die Nutzung von Konten durch mehrere Personen im Alltagsbetrieb."
                     },
                     {
-                      "id": "BER.3.16-m3_custom_asm",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Durchsicht der Benutzerkonten im Verzeichnisdienst auf Mehrfachnutzung."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.16-m4_custom",
+                  "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1739,19 +1739,19 @@
                   "prose": "Technische Sperren verhindern die Anmeldung an generischen Konten im Regelnetz.",
                   "parts": [
                     {
-                      "id": "BER.3.16-m4_custom_gdn",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Setzen Sie Kontenrichtlinien ein, die generische Namen blockieren."
                     },
                     {
-                      "id": "BER.3.16-m4_custom_asm",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Versuch der Anmeldung mit einem Gruppenkonto. Prüfung der GPO."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.16-m5_custom",
+                  "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1772,12 +1772,12 @@
                   "prose": "Ein Zero-Trust-Modell erzwingt strikt personenbezogene Identitäten ohne Ausnahmen.",
                   "parts": [
                     {
-                      "id": "BER.3.16-m5_custom_gdn",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwenden Sie Hardware-Token, die an eine physische Person gebunden sind."
                     },
                     {
-                      "id": "BER.3.16-m5_custom_asm",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Authentifizierungslogs auf hardwaregebundene Identitätssignale."
                     }
@@ -1792,21 +1792,21 @@
                   "name": "ed23-anforderung",
                   "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                   "value": "ORP.6.A3",
-                  "remarks": "Herkunft: KI-Vorschlag (intersects-with, Konfidenz mittel, Checker fraglich): BER.3.16 untersagt Gruppenkonten im Regelbetrieb; das initiale Root-Konto ist ein nicht personengebundenes Konto und fällt im Regelbetrieb unter dieses Verbot."
+                  "remarks": "Herkunft: KI-Vorschlag (intersects-with, Konfidenz mittel, Checker fraglich): BER.3.5.1 untersagt Gruppenkonten im Regelbetrieb; das initiale Root-Konto ist ein nicht personengebundenes Konto und fällt im Regelbetrieb unter dieses Verbot."
                 }
               ]
             }
           ]
         },
         {
-          "control-id": "BER.3.21",
+          "control-id": "_403fac1f-a78a-4548-858e-a06168253dea",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.3.21_stm",
+              "by-id": "_403fac1f-a78a-4548-858e-a06168253dea_smt",
               "parts": [
                 {
-                  "id": "BER.3.21-m1_custom",
+                  "id": "_403fac1f-a78a-4548-858e-a06168253dea-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1827,19 +1827,19 @@
                   "prose": "Dienstkonten-Passwörter werden manuell und in unregelmäßigen Abständen geändert.",
                   "parts": [
                     {
-                      "id": "BER.3.21-m1_custom_gdn",
+                      "id": "_403fac1f-a78a-4548-858e-a06168253dea-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie eine Liste aller Dienstkonten und ändern Sie deren Passwörter bei Bedarf."
                     },
                     {
-                      "id": "BER.3.21-m1_custom_asm",
+                      "id": "_403fac1f-a78a-4548-858e-a06168253dea-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Einsichtnahme in die Liste der Dienstkonten und Prüfung des letzten Änderungsdatums."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.21-m2_custom",
+                  "id": "_403fac1f-a78a-4548-858e-a06168253dea-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1860,19 +1860,19 @@
                   "prose": "Passwörter für Dienstkonten unterliegen einer dokumentierten Richtlinie, werden aber manuell verwaltet.",
                   "parts": [
                     {
-                      "id": "BER.3.21-m2_custom_gdn",
+                      "id": "_403fac1f-a78a-4548-858e-a06168253dea-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Legen Sie feste Intervalle für die manuelle Rotation von Dienstkonten-Passwörtern fest."
                     },
                     {
-                      "id": "BER.3.21-m2_custom_asm",
+                      "id": "_403fac1f-a78a-4548-858e-a06168253dea-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Änderungslogs der Dienstkonten in der Benutzerverwaltung."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.21-m3_custom",
+                  "id": "_403fac1f-a78a-4548-858e-a06168253dea-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1893,19 +1893,19 @@
                   "prose": "Berechtigung für Hostsysteme SOLLTE eine automatische Verwaltung der Zugangsdaten von Dienste-Konten aktivieren.",
                   "parts": [
                     {
-                      "id": "BER.3.21-m3_custom_gdn",
+                      "id": "_403fac1f-a78a-4548-858e-a06168253dea-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie Mechanismen, die Passwörter für Dienste ohne menschliches Eingreifen rotieren."
                     },
                     {
-                      "id": "BER.3.21-m3_custom_asm",
+                      "id": "_403fac1f-a78a-4548-858e-a06168253dea-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Funktionstest der automatischen Passwortänderung und Prüfung der Konfigurationsparameter."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.21-m4_custom",
+                  "id": "_403fac1f-a78a-4548-858e-a06168253dea-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1926,19 +1926,19 @@
                   "prose": "Zentrale Verwaltung von Dienstkonten über Group Managed Service Accounts (gMSA) oder vergleichbare Tools.",
                   "parts": [
                     {
-                      "id": "BER.3.21-m4_custom_gdn",
+                      "id": "_403fac1f-a78a-4548-858e-a06168253dea-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Technologien, bei denen das Passwort vom Verzeichnisdienst automatisch verwaltet wird."
                     },
                     {
-                      "id": "BER.3.21-m4_custom_asm",
+                      "id": "_403fac1f-a78a-4548-858e-a06168253dea-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Active Directory Objekte auf den Typ 'msDS-GroupManagedServiceAccount'."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.21-m5_custom",
+                  "id": "_403fac1f-a78a-4548-858e-a06168253dea-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1959,12 +1959,12 @@
                   "prose": "Vollständige PAM-Integration mit dynamischer 'Just-in-Time' Credential-Zuweisung für alle Dienste.",
                   "parts": [
                     {
-                      "id": "BER.3.21-m5_custom_gdn",
+                      "id": "_403fac1f-a78a-4548-858e-a06168253dea-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie eine Vault-Lösung (z.B. HashiCorp Vault), die Credentials zur Laufzeit injiziert."
                     },
                     {
-                      "id": "BER.3.21-m5_custom_asm",
+                      "id": "_403fac1f-a78a-4548-858e-a06168253dea-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der API-Zugriffe und automatisierten Rotations-Events in der Vault-Instanz."
                     }
@@ -1992,14 +1992,14 @@
           ]
         },
         {
-          "control-id": "BER.3.22",
+          "control-id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.3.22_stm",
+              "by-id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca_smt",
               "parts": [
                 {
-                  "id": "BER.3.22-m1_custom",
+                  "id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2020,19 +2020,19 @@
                   "prose": "Ein Notfallpasswort ist in einem physischen Tresor hinterlegt.",
                   "parts": [
                     {
-                      "id": "BER.3.22-m1_custom_gdn",
+                      "id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Dokumentieren Sie den Ort des physischen Umschlags."
                     },
                     {
-                      "id": "BER.3.22-m1_custom_asm",
+                      "id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung des Tresors und des ungeöffneten Umschlags."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.22-m2_custom",
+                  "id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2053,19 +2053,19 @@
                   "prose": "Dedizierte 'Break-Glass'-Accounts sind im System angelegt aber deaktiviert.",
                   "parts": [
                     {
-                      "id": "BER.3.22-m2_custom_gdn",
+                      "id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie Konten, die nur im Notfall aktiviert werden."
                     },
                     {
-                      "id": "BER.3.22-m2_custom_asm",
+                      "id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Kontenliste auf deaktivierte Notfall-User."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.22-m3_custom",
+                  "id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2086,19 +2086,19 @@
                   "prose": "Berechtigung KANN Notfallzugangskonten installieren.",
                   "parts": [
                     {
-                      "id": "BER.3.22-m3_custom_gdn",
+                      "id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Installation dient der Aufrechterhaltung des Betriebs in Krisenfällen."
                     },
                     {
-                      "id": "BER.3.22-m3_custom_asm",
+                      "id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Verifikation der Existenz und Dokumentation der Notfallzugänge."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.22-m4_custom",
+                  "id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2119,19 +2119,19 @@
                   "prose": "Notfallzugänge sind durch eine 4-Augen-Freigabe technisch geschützt.",
                   "parts": [
                     {
-                      "id": "BER.3.22-m4_custom_gdn",
+                      "id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Systeme, die zwei Keys zur Aktivierung benötigen."
                     },
                     {
-                      "id": "BER.3.22-m4_custom_asm",
+                      "id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Test der Aktivierungsprozedur unter Aufsicht."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.22-m5_custom",
+                  "id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2152,12 +2152,12 @@
                   "prose": "Zentrale PAM-Systeme verwalten Notfallzugriffe mit automatischer Alarmierung.",
                   "parts": [
                     {
-                      "id": "BER.3.22-m5_custom_gdn",
+                      "id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie Notfall-Logins in das SIEM für sofortiges Alerting."
                     },
                     {
-                      "id": "BER.3.22-m5_custom_asm",
+                      "id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der SIEM-Regeln bei Nutzung des Notfallkontos."
                     }
@@ -2179,14 +2179,14 @@
           ]
         },
         {
-          "control-id": "BER.3.3",
+          "control-id": "_6b065020-06dc-4be4-86f7-12371499a6c0",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.3.3_stm",
+              "by-id": "_6b065020-06dc-4be4-86f7-12371499a6c0_smt",
               "parts": [
                 {
-                  "id": "BER.3.3-m1_custom",
+                  "id": "_6b065020-06dc-4be4-86f7-12371499a6c0-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2207,19 +2207,19 @@
                   "prose": "Mehrere IT-Mitarbeiter haben volle Rechte zur Kontenverwaltung.",
                   "parts": [
                     {
-                      "id": "BER.3.3-m1_custom_gdn",
+                      "id": "_6b065020-06dc-4be4-86f7-12371499a6c0-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Beschränken Sie die Anzahl der Personen mit Admin-Rechten manuell."
                     },
                     {
-                      "id": "BER.3.3-m1_custom_asm",
+                      "id": "_6b065020-06dc-4be4-86f7-12371499a6c0-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Mitgliederliste der Gruppe 'Domain Admins'."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.3-m2_custom",
+                  "id": "_6b065020-06dc-4be4-86f7-12371499a6c0-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2240,19 +2240,19 @@
                   "prose": "Die Verwaltung ist auf eine definierte Gruppe von Administratoren begrenzt.",
                   "parts": [
                     {
-                      "id": "BER.3.3-m2_custom_gdn",
+                      "id": "_6b065020-06dc-4be4-86f7-12371499a6c0-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Trennen Sie Benutzer- und Administrationskonten strikt."
                     },
                     {
-                      "id": "BER.3.3-m2_custom_asm",
+                      "id": "_6b065020-06dc-4be4-86f7-12371499a6c0-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Check: 'net localgroup administrators' auf Windows-Systemen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.3-m3_custom",
+                  "id": "_6b065020-06dc-4be4-86f7-12371499a6c0-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2273,19 +2273,19 @@
                   "prose": "Berechtigung SOLLTE das Management von Zugangskonten auf Administrierende einschränken.",
                   "parts": [
                     {
-                      "id": "BER.3.3-m3_custom_gdn",
+                      "id": "_6b065020-06dc-4be4-86f7-12371499a6c0-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Nur autorisiertes Personal darf Änderungen an Identitäten vornehmen."
                     },
                     {
-                      "id": "BER.3.3-m3_custom_asm",
+                      "id": "_6b065020-06dc-4be4-86f7-12371499a6c0-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Audit der Rollenzuweisungen im zentralen Verzeichnisdienst."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.3-m4_custom",
+                  "id": "_6b065020-06dc-4be4-86f7-12371499a6c0-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2306,19 +2306,19 @@
                   "prose": "Rollenbasierte Zugriffskontrolle (RBAC) schränkt Admin-Tätigkeiten granular ein.",
                   "parts": [
                     {
-                      "id": "BER.3.3-m4_custom_gdn",
+                      "id": "_6b065020-06dc-4be4-86f7-12371499a6c0-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Vergeben Sie nur Rechte für spezifische OU-Bereiche oder Funktionen."
                     },
                     {
-                      "id": "BER.3.3-m4_custom_asm",
+                      "id": "_6b065020-06dc-4be4-86f7-12371499a6c0-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der delegierten Berechtigungen in den AD-Eigenschaften."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.3-m5_custom",
+                  "id": "_6b065020-06dc-4be4-86f7-12371499a6c0-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2339,12 +2339,12 @@
                   "prose": "Just-in-Time (JIT) Administration gewährt Rechte nur für die Dauer der Aufgabe.",
                   "parts": [
                     {
-                      "id": "BER.3.3-m5_custom_gdn",
+                      "id": "_6b065020-06dc-4be4-86f7-12371499a6c0-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Tools, die temporäre Admin-Rechte nach Genehmigung vergeben."
                     },
                     {
-                      "id": "BER.3.3-m5_custom_asm",
+                      "id": "_6b065020-06dc-4be4-86f7-12371499a6c0-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der JIT-Anforderungs-Logs und zeitlich begrenzter Gruppenmitgliedschaften."
                     }
@@ -2366,14 +2366,14 @@
           ]
         },
         {
-          "control-id": "BER.3.4",
+          "control-id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.3.4_stm",
+              "by-id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01_smt",
               "parts": [
                 {
-                  "id": "BER.3.4-m1_custom",
+                  "id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2394,19 +2394,19 @@
                   "prose": "Aktionen an Konten werden lokal in System-Logs aufgezeichnet.",
                   "parts": [
                     {
-                      "id": "BER.3.4-m1_custom_gdn",
+                      "id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass das Betriebssystem Log-Events generiert."
                     },
                     {
-                      "id": "BER.3.4-m1_custom_asm",
+                      "id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der Event-Anzeige oder von /var/log/auth.log."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.4-m2_custom",
+                  "id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2427,19 +2427,19 @@
                   "prose": "Wichtige Kontenänderungen werden an einen zentralen Syslog-Server gesendet.",
                   "parts": [
                     {
-                      "id": "BER.3.4-m2_custom_gdn",
+                      "id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Konfigurieren Sie zentrale Log-Weiterleitung für alle Domänencontroller."
                     },
                     {
-                      "id": "BER.3.4-m2_custom_asm",
+                      "id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Konfiguration der Log-Forwarder."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.4-m3_custom",
+                  "id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2460,19 +2460,19 @@
                   "prose": "Berechtigung SOLLTE Aktionen an Zugangskonten revisionsfähig protokollieren.",
                   "parts": [
                     {
-                      "id": "BER.3.4-m3_custom_gdn",
+                      "id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Protokollierung muss Manipulationen am Konto nachvollziehbar machen."
                     },
                     {
-                      "id": "BER.3.4-m3_custom_asm",
+                      "id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Audit der Log-Dateien auf Einträge zur Kontoerstellung und -löschung."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.4-m4_custom",
+                  "id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2493,19 +2493,19 @@
                   "prose": "Ein SIEM-System analysiert Kontenänderungen in Echtzeit auf Anomalien.",
                   "parts": [
                     {
-                      "id": "BER.3.4-m4_custom_gdn",
+                      "id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie Dashboards für Privileged Account Monitoring."
                     },
                     {
-                      "id": "BER.3.4-m4_custom_asm",
+                      "id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der SIEM-Alert-Historie bei Kontenänderungen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.4-m5_custom",
+                  "id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2526,12 +2526,12 @@
                   "prose": "Protokolle werden manipulationssicher auf WORM-Speichern archiviert.",
                   "parts": [
                     {
-                      "id": "BER.3.4-m5_custom_gdn",
+                      "id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Erzwingen Sie kryptografische Signierung aller Identitäts-Logs."
                     },
                     {
-                      "id": "BER.3.4-m5_custom_asm",
+                      "id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Verifikation der Unveränderbarkeit der Archiv-Logs."
                     }
@@ -2553,14 +2553,14 @@
           ]
         },
         {
-          "control-id": "BER.3.7",
+          "control-id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.3.7_stm",
+              "by-id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b_smt",
               "parts": [
                 {
-                  "id": "BER.3.7-m1_custom",
+                  "id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2581,19 +2581,19 @@
                   "prose": "Anwendungen nutzen isolierte lokale Benutzerdatenbanken ohne zentrale Steuerung.",
                   "parts": [
                     {
-                      "id": "BER.3.7-m1_custom_gdn",
+                      "id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Einzelne Passw&ouml;rter pro App f&uuml;hren zu Schatten-IT und schwachen Credentials."
                     },
                     {
-                      "id": "BER.3.7-m1_custom_asm",
+                      "id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Manuelle Sichtpr&uuml;fung der Benutzerverwaltung in der App-Oberfl&auml;che."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.7-m2_custom",
+                  "id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2614,19 +2614,19 @@
                   "prose": "Anbindungen an Verzeichnisdienste wie LDAP erfolgen manuell und punktuell.",
                   "parts": [
                     {
-                      "id": "BER.3.7-m2_custom_gdn",
+                      "id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Basis-Integration ohne Single-Sign-On-Erlebnis f&uuml;r den Anwender."
                     },
                     {
-                      "id": "BER.3.7-m2_custom_asm",
+                      "id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Pr&uuml;fung der Konfigurationsdateien auf LDAP-Parameter via `grep -i \"ldap\" config.yaml`."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.7-m3_custom",
+                  "id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2647,19 +2647,19 @@
                   "prose": "Berechtigung für Anwendungen SOLLTE die Anmeldung über einen zentralen Identitätsprovider aktivieren.",
                   "parts": [
                     {
-                      "id": "BER.3.7-m3_custom_gdn",
+                      "id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Zentrale Instanzen reduzieren die Angriffsfl&auml;che und vereinfachen das Identity Management."
                     },
                     {
-                      "id": "BER.3.7-m3_custom_asm",
+                      "id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der OIDC/SAML-Konfiguration gegen den IdP (z.B. Keycloak)."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.7-m4_custom",
+                  "id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2680,19 +2680,19 @@
                   "prose": "Zentrale Anmeldung wird durch Multi-Faktor-Authentisierung (MFA) und automatisches Provisioning erg&auml;nzt.",
                   "parts": [
                     {
-                      "id": "BER.3.7-m4_custom_gdn",
+                      "id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von SCIM zur automatischen Synchronisierung von Benutzerberechtigungen."
                     },
                     {
-                      "id": "BER.3.7-m4_custom_asm",
+                      "id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Audit der SCIM-Logs und MFA-Erzwingung im IdP-Dashboard."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.7-m5_custom",
+                  "id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2713,12 +2713,12 @@
                   "prose": "Single-Sign-On ist in eine Zero-Trust-Architektur mit adaptiver Risikoanalyse eingebettet.",
                   "parts": [
                     {
-                      "id": "BER.3.7-m5_custom_gdn",
+                      "id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Automatisierte Sperrung bei Verhaltensanomalien durch den IdP."
                     },
                     {
-                      "id": "BER.3.7-m5_custom_asm",
+                      "id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Simuliere Login von unbekannter IP; pr&uuml;fe automatische MFA-Aufforderung via IdP-API."
                     }
@@ -2740,14 +2740,14 @@
           ]
         },
         {
-          "control-id": "BER.4.1",
+          "control-id": "_0e1f4190-44ad-48f0-9504-781aef585ba0",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.4.1_stm",
+              "by-id": "_0e1f4190-44ad-48f0-9504-781aef585ba0_smt",
               "parts": [
                 {
-                  "id": "BER.4.1-m1_custom",
+                  "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2768,19 +2768,19 @@
                   "prose": "Berechtigungen werden grob nach Funktionsgruppen (z. B. Admin/User) vergeben.",
                   "parts": [
                     {
-                      "id": "BER.4.1-m1_custom_gdn",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Vermeiden Sie die Vergabe von Vollzugriff für alle Benutzer."
                     },
                     {
-                      "id": "BER.4.1-m1_custom_asm",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie, ob Benutzer unnötig über Administratorrechte verfügen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1-m2_custom",
+                  "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2801,19 +2801,19 @@
                   "prose": "Berechtigungen orientieren sich grundlegend an den Aufgabenbereichen der Mitarbeiter.",
                   "parts": [
                     {
-                      "id": "BER.4.1-m2_custom_gdn",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie einfache Aufgabenbeschreibungen zur Berechtigungsvergabe."
                     },
                     {
-                      "id": "BER.4.1-m2_custom_asm",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Vergleichen Sie Stellenbeschreibungen mit den tatsächlichen IT-Berechtigungen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1-m3_custom",
+                  "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2834,19 +2834,19 @@
                   "prose": "Berechtigung SOLLTE die Vergabe von Berechtigungen nach dem Prinzip der geringsten Berechtigungen einschränken.",
                   "parts": [
                     {
-                      "id": "BER.4.1-m3_custom_gdn",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Jeder Benutzer darf nur Zugriff auf Daten und Funktionen haben, die für seine Aufgabe zwingend nötig sind."
                     },
                     {
-                      "id": "BER.4.1-m3_custom_asm",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Auditieren Sie Stichproben der Berechtigungskonfigurationen auf Übermaß."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1-m4_custom",
+                  "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2867,19 +2867,19 @@
                   "prose": "Granulare Berechtigungsprofile minimieren den Zugriff auf das technisch notwendige Minimum.",
                   "parts": [
                     {
-                      "id": "BER.4.1-m4_custom_gdn",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie regelmäßige Least-Privilege-Audits durch."
                     },
                     {
-                      "id": "BER.4.1-m4_custom_asm",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Nutzen Sie automatisierte Tools zur Identifizierung ungenutzter Berechtigungen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1-m5_custom",
+                  "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2900,12 +2900,12 @@
                   "prose": "Ein 'Zero Trust'-Modell stellt sicher, dass Zugriffe dynamisch und nur bei Bedarf gewährt werden.",
                   "parts": [
                     {
-                      "id": "BER.4.1-m5_custom_gdn",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie Policy-as-Code zur Durchsetzung minimaler Rechte."
                     },
                     {
-                      "id": "BER.4.1-m5_custom_asm",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Durchsetzung der Policies über automatisierte Compliance-Scans."
                     }
@@ -2945,14 +2945,14 @@
           ]
         },
         {
-          "control-id": "BER.4.1.1",
+          "control-id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.4.1.1_stm",
+              "by-id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f_smt",
               "parts": [
                 {
-                  "id": "BER.4.1.1-m1_custom",
+                  "id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2973,19 +2973,19 @@
                   "prose": "Berechtigungen werden vereinzelt in Clustern oder durch Kopieren bestehender User vergeben.",
                   "parts": [
                     {
-                      "id": "BER.4.1.1-m1_custom_gdn",
+                      "id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Vermeiden Sie das Klonen von Benutzerkonten."
                     },
                     {
-                      "id": "BER.4.1.1-m1_custom_asm",
+                      "id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie, ob Berechtigungen individuell statt in Gruppen gepflegt werden."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1.1-m2_custom",
+                  "id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3006,19 +3006,19 @@
                   "prose": "Es existieren erste technische Gruppen für Kernanwendungen zur Berechtigungssteuerung.",
                   "parts": [
                     {
-                      "id": "BER.4.1.1-m2_custom_gdn",
+                      "id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Definieren Sie Standard-Gruppen in Ihrem Verzeichnisdienst."
                     },
                     {
-                      "id": "BER.4.1.1-m2_custom_asm",
+                      "id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Struktur der Gruppen im Active Directory oder LDAP."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1.1-m3_custom",
+                  "id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3039,19 +3039,19 @@
                   "prose": "Berechtigung SOLLTE Berechtigungen rollenbasiert zuweisen.",
                   "parts": [
                     {
-                      "id": "BER.4.1.1-m3_custom_gdn",
+                      "id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwenden Sie ein Rollenmodell (RBAC), um Berechtigungen strukturiert zu bündeln."
                     },
                     {
-                      "id": "BER.4.1.1-m3_custom_asm",
+                      "id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Auditieren Sie das Rollenkonzept und dessen Umsetzung im Zielsystem."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1.1-m4_custom",
+                  "id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3072,19 +3072,19 @@
                   "prose": "Ein zentrales IAM-System verwaltet hierarchische Rollen und steuert die Vererbung von Rechten.",
                   "parts": [
                     {
-                      "id": "BER.4.1.1-m4_custom_gdn",
+                      "id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Automatisieren Sie die Rollenzuweisung basierend auf Attributen."
                     },
                     {
-                      "id": "BER.4.1.1-m4_custom_asm",
+                      "id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Testen Sie die korrekte Rollenvererbung über API-Abfragen im IAM."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1.1-m5_custom",
+                  "id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3105,12 +3105,12 @@
                   "prose": "Dynamische, attributbasierte Zugriffskontrolle (ABAC) ergänzt RBAC für maximale Flexibilität.",
                   "parts": [
                     {
-                      "id": "BER.4.1.1-m5_custom_gdn",
+                      "id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Kontextinformationen für die Berechtigungsentscheidung."
                     },
                     {
-                      "id": "BER.4.1.1-m5_custom_asm",
+                      "id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizieren Sie die Einhaltung komplexer ABAC-Regeln in Testumgebungen."
                     }
@@ -3138,14 +3138,14 @@
           ]
         },
         {
-          "control-id": "BER.4.1.2",
+          "control-id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.4.1.2_stm",
+              "by-id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf_smt",
               "parts": [
                 {
-                  "id": "BER.4.1.2-m1_custom",
+                  "id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3166,19 +3166,19 @@
                   "prose": "Besondere Rechte werden manuell für einen kurzen Zeitraum gewährt und müssen händisch entzogen werden.",
                   "parts": [
                     {
-                      "id": "BER.4.1.2-m1_custom_gdn",
+                      "id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Dokumentieren Sie die Dauer temporärer Freischaltungen manuell."
                     },
                     {
-                      "id": "BER.4.1.2-m1_custom_asm",
+                      "id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie, ob temporäre Rechte nach Projektabschluss noch aktiv sind."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1.2-m2_custom",
+                  "id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3199,19 +3199,19 @@
                   "prose": "Ein Ticket-Prozess definiert Zeitfenster für die Aktivierung erweiterter Berechtigungen.",
                   "parts": [
                     {
-                      "id": "BER.4.1.2-m2_custom_gdn",
+                      "id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Verknüpfen Sie Tickets mit Zeitbeschränkungen im System."
                     },
                     {
-                      "id": "BER.4.1.2-m2_custom_asm",
+                      "id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Auditieren Sie die Übereinstimmung von Ticketdauer und Freischaltungszeit."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1.2-m3_custom",
+                  "id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3229,22 +3229,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Berechtigung KANN die Berechtigung zum Zeitpunkt des Zugriffs für {{ insert: param, ber.4.1.2-prm1 }} aktivieren.",
+                  "prose": "Berechtigung KANN die Berechtigung zum Zeitpunkt des Zugriffs für {{ insert: param, _2b6be5f3-17d1-4a0e-b684-5a120e1b6838 }} aktivieren.",
                   "parts": [
                     {
-                      "id": "BER.4.1.2-m3_custom_gdn",
+                      "id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie JIT/JEA, um administrative Rechte nur während der Ausführung einer Aufgabe bereitzustellen."
                     },
                     {
-                      "id": "BER.4.1.2-m3_custom_asm",
+                      "id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Konfiguration der JIT-Mechanismen in der Administration."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1.2-m4_custom",
+                  "id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3265,19 +3265,19 @@
                   "prose": "Ein PAM-Tool steuert JIT-Zugriffe automatisiert mit automatischem Rollback nach Ablauf.",
                   "parts": [
                     {
-                      "id": "BER.4.1.2-m4_custom_gdn",
+                      "id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie Privileged Access Management Lösungen."
                     },
                     {
-                      "id": "BER.4.1.2-m4_custom_asm",
+                      "id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfen Sie PAM-Logs auf automatische Rechteentzüge nach Sessions."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1.2-m5_custom",
+                  "id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3298,12 +3298,12 @@
                   "prose": "Self-Service-JIT mit automatisierter Risikoanalyse gewährt Rechte basierend auf dem Sicherheitsstatus.",
                   "parts": [
                     {
-                      "id": "BER.4.1.2-m5_custom_gdn",
+                      "id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie Device-Health-Checks in den JIT-Workflow."
                     },
                     {
-                      "id": "BER.4.1.2-m5_custom_asm",
+                      "id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie, ob Anfragen bei infizierten Endgeräten automatisch abgelehnt werden."
                     }
@@ -3325,14 +3325,14 @@
           ]
         },
         {
-          "control-id": "BER.4.4",
+          "control-id": "_4123f246-95b2-4785-9714-17a5e68462c5",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.4.4_stm",
+              "by-id": "_4123f246-95b2-4785-9714-17a5e68462c5_smt",
               "parts": [
                 {
-                  "id": "BER.4.4-m1_custom",
+                  "id": "_4123f246-95b2-4785-9714-17a5e68462c5-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3353,19 +3353,19 @@
                   "prose": "Überprüfungen finden nur unregelmäßig oder bei konkreten Sicherheitsvorfällen statt.",
                   "parts": [
                     {
-                      "id": "BER.4.4-m1_custom_gdn",
+                      "id": "_4123f246-95b2-4785-9714-17a5e68462c5-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Prüfen Sie Berechtigungen manuell nach Vorfällen."
                     },
                     {
-                      "id": "BER.4.4-m1_custom_asm",
+                      "id": "_4123f246-95b2-4785-9714-17a5e68462c5-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Fragen Sie nach Protokollen der letzten Ad-hoc-Prüfungen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.4-m2_custom",
+                  "id": "_4123f246-95b2-4785-9714-17a5e68462c5-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3386,19 +3386,19 @@
                   "prose": "Einmal jährlich erfolgt eine manuelle Durchsicht der Berechtigungslisten durch die IT.",
                   "parts": [
                     {
-                      "id": "BER.4.4-m2_custom_gdn",
+                      "id": "_4123f246-95b2-4785-9714-17a5e68462c5-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie Exportlisten für die jährliche Review."
                     },
                     {
-                      "id": "BER.4.4-m2_custom_asm",
+                      "id": "_4123f246-95b2-4785-9714-17a5e68462c5-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Bestätigungsmails der IT-Verantwortlichen zur Jahresprüfung."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.4-m3_custom",
+                  "id": "_4123f246-95b2-4785-9714-17a5e68462c5-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3416,22 +3416,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Berechtigung SOLLTE vergebene Berechtigungen {{ insert: param, ber.4.4-prm1 }} auf Erforderlichkeit überprüfen.",
+                  "prose": "Berechtigung SOLLTE vergebene Berechtigungen {{ insert: param, _53283fcc-d109-40b3-b46e-cec94399296d }} auf Erforderlichkeit überprüfen.",
                   "parts": [
                     {
-                      "id": "BER.4.4-m3_custom_gdn",
+                      "id": "_4123f246-95b2-4785-9714-17a5e68462c5-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie regelmäßige Rezertifizierungen der Berechtigungen durch."
                     },
                     {
-                      "id": "BER.4.4-m3_custom_asm",
+                      "id": "_4123f246-95b2-4785-9714-17a5e68462c5-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Auditieren Sie die Rezertifizierungsprotokolle des gewählten Intervalls."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.4-m4_custom",
+                  "id": "_4123f246-95b2-4785-9714-17a5e68462c5-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3452,19 +3452,19 @@
                   "prose": "Quartalsweise automatisierte Rezertifizierungsläufe fordern Fachvorgesetzte zur Bestätigung auf.",
                   "parts": [
                     {
-                      "id": "BER.4.4-m4_custom_gdn",
+                      "id": "_4123f246-95b2-4785-9714-17a5e68462c5-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie Attestierungs-Workflows im IAM-System."
                     },
                     {
-                      "id": "BER.4.4-m4_custom_asm",
+                      "id": "_4123f246-95b2-4785-9714-17a5e68462c5-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Vollständigkeit der abgeschlossenen Attestierungen im IAM."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.4-m5_custom",
+                  "id": "_4123f246-95b2-4785-9714-17a5e68462c5-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3485,12 +3485,12 @@
                   "prose": "Continuous Compliance Monitoring entzieht ungenutzte Berechtigungen automatisch nach Inaktivität.",
                   "parts": [
                     {
-                      "id": "BER.4.4-m5_custom_gdn",
+                      "id": "_4123f246-95b2-4785-9714-17a5e68462c5-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Data-Analytics zur Identifizierung überflüssiger Rechte."
                     },
                     {
-                      "id": "BER.4.4-m5_custom_asm",
+                      "id": "_4123f246-95b2-4785-9714-17a5e68462c5-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizieren Sie den automatischen Entzug durch Vergleich von Logs und User-Rechten."
                     }
@@ -3518,14 +3518,14 @@
           ]
         },
         {
-          "control-id": "BER.4.4.1",
+          "control-id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.4.4.1_stm",
+              "by-id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68_smt",
               "parts": [
                 {
-                  "id": "BER.4.4.1-m1_custom",
+                  "id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3546,19 +3546,19 @@
                   "prose": "Ein Vergleich zwischen SOLL- und IST-Berechtigungen erfolgt nur bei explizitem Verdacht.",
                   "parts": [
                     {
-                      "id": "BER.4.4.1-m1_custom_gdn",
+                      "id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Vergleichen Sie bei Bedarf einzelne User-Accounts manuell."
                     },
                     {
-                      "id": "BER.4.4.1-m1_custom_asm",
+                      "id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie, ob Differenzen zwischen Dokumentation und System bekannt sind."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.4.1-m2_custom",
+                  "id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3579,19 +3579,19 @@
                   "prose": "Gelegentlich werden Skripte genutzt, um IST-Berechtigungen mit einer manuellen SOLL-Liste zu vergleichen.",
                   "parts": [
                     {
-                      "id": "BER.4.4.1-m2_custom_gdn",
+                      "id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie einfache Bash- oder PowerShell-Skripte für Abgleiche."
                     },
                     {
-                      "id": "BER.4.4.1-m2_custom_asm",
+                      "id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Ergebnisse der letzten Skript-basierten Abgleiche."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.4.1-m3_custom",
+                  "id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3609,22 +3609,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Berechtigung SOLLTE dokumentierte und tatsächlich vergebene Berechtigungen {{ insert: param, ber.4.4.1-prm1 }} auf Übereinstimmung überprüfen.",
+                  "prose": "Berechtigung SOLLTE dokumentierte und tatsächlich vergebene Berechtigungen {{ insert: param, _986d080d-a359-4a93-b0b2-70a6262270e1 }} auf Übereinstimmung überprüfen.",
                   "parts": [
                     {
-                      "id": "BER.4.4.1-m3_custom_gdn",
+                      "id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass keine 'wilden' Berechtigungen außerhalb der Dokumentation existieren."
                     },
                     {
-                      "id": "BER.4.4.1-m3_custom_asm",
+                      "id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Auditieren Sie den Abgleichbericht zwischen IAM-Daten und Zielsystemdaten."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.4.1-m4_custom",
+                  "id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3645,19 +3645,19 @@
                   "prose": "Ein automatisierter Abgleich (Reconciliation) findet wöchentlich statt und meldet Abweichungen.",
                   "parts": [
                     {
-                      "id": "BER.4.4.1-m4_custom_gdn",
+                      "id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Konfigurieren Sie automatische Reconciliation-Jobs im IAM-Tool."
                     },
                     {
-                      "id": "BER.4.4.1-m4_custom_asm",
+                      "id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie das Alerting-System auf Meldungen bei SOLL/IST-Abweichungen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.4.1-m5_custom",
+                  "id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3678,12 +3678,12 @@
                   "prose": "Echtzeit-Synchronisation korrigiert Abweichungen im Zielsystem sofort nach Erkennung (Auto-Remediation).",
                   "parts": [
                     {
-                      "id": "BER.4.4.1-m5_custom_gdn",
+                      "id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie Mechanismen zur sofortigen Korrektur unautorisierter Änderungen."
                     },
                     {
-                      "id": "BER.4.4.1-m5_custom_asm",
+                      "id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Versuchen Sie eine manuelle Änderung am Zielsystem und prüfen Sie die Rücksetzung."
                     }
@@ -3705,14 +3705,14 @@
           ]
         },
         {
-          "control-id": "BER.5.8",
+          "control-id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.5.8_stm",
+              "by-id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809_smt",
               "parts": [
                 {
-                  "id": "BER.5.8-m1_custom",
+                  "id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3733,19 +3733,19 @@
                   "prose": "Keine Mehr-Faktor-Authentisierung f&uuml;r externe Zugriffe implementiert.",
                   "parts": [
                     {
-                      "id": "BER.5.8-m1_custom_gdn",
+                      "id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Nur ein Faktor (Passwort) sch&uuml;tzt das Asset vor externen Angriffen."
                     },
                     {
-                      "id": "BER.5.8-m1_custom_asm",
+                      "id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Externer Login-Versuch; Pr&uuml;fung, ob nur ein Passwort verlangt wird."
                     }
                   ]
                 },
                 {
-                  "id": "BER.5.8-m2_custom",
+                  "id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3766,19 +3766,19 @@
                   "prose": "Einfache MFA via SMS oder E-Mail ist f&uuml;r administrative Zug&auml;nge vorhanden.",
                   "parts": [
                     {
-                      "id": "BER.5.8-m2_custom_gdn",
+                      "id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Diese Verfahren sind anf&auml;llig f&uuml;r SIM-Swapping oder Phishing."
                     },
                     {
-                      "id": "BER.5.8-m2_custom_asm",
+                      "id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizierung der MFA-Zustellung via SMS bei einem Test-Login."
                     }
                   ]
                 },
                 {
-                  "id": "BER.5.8-m3_custom",
+                  "id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3799,19 +3799,19 @@
                   "prose": "Berechtigung für Anwendungen von Externe Netzanschlüssen SOLLTE Phishing-resistente Mehr-Faktor-Authentisierung für alle Schnittstellen, auf die von Extern zugegriffen werden könnte, aktivieren.",
                   "parts": [
                     {
-                      "id": "BER.5.8-m3_custom_gdn",
+                      "id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Hardware-Token oder FIDO2 zur Abwehr von Man-in-the-Middle-Angriffen."
                     },
                     {
-                      "id": "BER.5.8-m3_custom_asm",
+                      "id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Pr&uuml;fung der Auth-Methode im IdP; Sicherstellung, dass FIDO2/WebAuthn erzwungen wird."
                     }
                   ]
                 },
                 {
-                  "id": "BER.5.8-m4_custom",
+                  "id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3832,19 +3832,19 @@
                   "prose": "Kontextsensitive MFA blockiert Zugriffe von unbekannten Standorten oder Ger&auml;ten proaktiv.",
                   "parts": [
                     {
-                      "id": "BER.5.8-m4_custom_gdn",
+                      "id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Analyse von IP-Reputation und Device-Fingerprinting vor der Auth-Freigabe."
                     },
                     {
-                      "id": "BER.5.8-m4_custom_asm",
+                      "id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Test-Login &uuml;ber VPN/Tor; Pr&uuml;fung auf erh&ouml;hte Sicherheitsanforderungen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.5.8-m5_custom",
+                  "id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3865,12 +3865,12 @@
                   "prose": "Phishing-resistente MFA ist integraler Bestandteil einer zertifikatsbasierten Client-Authentisierung.",
                   "parts": [
                     {
-                      "id": "BER.5.8-m5_custom_gdn",
+                      "id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Gegenseitige TLS-Authentifizierung (mTLS) kombiniert mit FIDO2-Token."
                     },
                     {
-                      "id": "BER.5.8-m5_custom_asm",
+                      "id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Versuchter API-Aufruf ohne g&uuml;ltiges Client-Zertifikat via `curl --cert`."
                     }
@@ -3892,14 +3892,14 @@
           ]
         },
         {
-          "control-id": "BER.5.9",
+          "control-id": "_55b70084-f446-42af-908b-0f514a72f380",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.5.9_stm",
+              "by-id": "_55b70084-f446-42af-908b-0f514a72f380_smt",
               "parts": [
                 {
-                  "id": "BER.5.9-m1_custom",
+                  "id": "_55b70084-f446-42af-908b-0f514a72f380-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3920,19 +3920,19 @@
                   "prose": "MFA wird vereinzelt für administrative Web-Backends manuell aktiviert.",
                   "parts": [
                     {
-                      "id": "BER.5.9-m1_custom_gdn",
+                      "id": "_55b70084-f446-42af-908b-0f514a72f380-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Admins nutzen teilweise Apps für TOTP auf freiwilliger Basis."
                     },
                     {
-                      "id": "BER.5.9-m1_custom_asm",
+                      "id": "_55b70084-f446-42af-908b-0f514a72f380-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Login-Logs der wichtigsten Admin-Interfaces auf MFA-Nutzung."
                     }
                   ]
                 },
                 {
-                  "id": "BER.5.9-m2_custom",
+                  "id": "_55b70084-f446-42af-908b-0f514a72f380-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3953,19 +3953,19 @@
                   "prose": "MFA ist für alle externen Zugänge (VPN) obligatorisch.",
                   "parts": [
                     {
-                      "id": "BER.5.9-m2_custom_gdn",
+                      "id": "_55b70084-f446-42af-908b-0f514a72f380-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "VPN-Zugriff ist technisch nur mit zweitem Faktor möglich."
                     },
                     {
-                      "id": "BER.5.9-m2_custom_asm",
+                      "id": "_55b70084-f446-42af-908b-0f514a72f380-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Testen Sie die VPN-Einwahl ohne zweiten Faktor."
                     }
                   ]
                 },
                 {
-                  "id": "BER.5.9-m3_custom",
+                  "id": "_55b70084-f446-42af-908b-0f514a72f380-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3986,19 +3986,19 @@
                   "prose": "Berechtigung SOLLTE Mehr-Faktor-Authentisierung für weitreichende Berechtigungen aktivieren.",
                   "parts": [
                     {
-                      "id": "BER.5.9-m3_custom_gdn",
+                      "id": "_55b70084-f446-42af-908b-0f514a72f380-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Zwei Faktoren sind für administrative Konten zum Schutz vor Credential-Theft nötig."
                     },
                     {
-                      "id": "BER.5.9-m3_custom_asm",
+                      "id": "_55b70084-f446-42af-908b-0f514a72f380-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die MFA-Konfiguration für administrative Benutzerkonten."
                     }
                   ]
                 },
                 {
-                  "id": "BER.5.9-m4_custom",
+                  "id": "_55b70084-f446-42af-908b-0f514a72f380-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4019,19 +4019,19 @@
                   "prose": "MFA-Pflicht für alle administrativen Tätigkeiten inklusive interner RDP/SSH-Sitzungen.",
                   "parts": [
                     {
-                      "id": "BER.5.9-m4_custom_gdn",
+                      "id": "_55b70084-f446-42af-908b-0f514a72f380-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Erzwingung durch PAM-Module oder Conditional Access Policies."
                     },
                     {
-                      "id": "BER.5.9-m4_custom_asm",
+                      "id": "_55b70084-f446-42af-908b-0f514a72f380-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie in Linux: `grep 'pam_google_authenticator' /etc/pam.d/sshd`."
                     }
                   ]
                 },
                 {
-                  "id": "BER.5.9-m5_custom",
+                  "id": "_55b70084-f446-42af-908b-0f514a72f380-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4052,12 +4052,12 @@
                   "prose": "Adaptive MFA kombiniert mit hardwarebasierten FIDO2-Tokens für alle Privileged Accounts.",
                   "parts": [
                     {
-                      "id": "BER.5.9-m5_custom_gdn",
+                      "id": "_55b70084-f446-42af-908b-0f514a72f380-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Kontextbasierte Abfrage (Standort, Gerät) ergänzt durch fälschungssichere Hardware."
                     },
                     {
-                      "id": "BER.5.9-m5_custom_asm",
+                      "id": "_55b70084-f446-42af-908b-0f514a72f380-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Sichten Sie die Conditional Access Berichte auf die verwendeten Authentisierungsmethoden."
                     }
@@ -4085,14 +4085,14 @@
           ]
         },
         {
-          "control-id": "BER.6.4",
+          "control-id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.6.4_stm",
+              "by-id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829_smt",
               "parts": [
                 {
-                  "id": "BER.6.4-m1_custom",
+                  "id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4113,19 +4113,19 @@
                   "prose": "Mindestlänge für Passwörter ist auf Default-Werten konfiguriert.",
                   "parts": [
                     {
-                      "id": "BER.6.4-m1_custom_gdn",
+                      "id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Es erfolgt keine Prüfung auf Komplexität oder Wörterbuchwörter."
                     },
                     {
-                      "id": "BER.6.4-m1_custom_asm",
+                      "id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Default-Domain-Policy auf Passworteinstellungen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.6.4-m2_custom",
+                  "id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4146,19 +4146,19 @@
                   "prose": "Komplexitätsanforderungen (Sonderzeichen, Ziffern) sind technisch erzwungen.",
                   "parts": [
                     {
-                      "id": "BER.6.4-m2_custom_gdn",
+                      "id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzer müssen verschiedene Zeichentypen verwenden; Mindestlänge 12 Zeichen."
                     },
                     {
-                      "id": "BER.6.4-m2_custom_asm",
+                      "id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Führen Sie einen Test-Passwortwechsel mit einem zu einfachen Passwort durch."
                     }
                   ]
                 },
                 {
-                  "id": "BER.6.4-m3_custom",
+                  "id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4179,19 +4179,19 @@
                   "prose": "Berechtigung SOLLTE Kriterien für die Qualität von Passwörtern anhand von Lebensdauer und Angriffsmöglichkeiten verankern.",
                   "parts": [
                     {
-                      "id": "BER.6.4-m3_custom_gdn",
+                      "id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Gute Passwörter sind der Grundschutz gegen Brute-Force und Dictionary-Attacks."
                     },
                     {
-                      "id": "BER.6.4-m3_custom_asm",
+                      "id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die technischen Einstellungen zur Passwortkomplexität und -gültigkeit."
                     }
                   ]
                 },
                 {
-                  "id": "BER.6.4-m4_custom",
+                  "id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4212,19 +4212,19 @@
                   "prose": "Echtzeit-Abgleich neuer Passwörter gegen Listen kompromittierter Daten (HaveIBeenPwned).",
                   "parts": [
                     {
-                      "id": "BER.6.4-m4_custom_gdn",
+                      "id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Technischer Schutz verhindert die Wahl bereits geleakter Passwörter."
                     },
                     {
-                      "id": "BER.6.4-m4_custom_asm",
+                      "id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Suchen Sie in der IAM-Konfiguration nach API-Anbindungen an Passwort-Blacklists."
                     }
                   ]
                 },
                 {
-                  "id": "BER.6.4-m5_custom",
+                  "id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4245,12 +4245,12 @@
                   "prose": "Strategischer Übergang zu passwortloser Authentifizierung (Passkeys/FIDO2).",
                   "parts": [
                     {
-                      "id": "BER.6.4-m5_custom_gdn",
+                      "id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Passwörter werden durch kryptografische Schlüsselpaare ersetzt, um Phishing zu eliminieren."
                     },
                     {
-                      "id": "BER.6.4-m5_custom_asm",
+                      "id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie den Prozentsatz der Konten, die bereits ohne Passwort authentifizieren."
                     }
@@ -4272,14 +4272,14 @@
           ]
         },
         {
-          "control-id": "DET.3.1.2",
+          "control-id": "_e7d500ff-393c-4c14-baed-c87b676efe5c",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DET.3.1.2_stm",
+              "by-id": "_e7d500ff-393c-4c14-baed-c87b676efe5c_smt",
               "parts": [
                 {
-                  "id": "DET.3.1.2-m1_custom",
+                  "id": "_e7d500ff-393c-4c14-baed-c87b676efe5c-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4300,19 +4300,19 @@
                   "prose": "Sporadische Erfassung von Admin-Logins ohne zentrale Auswertung.",
                   "parts": [
                     {
-                      "id": "DET.3.1.2-m1_custom_gdn",
+                      "id": "_e7d500ff-393c-4c14-baed-c87b676efe5c-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Fokus auf die manuelle Sichtung lokaler Logdateien bei Vorfällen."
                     },
                     {
-                      "id": "DET.3.1.2-m1_custom_asm",
+                      "id": "_e7d500ff-393c-4c14-baed-c87b676efe5c-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung lokaler Logfiles auf Stichprobenbasis."
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.1.2-m2_custom",
+                  "id": "_e7d500ff-393c-4c14-baed-c87b676efe5c-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4333,19 +4333,19 @@
                   "prose": "Regelmäßige manuelle Protokollierung wichtiger administrativer Aktionen.",
                   "parts": [
                     {
-                      "id": "DET.3.1.2-m2_custom_gdn",
+                      "id": "_e7d500ff-393c-4c14-baed-c87b676efe5c-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung lokaler Syslog-Dienste zur Speicherung privilegierter Events."
                     },
                     {
-                      "id": "DET.3.1.2-m2_custom_asm",
+                      "id": "_e7d500ff-393c-4c14-baed-c87b676efe5c-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Manuelle Kontrolle der Syslog-Konfiguration: grep 'sudo' /var/log/auth.log."
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.1.2-m3_custom",
+                  "id": "_e7d500ff-393c-4c14-baed-c87b676efe5c-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4366,19 +4366,19 @@
                   "prose": "Detektion für Anwendungen SOLLTE privilegierte Ereignisse einschließlich der Aktivierung, Deaktivierung oder Blockierung privilegierter Funktionen protokollieren.",
                   "parts": [
                     {
-                      "id": "DET.3.1.2-m3_custom_gdn",
+                      "id": "_e7d500ff-393c-4c14-baed-c87b676efe5c-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass alle Änderungen an Berechtigungen oder Sicherheitsfunktionen geloggt werden."
                     },
                     {
-                      "id": "DET.3.1.2-m3_custom_asm",
+                      "id": "_e7d500ff-393c-4c14-baed-c87b676efe5c-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfung der Log-Files auf Events wie 'privilege escalation' oder 'disable firewall'."
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.1.2-m4_custom",
+                  "id": "_e7d500ff-393c-4c14-baed-c87b676efe5c-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4399,19 +4399,19 @@
                   "prose": "Automatisierte Echtzeit-Überwachung und Alarmierung bei privilegierten Ereignissen.",
                   "parts": [
                     {
-                      "id": "DET.3.1.2-m4_custom_gdn",
+                      "id": "_e7d500ff-393c-4c14-baed-c87b676efe5c-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementierung von Schwellenwerten für Warnmeldungen bei Deaktivierung von Schutzmechanismen."
                     },
                     {
-                      "id": "DET.3.1.2-m4_custom_asm",
+                      "id": "_e7d500ff-393c-4c14-baed-c87b676efe5c-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Test der Alarmkette durch gezieltes Auslösen eines privilegierten Events."
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.1.2-m5_custom",
+                  "id": "_e7d500ff-393c-4c14-baed-c87b676efe5c-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4432,12 +4432,12 @@
                   "prose": "Zentrale SIEM-Korrelation privilegierter Ereignisse mit Verhaltensanalyse.",
                   "parts": [
                     {
-                      "id": "DET.3.1.2-m5_custom_gdn",
+                      "id": "_e7d500ff-393c-4c14-baed-c87b676efe5c-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Vollständige Integration in ein Security Operations Center (SOC) zur Anomalieerkennung."
                     },
                     {
-                      "id": "DET.3.1.2-m5_custom_asm",
+                      "id": "_e7d500ff-393c-4c14-baed-c87b676efe5c-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der SIEM-Dashboards auf Korrektheit der Rechtedokumentation."
                     }
@@ -4465,14 +4465,14 @@
           ]
         },
         {
-          "control-id": "DET.3.2.1",
+          "control-id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DET.3.2.1_stm",
+              "by-id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84_smt",
               "parts": [
                 {
-                  "id": "DET.3.2.1-m1_custom",
+                  "id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4493,19 +4493,19 @@
                   "prose": "Erfolgreiche Logins werden vereinzelt in lokalen Logdateien erfasst.",
                   "parts": [
                     {
-                      "id": "DET.3.2.1-m1_custom_gdn",
+                      "id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Aktivieren Sie die grundlegende Protokollierung in den Systemeinstellungen."
                     },
                     {
-                      "id": "DET.3.2.1-m1_custom_asm",
+                      "id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung von /var/log/auth.log auf Einträge von heute."
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.2.1-m2_custom",
+                  "id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4526,19 +4526,19 @@
                   "prose": "Erfolge und Fehlschläge werden auf den meisten Systemen lokal protokolliert.",
                   "parts": [
                     {
-                      "id": "DET.3.2.1-m2_custom_gdn",
+                      "id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Konfigurieren Sie den Syslog-Dienst so, dass authpriv-Ereignisse gespeichert werden."
                     },
                     {
-                      "id": "DET.3.2.1-m2_custom_asm",
+                      "id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Befehl: 'grep -E \"Accepted|Failed\" /var/log/auth.log' ausführen und Ergebnisse sichten."
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.2.1-m3_custom",
+                  "id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4559,19 +4559,19 @@
                   "prose": "Detektion für IT-Systeme SOLLTE Authentifizierungen bei Erfolg und Fehlschlag protokollieren.",
                   "parts": [
                     {
-                      "id": "DET.3.2.1-m3_custom_gdn",
+                      "id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass alle Authentifizierungsereignisse lückenlos und zeitnah protokolliert werden."
                     },
                     {
-                      "id": "DET.3.2.1-m3_custom_asm",
+                      "id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Review der Log-Konfiguration. Check: 'logger -p auth.info test' und Prüfung, ob Eintrag erscheint."
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.2.1-m4_custom",
+                  "id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4592,19 +4592,19 @@
                   "prose": "Zentrale Protokollierung und Echtzeit-Alerting bei verdächtigen Login-Mustern.",
                   "parts": [
                     {
-                      "id": "DET.3.2.1-m4_custom_gdn",
+                      "id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Leiten Sie Auth-Logs an einen zentralen Server weiter und definieren Sie Schwellwerte für Fehlschläge."
                     },
                     {
-                      "id": "DET.3.2.1-m4_custom_asm",
+                      "id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der rsyslog-Weiterleitung: 'grep \"@\" /etc/rsyslog.conf'. Validierung der Alarme im Dashboard."
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.2.1-m5_custom",
+                  "id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4625,12 +4625,12 @@
                   "prose": "Automatisierte Reaktion auf fehlgeschlagene Logins durch Integration in ein SIEM.",
                   "parts": [
                     {
-                      "id": "DET.3.2.1-m5_custom_gdn",
+                      "id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Korrelieren Sie Login-Daten mit Standortdaten und blockieren Sie IPs automatisch bei Anomalien."
                     },
                     {
-                      "id": "DET.3.2.1-m5_custom_asm",
+                      "id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Simulation eines Brute-Force Angriffs und Prüfung der automatischen Sperrung (z. B. via fail2ban/SIEM)."
                     }
@@ -4652,14 +4652,14 @@
           ]
         },
         {
-          "control-id": "DET.3.4",
+          "control-id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DET.3.4_stm",
+              "by-id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751_smt",
               "parts": [
                 {
-                  "id": "DET.3.4-m1_custom",
+                  "id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4680,19 +4680,19 @@
                   "prose": "Vereinzelte Cloud-Ereignisse werden manuell gesichtet.",
                   "parts": [
                     {
-                      "id": "DET.3.4-m1_custom_gdn",
+                      "id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie stichprobenartige Log-Prüfungen durch."
                     },
                     {
-                      "id": "DET.3.4-m1_custom_asm",
+                      "id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie Stichproben der manuellen Sichtungsprotokolle."
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.4-m2_custom",
+                  "id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4713,19 +4713,19 @@
                   "prose": "Cloud-Logs werden separat vom internen Log-System gespeichert.",
                   "parts": [
                     {
-                      "id": "DET.3.4-m2_custom_gdn",
+                      "id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Archivieren Sie Cloud-Audit-Logs zentral auf einem zugriffsgeschützten Speicher."
                     },
                     {
-                      "id": "DET.3.4-m2_custom_asm",
+                      "id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichten Sie das Speicherverzeichnis. Befehl: `ls -lh /var/log/cloud-audit/`"
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.4-m3_custom",
+                  "id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4746,19 +4746,19 @@
                   "prose": "Detektion für Cloud-Dienste KANN Ereignisse in der Cloud im Audit Log der Institution protokollieren.",
                   "parts": [
                     {
-                      "id": "DET.3.4-m3_custom_gdn",
+                      "id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass die Protokollierung im Audit Log wie beschrieben erfolgt."
                     },
                     {
-                      "id": "DET.3.4-m3_custom_asm",
+                      "id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Integration der Cloud-Ereignisse im zentralen Audit-Log-System."
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.4-m4_custom",
+                  "id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4779,19 +4779,19 @@
                   "prose": "Cloud-Events werden automatisiert und in Echtzeit in das SIEM integriert.",
                   "parts": [
                     {
-                      "id": "DET.3.4-m4_custom_gdn",
+                      "id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Konnektoren für die automatische Übermittlung sicherheitsrelevanter Events."
                     },
                     {
-                      "id": "DET.3.4-m4_custom_asm",
+                      "id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Validieren Sie den Datenstrom im SIEM. Test: `grep 'cloud_provider' /var/log/syslog`"
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.4-m5_custom",
+                  "id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4812,12 +4812,12 @@
                   "prose": "Cloud-Ereignisse lösen automatisierte Incident-Response-Workflows aus.",
                   "parts": [
                     {
-                      "id": "DET.3.4-m5_custom_gdn",
+                      "id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie Cloud-Security-Events in ein SOAR-System für sofortige Reaktion."
                     },
                     {
-                      "id": "DET.3.4-m5_custom_asm",
+                      "id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Lösen Sie ein Test-Event aus und prüfen Sie den Workflow-Status via API."
                     }
@@ -4839,14 +4839,14 @@
           ]
         },
         {
-          "control-id": "DET.3.7",
+          "control-id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DET.3.7_stm",
+              "by-id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c_smt",
               "parts": [
                 {
-                  "id": "DET.3.7-m1_custom",
+                  "id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4867,19 +4867,19 @@
                   "prose": "Lokal gespeicherte Logs ohne Manipulationsschutz.",
                   "parts": [
                     {
-                      "id": "DET.3.7-m1_custom_gdn",
+                      "id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Logs können von Administratoren einfach gelöscht werden."
                     },
                     {
-                      "id": "DET.3.7-m1_custom_asm",
+                      "id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Versuch, Test-Logs als Admin rückstandslos zu löschen."
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.7-m2_custom",
+                  "id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4900,19 +4900,19 @@
                   "prose": "Zentraler Syslog-Server empfängt Logs.",
                   "parts": [
                     {
-                      "id": "DET.3.7-m2_custom_gdn",
+                      "id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Logs werden extern kopiert, aber nicht kryptografisch geschützt."
                     },
                     {
-                      "id": "DET.3.7-m2_custom_asm",
+                      "id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Remote-Logging-Konfiguration in /etc/rsyslog.conf."
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.7-m3_custom",
+                  "id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4933,19 +4933,19 @@
                   "prose": "Detektion SOLLTE Änderungen am Audit Log revisionssicher dokumentieren.",
                   "parts": [
                     {
-                      "id": "DET.3.7-m3_custom_gdn",
+                      "id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Sicherstellung der Unveränderbarkeit durch geeignete Verfahren."
                     },
                     {
-                      "id": "DET.3.7-m3_custom_asm",
+                      "id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung auf Einsatz von WORM-Speichern oder Signaturen."
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.7-m4_custom",
+                  "id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4966,19 +4966,19 @@
                   "prose": "Kryptografische Verkettung (Hashing) der Log-Einträge.",
                   "parts": [
                     {
-                      "id": "DET.3.7-m4_custom_gdn",
+                      "id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Jeder neue Log-Eintrag referenziert den Hash des vorherigen."
                     },
                     {
-                      "id": "DET.3.7-m4_custom_asm",
+                      "id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizierung der Hash-Kette mittels Audit-Tooling."
                     }
                   ]
                 },
                 {
-                  "id": "DET.3.7-m5_custom",
+                  "id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4999,12 +4999,12 @@
                   "prose": "Immutable Storage mit Blockchain-basierter Integritätssicherung.",
                   "parts": [
                     {
-                      "id": "DET.3.7-m5_custom_gdn",
+                      "id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Logs sind absolut fälschungssicher und dezentral validiert."
                     },
                     {
-                      "id": "DET.3.7-m5_custom_asm",
+                      "id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der Smart-Contract-Interaktionen für die Log-Integrität."
                     }
@@ -5026,14 +5026,14 @@
           ]
         },
         {
-          "control-id": "DLS.2.1",
+          "control-id": "_8bbca369-db4c-421d-b930-f4257acc1b83",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DLS.2.1_stm",
+              "by-id": "_8bbca369-db4c-421d-b930-f4257acc1b83_smt",
               "parts": [
                 {
-                  "id": "DLS.2.1-m1_custom",
+                  "id": "_8bbca369-db4c-421d-b930-f4257acc1b83-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5054,19 +5054,19 @@
                   "prose": "MFA ist für administrative Logins nur optional verfügbar.",
                   "parts": [
                     {
-                      "id": "DLS.2.1-m1_custom_gdn",
+                      "id": "_8bbca369-db4c-421d-b930-f4257acc1b83-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Aktivieren Sie MFA manuell für kritische Konten."
                     },
                     {
-                      "id": "DLS.2.1-m1_custom_asm",
+                      "id": "_8bbca369-db4c-421d-b930-f4257acc1b83-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie Stichproben von Admin-Konten auf aktivierte MFA."
                     }
                   ]
                 },
                 {
-                  "id": "DLS.2.1-m2_custom",
+                  "id": "_8bbca369-db4c-421d-b930-f4257acc1b83-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5087,19 +5087,19 @@
                   "prose": "MFA wird flächendeckend via SMS oder E-Mail eingesetzt.",
                   "parts": [
                     {
-                      "id": "DLS.2.1-m2_custom_gdn",
+                      "id": "_8bbca369-db4c-421d-b930-f4257acc1b83-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie verfügbare Standard-MFA-Methoden des Dienstes."
                     },
                     {
-                      "id": "DLS.2.1-m2_custom_asm",
+                      "id": "_8bbca369-db4c-421d-b930-f4257acc1b83-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Konfiguration des Online-Dienstes auf MFA-Pflicht."
                     }
                   ]
                 },
                 {
-                  "id": "DLS.2.1-m3_custom",
+                  "id": "_8bbca369-db4c-421d-b930-f4257acc1b83-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5120,19 +5120,19 @@
                   "prose": "Dienstleistersteuerung für Dienstleistungen SOLLTE Mehr-Faktor-Authentifizierung bei Login in Online-Dienste aktivieren.",
                   "parts": [
                     {
-                      "id": "DLS.2.1-m3_custom_gdn",
+                      "id": "_8bbca369-db4c-421d-b930-f4257acc1b83-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Aktivieren Sie die MFA gemäß der Empfehlung."
                     },
                     {
-                      "id": "DLS.2.1-m3_custom_asm",
+                      "id": "_8bbca369-db4c-421d-b930-f4257acc1b83-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die MFA-Aktivierung für die genutzten Online-Dienste."
                     }
                   ]
                 },
                 {
-                  "id": "DLS.2.1-m4_custom",
+                  "id": "_8bbca369-db4c-421d-b930-f4257acc1b83-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5153,14 +5153,14 @@
                   "prose": "Es werden ausschließlich Phishing-resistente MFA-Methoden (FIDO2) genutzt.",
                   "parts": [
                     {
-                      "id": "DLS.2.1-m4_custom_asm",
+                      "id": "_8bbca369-db4c-421d-b930-f4257acc1b83-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die zulässigen MFA-Methoden. Check: `yubico-piv-tool -a status`"
                     }
                   ]
                 },
                 {
-                  "id": "DLS.2.1-m5_custom",
+                  "id": "_8bbca369-db4c-421d-b930-f4257acc1b83-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5181,12 +5181,12 @@
                   "prose": "Adaptive Authentifizierung steuert MFA-Anforderungen risikobasiert.",
                   "parts": [
                     {
-                      "id": "DLS.2.1-m5_custom_gdn",
+                      "id": "_8bbca369-db4c-421d-b930-f4257acc1b83-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie Standort und Device-Health in die Login-Entscheidung."
                     },
                     {
-                      "id": "DLS.2.1-m5_custom_asm",
+                      "id": "_8bbca369-db4c-421d-b930-f4257acc1b83-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfen Sie die Conditional-Access-Logs auf abgelehnte Logins."
                     }
@@ -5208,14 +5208,14 @@
           ]
         },
         {
-          "control-id": "KONF.10.5",
+          "control-id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.10.5_stm",
+              "by-id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45_smt",
               "parts": [
                 {
-                  "id": "KONF.10.5-m1_custom",
+                  "id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5236,19 +5236,19 @@
                   "prose": "Die Konfiguration wird bei Problemen oder unregelmäßig manuell gesichtet.",
                   "parts": [
                     {
-                      "id": "KONF.10.5-m1_custom_gdn",
+                      "id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Schauen Sie gelegentlich in die Konfigurationsdateien."
                     },
                     {
-                      "id": "KONF.10.5-m1_custom_asm",
+                      "id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung zum letzten Prüfzeitpunkt. Auto: Keine."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.10.5-m2_custom",
+                  "id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5269,19 +5269,19 @@
                   "prose": "Regelmäßige manuelle Prüfung der Konfiguration gegen eine Checkliste.",
                   "parts": [
                     {
-                      "id": "KONF.10.5-m2_custom_gdn",
+                      "id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie quartalsweise Audits der Einstellungen durch."
                     },
                     {
-                      "id": "KONF.10.5-m2_custom_asm",
+                      "id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in die Protokolle der manuellen Prüfungen. Auto: `grep` nach kritischen Settings."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.10.5-m3_custom",
+                  "id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5299,22 +5299,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Konfiguration für Anwendungen SOLLTE die Übereinstimmung der tatsächlichen Konfiguration mit dem Referenzzustand {{ insert: param, konf.10.5-prm1 }} überprüfen.",
+                  "prose": "Konfiguration für Anwendungen SOLLTE die Übereinstimmung der tatsächlichen Konfiguration mit dem Referenzzustand {{ insert: param, _1820f641-6802-4c6c-8937-7b46fa8a159b }} überprüfen.",
                   "parts": [
                     {
-                      "id": "KONF.10.5-m3_custom_gdn",
+                      "id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45-m3_custom_gdn",
                       "name": "guidance",
-                      "prose": "Etablieren Sie einen Prozess zum regelmäßigen Vergleich der Live-Konfiguration mit dem dokumentierten Soll-Zustand {{ insert: param, konf.10.5-prm1 }}."
+                      "prose": "Etablieren Sie einen Prozess zum regelmäßigen Vergleich der Live-Konfiguration mit dem dokumentierten Soll-Zustand {{ insert: param, _1820f641-6802-4c6c-8937-7b46fa8a159b }}."
                     },
                     {
-                      "id": "KONF.10.5-m3_custom_asm",
+                      "id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Führen Sie einen Soll-Ist-Vergleich durch. Auto: `diff live_config ref_config`."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.10.5-m4_custom",
+                  "id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5335,19 +5335,19 @@
                   "prose": "Automatisierte Scans prüfen wöchentlich auf Abweichungen vom Referenzzustand.",
                   "parts": [
                     {
-                      "id": "KONF.10.5-m4_custom_gdn",
+                      "id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie automatisierte Audit-Tools zur Überwachung der Compliance."
                     },
                     {
-                      "id": "KONF.10.5-m4_custom_asm",
+                      "id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Scan-Berichte. Auto: Ausführung eines Konfigurations-Auditors."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.10.5-m5_custom",
+                  "id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5368,12 +5368,12 @@
                   "prose": "Kontinuierliche Überwachung mit automatischer Korrektur (Self-Healing) bei Abweichungen.",
                   "parts": [
                     {
-                      "id": "KONF.10.5-m5_custom_gdn",
+                      "id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie 'Configuration Drift Detection' mit automatischem Rollback auf den Soll-Zustand."
                     },
                     {
-                      "id": "KONF.10.5-m5_custom_asm",
+                      "id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Audit der Drift-Logs. Auto: Simulation einer Änderung und Prüfung der Korrektur."
                     }
@@ -5395,14 +5395,14 @@
           ]
         },
         {
-          "control-id": "KONF.11.1",
+          "control-id": "_6bcd486c-909c-424c-9f78-35ed96588a5c",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.11.1_stm",
+              "by-id": "_6bcd486c-909c-424c-9f78-35ed96588a5c_smt",
               "parts": [
                 {
-                  "id": "KONF.11.1-m1_custom",
+                  "id": "_6bcd486c-909c-424c-9f78-35ed96588a5c-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5423,19 +5423,19 @@
                   "prose": "Zugriffsschutz erfolgt sporadisch durch einfache Verzeichnissperren.",
                   "parts": [
                     {
-                      "id": "KONF.11.1-m1_custom_gdn",
+                      "id": "_6bcd486c-909c-424c-9f78-35ed96588a5c-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Sperren Sie sensible Pfade manuell."
                     },
                     {
-                      "id": "KONF.11.1-m1_custom_asm",
+                      "id": "_6bcd486c-909c-424c-9f78-35ed96588a5c-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Versuchter Zugriff auf sensible URLs ohne Login. Auto: `curl -I [SECRET_URL]`."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.11.1-m2_custom",
+                  "id": "_6bcd486c-909c-424c-9f78-35ed96588a5c-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5456,19 +5456,19 @@
                   "prose": "Authentifizierung über lokale Benutzerdatenbanken für alle administrativen Bereiche.",
                   "parts": [
                     {
-                      "id": "KONF.11.1-m2_custom_gdn",
+                      "id": "_6bcd486c-909c-424c-9f78-35ed96588a5c-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Richten Sie lokale Benutzerkonten mit starken Passwörtern ein."
                     },
                     {
-                      "id": "KONF.11.1-m2_custom_asm",
+                      "id": "_6bcd486c-909c-424c-9f78-35ed96588a5c-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Benutzerliste. Auto: Abfrage der Auth-Datenbank."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.11.1-m3_custom",
+                  "id": "_6bcd486c-909c-424c-9f78-35ed96588a5c-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5489,19 +5489,19 @@
                   "prose": "Konfiguration für Anwendungen SOLLTE Zugriffe auf schützenswerte Daten im Einklang mit den zugehörigen Anforderungen zum Identitäts- und Berechtigungsmanagement authentifizieren.",
                   "parts": [
                     {
-                      "id": "KONF.11.1-m3_custom_gdn",
+                      "id": "_6bcd486c-909c-424c-9f78-35ed96588a5c-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass jeder Zugriff auf schützenswerte Daten eine erfolgreiche Authentifizierung gegen das IAM-System voraussetzt."
                     },
                     {
-                      "id": "KONF.11.1-m3_custom_asm",
+                      "id": "_6bcd486c-909c-424c-9f78-35ed96588a5c-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Testen Sie die Authentifizierung für verschiedene Benutzerrollen. Auto: API-Test mit ungültigen Token."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.11.1-m4_custom",
+                  "id": "_6bcd486c-909c-424c-9f78-35ed96588a5c-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5522,19 +5522,19 @@
                   "prose": "Einsatz von Multi-Faktor-Authentifizierung (MFA) für alle privilegierten Zugriffe.",
                   "parts": [
                     {
-                      "id": "KONF.11.1-m4_custom_gdn",
+                      "id": "_6bcd486c-909c-424c-9f78-35ed96588a5c-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie einen zweiten Faktor (z.B. TOTP) für Admins."
                     },
                     {
-                      "id": "KONF.11.1-m4_custom_asm",
+                      "id": "_6bcd486c-909c-424c-9f78-35ed96588a5c-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizierung der MFA-Pflicht. Auto: Login-Versuch ohne 2. Faktor."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.11.1-m5_custom",
+                  "id": "_6bcd486c-909c-424c-9f78-35ed96588a5c-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5555,12 +5555,12 @@
                   "prose": "Zero-Trust-Modell mit kontextbasierter, kontinuierlicher Authentifizierung.",
                   "parts": [
                     {
-                      "id": "KONF.11.1-m5_custom_gdn",
+                      "id": "_6bcd486c-909c-424c-9f78-35ed96588a5c-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Validieren Sie Identität, Gerät und Kontext bei jeder einzelnen Anfrage."
                     },
                     {
-                      "id": "KONF.11.1-m5_custom_asm",
+                      "id": "_6bcd486c-909c-424c-9f78-35ed96588a5c-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Audit der Zero-Trust-Gateways. Auto: Test der Sitzungsvalidierung bei IP-Wechsel."
                     }
@@ -5582,14 +5582,14 @@
           ]
         },
         {
-          "control-id": "KONF.11.1.2",
+          "control-id": "_7bf1392f-5c43-43da-bb36-498b8a678e28",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.11.1.2_stm",
+              "by-id": "_7bf1392f-5c43-43da-bb36-498b8a678e28_smt",
               "parts": [
                 {
-                  "id": "KONF.11.1.2-m1_custom",
+                  "id": "_7bf1392f-5c43-43da-bb36-498b8a678e28-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5610,19 +5610,19 @@
                   "prose": "Die App prüft Gegenstellen nur sporadisch oder unzuverlässig.",
                   "parts": [
                     {
-                      "id": "KONF.11.1.2-m1_custom_gdn",
+                      "id": "_7bf1392f-5c43-43da-bb36-498b8a678e28-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "In dieser Phase erfolgt eine Authentifizierung meist nur bei Benutzerinteraktion."
                     },
                     {
-                      "id": "KONF.11.1.2-m1_custom_asm",
+                      "id": "_7bf1392f-5c43-43da-bb36-498b8a678e28-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Manuelle Stichprobe der Logfiles auf Verbindungsfehler ohne Auth-Header."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.11.1.2-m2_custom",
+                  "id": "_7bf1392f-5c43-43da-bb36-498b8a678e28-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5643,19 +5643,19 @@
                   "prose": "Die App nutzt Standard-Betriebssystemfunktionen zur Server-Authentifizierung.",
                   "parts": [
                     {
-                      "id": "KONF.11.1.2-m2_custom_gdn",
+                      "id": "_7bf1392f-5c43-43da-bb36-498b8a678e28-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwendung von Standard-Zertifikatsspeichern des Endgeräts ohne zusätzliche Härtung."
                     },
                     {
-                      "id": "KONF.11.1.2-m2_custom_asm",
+                      "id": "_7bf1392f-5c43-43da-bb36-498b8a678e28-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Systemeinstellungen für Root-CAs auf dem Testgerät."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.11.1.2-m3_custom",
+                  "id": "_7bf1392f-5c43-43da-bb36-498b8a678e28-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5676,19 +5676,19 @@
                   "prose": "Konfiguration für Anwendungen SOLLTE die Gegenstelle vor dem Datenaustausch im Einklang mit den zugehörigen Anforderungen zum Identitäts- und Berechtigungsmanagement authentifizieren.",
                   "parts": [
                     {
-                      "id": "KONF.11.1.2-m3_custom_gdn",
+                      "id": "_7bf1392f-5c43-43da-bb36-498b8a678e28-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Anwendung muss so konfiguriert sein, dass sie nur mit authentifizierten Servern kommuniziert. Dies wird durch TLS-Handshakes sichergestellt."
                     },
                     {
-                      "id": "KONF.11.1.2-m3_custom_asm",
+                      "id": "_7bf1392f-5c43-43da-bb36-498b8a678e28-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizieren Sie die Identitätsprüfung durch Analyse des TLS-Handshakes. Befehl: 'openssl s_client -connect <Host>:<Port>'. Prüfen Sie den Exit-Code der Zertifikatsverifizierung."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.11.1.2-m4_custom",
+                  "id": "_7bf1392f-5c43-43da-bb36-498b8a678e28-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5709,19 +5709,19 @@
                   "prose": "Die Anwendung nutzt Certificate Pinning zur exklusiven Authentifizierung.",
                   "parts": [
                     {
-                      "id": "KONF.11.1.2-m4_custom_gdn",
+                      "id": "_7bf1392f-5c43-43da-bb36-498b8a678e28-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Zusätzlich zur CA-Kette wird der öffentliche Schlüssel des Servers fest in der App hinterlegt."
                     },
                     {
-                      "id": "KONF.11.1.2-m4_custom_asm",
+                      "id": "_7bf1392f-5c43-43da-bb36-498b8a678e28-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen des Quellcodes oder der Konfiguration auf Pinning-Sets. Test mit Proxy-Zertifikat."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.11.1.2-m5_custom",
+                  "id": "_7bf1392f-5c43-43da-bb36-498b8a678e28-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5742,12 +5742,12 @@
                   "prose": "Implementierung von gegenseitiger TLS-Authentifizierung (mTLS) für alle Verbindungen.",
                   "parts": [
                     {
-                      "id": "KONF.11.1.2-m5_custom_gdn",
+                      "id": "_7bf1392f-5c43-43da-bb36-498b8a678e28-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Server und Client authentifizieren sich wechselseitig mit individuellen Zertifikaten."
                     },
                     {
-                      "id": "KONF.11.1.2-m5_custom_asm",
+                      "id": "_7bf1392f-5c43-43da-bb36-498b8a678e28-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Netzwerkanalyse: Sicherstellen, dass der Server ein Client-Zertifikat anfordert."
                     }
@@ -5775,14 +5775,14 @@
           ]
         },
         {
-          "control-id": "KONF.6.13",
+          "control-id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.6.13_stm",
+              "by-id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654_smt",
               "parts": [
                 {
-                  "id": "KONF.6.13-m1_custom",
+                  "id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5803,19 +5803,19 @@
                   "prose": "Zugriffsrechte in der Anwendung werden manuell und sporadisch angepasst, basierend auf Nutzeranfragen.",
                   "parts": [
                     {
-                      "id": "KONF.6.13-m1_custom_gdn",
+                      "id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Ändern Sie Berechtigungen manuell in der Benutzerverwaltung der App bei Rollenwechsel."
                     },
                     {
-                      "id": "KONF.6.13-m1_custom_asm",
+                      "id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenprüfung der Nutzerliste und deren statisch zugewiesener Rechte."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.13-m2_custom",
+                  "id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5836,19 +5836,19 @@
                   "prose": "Die Anwendung nutzt ein statisches Rollenmodell (RBAC) zur Steuerung der Zugriffe.",
                   "parts": [
                     {
-                      "id": "KONF.6.13-m2_custom_gdn",
+                      "id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Definieren Sie Standardrollen und weisen Sie diese den Nutzern bei der Erstellung zu."
                     },
                     {
-                      "id": "KONF.6.13-m2_custom_asm",
+                      "id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Review des Rollenkonzepts und Abgleich mit der IST-Konfiguration in der Datenbank."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.13-m3_custom",
+                  "id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5869,19 +5869,19 @@
                   "prose": "Konfiguration für Anwendungen KANN dynamische Zugriffskontrolle in der Anwendung aktivieren.",
                   "parts": [
                     {
-                      "id": "KONF.6.13-m3_custom_gdn",
+                      "id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Aktivieren Sie die Konfigurationsoptionen für eine dynamische, kontextabhängige Zugriffskontrolle."
                     },
                     {
-                      "id": "KONF.6.13-m3_custom_asm",
+                      "id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Anwendungskonfigurationsdateien auf Aktivierung dynamischer ACLs oder ABAC."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.13-m4_custom",
+                  "id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5902,19 +5902,19 @@
                   "prose": "Dynamische Zugriffskontrolle berücksichtigt Kontextfaktoren wie Ort, Zeit und Gerätestatus.",
                   "parts": [
                     {
-                      "id": "KONF.6.13-m4_custom_gdn",
+                      "id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie attributbasierte Zugriffskontrolle (ABAC) unter Nutzung von Metadaten."
                     },
                     {
-                      "id": "KONF.6.13-m4_custom_asm",
+                      "id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Testzugriffe mit verschiedenen Kontexten (z.B. externe IP) zur Validierung der Sperren."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.13-m5_custom",
+                  "id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5935,7 +5935,7 @@
                   "prose": "Vollständig adaptive Zugriffskontrolle bewertet Risikofaktoren kontinuierlich während der Sitzung.",
                   "parts": [
                     {
-                      "id": "KONF.6.13-m5_custom_asm",
+                      "id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Echtzeit-Risikobewertungsprotokolle der Identitätsplattform."
                     }
@@ -5957,14 +5957,14 @@
           ]
         },
         {
-          "control-id": "KONF.6.5",
+          "control-id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.6.5_stm",
+              "by-id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482_smt",
               "parts": [
                 {
-                  "id": "KONF.6.5-m1_custom",
+                  "id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -5985,19 +5985,19 @@
                   "prose": "Zugriffskontrolle erfolgt statisch über feste IP-Listen.",
                   "parts": [
                     {
-                      "id": "KONF.6.5-m1_custom_gdn",
+                      "id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Pflegen Sie Firewall-Regeln manuell bei Änderungen."
                     },
                     {
-                      "id": "KONF.6.5-m1_custom_asm",
+                      "id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der statischen Firewall-Konfiguration."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.5-m2_custom",
+                  "id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -6018,19 +6018,19 @@
                   "prose": "Zugriff wird zeitgesteuert für Wartungsfenster freigeschaltet.",
                   "parts": [
                     {
-                      "id": "KONF.6.5-m2_custom_gdn",
+                      "id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Aktivieren Sie Regeln nur während geplanter Arbeiten."
                     },
                     {
-                      "id": "KONF.6.5-m2_custom_asm",
+                      "id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Zeitpläne in der Zugriffskontrolle."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.5-m3_custom",
+                  "id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -6051,19 +6051,19 @@
                   "prose": "Konfiguration für IT-Systeme KANN dynamische Zugriffskontrolle im System aktivieren.",
                   "parts": [
                     {
-                      "id": "KONF.6.5-m3_custom_gdn",
+                      "id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Aktivieren Sie Mechanismen zur dynamischen Anpassung der Zugriffskontrolle."
                     },
                     {
-                      "id": "KONF.6.5-m3_custom_asm",
+                      "id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Testen Sie die Reaktion der Zugriffskontrolle auf Zustandsänderungen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.5-m4_custom",
+                  "id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -6084,19 +6084,19 @@
                   "prose": "Kontextbasierte Kontrolle (z.B. Device-Health oder Standort) vor Zugriff.",
                   "parts": [
                     {
-                      "id": "KONF.6.5-m4_custom_gdn",
+                      "id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Network Access Control (NAC) Systeme."
                     },
                     {
-                      "id": "KONF.6.5-m4_custom_asm",
+                      "id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die NAC-Richtlinien und deren Durchsetzung am Port."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.5-m5_custom",
+                  "id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -6117,12 +6117,12 @@
                   "prose": "Zero-Trust-Architektur mit kontinuierlicher Authentifizierung pro Anfrage.",
                   "parts": [
                     {
-                      "id": "KONF.6.5-m5_custom_gdn",
+                      "id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie adaptive Policies basierend auf Risikoscores."
                     },
                     {
-                      "id": "KONF.6.5-m5_custom_asm",
+                      "id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validieren Sie die Ablehnung bei künstlicher Erhöhung des Risikoscores."
                     }

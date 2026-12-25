@@ -49,30 +49,30 @@
           "text": "Baustein DER.2.3 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls. Prozess-Baustein ohne eigene Praktik in Grundschutz++; die Zielobjektkategorie ist nur informativ."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls. Prozess-Baustein ohne eigene Praktik in Grundschutz++; die Zielobjektkategorie ist nur informativ."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ARCH.2.4",
-              "ASST.7.1",
-              "ASST.7.3",
-              "BER.5.14",
-              "DET.4.2",
-              "NOT.2.1.1",
-              "NOT.3.5",
-              "NOT.4.5",
-              "REA.2.5",
-              "REA.2.6",
-              "REA.2.6.3",
-              "REA.2.6.5",
-              "REA.3.1",
-              "UMS.1.1",
-              "UMS.3.1",
-              "VRB.4.1"
+              "_7b2381fe-9617-4b2a-a8da-7972b81a3909",
+              "_dd5c811a-37c3-450f-b391-029bbe503afa",
+              "_7dc77e01-b62b-4e7f-bb4c-d9c67551d8fa",
+              "_7dbede94-beea-430f-b058-3ff2f9f6b90c",
+              "_d1691e68-55a6-4b71-8d55-08a10eaeb4a5",
+              "_d7b3f904-e7a2-4c80-a739-b41b28e86d7d",
+              "_c5c11340-1ae0-4244-8277-b5a5c69d919f",
+              "_90012325-5827-4ad9-bee7-6877a37cecfe",
+              "_6de9ac83-2280-4fbd-ac54-f570faa7b211",
+              "_585be170-c0ef-4b07-9016-71955cb17269",
+              "_4d71c3c6-52f6-44bc-97db-3df446665918",
+              "_5e9084e2-adb6-417d-b4fb-59735ac5aae9",
+              "_eb3880e9-a0da-4372-84a7-7b0b69b8a852",
+              "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9",
+              "_0ea195d5-64a3-4c83-84a4-7acb976a0f26",
+              "_6bfdeefe-8025-4e28-8496-f78fd19f5f7d"
             ]
           }
         ]
@@ -132,9 +132,9 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "NOT.2.1.1",
-                          "REA.2.6.3",
-                          "REA.2.6.5"
+                          "_d7b3f904-e7a2-4c80-a739-b41b28e86d7d",
+                          "_4d71c3c6-52f6-44bc-97db-3df446665918",
+                          "_5e9084e2-adb6-417d-b4fb-59735ac5aae9"
                         ]
                       }
                     ]
@@ -178,8 +178,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "REA.2.5",
-                          "REA.2.6"
+                          "_6de9ac83-2280-4fbd-ac54-f570faa7b211",
+                          "_585be170-c0ef-4b07-9016-71955cb17269"
                         ]
                       }
                     ]
@@ -223,7 +223,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ARCH.2.4"
+                          "_7b2381fe-9617-4b2a-a8da-7972b81a3909"
                         ]
                       }
                     ]
@@ -231,12 +231,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#REA.2.5",
+                    "href": "#_6de9ac83-2280-4fbd-ac54-f570faa7b211",
                     "rel": "related",
                     "text": "REA.2.5 steht unter DER.2.3.A2"
                   },
                   {
-                    "href": "#REA.2.6",
+                    "href": "#_585be170-c0ef-4b07-9016-71955cb17269",
                     "rel": "related",
                     "text": "REA.2.6 steht unter DER.2.3.A2"
                   }
@@ -279,7 +279,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.5.14"
+                          "_7dbede94-beea-430f-b058-3ff2f9f6b90c"
                         ]
                       }
                     ]
@@ -323,8 +323,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "REA.3.1",
-                          "VRB.4.1"
+                          "_eb3880e9-a0da-4372-84a7-7b0b69b8a852",
+                          "_6bfdeefe-8025-4e28-8496-f78fd19f5f7d"
                         ]
                       }
                     ]
@@ -332,7 +332,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#REA.2.6",
+                    "href": "#_585be170-c0ef-4b07-9016-71955cb17269",
                     "rel": "related",
                     "text": "REA.2.6 steht unter DER.2.3.A2"
                   }
@@ -381,9 +381,9 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ASST.7.1",
-                          "ASST.7.3",
-                          "NOT.4.5"
+                          "_dd5c811a-37c3-450f-b391-029bbe503afa",
+                          "_7dc77e01-b62b-4e7f-bb4c-d9c67551d8fa",
+                          "_90012325-5827-4ad9-bee7-6877a37cecfe"
                         ]
                       }
                     ]
@@ -391,7 +391,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#REA.2.6",
+                    "href": "#_585be170-c0ef-4b07-9016-71955cb17269",
                     "rel": "related",
                     "text": "REA.2.6 steht unter DER.2.3.A2"
                   }
@@ -447,8 +447,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "UMS.1.1",
-                          "UMS.3.1"
+                          "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9",
+                          "_0ea195d5-64a3-4c83-84a4-7acb976a0f26"
                         ]
                       }
                     ]
@@ -456,7 +456,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#REA.3.1",
+                    "href": "#_eb3880e9-a0da-4372-84a7-7b0b69b8a852",
                     "rel": "related",
                     "text": "REA.3.1 steht unter DER.2.3.A5"
                   }
@@ -499,7 +499,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "NOT.3.5"
+                          "_c5c11340-1ae0-4244-8277-b5a5c69d919f"
                         ]
                       }
                     ]
@@ -553,7 +553,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#REA.2.6",
+                    "href": "#_585be170-c0ef-4b07-9016-71955cb17269",
                     "rel": "related",
                     "text": "REA.2.6 steht unter DER.2.3.A2"
                   }
@@ -596,7 +596,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DET.4.2"
+                          "_d1691e68-55a6-4b71-8d55-08a10eaeb4a5"
                         ]
                       }
                     ]
@@ -604,7 +604,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#REA.3.1",
+                    "href": "#_eb3880e9-a0da-4372-84a7-7b0b69b8a852",
                     "rel": "related",
                     "text": "REA.3.1 steht unter DER.2.3.A5"
                   }
@@ -618,15 +618,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -654,7 +654,7 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ARCH.2.4",
+          "control-id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909",
           "adds": [
             {
               "position": "ending",
@@ -670,7 +670,7 @@
           ]
         },
         {
-          "control-id": "ASST.7.1",
+          "control-id": "_dd5c811a-37c3-450f-b391-029bbe503afa",
           "adds": [
             {
               "position": "ending",
@@ -686,7 +686,7 @@
           ]
         },
         {
-          "control-id": "ASST.7.3",
+          "control-id": "_7dc77e01-b62b-4e7f-bb4c-d9c67551d8fa",
           "adds": [
             {
               "position": "ending",
@@ -702,7 +702,7 @@
           ]
         },
         {
-          "control-id": "BER.5.14",
+          "control-id": "_7dbede94-beea-430f-b058-3ff2f9f6b90c",
           "adds": [
             {
               "position": "ending",
@@ -718,7 +718,7 @@
           ]
         },
         {
-          "control-id": "DET.4.2",
+          "control-id": "_d1691e68-55a6-4b71-8d55-08a10eaeb4a5",
           "adds": [
             {
               "position": "ending",
@@ -734,7 +734,7 @@
           ]
         },
         {
-          "control-id": "NOT.2.1.1",
+          "control-id": "_d7b3f904-e7a2-4c80-a739-b41b28e86d7d",
           "adds": [
             {
               "position": "ending",
@@ -750,7 +750,7 @@
           ]
         },
         {
-          "control-id": "NOT.3.5",
+          "control-id": "_c5c11340-1ae0-4244-8277-b5a5c69d919f",
           "adds": [
             {
               "position": "ending",
@@ -759,14 +759,14 @@
                   "name": "ed23-anforderung",
                   "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                   "value": "DER.2.3.A8",
-                  "remarks": "Herkunft: gpp_ed23_anforderungen (superset-of, Teilanforderung 1): NOT.3.5 verankert Ausweich-Telekommunikationsdienste (Out-of-Band-Kommunikation) für Notfälle, um insbesondere die sichere Koordination und Entscheidungsfindung der zuständigen Mitarbeiter bei Kompromittierung primärer Kanäle zu gewährleisten. [auch: satz_abdeckung, prozessbausteine_mapping]"
+                  "remarks": "Herkunft: gpp_ed23_anforderungen (superset-of, Teilanforderung 1): NOT.3.2 verankert Ausweich-Telekommunikationsdienste (Out-of-Band-Kommunikation) für Notfälle, um insbesondere die sichere Koordination und Entscheidungsfindung der zuständigen Mitarbeiter bei Kompromittierung primärer Kanäle zu gewährleisten. [auch: satz_abdeckung, prozessbausteine_mapping]"
                 }
               ]
             }
           ]
         },
         {
-          "control-id": "NOT.4.5",
+          "control-id": "_90012325-5827-4ad9-bee7-6877a37cecfe",
           "adds": [
             {
               "position": "ending",
@@ -782,7 +782,7 @@
           ]
         },
         {
-          "control-id": "REA.2.5",
+          "control-id": "_6de9ac83-2280-4fbd-ac54-f570faa7b211",
           "adds": [
             {
               "position": "ending",
@@ -804,7 +804,7 @@
           ]
         },
         {
-          "control-id": "REA.2.6",
+          "control-id": "_585be170-c0ef-4b07-9016-71955cb17269",
           "adds": [
             {
               "position": "ending",
@@ -844,7 +844,7 @@
           ]
         },
         {
-          "control-id": "REA.2.6.3",
+          "control-id": "_4d71c3c6-52f6-44bc-97db-3df446665918",
           "adds": [
             {
               "position": "ending",
@@ -860,7 +860,7 @@
           ]
         },
         {
-          "control-id": "REA.2.6.5",
+          "control-id": "_5e9084e2-adb6-417d-b4fb-59735ac5aae9",
           "adds": [
             {
               "position": "ending",
@@ -876,7 +876,7 @@
           ]
         },
         {
-          "control-id": "REA.3.1",
+          "control-id": "_eb3880e9-a0da-4372-84a7-7b0b69b8a852",
           "adds": [
             {
               "position": "ending",
@@ -904,7 +904,7 @@
           ]
         },
         {
-          "control-id": "UMS.1.1",
+          "control-id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9",
           "adds": [
             {
               "position": "ending",
@@ -920,7 +920,7 @@
           ]
         },
         {
-          "control-id": "UMS.3.1",
+          "control-id": "_0ea195d5-64a3-4c83-84a4-7acb976a0f26",
           "adds": [
             {
               "position": "ending",
@@ -936,7 +936,7 @@
           ]
         },
         {
-          "control-id": "VRB.4.1",
+          "control-id": "_6bfdeefe-8025-4e28-8496-f78fd19f5f7d",
           "adds": [
             {
               "position": "ending",

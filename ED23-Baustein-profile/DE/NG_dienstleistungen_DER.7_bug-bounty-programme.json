@@ -49,22 +49,22 @@
           "text": "Baustein DER.7 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe, NG-Baustein)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (Text des nutzergenerierten Bausteins (NG, NTT DATA), kein BSI-Text); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls. Prozess-Baustein ohne eigene Praktik in Grundschutz++; die Zielobjektkategorie ist nur informativ."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (Text des nutzergenerierten Bausteins (NG, NTT DATA), kein BSI-Text); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls. Prozess-Baustein ohne eigene Praktik in Grundschutz++; die Zielobjektkategorie ist nur informativ."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "DET.1.1.1",
-              "DET.1.1.2",
-              "DET.1.2",
-              "DET.5.1",
-              "DET.5.2",
-              "DET.5.9",
-              "DET.5.9.1",
-              "PERF.4.1.5"
+              "_609e4af3-91aa-47e9-a293-a6d4ec446ae2",
+              "_e77e84bc-da99-4a39-97da-41393c6422ac",
+              "_9801627a-0646-41fe-81d8-945e7b58da50",
+              "_43918e89-a15c-490e-9cb5-94444c7e9299",
+              "_f7550d0a-cf51-4586-a4e8-0c3831a10a79",
+              "_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
+              "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de",
+              "_85b88ff7-5d53-43cc-b824-2b55d6635386"
             ]
           }
         ]
@@ -130,10 +130,10 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DET.5.1",
-                          "DET.5.9",
-                          "DET.1.1.1",
-                          "DET.1.1.2"
+                          "_43918e89-a15c-490e-9cb5-94444c7e9299",
+                          "_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
+                          "_609e4af3-91aa-47e9-a293-a6d4ec446ae2",
+                          "_e77e84bc-da99-4a39-97da-41393c6422ac"
                         ]
                       }
                     ]
@@ -180,7 +180,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -226,7 +226,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -272,7 +272,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -318,7 +318,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -380,7 +380,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DET.5.9.1"
+                          "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de"
                         ]
                       }
                     ]
@@ -388,7 +388,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -434,7 +434,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9.1",
+                    "href": "#_aeb9f98e-0aad-44c1-8ab1-2f7276e387de",
                     "rel": "related",
                     "text": "DET.5.9.1 steht unter DER.7.A6"
                   }
@@ -480,7 +480,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -529,7 +529,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DET.5.2"
+                          "_f7550d0a-cf51-4586-a4e8-0c3831a10a79"
                         ]
                       }
                     ]
@@ -537,12 +537,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.1",
+                    "href": "#_43918e89-a15c-490e-9cb5-94444c7e9299",
                     "rel": "related",
                     "text": "DET.5.1 steht unter DER.7.A1"
                   },
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -588,12 +588,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9.1",
+                    "href": "#_aeb9f98e-0aad-44c1-8ab1-2f7276e387de",
                     "rel": "related",
                     "text": "DET.5.9.1 steht unter DER.7.A6"
                   },
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -652,7 +652,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9.1",
+                    "href": "#_aeb9f98e-0aad-44c1-8ab1-2f7276e387de",
                     "rel": "related",
                     "text": "DET.5.9.1 steht unter DER.7.A6"
                   }
@@ -698,12 +698,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9.1",
+                    "href": "#_aeb9f98e-0aad-44c1-8ab1-2f7276e387de",
                     "rel": "related",
                     "text": "DET.5.9.1 steht unter DER.7.A6"
                   },
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -752,8 +752,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "PERF.4.1.5",
-                          "DET.1.2"
+                          "_85b88ff7-5d53-43cc-b824-2b55d6635386",
+                          "_9801627a-0646-41fe-81d8-945e7b58da50"
                         ]
                       }
                     ]
@@ -761,7 +761,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9.1",
+                    "href": "#_aeb9f98e-0aad-44c1-8ab1-2f7276e387de",
                     "rel": "related",
                     "text": "DET.5.9.1 steht unter DER.7.A6"
                   }
@@ -807,12 +807,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.1",
+                    "href": "#_43918e89-a15c-490e-9cb5-94444c7e9299",
                     "rel": "related",
                     "text": "DET.5.1 steht unter DER.7.A1"
                   },
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -826,15 +826,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -862,7 +862,7 @@
     "modify": {
       "alters": [
         {
-          "control-id": "DET.1.1.1",
+          "control-id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2",
           "adds": [
             {
               "position": "ending",
@@ -878,7 +878,7 @@
           ]
         },
         {
-          "control-id": "DET.1.1.2",
+          "control-id": "_e77e84bc-da99-4a39-97da-41393c6422ac",
           "adds": [
             {
               "position": "ending",
@@ -894,7 +894,7 @@
           ]
         },
         {
-          "control-id": "DET.1.2",
+          "control-id": "_9801627a-0646-41fe-81d8-945e7b58da50",
           "adds": [
             {
               "position": "ending",
@@ -910,7 +910,7 @@
           ]
         },
         {
-          "control-id": "DET.5.1",
+          "control-id": "_43918e89-a15c-490e-9cb5-94444c7e9299",
           "adds": [
             {
               "position": "ending",
@@ -938,7 +938,7 @@
           ]
         },
         {
-          "control-id": "DET.5.2",
+          "control-id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79",
           "adds": [
             {
               "position": "ending",
@@ -954,7 +954,7 @@
           ]
         },
         {
-          "control-id": "DET.5.9",
+          "control-id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
           "adds": [
             {
               "position": "ending",
@@ -1030,7 +1030,7 @@
           ]
         },
         {
-          "control-id": "DET.5.9.1",
+          "control-id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de",
           "adds": [
             {
               "position": "ending",
@@ -1076,7 +1076,7 @@
           ]
         },
         {
-          "control-id": "PERF.4.1.5",
+          "control-id": "_85b88ff7-5d53-43cc-b824-2b55d6635386",
           "adds": [
             {
               "position": "ending",

@@ -49,34 +49,34 @@
           "text": "Baustein INF.12 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581) und dem NG Ergänzungskatalog (NG-ergaenzungskatalog.json, nutzergeneriert). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9) und dem NG Ergänzungskatalog (NG-ergaenzungskatalog.json, nutzergeneriert). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ARCH.1.1.1",
-              "ARCH.2.4",
-              "ARCH.8.2",
-              "ARCH.9.1",
-              "ASST.3.4",
-              "ASST.5.2",
-              "BES.4.8",
-              "BES.7.1",
-              "DET.2.1",
-              "GEB.1.3.1",
-              "GEB.1.4",
-              "GEB.1.5",
-              "GEB.10.2",
-              "GEB.9.1",
-              "GEB.9.1.3",
-              "GEB.9.4",
-              "GEB.9.5",
-              "GEB.9.5.1",
-              "TEST.2.2.2",
-              "TEST.4.2"
+              "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb",
+              "_7b2381fe-9617-4b2a-a8da-7972b81a3909",
+              "_11904e1d-22f5-4855-b2b4-5b82a423c2d7",
+              "_82cfd8da-b3d8-4b87-8770-f39aaf7de728",
+              "_e6bdfec9-97ef-405a-a90f-e5b63f900e21",
+              "_f4508940-fad1-49ff-b7f7-d6612790f145",
+              "_3e56f7c0-63b1-4017-8e30-3a78c1f06693",
+              "_abea6f59-f58b-47c3-b908-7ae68410fde3",
+              "_d1646dc3-5cdb-44a5-999a-d41785bdd34b",
+              "_127de8f4-d265-4b66-83a1-a9d2c5113a17",
+              "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6",
+              "_e51b3488-c9ce-4709-b2d1-c995eee3336a",
+              "_56c85ba9-d534-4b2a-b895-06b24de6ab92",
+              "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
+              "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd",
+              "_dc956422-730a-46c3-987b-3f2cb5ea22f3",
+              "_3324eb2a-6548-46c1-9d15-96192fdae5a9",
+              "_71c569f6-99e4-4fd4-8648-84b9c8a0539e",
+              "_474497ca-0e99-4f0a-8f84-abdea042aa80",
+              "_9a713453-4359-4383-a94d-5cfeeae045b8"
             ]
           }
         ]
@@ -151,7 +151,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "GEB.9.5"
+                          "_3324eb2a-6548-46c1-9d15-96192fdae5a9"
                         ]
                       }
                     ]
@@ -200,7 +200,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "GEB.1.4"
+                          "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6"
                         ]
                       }
                     ]
@@ -208,7 +208,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.5",
+                    "href": "#_3324eb2a-6548-46c1-9d15-96192fdae5a9",
                     "rel": "related",
                     "text": "GEB.9.5 steht unter INF.12.A1"
                   }
@@ -256,9 +256,9 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BES.7.1",
-                          "GEB.9.1",
-                          "GEB.9.5.1"
+                          "_abea6f59-f58b-47c3-b908-7ae68410fde3",
+                          "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
+                          "_71c569f6-99e4-4fd4-8648-84b9c8a0539e"
                         ]
                       }
                     ]
@@ -266,7 +266,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.5",
+                    "href": "#_3324eb2a-6548-46c1-9d15-96192fdae5a9",
                     "rel": "related",
                     "text": "GEB.9.5 steht unter INF.12.A1"
                   }
@@ -311,7 +311,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.1",
+                    "href": "#_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
                     "rel": "related",
                     "text": "GEB.9.1 steht unter INF.12.A3"
                   }
@@ -372,7 +372,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ARCH.9.1"
+                          "_82cfd8da-b3d8-4b87-8770-f39aaf7de728"
                         ]
                       }
                     ]
@@ -380,7 +380,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.5",
+                    "href": "#_3324eb2a-6548-46c1-9d15-96192fdae5a9",
                     "rel": "related",
                     "text": "GEB.9.5 steht unter INF.12.A1"
                   }
@@ -428,9 +428,9 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BES.4.8",
-                          "GEB.1.3.1",
-                          "TEST.4.2"
+                          "_3e56f7c0-63b1-4017-8e30-3a78c1f06693",
+                          "_127de8f4-d265-4b66-83a1-a9d2c5113a17",
+                          "_9a713453-4359-4383-a94d-5cfeeae045b8"
                         ]
                       }
                     ]
@@ -438,12 +438,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#BES.7.1",
+                    "href": "#_abea6f59-f58b-47c3-b908-7ae68410fde3",
                     "rel": "related",
                     "text": "BES.7.1 steht unter INF.12.A3"
                   },
                   {
-                    "href": "#GEB.9.5",
+                    "href": "#_3324eb2a-6548-46c1-9d15-96192fdae5a9",
                     "rel": "related",
                     "text": "GEB.9.5 steht unter INF.12.A1"
                   }
@@ -491,7 +491,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "GEB.9.4"
+                          "_dc956422-730a-46c3-987b-3f2cb5ea22f3"
                         ]
                       }
                     ]
@@ -601,7 +601,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "GEB.10.2"
+                          "_56c85ba9-d534-4b2a-b895-06b24de6ab92"
                         ]
                       }
                     ]
@@ -609,12 +609,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.1",
+                    "href": "#_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
                     "rel": "related",
                     "text": "GEB.9.1 steht unter INF.12.A3"
                   },
                   {
-                    "href": "#GEB.9.5",
+                    "href": "#_3324eb2a-6548-46c1-9d15-96192fdae5a9",
                     "rel": "related",
                     "text": "GEB.9.5 steht unter INF.12.A1"
                   }
@@ -662,11 +662,11 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ARCH.1.1.1",
-                          "ARCH.2.4",
-                          "ASST.3.4",
-                          "GEB.1.5",
-                          "TEST.2.2.2"
+                          "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb",
+                          "_7b2381fe-9617-4b2a-a8da-7972b81a3909",
+                          "_e6bdfec9-97ef-405a-a90f-e5b63f900e21",
+                          "_e51b3488-c9ce-4709-b2d1-c995eee3336a",
+                          "_474497ca-0e99-4f0a-8f84-abdea042aa80"
                         ]
                       }
                     ]
@@ -712,7 +712,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#ASST.3.4",
+                    "href": "#_e6bdfec9-97ef-405a-a90f-e5b63f900e21",
                     "rel": "related",
                     "text": "ASST.3.4 steht unter INF.12.A10"
                   }
@@ -760,8 +760,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ASST.5.2",
-                          "DET.2.1"
+                          "_f4508940-fad1-49ff-b7f7-d6612790f145",
+                          "_d1646dc3-5cdb-44a5-999a-d41785bdd34b"
                         ]
                       }
                     ]
@@ -807,7 +807,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.1",
+                    "href": "#_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
                     "rel": "related",
                     "text": "GEB.9.1 steht unter INF.12.A3"
                   }
@@ -868,7 +868,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "GEB.9.1.3"
+                          "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd"
                         ]
                       }
                     ]
@@ -914,7 +914,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.5.1",
+                    "href": "#_71c569f6-99e4-4fd4-8648-84b9c8a0539e",
                     "rel": "related",
                     "text": "GEB.9.5.1 steht unter INF.12.A3"
                   }
@@ -965,7 +965,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.1",
+                    "href": "#_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
                     "rel": "related",
                     "text": "GEB.9.1 steht unter INF.12.A3"
                   }
@@ -1013,7 +1013,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ARCH.8.2"
+                          "_11904e1d-22f5-4855-b2b4-5b82a423c2d7"
                         ]
                       }
                     ]
@@ -1021,12 +1021,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#ARCH.9.1",
+                    "href": "#_82cfd8da-b3d8-4b87-8770-f39aaf7de728",
                     "rel": "related",
                     "text": "ARCH.9.1 steht unter INF.12.A5"
                   },
                   {
-                    "href": "#ASST.5.2",
+                    "href": "#_f4508940-fad1-49ff-b7f7-d6612790f145",
                     "rel": "related",
                     "text": "ASST.5.2 steht unter INF.12.A12"
                   }
@@ -1040,15 +1040,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -1082,7 +1082,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "23b9a008dfc85ef8836e03335e06dbb435fe43852b215430db991d19b16ffc0b"
+                  "value": "4f0f354a536a3232b9adb46c794a314c07f305ced55c7713d02b2127b471569d"
                 }
               ]
             }
@@ -1093,14 +1093,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ARCH.1.1.1",
+          "control-id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ARCH.1.1.1_stm",
+              "by-id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb_smt",
               "parts": [
                 {
-                  "id": "ARCH.1.1.1-m1_custom",
+                  "id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1121,19 +1121,19 @@
                   "prose": "Dokumentation erfolgt unsystematisch in Notizen.",
                   "parts": [
                     {
-                      "id": "ARCH.1.1.1-m1_custom_gdn",
+                      "id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Sammeln Sie vorhandene Skizzen in einem zentralen Ordner."
                     },
                     {
-                      "id": "ARCH.1.1.1-m1_custom_asm",
+                      "id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung von Handbüchern auf Vollständigkeit der Netzpläne."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.1.1.1-m2_custom",
+                  "id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1154,19 +1154,19 @@
                   "prose": "Verfahren sind in einem zentralen Wiki textlich beschrieben.",
                   "parts": [
                     {
-                      "id": "ARCH.1.1.1-m2_custom_gdn",
+                      "id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie strukturierte Wiki-Seiten für jede Regelung."
                     },
                     {
-                      "id": "ARCH.1.1.1-m2_custom_asm",
+                      "id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Abruf der Versionshistorie im Wiki für das Dokument 'Architektur'."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.1.1.1-m3_custom",
+                  "id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1187,19 +1187,19 @@
                   "prose": "Architektur MUSS die Verfahren und Regelungen dokumentieren.",
                   "parts": [
                     {
-                      "id": "ARCH.1.1.1-m3_custom_gdn",
+                      "id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Dokumentation muss aktuell, freigegeben und für Beteiligte zugänglich sein."
                     },
                     {
-                      "id": "ARCH.1.1.1-m3_custom_asm",
+                      "id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des Revisionsstands der Dokumente. Check: `git log docs/`."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.1.1.1-m4_custom",
+                  "id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1220,19 +1220,19 @@
                   "prose": "Dokumentation wird versioniert als Markdown (Docs-as-Code) gepflegt.",
                   "parts": [
                     {
-                      "id": "ARCH.1.1.1-m4_custom_gdn",
+                      "id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie ein Git-Repository für die Architektur-Dokumentation."
                     },
                     {
-                      "id": "ARCH.1.1.1-m4_custom_asm",
+                      "id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Check: `git verify-commit HEAD` in der Dokumentations-Repo."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.1.1.1-m5_custom",
+                  "id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1253,12 +1253,12 @@
                   "prose": "Automatisierte Generierung der Dokumentation aus Live-Konfigurationen.",
                   "parts": [
                     {
-                      "id": "ARCH.1.1.1-m5_custom_gdn",
+                      "id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Tools generieren Diagramme direkt aus Cloud-APIs oder Config-Files."
                     },
                     {
-                      "id": "ARCH.1.1.1-m5_custom_asm",
+                      "id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Vergleich Zeitstempel Diagramm mit letztem Infrastruktur-Change."
                     }
@@ -1280,14 +1280,14 @@
           ]
         },
         {
-          "control-id": "ARCH.2.4",
+          "control-id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ARCH.2.4_stm",
+              "by-id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909_smt",
               "parts": [
                 {
-                  "id": "ARCH.2.4-m1_custom",
+                  "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1308,19 +1308,19 @@
                   "prose": "Es existieren unvollständige Aufzeichnungen über genutzte IP-Bereiche und Netzsegmente.",
                   "parts": [
                     {
-                      "id": "ARCH.2.4-m1_custom_gdn",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Dokumentation ist lückenhaft und wird nur bei Bedarf oder bei Fehlern aktualisiert."
                     },
                     {
-                      "id": "ARCH.2.4-m1_custom_asm",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung vorhandener Textdateien oder manueller Notizen zur Netzwerkkonfiguration."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.4-m2_custom",
+                  "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1341,19 +1341,19 @@
                   "prose": "Eine manuell gepflegte Liste der physischen und logischen Netzsegmente liegt vor.",
                   "parts": [
                     {
-                      "id": "ARCH.2.4-m2_custom_gdn",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Dokumentation erfolgt meist in Tabellenform (z. B. Excel) und umfasst die wichtigsten Segmente."
                     },
                     {
-                      "id": "ARCH.2.4-m2_custom_asm",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der Dokumentation mit Routing-Tabellen via 'ip route show' oder 'netstat -rn' auf Gateways."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.4-m3_custom",
+                  "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1374,19 +1374,19 @@
                   "prose": "Architektur SOLLTE ein Inventar der Netze einschließlich interner Segmente, externer Netzanschlüsse und deren Verwendungszweck dokumentieren.",
                   "parts": [
                     {
-                      "id": "ARCH.2.4-m3_custom_gdn",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Es muss eine strukturierte Dokumentation aller Netzsegmente und deren Zweck vorhanden sein."
                     },
                     {
-                      "id": "ARCH.2.4-m3_custom_asm",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Vollständigkeitsprüfung des Netzinventars gegen die aktuelle Netzwerktopologie und Firewall-Regelwerke."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.4-m4_custom",
+                  "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1407,19 +1407,19 @@
                   "prose": "Ein automatisiertes Inventarsystem erfasst regelmäßig alle aktiven Netzsegmente und Anschlüsse.",
                   "parts": [
                     {
-                      "id": "ARCH.2.4-m4_custom_gdn",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Discovery-Tools gleichen den Soll-Zustand des Inventars kontinuierlich mit dem Ist-Zustand ab."
                     },
                     {
-                      "id": "ARCH.2.4-m4_custom_asm",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Check: 'nmap -sP 10.0.0.0/8' ausführen und Ergebnis automatisiert gegen die Inventar-Datenbank prüfen."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.4-m5_custom",
+                  "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1440,12 +1440,12 @@
                   "prose": "Echtzeit-Inventarisierung durch Integration in SDN-Controller mit automatischer Klassifizierung.",
                   "parts": [
                     {
-                      "id": "ARCH.2.4-m5_custom_gdn",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Neue Segmente werden sofort erkannt, dokumentiert und gemäß Policy-as-Code klassifiziert."
                     },
                     {
-                      "id": "ARCH.2.4-m5_custom_asm",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Abfrage der API des SDN-Controllers (z.B. mittels curl) zur Verifizierung der Echtzeit-Dokumentation."
                     }
@@ -1467,14 +1467,14 @@
           ]
         },
         {
-          "control-id": "ARCH.8.2",
+          "control-id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ARCH.8.2_stm",
+              "by-id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7_smt",
               "parts": [
                 {
-                  "id": "ARCH.8.2-m1_custom",
+                  "id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1495,19 +1495,19 @@
                   "prose": "Eine sekundäre TK-Anbindung ist für kritische Verbindungen vereinzelt vorhanden, nutzt jedoch oft dieselbe physische Trasse und erfordert ein manuelles Eingreifen bei einem Ausfall der Hauptleitung.",
                   "parts": [
                     {
-                      "id": "ARCH.8.2-m1_custom_gdn",
+                      "id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Beschaffen Sie zumindest eine einfache Backup-Verbindung (z. B. über Mobilfunk/LTE), die im Notfall manuell durch Umstecken der Verkabelung am Router aktiviert werden kann, um kritische Ausfälle zu überbrücken."
                     },
                     {
-                      "id": "ARCH.8.2-m1_custom_asm",
+                      "id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie manuell per Sichtprüfung am Übergabepunkt (APL/HÜP) und im Serverraum, ob eine zweite Leitung physisch aufliegt. Ein automatisierter Check via SNMP auf den Routern prüft das Vorhandensein eines sekundären WAN-Interfaces."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.8.2-m2_custom",
+                  "id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1528,19 +1528,19 @@
                   "prose": "Redundante TK-Anbindungen sind grundsätzlich installiert und über ein einfaches Active/Passive-Failover angebunden, jedoch ohne durchgängige physische Wegetrennung auf dem Gelände.",
                   "parts": [
                     {
-                      "id": "ARCH.8.2-m2_custom_gdn",
+                      "id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Richten Sie zwei getrennte TK-Anschlüsse ein und konfigurieren Sie ein einfaches Failover am Edge-Router. Achten Sie darauf, dass die Verkabelung im Gebäude bis zum Übergabepunkt dokumentiert ist."
                     },
                     {
-                      "id": "ARCH.8.2-m2_custom_asm",
+                      "id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Router-Konfiguration auf zwei aktive WAN-Schnittstellen. Automatisierter Check: Nutzen Sie ein Skript (z. B. via Netmiko/NAPALM), um den Status der Interfaces und statischen Floating-Routes abzufragen."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.8.2-m3_custom",
+                  "id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1561,19 +1561,19 @@
                   "prose": "Architektur für Externe Netzanschlüsse KANN redundante TK-Anbindungen für eingehende und ausgehende Verbindungen installieren.",
                   "parts": [
                     {
-                      "id": "ARCH.8.2-m3_custom_gdn",
+                      "id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Planen und installieren Sie redundante TK-Anbindungen für ein- und ausgehende Verbindungen. Nutzen Sie unterschiedliche Provider und achten Sie auf eine getrennte Kabelführung ins Gebäude."
                     },
                     {
-                      "id": "ARCH.8.2-m3_custom_asm",
+                      "id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Trassenpläne auf physische Redundanz. Automatisierter Check: Abfrage des BGP-Peer-Status und der Interface-Metriken über die Router-API oder SNMP mittels Open-Source-Monitoring (z. B. Prometheus/Zabbix)."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.8.2-m4_custom",
+                  "id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1594,19 +1594,19 @@
                   "prose": "Redundante TK-Anbindungen verschiedener Carrier werden über physisch komplett getrennte Trassen und Hauseinführungen geführt und durch automatisiertes Routing (z. B. BGP) sowie proaktives Monitoring überwacht.",
                   "parts": [
                     {
-                      "id": "ARCH.8.2-m4_custom_gdn",
+                      "id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Realisieren Sie eine kreuzungsfreie Zwei-Wege-Führung über räumlich getrennte Gebäudeeinführungen und Brandabschnitte zu zwei separaten Verteilerräumen. Nutzen Sie BFD und BGP für schnelles, automatisches Failover."
                     },
                     {
-                      "id": "ARCH.8.2-m4_custom_asm",
+                      "id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfen Sie die Baupläne auf zwei getrennte Gebäudeeinführungen. Automatisierter Check: Skriptgestützte Validierung der BGP-Routen, BFD-Session-Status und kontinuierliches SLA-Monitoring (Latenz, Jitter, Packet Loss) per ICMP/TWAMP."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.8.2-m5_custom",
+                  "id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1627,12 +1627,12 @@
                   "prose": "Die physisch georedundanten TK-Anbindungen werden auf Layer 1 kontinuierlich sensorisch überwacht (z. B. OTDR), während das Failover vollautomatisiert über Policy-as-Code gesteuert und durch regelmäßige, automatisierte Ausfalltests verifiziert wird.",
                   "parts": [
                     {
-                      "id": "ARCH.8.2-m5_custom_gdn",
+                      "id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie eine kontinuierliche optische Leitungsüberwachung (OTDR) zur Erkennung physischer Manipulationen. Integrieren Sie automatisierte Failover-Tests und verwalten Sie das SD-WAN/BGP-Routing vollständig als Code."
                     },
                     {
-                      "id": "ARCH.8.2-m5_custom_asm",
+                      "id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die OTDR-Messprotokolle und Chaos-Engineering-Logs. Automatisierter Check: CI/CD-Pipelines validieren das Routing (Policy-as-Code), während Skripte via API regelmäßige Failover-Tests und optische Dämpfungswerte auswerten."
                     }
@@ -1654,14 +1654,14 @@
           ]
         },
         {
-          "control-id": "ARCH.9.1",
+          "control-id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ARCH.9.1_stm",
+              "by-id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728_smt",
               "parts": [
                 {
-                  "id": "ARCH.9.1-m1_custom",
+                  "id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1682,19 +1682,19 @@
                   "prose": "Dimensionierung basiert auf groben Schätzungen der Nutzerzahl.",
                   "parts": [
                     {
-                      "id": "ARCH.9.1-m1_custom_gdn",
+                      "id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Keine systematische Messung der Lastspitzen."
                     },
                     {
-                      "id": "ARCH.9.1-m1_custom_asm",
+                      "id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung der Administratoren zur Bandbreitenplanung."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.9.1-m2_custom",
+                  "id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1715,19 +1715,19 @@
                   "prose": "Regelmäßige manuelle Auswertung der Interface-Auslastung.",
                   "parts": [
                     {
-                      "id": "ARCH.9.1-m2_custom_gdn",
+                      "id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Anpassung erfolgt reaktiv bei Performance-Engpässen."
                     },
                     {
-                      "id": "ARCH.9.1-m2_custom_asm",
+                      "id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung von Monitoring-Graphen (z.B. Zabbix oder MRTG)."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.9.1-m3_custom",
+                  "id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1748,19 +1748,19 @@
                   "prose": "Architektur für Netze SOLLTE eine bedarfsgerechte Netzanbindung installieren.",
                   "parts": [
                     {
-                      "id": "ARCH.9.1-m3_custom_gdn",
+                      "id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Planung muss auf einer IST-Analyse und Lastprognosen basieren."
                     },
                     {
-                      "id": "ARCH.9.1-m3_custom_asm",
+                      "id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des Kapazitätsmanagements und der Laststatistiken."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.9.1-m4_custom",
+                  "id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1781,19 +1781,19 @@
                   "prose": "Proaktive Dimensionierung mit 50% Puffer für Lastspitzen und Wachstum.",
                   "parts": [
                     {
-                      "id": "ARCH.9.1-m4_custom_gdn",
+                      "id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung von Trendanalysen für die Kapazitätsplanung."
                     },
                     {
-                      "id": "ARCH.9.1-m4_custom_asm",
+                      "id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Vergleich der Auslastungsdaten mit der vertraglichen Bandbreite."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.9.1-m5_custom",
+                  "id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1814,12 +1814,12 @@
                   "prose": "Dynamische Bandbreitenanpassung über SDN-Schnittstellen (Bandwidth on Demand).",
                   "parts": [
                     {
-                      "id": "ARCH.9.1-m5_custom_gdn",
+                      "id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Vollautomatisierte Skalierung bei Erreichen von Schwellwerten."
                     },
                     {
-                      "id": "ARCH.9.1-m5_custom_asm",
+                      "id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der API-Calls zur Bandbreitenerhöhung beim Provider."
                     }
@@ -1847,14 +1847,14 @@
           ]
         },
         {
-          "control-id": "ASST.3.4",
+          "control-id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.3.4_stm",
+              "by-id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21_smt",
               "parts": [
                 {
-                  "id": "ASST.3.4-m1_custom",
+                  "id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1875,19 +1875,19 @@
                   "prose": "Kennzeichnungen werden punktuell und manuell vorgenommen, ohne festes Schema.",
                   "parts": [
                     {
-                      "id": "ASST.3.4-m1_custom_gdn",
+                      "id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie einfache Namenskonventionen für Assets."
                     },
                     {
-                      "id": "ASST.3.4-m1_custom_asm",
+                      "id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der Asset-Namen im Inventarsystem."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.4-m2_custom",
+                  "id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1908,19 +1908,19 @@
                   "prose": "Es existiert eine Richtlinie zur Asset-Kennzeichnung, die die Vermeidung vertraulicher Infos vorschreibt.",
                   "parts": [
                     {
-                      "id": "ASST.3.4-m2_custom_gdn",
+                      "id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Schulen Sie Personal im Umgang mit Asset-Metadaten."
                     },
                     {
-                      "id": "ASST.3.4-m2_custom_asm",
+                      "id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Richtliniendokumente auf Vorgaben zur Geheimhaltung in Labels."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.4-m3_custom",
+                  "id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1941,19 +1941,19 @@
                   "prose": "Informationen und Assets für IT-Systeme SOLLTE Kennzeichnung ohne vertrauliche Daten verankern.",
                   "parts": [
                     {
-                      "id": "ASST.3.4-m3_custom_gdn",
+                      "id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass Labels, Hostnamen oder Beschreibungen keine Rückschlüsse auf sensible Inhalte oder Funktionen zulassen."
                     },
                     {
-                      "id": "ASST.3.4-m3_custom_asm",
+                      "id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Audit der Asset-Datenbank und Stichproben der physischen/logischen Kennzeichnungen auf vertrauliche Details."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.4-m4_custom",
+                  "id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1974,19 +1974,19 @@
                   "prose": "Automatisierte Validierung von Asset-Tags auf Übereinstimmung mit Namenskonventionen bei der Erstellung.",
                   "parts": [
                     {
-                      "id": "ASST.3.4-m4_custom_gdn",
+                      "id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Skripte, um verbotene Begriffe in Asset-Namen zu blockieren."
                     },
                     {
-                      "id": "ASST.3.4-m4_custom_asm",
+                      "id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Validierungslogik im Asset-Management-Tool. Test: Anlegen eines Assets mit sensiblem Namen."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.4-m5_custom",
+                  "id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2007,12 +2007,12 @@
                   "prose": "Kontinuierliches Monitoring der Metadaten mittels Pattern-Matching zur Identifikation sensibler Daten.",
                   "parts": [
                     {
-                      "id": "ASST.3.4-m5_custom_gdn",
+                      "id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie RegEx-Scanner in die Asset-Inventur-Prozesse."
                     },
                     {
-                      "id": "ASST.3.4-m5_custom_asm",
+                      "id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Automatischer Scan der CMDB via API auf Muster wie Passwörter oder Kundennamen in Beschreibungsfeldern."
                     }
@@ -2040,14 +2040,14 @@
           ]
         },
         {
-          "control-id": "ASST.5.2",
+          "control-id": "_f4508940-fad1-49ff-b7f7-d6612790f145",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.5.2_stm",
+              "by-id": "_f4508940-fad1-49ff-b7f7-d6612790f145_smt",
               "parts": [
                 {
-                  "id": "ASST.5.2-m1_custom",
+                  "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2068,19 +2068,19 @@
                   "prose": "Wartungen werden bei Bedarf ohne festen Rhythmus durchgeführt.",
                   "parts": [
                     {
-                      "id": "ASST.5.2-m1_custom_gdn",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie Wartungen durch, wenn Systemmeldungen dies erfordern."
                     },
                     {
-                      "id": "ASST.5.2-m1_custom_asm",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der System-Uptime und Logfiles auf Fehlerzustände."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.2-m2_custom",
+                  "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2101,19 +2101,19 @@
                   "prose": "Wartungen folgen einem groben Zeitplan für die wichtigsten Infrastrukturkomponenten.",
                   "parts": [
                     {
-                      "id": "ASST.5.2-m2_custom_gdn",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Legen Sie jährliche oder quartalsweise Wartungstermine fest."
                     },
                     {
-                      "id": "ASST.5.2-m2_custom_asm",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Kontrolle des Wartungskalenders auf geplante Termine."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.2-m3_custom",
+                  "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2131,22 +2131,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Informationen und Assets für IT-Systeme SOLLTE die Wartung {{ insert: param, asst.5.2-prm1 }} ausführen.",
+                  "prose": "Informationen und Assets für IT-Systeme SOLLTE die Wartung {{ insert: param, _d64ac2bd-34c0-4bef-8d16-ce59d4626072 }} ausführen.",
                   "parts": [
                     {
-                      "id": "ASST.5.2-m3_custom_gdn",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m3_custom_gdn",
                       "name": "guidance",
-                      "prose": "Führen Sie die erforderlichen Wartungsarbeiten gemäß dem festgelegten Turnus {{ insert: param, asst.5.2-prm1 }} durch."
+                      "prose": "Führen Sie die erforderlichen Wartungsarbeiten gemäß dem festgelegten Turnus {{ insert: param, _d64ac2bd-34c0-4bef-8d16-ce59d4626072 }} durch."
                     },
                     {
-                      "id": "ASST.5.2-m3_custom_asm",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Überprüfung der Wartungsprotokolle auf Einhaltung der Intervalle gemäß Vorgabe."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.2-m4_custom",
+                  "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2167,19 +2167,19 @@
                   "prose": "Wartungsarbeiten werden durch standardisierte Checklisten und Workflows im Betriebssystem unterstützt.",
                   "parts": [
                     {
-                      "id": "ASST.5.2-m4_custom_gdn",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Automatisierungsskripte für Routine-Wartungsaufgaben."
                     },
                     {
-                      "id": "ASST.5.2-m4_custom_asm",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der eingesetzten Wartungsskripte und deren Ausführungsprotokolle."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.2-m5_custom",
+                  "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2200,12 +2200,12 @@
                   "prose": "Vollautomatisierte Wartungsprozesse mit automatischer Failover-Prüfung und Lastverschiebung.",
                   "parts": [
                     {
-                      "id": "ASST.5.2-m5_custom_gdn",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie Self-Healing-Mechanismen zur automatischen Bereinigung von Systemressourcen."
                     },
                     {
-                      "id": "ASST.5.2-m5_custom_asm",
+                      "id": "_f4508940-fad1-49ff-b7f7-d6612790f145-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Orchestrierungs-Logs auf erfolgreich durchgeführte automatisierte Wartungs-Tasks."
                     }
@@ -2233,14 +2233,14 @@
           ]
         },
         {
-          "control-id": "BES.4.8",
+          "control-id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BES.4.8_stm",
+              "by-id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693_smt",
               "parts": [
                 {
-                  "id": "BES.4.8-m1_custom",
+                  "id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2261,19 +2261,19 @@
                   "prose": "Konformität wird auf Basis von Vertrauen ohne formale Nachweise akzeptiert.",
                   "parts": [
                     {
-                      "id": "BES.4.8-m1_custom_gdn",
+                      "id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Verlassen Sie sich auf öffentliche Reputation und allgemeine Marketingaussagen."
                     },
                     {
-                      "id": "BES.4.8-m1_custom_asm",
+                      "id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung: Keine formalen Nachweise vorhanden, nur allgemeine Prospekte."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.8-m2_custom",
+                  "id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2294,19 +2294,19 @@
                   "prose": "Lieferanten geben punktuell Eigenerklärungen zur Einhaltung von Sicherheitsvorgaben ab.",
                   "parts": [
                     {
-                      "id": "BES.4.8-m2_custom_gdn",
+                      "id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie standardisierte Fragebögen für die Lieferantenbewertung."
                     },
                     {
-                      "id": "BES.4.8-m2_custom_asm",
+                      "id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung: Ablage ausgefüllter Fragebögen in der Lieferantenakte."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.8-m3_custom",
+                  "id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2327,19 +2327,19 @@
                   "prose": "Beschaffungsmanagement für Einkäufe SOLLTE Nachweise des Lieferanten zur Erfüllung der Sicherheitskriterien vereinbaren.",
                   "parts": [
                     {
-                      "id": "BES.4.8-m3_custom_gdn",
+                      "id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass vertraglich das Recht zur Anforderung von Nachweisen festgeschrieben ist."
                     },
                     {
-                      "id": "BES.4.8-m3_custom_asm",
+                      "id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Audit: Prüfung der Kaufverträge auf Klauseln zur Nachweispflicht."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.8-m4_custom",
+                  "id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2360,19 +2360,19 @@
                   "prose": "Detaillierte technische Prüfberichte (z. B. SOC 2 Type II) werden systematisch für alle kritischen Komponenten gefordert.",
                   "parts": [
                     {
-                      "id": "BES.4.8-m4_custom_gdn",
+                      "id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Analysieren Sie die Prüfberichte auf Abweichungen und Risiken für die eigene Institution."
                     },
                     {
-                      "id": "BES.4.8-m4_custom_asm",
+                      "id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Audit: Review-Berichte der internen Revision über die eingereichten Lieferantennachweise."
                     }
                   ]
                 },
                 {
-                  "id": "BES.4.8-m5_custom",
+                  "id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2393,12 +2393,12 @@
                   "prose": "Einsatz von Continuous Compliance Monitoring zur Echtzeit-Überprüfung der Lieferantenkriterien.",
                   "parts": [
                     {
-                      "id": "BES.4.8-m5_custom_gdn",
+                      "id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Verknüpfen Sie Sicherheits-Feeds des Lieferanten direkt mit Ihrem SIEM/SOC."
                     },
                     {
-                      "id": "BES.4.8-m5_custom_asm",
+                      "id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Technik: Prüfung der API-Anbindung an das Compliance-Dashboard des Lieferanten."
                     }
@@ -2420,14 +2420,14 @@
           ]
         },
         {
-          "control-id": "BES.7.1",
+          "control-id": "_abea6f59-f58b-47c3-b908-7ae68410fde3",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BES.7.1_stm",
+              "by-id": "_abea6f59-f58b-47c3-b908-7ae68410fde3_smt",
               "parts": [
                 {
-                  "id": "BES.7.1-m1_custom",
+                  "id": "_abea6f59-f58b-47c3-b908-7ae68410fde3-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2448,19 +2448,19 @@
                   "prose": "Stichprobenartige Sichtprüfung gelieferter Leistungen.",
                   "parts": [
                     {
-                      "id": "BES.7.1-m1_custom_gdn",
+                      "id": "_abea6f59-f58b-47c3-b908-7ae68410fde3-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Prüfen Sie Lieferungen oberflächlich auf offensichtliche Mängel."
                     },
                     {
-                      "id": "BES.7.1-m1_custom_asm",
+                      "id": "_abea6f59-f58b-47c3-b908-7ae68410fde3-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in stichprobenartige Abnahmeprotokolle ohne festes Schema."
                     }
                   ]
                 },
                 {
-                  "id": "BES.7.1-m2_custom",
+                  "id": "_abea6f59-f58b-47c3-b908-7ae68410fde3-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2481,19 +2481,19 @@
                   "prose": "Eingangsprüfung erfolgt nach einfachen Checklisten manuell.",
                   "parts": [
                     {
-                      "id": "BES.7.1-m2_custom_gdn",
+                      "id": "_abea6f59-f58b-47c3-b908-7ae68410fde3-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwenden Sie standardisierte Checklisten für die Prüfung technischer Parameter."
                     },
                     {
-                      "id": "BES.7.1-m2_custom_asm",
+                      "id": "_abea6f59-f58b-47c3-b908-7ae68410fde3-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der ausgefüllten Checklisten mit den Lieferdokumenten."
                     }
                   ]
                 },
                 {
-                  "id": "BES.7.1-m3_custom",
+                  "id": "_abea6f59-f58b-47c3-b908-7ae68410fde3-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2511,22 +2511,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Beschaffungsmanagement für Einkäufe SOLLTE erbrachte oder gelieferte Leistungen anhand von {{ insert: param, bes.7.1-prm1 }} vor der ersten Verwendung testen.",
+                  "prose": "Beschaffungsmanagement für Einkäufe SOLLTE erbrachte oder gelieferte Leistungen anhand von {{ insert: param, _c967d323-8669-4e20-85a1-e75a467fc2a6 }} vor der ersten Verwendung testen.",
                   "parts": [
                     {
-                      "id": "BES.7.1-m3_custom_gdn",
+                      "id": "_abea6f59-f58b-47c3-b908-7ae68410fde3-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Testen Sie Leistungen systematisch basierend auf definierten Parametern vor dem Einsatz."
                     },
                     {
-                      "id": "BES.7.1-m3_custom_asm",
+                      "id": "_abea6f59-f58b-47c3-b908-7ae68410fde3-m3_custom_asm",
                       "name": "assessment",
-                      "prose": "Prüfen Sie die Testdokumentation auf Einhaltung der Parameter {{ insert: param, bes.7.1-prm1 }}."
+                      "prose": "Prüfen Sie die Testdokumentation auf Einhaltung der Parameter {{ insert: param, _c967d323-8669-4e20-85a1-e75a467fc2a6 }}."
                     }
                   ]
                 },
                 {
-                  "id": "BES.7.1-m4_custom",
+                  "id": "_abea6f59-f58b-47c3-b908-7ae68410fde3-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2547,19 +2547,19 @@
                   "prose": "Automatisierte Testreihen validieren die Leistungsparameter.",
                   "parts": [
                     {
-                      "id": "BES.7.1-m4_custom_gdn",
+                      "id": "_abea6f59-f58b-47c3-b908-7ae68410fde3-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie automatisierte Unit- oder Akzeptanztests in den Annahmeprozess."
                     },
                     {
-                      "id": "BES.7.1-m4_custom_asm",
+                      "id": "_abea6f59-f58b-47c3-b908-7ae68410fde3-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Ausführung automatisierter Validierungsskripte gegen die gelieferten Metriken."
                     }
                   ]
                 },
                 {
-                  "id": "BES.7.1-m5_custom",
+                  "id": "_abea6f59-f58b-47c3-b908-7ae68410fde3-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2580,12 +2580,12 @@
                   "prose": "Kontinuierliche Validierung mittels automatisierter CI/CD-Pipelines.",
                   "parts": [
                     {
-                      "id": "BES.7.1-m5_custom_gdn",
+                      "id": "_abea6f59-f58b-47c3-b908-7ae68410fde3-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Cloud-Native Tools zur automatischen Verifikation der Spezifikationen bei Bereitstellung."
                     },
                     {
-                      "id": "BES.7.1-m5_custom_asm",
+                      "id": "_abea6f59-f58b-47c3-b908-7ae68410fde3-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Pipeline-Logs auf 'pass' Status der automatisierten Akzeptanzkriterien."
                     }
@@ -2613,14 +2613,14 @@
           ]
         },
         {
-          "control-id": "DET.2.1",
+          "control-id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DET.2.1_stm",
+              "by-id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b_smt",
               "parts": [
                 {
-                  "id": "DET.2.1-m1_custom",
+                  "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2641,19 +2641,19 @@
                   "prose": "Meldungen erfolgen sporadisch und formlos.",
                   "parts": [
                     {
-                      "id": "DET.2.1-m1_custom_gdn",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Sicherheitsvorfälle werden ad-hoc per E-Mail oder Zuruf gemeldet."
                     },
                     {
-                      "id": "DET.2.1-m1_custom_asm",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung von E-Mail-Postfächern auf informelle Vorfallsmeldungen."
                     }
                   ]
                 },
                 {
-                  "id": "DET.2.1-m2_custom",
+                  "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2674,19 +2674,19 @@
                   "prose": "Es existiert ein grober Prozess für Sicherheitsmeldungen.",
                   "parts": [
                     {
-                      "id": "DET.2.1-m2_custom_gdn",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Grundlegende Kommunikationswege sind bekannt, aber nicht dokumentiert."
                     },
                     {
-                      "id": "DET.2.1-m2_custom_asm",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung von Mitarbeitenden zum Meldeweg bei IT-Störungen."
                     }
                   ]
                 },
                 {
-                  "id": "DET.2.1-m3_custom",
+                  "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2707,19 +2707,19 @@
                   "prose": "Detektion SOLLTE ein Meldeverfahren verankern.",
                   "parts": [
                     {
-                      "id": "DET.2.1-m3_custom_gdn",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Ein formaler Meldeprozess ist definiert und den Anwendern bekannt."
                     },
                     {
-                      "id": "DET.2.1-m3_custom_asm",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in die Prozessdokumentation des Meldeverfahrens."
                     }
                   ]
                 },
                 {
-                  "id": "DET.2.1-m4_custom",
+                  "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2740,19 +2740,19 @@
                   "prose": "Das Meldeverfahren ist in ein zentrales Ticket-System integriert.",
                   "parts": [
                     {
-                      "id": "DET.2.1-m4_custom_gdn",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Automatisierte Zuweisung von Meldungen an das Incident-Team."
                     },
                     {
-                      "id": "DET.2.1-m4_custom_asm",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Ticket-Kategorisierung mittels SQL-Abfrage auf 'Security'."
                     }
                   ]
                 },
                 {
-                  "id": "DET.2.1-m5_custom",
+                  "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2773,12 +2773,12 @@
                   "prose": "Integriertes SIEM-Meldeportal mit Echtzeit-Feedback.",
                   "parts": [
                     {
-                      "id": "DET.2.1-m5_custom_gdn",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Meldungen werden automatisch mit Telemetriedaten angereichert."
                     },
                     {
-                      "id": "DET.2.1-m5_custom_asm",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m5_custom_asm",
                       "name": "assessment",
                       "prose": "API-Check: Prüfen der automatischen Incident-Erstellung via cURL."
                     }
@@ -2800,14 +2800,14 @@
           ]
         },
         {
-          "control-id": "GEB.1.3.1",
+          "control-id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.1.3.1_stm",
+              "by-id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17_smt",
               "parts": [
                 {
-                  "id": "GEB.1.3.1-m1_custom",
+                  "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2828,19 +2828,19 @@
                   "prose": "Neue Standorte werden oberflächlich durch eine Begehung in Augenschein genommen.",
                   "parts": [
                     {
-                      "id": "GEB.1.3.1-m1_custom_gdn",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Visuelle Prüfung von Türen und Fenstern bei Besichtigung."
                     },
                     {
-                      "id": "GEB.1.3.1-m1_custom_asm",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in informelle Besichtigungsprotokolle."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.3.1-m2_custom",
+                  "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2861,19 +2861,19 @@
                   "prose": "Tests beschränken sich auf die Prüfung der Funktionsfähigkeit der vorhandenen Sicherheitstechnik.",
                   "parts": [
                     {
-                      "id": "GEB.1.3.1-m2_custom_gdn",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Funktionstest der Alarmanlage und der Schließsysteme vor Einzug."
                     },
                     {
-                      "id": "GEB.1.3.1-m2_custom_asm",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Abnahmeprotokolle technischer Gewerke."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.3.1-m3_custom",
+                  "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2891,22 +2891,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Gebäudemanagement für Standorte SOLLTE Standorte vor Autorisierung anhand von {{ insert: param, geb.1.3.1-prm1 }} testen.",
+                  "prose": "Gebäudemanagement für Standorte SOLLTE Standorte vor Autorisierung anhand von {{ insert: param, _ba947c6c-9450-4bdf-851d-8c1956843913 }} testen.",
                   "parts": [
                     {
-                      "id": "GEB.1.3.1-m3_custom_gdn",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m3_custom_gdn",
                       "name": "guidance",
-                      "prose": "Führen Sie vor der finalen Freigabe Tests gemäß den Kriterien in {{ insert: param, geb.1.3.1-prm1 }} durch."
+                      "prose": "Führen Sie vor der finalen Freigabe Tests gemäß den Kriterien in {{ insert: param, _ba947c6c-9450-4bdf-851d-8c1956843913 }} durch."
                     },
                     {
-                      "id": "GEB.1.3.1-m3_custom_asm",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m3_custom_asm",
                       "name": "assessment",
-                      "prose": "Abgleich der Testergebnisse mit den Anforderungen aus {{ insert: param, geb.1.3.1-prm1 }}."
+                      "prose": "Abgleich der Testergebnisse mit den Anforderungen aus {{ insert: param, _ba947c6c-9450-4bdf-851d-8c1956843913 }}."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.3.1-m4_custom",
+                  "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2927,19 +2927,19 @@
                   "prose": "Spezialisierte Penetrationstests für physische Sicherheit prüfen die Barrieren vor Abnahme.",
                   "parts": [
                     {
-                      "id": "GEB.1.3.1-m4_custom_gdn",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Simulierte Einbruchsversuche und Social Engineering Tests zur Validierung des Schutzniveaus."
                     },
                     {
-                      "id": "GEB.1.3.1-m4_custom_asm",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in die Berichte der physischen Penetrationstests."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.3.1-m5_custom",
+                  "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2960,12 +2960,12 @@
                   "prose": "Kontinuierliche Validierung durch digitale Zwillinge und KI-Simulationen der Angriffsszenarien.",
                   "parts": [
                     {
-                      "id": "GEB.1.3.1-m5_custom_gdn",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Modellierungstools zur Bewertung der physischen Sicherheit gegen modernste Bedrohungen."
                     },
                     {
-                      "id": "GEB.1.3.1-m5_custom_asm",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Review der Simulationsergebnisse und abgeleiteter Härtungsmaßnahmen."
                     }
@@ -2987,14 +2987,14 @@
           ]
         },
         {
-          "control-id": "GEB.1.4",
+          "control-id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.1.4_stm",
+              "by-id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6_smt",
               "parts": [
                 {
-                  "id": "GEB.1.4-m1_custom",
+                  "id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3015,19 +3015,19 @@
                   "prose": "Assets werden dort platziert, wo Platz verfügbar ist, ohne Rücksicht auf Fenster oder Türen.",
                   "parts": [
                     {
-                      "id": "GEB.1.4-m1_custom_gdn",
+                      "id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Aufstellung von Servern in Mehrzweckräumen ohne spezielle Härtung."
                     },
                     {
-                      "id": "GEB.1.4-m1_custom_asm",
+                      "id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtprüfung der Asset-Platzierung in öffentlich zugänglichen Bereichen."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.4-m2_custom",
+                  "id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3048,19 +3048,19 @@
                   "prose": "Kritische Hardware wird in separaten Räumen untergebracht, die jedoch oft an Außenwände grenzen.",
                   "parts": [
                     {
-                      "id": "GEB.1.4-m2_custom_gdn",
+                      "id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Vermeidung der Platzierung von Servern im Erdgeschoss oder neben Fenstern."
                     },
                     {
-                      "id": "GEB.1.4-m2_custom_asm",
+                      "id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Begehung der Technikräume zur Prüfung der räumlichen Trennung."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.4-m3_custom",
+                  "id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3081,19 +3081,19 @@
                   "prose": "Gebäudemanagement für Standorte SOLLTE schützenswerte Assets oder zugehörige Infrastrukturen nur außerhalb exponierter oder besonders gefährdeter Bereiche platzieren.",
                   "parts": [
                     {
-                      "id": "GEB.1.4-m3_custom_gdn",
+                      "id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Identifizieren Sie exponierte Bereiche (z. B. Erdgeschoss, Fensterfronten) und verlegen Sie kritische Infrastruktur in das Gebäudeinnere."
                     },
                     {
-                      "id": "GEB.1.4-m3_custom_asm",
+                      "id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Standortplanung auf Platzierung kritischer Assets in geschützten Innenbereichen."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.4-m4_custom",
+                  "id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3114,19 +3114,19 @@
                   "prose": "Besonders gefährdete Bereiche werden durch bauliche Zusatzmaßnahmen (z. B. Panzerglas) gehärtet.",
                   "parts": [
                     {
-                      "id": "GEB.1.4-m4_custom_gdn",
+                      "id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von einbruchhemmenden Türen und verstärkten Wänden für alle Asset-Standorte."
                     },
                     {
-                      "id": "GEB.1.4-m4_custom_asm",
+                      "id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Kontrolle der Zertifizierungen der baulichen Schutzmaßnahmen (Widerstandsklassen)."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.4-m5_custom",
+                  "id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3147,12 +3147,12 @@
                   "prose": "Das Zonenkonzept ist streng hierarchisch und durch biometrische Schleusen in den Kernbereichen geschützt.",
                   "parts": [
                     {
-                      "id": "GEB.1.4-m5_custom_gdn",
+                      "id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Maximaler Schutz durch räumliche Verschachtelung und permanente Überwachung der Zonenübergänge."
                     },
                     {
-                      "id": "GEB.1.4-m5_custom_asm",
+                      "id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Test der Zutrittskontrolllogik zwischen den verschiedenen Sicherheitszonen."
                     }
@@ -3174,14 +3174,14 @@
           ]
         },
         {
-          "control-id": "GEB.1.5",
+          "control-id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.1.5_stm",
+              "by-id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a_smt",
               "parts": [
                 {
-                  "id": "GEB.1.5-m1_custom",
+                  "id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3202,19 +3202,19 @@
                   "prose": "Strukturpläne sind nur lückenhaft oder für Teilbereiche vorhanden.",
                   "parts": [
                     {
-                      "id": "GEB.1.5-m1_custom_gdn",
+                      "id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Skizzieren Sie grob die wichtigsten Leitungswege und Raumaufteilungen."
                     },
                     {
-                      "id": "GEB.1.5-m1_custom_asm",
+                      "id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtprüfung der vorhandenen Handzeichnungen oder veralteten Pläne."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.5-m2_custom",
+                  "id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3235,19 +3235,19 @@
                   "prose": "Es existieren statische, manuell gepflegte Strukturpläne des Standorts.",
                   "parts": [
                     {
-                      "id": "GEB.1.5-m2_custom_gdn",
+                      "id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie PDF- oder Papierdokumente der aktuellen Gebäudestruktur."
                     },
                     {
-                      "id": "GEB.1.5-m2_custom_asm",
+                      "id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der physischen Gegebenheiten mit den vorliegenden PDF-Plänen."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.5-m3_custom",
+                  "id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3268,19 +3268,19 @@
                   "prose": "Gebäudemanagement für Standorte SOLLTE Strukturpläne dokumentieren.",
                   "parts": [
                     {
-                      "id": "GEB.1.5-m3_custom_gdn",
+                      "id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Dokumentation muss alle relevanten technischen und baulichen Aspekte umfassen."
                     },
                     {
-                      "id": "GEB.1.5-m3_custom_asm",
+                      "id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Vollständigkeitsprüfung der Pläne gegen die BSI-Anforderungsliste."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.5-m4_custom",
+                  "id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3301,19 +3301,19 @@
                   "prose": "Strukturpläne werden digital in einem CAD-System gepflegt und regelmäßig auditiert.",
                   "parts": [
                     {
-                      "id": "GEB.1.5-m4_custom_gdn",
+                      "id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie ein zentrales Repository für CAD-Daten mit Versionskontrolle."
                     },
                     {
-                      "id": "GEB.1.5-m4_custom_asm",
+                      "id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Versionierung im CAD-System; Check der letzten Änderungsdaten."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.5-m5_custom",
+                  "id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3334,7 +3334,7 @@
                   "prose": "Integrierte, digitale Zwillinge bieten Echtzeit-Einblick in die Gebäudestruktur.",
                   "parts": [
                     {
-                      "id": "GEB.1.5-m5_custom_asm",
+                      "id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Abfrage der API des digitalen Zwillings auf Konsistenz mit realen Sensordaten."
                     }
@@ -3356,14 +3356,14 @@
           ]
         },
         {
-          "control-id": "GEB.10.2",
+          "control-id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.10.2_stm",
+              "by-id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92_smt",
               "parts": [
                 {
-                  "id": "GEB.10.2-m1_custom",
+                  "id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3384,19 +3384,19 @@
                   "prose": "Einfache Feuerlöscher sind vorhanden, kein Gesamtkonzept.",
                   "parts": [
                     {
-                      "id": "GEB.10.2-m1_custom_gdn",
+                      "id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass Feuerlöscher zugänglich sind."
                     },
                     {
-                      "id": "GEB.10.2-m1_custom_asm",
+                      "id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtprüfung der Verfallsdaten auf den Feuerlöschern."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.10.2-m2_custom",
+                  "id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3417,19 +3417,19 @@
                   "prose": "Brandschutz erfüllt die gesetzlichen Mindestanforderungen ohne Spezifika.",
                   "parts": [
                     {
-                      "id": "GEB.10.2-m2_custom_gdn",
+                      "id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Halten Sie die lokalen Brandschutzverordnungen ein."
                     },
                     {
-                      "id": "GEB.10.2-m2_custom_asm",
+                      "id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in die behördliche Brandschutzabnahme."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.10.2-m3_custom",
+                  "id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3450,19 +3450,19 @@
                   "prose": "Gebäudemanagement für Standorte SOLLTE Brandschutz nach den entsprechenden Normen verankern.",
                   "parts": [
                     {
-                      "id": "GEB.10.2-m3_custom_gdn",
+                      "id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Setzen Sie die relevanten DIN/EN Normen für den Standort um."
                     },
                     {
-                      "id": "GEB.10.2-m3_custom_asm",
+                      "id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der Schutzmaßnahmen mit den Anforderungen der DIN-Normen."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.10.2-m4_custom",
+                  "id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3483,19 +3483,19 @@
                   "prose": "Ein detailliertes Brandschutzkonzept inkl. Evakuierungsplan wird aktiv gepflegt.",
                   "parts": [
                     {
-                      "id": "GEB.10.2-m4_custom_gdn",
+                      "id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie jährliche Brandschutzübungen durch und dokumentieren diese."
                     },
                     {
-                      "id": "GEB.10.2-m4_custom_asm",
+                      "id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Protokolle der letzten Brandschutzübung."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.10.2-m5_custom",
+                  "id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3516,7 +3516,7 @@
                   "prose": "Brandschutz ist in ein ISMS-Risikomanagement integriert und zertifiziert.",
                   "parts": [
                     {
-                      "id": "GEB.10.2-m5_custom_asm",
+                      "id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Audit des Risikomanagement-Tools auf verknüpfte Brandschutzmetriken."
                     }
@@ -3538,14 +3538,14 @@
           ]
         },
         {
-          "control-id": "GEB.9.1",
+          "control-id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.9.1_stm",
+              "by-id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e_smt",
               "parts": [
                 {
-                  "id": "GEB.9.1-m1_custom",
+                  "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3566,19 +3566,19 @@
                   "prose": "Stromversorgung basiert auf Standard-Hausinstallation ohne Lastprüfung.",
                   "parts": [
                     {
-                      "id": "GEB.9.1-m1_custom_gdn",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutze vorhandene Steckdosen ohne explizite Lastberechnung."
                     },
                     {
-                      "id": "GEB.9.1-m1_custom_asm",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Visuelle Prüfung der Verkabelung auf Überlastungsanzeichen (Verfärbung)."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.1-m2_custom",
+                  "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3599,19 +3599,19 @@
                   "prose": "Einfache Dokumentation der genutzten Stromkreise liegt vor.",
                   "parts": [
                     {
-                      "id": "GEB.9.1-m2_custom_gdn",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Kennzeichne die für das Archiv genutzten Sicherungen im Verteiler."
                     },
                     {
-                      "id": "GEB.9.1-m2_custom_asm",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich des Stromlaufplans mit der Beschriftung im Verteilerkasten."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.1-m3_custom",
+                  "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3632,19 +3632,19 @@
                   "prose": "Gebäudemanagement für Standorte SOLLTE eine norm- und bedarfsgerechte Stromversorgung und -verkabelung installieren.",
                   "parts": [
                     {
-                      "id": "GEB.9.1-m3_custom_gdn",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Halte DIN VDE Normen bei der Installation strikt ein."
                     },
                     {
-                      "id": "GEB.9.1-m3_custom_asm",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in das Abnahmeprotokoll der Elektroinstallation nach DIN VDE."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.1-m4_custom",
+                  "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3665,19 +3665,19 @@
                   "prose": "Regelmäßige Revision der Elektroanlage und Lastüberwachung.",
                   "parts": [
                     {
-                      "id": "GEB.9.1-m4_custom_gdn",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Führe jährliche Messungen nach DGUV V3 durch."
                     },
                     {
-                      "id": "GEB.9.1-m4_custom_asm",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der aktuellen DGUV V3 Prüfplaketten und Messprotokolle."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.1-m5_custom",
+                  "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3698,12 +3698,12 @@
                   "prose": "Redundante Energiepfade bis zur Rack-Ebene mit PDU-Monitoring.",
                   "parts": [
                     {
-                      "id": "GEB.9.1-m5_custom_gdn",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementiere A/B-Schiene und überwache Last pro Steckdose."
                     },
                     {
-                      "id": "GEB.9.1-m5_custom_asm",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Abfrage der PDU-Last: `snmpget -v2c -c public [PDU-IP] .1.3.6.1.4.1.1718.3.2.2.1.7.1.1`."
                     }
@@ -3749,14 +3749,14 @@
           ]
         },
         {
-          "control-id": "GEB.9.1.3",
+          "control-id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.9.1.3_stm",
+              "by-id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd_smt",
               "parts": [
                 {
-                  "id": "GEB.9.1.3-m1_custom",
+                  "id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3777,19 +3777,19 @@
                   "prose": "Keine Redundanz in der Stromversorgung vorhanden.",
                   "parts": [
                     {
-                      "id": "GEB.9.1.3-m1_custom_gdn",
+                      "id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Betreibe Systeme an einer einzelnen Zuleitung."
                     },
                     {
-                      "id": "GEB.9.1.3-m1_custom_asm",
+                      "id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung, ob kritische Geräte nur ein Netzteil/Zuleitung besitzen."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.1.3-m2_custom",
+                  "id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3810,19 +3810,19 @@
                   "prose": "Einfache USV puffert zentrale Komponenten.",
                   "parts": [
                     {
-                      "id": "GEB.9.1.3-m2_custom_gdn",
+                      "id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Installiere Standalone-USVs vor kritische Datenträger-Lesegeräte."
                     },
                     {
-                      "id": "GEB.9.1.3-m2_custom_asm",
+                      "id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Funktionstest (Stecker ziehen) der lokalen USV."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.1.3-m3_custom",
+                  "id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3840,22 +3840,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Gebäudemanagement für Standorte KANN eine redundante Stromversorgung für {{ insert: param, geb.9.1.3-prm1 }} installieren.",
+                  "prose": "Gebäudemanagement für Standorte KANN eine redundante Stromversorgung für {{ insert: param, _cd107099-cd41-439e-af54-922163b7a7b8 }} installieren.",
                   "parts": [
                     {
-                      "id": "GEB.9.1.3-m3_custom_gdn",
+                      "id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementiere Redundanz für die im Parameter definierten Komponenten."
                     },
                     {
-                      "id": "GEB.9.1.3-m3_custom_asm",
+                      "id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Prüfung der Doppelnetzteil-Versorgung bei Zielobjekten."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.1.3-m4_custom",
+                  "id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3876,19 +3876,19 @@
                   "prose": "Durchgängige A/B-Versorgung bis zur PDU mit USV-Absicherung.",
                   "parts": [
                     {
-                      "id": "GEB.9.1.3-m4_custom_gdn",
+                      "id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutze zwei getrennte USV-Anlagen für Pfad A und Pfad B."
                     },
                     {
-                      "id": "GEB.9.1.3-m4_custom_asm",
+                      "id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Check: `upsc [ups-a]` und `upsc [ups-b]` zur Statusabfrage beider Pfade."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.1.3-m5_custom",
+                  "id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3909,12 +3909,12 @@
                   "prose": "2N+1 Redundanz mit physisch getrennten Trassenwegen.",
                   "parts": [
                     {
-                      "id": "GEB.9.1.3-m5_custom_gdn",
+                      "id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Führe A- und B-Trasse über unterschiedliche Steigeschächte."
                     },
                     {
-                      "id": "GEB.9.1.3-m5_custom_asm",
+                      "id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Begehung der Trassenwege; Prüfung der Trennungsabstände."
                     }
@@ -3936,14 +3936,14 @@
           ]
         },
         {
-          "control-id": "GEB.9.4",
+          "control-id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.9.4_stm",
+              "by-id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3_smt",
               "parts": [
                 {
-                  "id": "GEB.9.4-m1_custom",
+                  "id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3964,19 +3964,19 @@
                   "prose": "Vereinzelte Verwendung von Steckdosenleisten mit integriertem Basisschutz.",
                   "parts": [
                     {
-                      "id": "GEB.9.4-m1_custom_gdn",
+                      "id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Schutz konzentriert sich ad-hoc auf einzelne Endgeräte ohne Gesamtkonzept."
                     },
                     {
-                      "id": "GEB.9.4-m1_custom_asm",
+                      "id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtprüfung der Arbeitsplätze auf Präsenz von Schutzleisten."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.4-m2_custom",
+                  "id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3997,19 +3997,19 @@
                   "prose": "Grundsätzlicher Überspannungsschutz für zentrale IT-Server vorhanden.",
                   "parts": [
                     {
-                      "id": "GEB.9.4-m2_custom_gdn",
+                      "id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Manueller Einbau von Feinschutzmodulen in Serverräumen."
                     },
                     {
-                      "id": "GEB.9.4-m2_custom_asm",
+                      "id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Wartungsaufkleber an Schutzmodulen im Rack."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.4-m3_custom",
+                  "id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4030,19 +4030,19 @@
                   "prose": "Gebäudemanagement für Standorte KANN Überspannungsschutzeinrichtungen installieren.",
                   "parts": [
                     {
-                      "id": "GEB.9.4-m3_custom_gdn",
+                      "id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Installieren Sie geeignete Schutzeinrichtungen gemäß den Anforderungen des Standorts."
                     },
                     {
-                      "id": "GEB.9.4-m3_custom_asm",
+                      "id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Installationsdokumentation für Überspannungsschutz."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.4-m4_custom",
+                  "id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4063,19 +4063,19 @@
                   "prose": "Zentralisierter Grob- und Mittelschutz in der Hauptverteilung (Typ 1/2).",
                   "parts": [
                     {
-                      "id": "GEB.9.4-m4_custom_gdn",
+                      "id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Kaskadierter Schutz zur Reduzierung von transienten Überspannungen."
                     },
                     {
-                      "id": "GEB.9.4-m4_custom_asm",
+                      "id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Messprotokoll der Elektrofachkraft nach DIN VDE 0100-534 anfordern."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.4-m5_custom",
+                  "id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4096,12 +4096,12 @@
                   "prose": "Vollintegriertes Blitzschutzsystem mit Fernüberwachung der Ableiter.",
                   "parts": [
                     {
-                      "id": "GEB.9.4-m5_custom_gdn",
+                      "id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Echtzeit-Monitoring der Integrität von Schutzkomponenten via SNMP."
                     },
                     {
-                      "id": "GEB.9.4-m5_custom_asm",
+                      "id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Abfrage des Statusregisters der Ableiter via Network Monitoring System."
                     }
@@ -4123,14 +4123,14 @@
           ]
         },
         {
-          "control-id": "GEB.9.5",
+          "control-id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.9.5_stm",
+              "by-id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9_smt",
               "parts": [
                 {
-                  "id": "GEB.9.5-m1_custom",
+                  "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4151,19 +4151,19 @@
                   "prose": "Provisorische Datenverkabelung mit fliegenden Leitungen.",
                   "parts": [
                     {
-                      "id": "GEB.9.5-m1_custom_gdn",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Kabel werden nach Bedarf ohne feste Struktur oder Beschriftung verlegt."
                     },
                     {
-                      "id": "GEB.9.5-m1_custom_asm",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Begehung zur Identifikation loser Kabelwege."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.5-m2_custom",
+                  "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4184,19 +4184,19 @@
                   "prose": "Basis-Struktur mit zentralen Patchpanels und Standardkomponenten.",
                   "parts": [
                     {
-                      "id": "GEB.9.5-m2_custom_gdn",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Verkabelung folgt grundlegenden IT-Standards ohne detaillierte Planung."
                     },
                     {
-                      "id": "GEB.9.5-m2_custom_asm",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der Port-Belegung am Patchpanel mit der Beschriftung."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.5-m3_custom",
+                  "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4217,19 +4217,19 @@
                   "prose": "Gebäudemanagement für Standorte SOLLTE eine norm- und bedarfsgerechte Datenverkabelung installieren.",
                   "parts": [
                     {
-                      "id": "GEB.9.5-m3_custom_gdn",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass die Verkabelung aktuellen Normen und dem Bedarf entspricht."
                     },
                     {
-                      "id": "GEB.9.5-m3_custom_asm",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abnahme der Verkabelung durch Konformitätsbescheinigung prüfen."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.5-m4_custom",
+                  "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4250,19 +4250,19 @@
                   "prose": "Zertifizierte Cat.7/8-Verkabelung mit redundanten Backbone-Pfaden.",
                   "parts": [
                     {
-                      "id": "GEB.9.5-m4_custom_gdn",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz hochwertiger Schirmung zur Vermeidung von Interferenzen."
                     },
                     {
-                      "id": "GEB.9.5-m4_custom_asm",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Messwert-Protokolle (Fluke-Test) aller Links."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.5-m5_custom",
+                  "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4283,12 +4283,12 @@
                   "prose": "Intelligentes Patchmanagement-System (IPMS) zur Echtzeit-Topologieerkennung.",
                   "parts": [
                     {
-                      "id": "GEB.9.5-m5_custom_gdn",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Automatisierte Überwachung von physischen Verbindungen zur Fehlererkennung."
                     },
                     {
-                      "id": "GEB.9.5-m5_custom_asm",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der Live-Topologie im DCIM-Tool gegen den Ist-Zustand."
                     }
@@ -4340,14 +4340,14 @@
           ]
         },
         {
-          "control-id": "GEB.9.5.1",
+          "control-id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.9.5.1_stm",
+              "by-id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e_smt",
               "parts": [
                 {
-                  "id": "GEB.9.5.1-m1_custom",
+                  "id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4368,19 +4368,19 @@
                   "prose": "Kabelverlegung in einfachen, ungesicherten Brüstungskanälen.",
                   "parts": [
                     {
-                      "id": "GEB.9.5.1-m1_custom_gdn",
+                      "id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Physischer Zugriff auf Leitungen ist mit Standardwerkzeug möglich."
                     },
                     {
-                      "id": "GEB.9.5.1-m1_custom_asm",
+                      "id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtprüfung auf Manipulationsspuren an Kabelkanälen."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.5.1-m2_custom",
+                  "id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4401,19 +4401,19 @@
                   "prose": "Verlegung in verschließbaren Kanälen innerhalb gesicherter Zonen.",
                   "parts": [
                     {
-                      "id": "GEB.9.5.1-m2_custom_gdn",
+                      "id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Basis-Schutz gegen unbeabsichtigtes Trennen oder Manipulation."
                     },
                     {
-                      "id": "GEB.9.5.1-m2_custom_asm",
+                      "id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Funktionsprüfung der Schlösser an Kabeltrassen."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.5.1-m3_custom",
+                  "id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4434,19 +4434,19 @@
                   "prose": "Gebäudemanagement für Standorte SOLLTE eine geschützte Kabelverlegung installieren.",
                   "parts": [
                     {
-                      "id": "GEB.9.5.1-m3_custom_gdn",
+                      "id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Installieren Sie Kabelwege so, dass sie vor physischen Einwirkungen geschützt sind."
                     },
                     {
-                      "id": "GEB.9.5.1-m3_custom_asm",
+                      "id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Begehung der Trassenwege auf Einhaltung der Schutzvorgaben."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.5.1-m4_custom",
+                  "id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4467,19 +4467,19 @@
                   "prose": "Installation in gepanzerten Stahlrohren oder Unterflur-Systemen.",
                   "parts": [
                     {
-                      "id": "GEB.9.5.1-m4_custom_gdn",
+                      "id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Erhöhter Schutz gegen Sabotage und Abhören (EMV-Abschirmung)."
                     },
                     {
-                      "id": "GEB.9.5.1-m4_custom_asm",
+                      "id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Kontrolle der Materialzertifikate für Schutzrohre."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.5.1-m5_custom",
+                  "id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4500,12 +4500,12 @@
                   "prose": "Drucküberwachte Schutzrohre oder Glasfaser-Sensorik gegen Zugriff.",
                   "parts": [
                     {
-                      "id": "GEB.9.5.1-m5_custom_gdn",
+                      "id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Echtzeit-Alarmierung bei physischen Vibrationen oder Öffnen der Trasse."
                     },
                     {
-                      "id": "GEB.9.5.1-m5_custom_asm",
+                      "id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Auslösung eines Testalarms am Monitoring-System der Trassensensorik."
                     }
@@ -4533,14 +4533,14 @@
           ]
         },
         {
-          "control-id": "TEST.2.2.2",
+          "control-id": "_474497ca-0e99-4f0a-8f84-abdea042aa80",
           "adds": [
             {
               "position": "ending",
-              "by-id": "TEST.2.2.2_stm",
+              "by-id": "_474497ca-0e99-4f0a-8f84-abdea042aa80_smt",
               "parts": [
                 {
-                  "id": "TEST.2.2.2-m1_custom",
+                  "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4561,19 +4561,19 @@
                   "prose": "Änderungen werden sporadisch in persönlichen Notizen festgehalten.",
                   "parts": [
                     {
-                      "id": "TEST.2.2.2-m1_custom_gdn",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Es gibt keine zentrale Ablage für die Dokumentation von geplanten Änderungen."
                     },
                     {
-                      "id": "TEST.2.2.2-m1_custom_asm",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung von E-Mail-Verläufen oder persönlichen Notizen zu Changes."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.2.2-m2_custom",
+                  "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4594,19 +4594,19 @@
                   "prose": "Zentrale, aber lückenhafte Dokumentation geplanter Änderungen.",
                   "parts": [
                     {
-                      "id": "TEST.2.2.2-m2_custom_gdn",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Änderungen werden in einem gemeinsamen Dokument gelistet, oft fehlen Details."
                     },
                     {
-                      "id": "TEST.2.2.2-m2_custom_asm",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenprüfung des zentralen Dokumentations-Ordners."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.2.2-m3_custom",
+                  "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4627,19 +4627,19 @@
                   "prose": "Änderungen und Tests SOLLTE die geplanten Änderungen dokumentieren.",
                   "parts": [
                     {
-                      "id": "TEST.2.2.2-m3_custom_gdn",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellung eines standardisierten Change-Dokuments für jedes Vorhaben inklusive Zielsetzung."
                     },
                     {
-                      "id": "TEST.2.2.2-m3_custom_asm",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der durchgeführten Änderungen mit den vorhandenen Dokumenten im Ticketsystem."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.2.2-m4_custom",
+                  "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4660,19 +4660,19 @@
                   "prose": "Detaillierte Dokumentation inklusive Rollback-Plan und Erfolgskriterien.",
                   "parts": [
                     {
-                      "id": "TEST.2.2.2-m4_custom_gdn",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Jede Dokumentation muss zwingend Schritte zur Wiederherstellung enthalten."
                     },
                     {
-                      "id": "TEST.2.2.2-m4_custom_asm",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Dokumente auf Vollständigkeit der Rollback-Sektion."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.2.2-m5_custom",
+                  "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4693,12 +4693,12 @@
                   "prose": "Automatisierte Generierung der Dokumentation aus Infrastructure-as-Code (IaC).",
                   "parts": [
                     {
-                      "id": "TEST.2.2.2-m5_custom_gdn",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Dokumentation ist integraler Bestandteil des Codes und wird automatisch exportiert."
                     },
                     {
-                      "id": "TEST.2.2.2-m5_custom_asm",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des generierten Wiki-Eintrags aus der CI/CD-Pipeline via API."
                     }
@@ -4720,14 +4720,14 @@
           ]
         },
         {
-          "control-id": "TEST.4.2",
+          "control-id": "_9a713453-4359-4383-a94d-5cfeeae045b8",
           "adds": [
             {
               "position": "ending",
-              "by-id": "TEST.4.2_stm",
+              "by-id": "_9a713453-4359-4383-a94d-5cfeeae045b8_smt",
               "parts": [
                 {
-                  "id": "TEST.4.2-m1_custom",
+                  "id": "_9a713453-4359-4383-a94d-5cfeeae045b8-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4748,19 +4748,19 @@
                   "prose": "Die Freigabe wird durch einfache Namensnennung im Text dokumentiert.",
                   "parts": [
                     {
-                      "id": "TEST.4.2-m1_custom_gdn",
+                      "id": "_9a713453-4359-4383-a94d-5cfeeae045b8-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Geben Sie den Namen des Freigebenden im Protokoll an."
                     },
                     {
-                      "id": "TEST.4.2-m1_custom_asm",
+                      "id": "_9a713453-4359-4383-a94d-5cfeeae045b8-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Namen in den Protokollen."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.4.2-m2_custom",
+                  "id": "_9a713453-4359-4383-a94d-5cfeeae045b8-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4781,19 +4781,19 @@
                   "prose": "Die Freigabe erfolgt durch eine Bestätigung in einem zugriffsbeschränkten System.",
                   "parts": [
                     {
-                      "id": "TEST.4.2-m2_custom_gdn",
+                      "id": "_9a713453-4359-4383-a94d-5cfeeae045b8-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie passwortgeschützte Accounts für die Bestätigung der Freigabe."
                     },
                     {
-                      "id": "TEST.4.2-m2_custom_asm",
+                      "id": "_9a713453-4359-4383-a94d-5cfeeae045b8-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Kontrolle der Zugriffsberechtigungen auf das Freigabesystem."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.4.2-m3_custom",
+                  "id": "_9a713453-4359-4383-a94d-5cfeeae045b8-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4814,19 +4814,19 @@
                   "prose": "Änderungen und Tests KANN eine Signatur der Freigabeerklärung ausführen.",
                   "parts": [
                     {
-                      "id": "TEST.4.2-m3_custom_gdn",
+                      "id": "_9a713453-4359-4383-a94d-5cfeeae045b8-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwenden Sie eine formale Signatur, um die Verbindlichkeit der Freigabe zu erhöhen."
                     },
                     {
-                      "id": "TEST.4.2-m3_custom_asm",
+                      "id": "_9a713453-4359-4383-a94d-5cfeeae045b8-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Nachweis der vorhandenen Signaturen in den Freigabeunterlagen."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.4.2-m4_custom",
+                  "id": "_9a713453-4359-4383-a94d-5cfeeae045b8-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4847,19 +4847,19 @@
                   "prose": "Einsatz fortgeschrittener elektronischer Signaturen für alle Freigabeprozesse.",
                   "parts": [
                     {
-                      "id": "TEST.4.2-m4_custom_gdn",
+                      "id": "_9a713453-4359-4383-a94d-5cfeeae045b8-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie PKI-basierte Signaturen für Freigabedokumente."
                     },
                     {
-                      "id": "TEST.4.2-m4_custom_asm",
+                      "id": "_9a713453-4359-4383-a94d-5cfeeae045b8-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Verifikation der Zertifikatsgültigkeit bei signierten Dokumenten."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.4.2-m5_custom",
+                  "id": "_9a713453-4359-4383-a94d-5cfeeae045b8-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -4880,12 +4880,12 @@
                   "prose": "Kryptographische Bindung der Freigabesignatur an das spezifische Deployment-Artefakt (Binary Provenance).",
                   "parts": [
                     {
-                      "id": "TEST.4.2-m5_custom_gdn",
+                      "id": "_9a713453-4359-4383-a94d-5cfeeae045b8-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Tools wie Cosign zur Signatur von Containern oder Binärdateien."
                     },
                     {
-                      "id": "TEST.4.2-m5_custom_asm",
+                      "id": "_9a713453-4359-4383-a94d-5cfeeae045b8-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Artefaktsignatur mit `cosign verify`."
                     }

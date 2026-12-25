@@ -49,41 +49,41 @@
           "text": "Baustein ORP.6 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe, NG-Baustein)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (Text des nutzergenerierten Bausteins (NG, NTT DATA), kein BSI-Text); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls. Prozess-Baustein ohne eigene Praktik in Grundschutz++; die Zielobjektkategorie ist nur informativ."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (Text des nutzergenerierten Bausteins (NG, NTT DATA), kein BSI-Text); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls. Prozess-Baustein ohne eigene Praktik in Grundschutz++; die Zielobjektkategorie ist nur informativ."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "BER.1.1",
-              "BER.1.1.1",
-              "BER.3.1",
-              "BER.3.16",
-              "BER.3.21",
-              "BER.3.22",
-              "BER.3.3",
-              "BER.3.4",
-              "BER.3.7",
-              "BER.4.1",
-              "BER.4.1.1",
-              "BER.4.1.2",
-              "BER.4.4",
-              "BER.4.4.1",
-              "BER.5.8",
-              "BER.5.9",
-              "BER.6.4",
-              "DET.3.1.2",
-              "DET.3.2.1",
-              "DET.3.4",
-              "DET.3.7",
-              "DLS.2.1",
-              "KONF.10.5",
-              "KONF.11.1",
-              "KONF.11.1.2",
-              "KONF.6.13",
-              "KONF.6.5"
+              "_16d497ce-da97-4c76-89a6-33f53a71d381",
+              "_552ed210-7580-4b3e-91f3-72f46b75406c",
+              "_0aec1964-0172-4194-836b-90fa6d8002ba",
+              "_78e70d76-b423-4707-a3c4-27f416fa7d14",
+              "_403fac1f-a78a-4548-858e-a06168253dea",
+              "_abdd8f32-ec02-491a-a39b-7b0b25a597ca",
+              "_6b065020-06dc-4be4-86f7-12371499a6c0",
+              "_744a1a50-616b-4092-91f6-b2b4b1b0aa01",
+              "_494391e7-774c-4cc4-b9ed-dc8ab652e83b",
+              "_0e1f4190-44ad-48f0-9504-781aef585ba0",
+              "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f",
+              "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf",
+              "_4123f246-95b2-4785-9714-17a5e68462c5",
+              "_4e815b01-7a59-4e8c-bbcc-e4998f342e68",
+              "_2b9ddd3e-5233-46f5-abca-1793b89e2809",
+              "_55b70084-f446-42af-908b-0f514a72f380",
+              "_af5ba77a-8d77-4a4f-8842-23ba9dedb829",
+              "_e7d500ff-393c-4c14-baed-c87b676efe5c",
+              "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84",
+              "_681494bd-8d1d-4b34-84f6-abab2f4ea751",
+              "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c",
+              "_8bbca369-db4c-421d-b930-f4257acc1b83",
+              "_7f01dfb0-75b6-4248-a852-16ebca5f1c45",
+              "_6bcd486c-909c-424c-9f78-35ed96588a5c",
+              "_7bf1392f-5c43-43da-bb36-498b8a678e28",
+              "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654",
+              "_ced10fd0-a74e-4376-8dac-f3381c6a9482"
             ]
           }
         ]
@@ -149,8 +149,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.1.1",
-                          "BER.1.1.1"
+                          "_16d497ce-da97-4c76-89a6-33f53a71d381",
+                          "_552ed210-7580-4b3e-91f3-72f46b75406c"
                         ]
                       }
                     ]
@@ -197,12 +197,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.1.1",
+                    "href": "#_16d497ce-da97-4c76-89a6-33f53a71d381",
                     "rel": "related",
                     "text": "BER.1.1 steht unter ORP.6.A1"
                   },
                   {
-                    "href": "#BER.1.1.1",
+                    "href": "#_552ed210-7580-4b3e-91f3-72f46b75406c",
                     "rel": "related",
                     "text": "BER.1.1.1 steht unter ORP.6.A1"
                   }
@@ -251,10 +251,10 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.3.22",
-                          "BER.5.9",
-                          "BER.6.4",
-                          "BER.3.16"
+                          "_abdd8f32-ec02-491a-a39b-7b0b25a597ca",
+                          "_55b70084-f446-42af-908b-0f514a72f380",
+                          "_af5ba77a-8d77-4a4f-8842-23ba9dedb829",
+                          "_78e70d76-b423-4707-a3c4-27f416fa7d14"
                         ]
                       }
                     ]
@@ -304,8 +304,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.4.1.1",
-                          "BER.4.1"
+                          "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f",
+                          "_0e1f4190-44ad-48f0-9504-781aef585ba0"
                         ]
                       }
                     ]
@@ -355,8 +355,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DLS.2.1",
-                          "BER.5.8"
+                          "_8bbca369-db4c-421d-b930-f4257acc1b83",
+                          "_2b9ddd3e-5233-46f5-abca-1793b89e2809"
                         ]
                       }
                     ]
@@ -364,7 +364,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.5.9",
+                    "href": "#_55b70084-f446-42af-908b-0f514a72f380",
                     "rel": "related",
                     "text": "BER.5.9 steht unter ORP.6.A3"
                   }
@@ -413,11 +413,11 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.3.4",
-                          "DET.3.2.1",
-                          "DET.3.1.2",
-                          "DET.3.4",
-                          "DET.3.7"
+                          "_744a1a50-616b-4092-91f6-b2b4b1b0aa01",
+                          "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84",
+                          "_e7d500ff-393c-4c14-baed-c87b676efe5c",
+                          "_681494bd-8d1d-4b34-84f6-abab2f4ea751",
+                          "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c"
                         ]
                       }
                     ]
@@ -477,12 +477,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.4.1",
+                    "href": "#_0e1f4190-44ad-48f0-9504-781aef585ba0",
                     "rel": "related",
                     "text": "BER.4.1 steht unter ORP.6.A4"
                   },
                   {
-                    "href": "#BER.4.1.1",
+                    "href": "#_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f",
                     "rel": "related",
                     "text": "BER.4.1.1 steht unter ORP.6.A4"
                   }
@@ -531,8 +531,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.3.7",
-                          "BER.3.1"
+                          "_494391e7-774c-4cc4-b9ed-dc8ab652e83b",
+                          "_0aec1964-0172-4194-836b-90fa6d8002ba"
                         ]
                       }
                     ]
@@ -582,8 +582,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.3.21",
-                          "KONF.11.1.2"
+                          "_403fac1f-a78a-4548-858e-a06168253dea",
+                          "_7bf1392f-5c43-43da-bb36-498b8a678e28"
                         ]
                       }
                     ]
@@ -633,7 +633,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.4.4"
+                          "_4123f246-95b2-4785-9714-17a5e68462c5"
                         ]
                       }
                     ]
@@ -683,8 +683,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.6.13",
-                          "KONF.6.5"
+                          "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654",
+                          "_ced10fd0-a74e-4376-8dac-f3381c6a9482"
                         ]
                       }
                     ]
@@ -747,7 +747,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.4.1.2"
+                          "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf"
                         ]
                       }
                     ]
@@ -755,12 +755,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.4.1",
+                    "href": "#_0e1f4190-44ad-48f0-9504-781aef585ba0",
                     "rel": "related",
                     "text": "BER.4.1 steht unter ORP.6.A4"
                   },
                   {
-                    "href": "#DET.3.1.2",
+                    "href": "#_e7d500ff-393c-4c14-baed-c87b676efe5c",
                     "rel": "related",
                     "text": "DET.3.1.2 steht unter ORP.6.A6"
                   }
@@ -809,8 +809,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.4.4.1",
-                          "KONF.10.5"
+                          "_4e815b01-7a59-4e8c-bbcc-e4998f342e68",
+                          "_7f01dfb0-75b6-4248-a852-16ebca5f1c45"
                         ]
                       }
                     ]
@@ -818,7 +818,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.4.4",
+                    "href": "#_4123f246-95b2-4785-9714-17a5e68462c5",
                     "rel": "related",
                     "text": "BER.4.4 steht unter ORP.6.A10"
                   }
@@ -867,7 +867,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.3.3"
+                          "_6b065020-06dc-4be4-86f7-12371499a6c0"
                         ]
                       }
                     ]
@@ -875,7 +875,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.4.1",
+                    "href": "#_0e1f4190-44ad-48f0-9504-781aef585ba0",
                     "rel": "related",
                     "text": "BER.4.1 steht unter ORP.6.A4"
                   }
@@ -921,7 +921,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.3.1",
+                    "href": "#_0aec1964-0172-4194-836b-90fa6d8002ba",
                     "rel": "related",
                     "text": "BER.3.1 steht unter ORP.6.A8"
                   }
@@ -970,7 +970,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.11.1"
+                          "_6bcd486c-909c-424c-9f78-35ed96588a5c"
                         ]
                       }
                     ]
@@ -978,12 +978,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.3.21",
+                    "href": "#_403fac1f-a78a-4548-858e-a06168253dea",
                     "rel": "related",
-                    "text": "BER.3.21 steht unter ORP.6.A9"
+                    "text": "BER.3.17 steht unter ORP.6.A9"
                   },
                   {
-                    "href": "#KONF.11.1.2",
+                    "href": "#_7bf1392f-5c43-43da-bb36-498b8a678e28",
                     "rel": "related",
                     "text": "KONF.11.1.2 steht unter ORP.6.A9"
                   }
@@ -997,15 +997,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -1033,7 +1033,7 @@
     "modify": {
       "alters": [
         {
-          "control-id": "BER.1.1",
+          "control-id": "_16d497ce-da97-4c76-89a6-33f53a71d381",
           "adds": [
             {
               "position": "ending",
@@ -1055,7 +1055,7 @@
           ]
         },
         {
-          "control-id": "BER.1.1.1",
+          "control-id": "_552ed210-7580-4b3e-91f3-72f46b75406c",
           "adds": [
             {
               "position": "ending",
@@ -1077,7 +1077,7 @@
           ]
         },
         {
-          "control-id": "BER.3.1",
+          "control-id": "_0aec1964-0172-4194-836b-90fa6d8002ba",
           "adds": [
             {
               "position": "ending",
@@ -1099,7 +1099,7 @@
           ]
         },
         {
-          "control-id": "BER.3.16",
+          "control-id": "_78e70d76-b423-4707-a3c4-27f416fa7d14",
           "adds": [
             {
               "position": "ending",
@@ -1108,14 +1108,14 @@
                   "name": "ed23-anforderung",
                   "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                   "value": "ORP.6.A3",
-                  "remarks": "Herkunft: KI-Vorschlag (intersects-with, Konfidenz mittel, Checker fraglich): BER.3.16 untersagt Gruppenkonten im Regelbetrieb; das initiale Root-Konto ist ein nicht personengebundenes Konto und fällt im Regelbetrieb unter dieses Verbot."
+                  "remarks": "Herkunft: KI-Vorschlag (intersects-with, Konfidenz mittel, Checker fraglich): BER.3.5.1 untersagt Gruppenkonten im Regelbetrieb; das initiale Root-Konto ist ein nicht personengebundenes Konto und fällt im Regelbetrieb unter dieses Verbot."
                 }
               ]
             }
           ]
         },
         {
-          "control-id": "BER.3.21",
+          "control-id": "_403fac1f-a78a-4548-858e-a06168253dea",
           "adds": [
             {
               "position": "ending",
@@ -1137,7 +1137,7 @@
           ]
         },
         {
-          "control-id": "BER.3.22",
+          "control-id": "_abdd8f32-ec02-491a-a39b-7b0b25a597ca",
           "adds": [
             {
               "position": "ending",
@@ -1153,7 +1153,7 @@
           ]
         },
         {
-          "control-id": "BER.3.3",
+          "control-id": "_6b065020-06dc-4be4-86f7-12371499a6c0",
           "adds": [
             {
               "position": "ending",
@@ -1169,7 +1169,7 @@
           ]
         },
         {
-          "control-id": "BER.3.4",
+          "control-id": "_744a1a50-616b-4092-91f6-b2b4b1b0aa01",
           "adds": [
             {
               "position": "ending",
@@ -1185,7 +1185,7 @@
           ]
         },
         {
-          "control-id": "BER.3.7",
+          "control-id": "_494391e7-774c-4cc4-b9ed-dc8ab652e83b",
           "adds": [
             {
               "position": "ending",
@@ -1201,7 +1201,7 @@
           ]
         },
         {
-          "control-id": "BER.4.1",
+          "control-id": "_0e1f4190-44ad-48f0-9504-781aef585ba0",
           "adds": [
             {
               "position": "ending",
@@ -1235,7 +1235,7 @@
           ]
         },
         {
-          "control-id": "BER.4.1.1",
+          "control-id": "_a9aa521b-e610-40ae-80d0-f1dd3b4ec47f",
           "adds": [
             {
               "position": "ending",
@@ -1257,7 +1257,7 @@
           ]
         },
         {
-          "control-id": "BER.4.1.2",
+          "control-id": "_e549f464-b2fb-42a1-83b9-21bd3bb0f3cf",
           "adds": [
             {
               "position": "ending",
@@ -1273,7 +1273,7 @@
           ]
         },
         {
-          "control-id": "BER.4.4",
+          "control-id": "_4123f246-95b2-4785-9714-17a5e68462c5",
           "adds": [
             {
               "position": "ending",
@@ -1295,7 +1295,7 @@
           ]
         },
         {
-          "control-id": "BER.4.4.1",
+          "control-id": "_4e815b01-7a59-4e8c-bbcc-e4998f342e68",
           "adds": [
             {
               "position": "ending",
@@ -1311,7 +1311,7 @@
           ]
         },
         {
-          "control-id": "BER.5.8",
+          "control-id": "_2b9ddd3e-5233-46f5-abca-1793b89e2809",
           "adds": [
             {
               "position": "ending",
@@ -1327,7 +1327,7 @@
           ]
         },
         {
-          "control-id": "BER.5.9",
+          "control-id": "_55b70084-f446-42af-908b-0f514a72f380",
           "adds": [
             {
               "position": "ending",
@@ -1349,7 +1349,7 @@
           ]
         },
         {
-          "control-id": "BER.6.4",
+          "control-id": "_af5ba77a-8d77-4a4f-8842-23ba9dedb829",
           "adds": [
             {
               "position": "ending",
@@ -1365,7 +1365,7 @@
           ]
         },
         {
-          "control-id": "DET.3.1.2",
+          "control-id": "_e7d500ff-393c-4c14-baed-c87b676efe5c",
           "adds": [
             {
               "position": "ending",
@@ -1387,7 +1387,7 @@
           ]
         },
         {
-          "control-id": "DET.3.2.1",
+          "control-id": "_c25354d3-ed8f-4bac-ad0c-f0641d1b7f84",
           "adds": [
             {
               "position": "ending",
@@ -1403,7 +1403,7 @@
           ]
         },
         {
-          "control-id": "DET.3.4",
+          "control-id": "_681494bd-8d1d-4b34-84f6-abab2f4ea751",
           "adds": [
             {
               "position": "ending",
@@ -1419,7 +1419,7 @@
           ]
         },
         {
-          "control-id": "DET.3.7",
+          "control-id": "_1cd947a7-70a2-41c9-b3fd-90f3ef75838c",
           "adds": [
             {
               "position": "ending",
@@ -1435,7 +1435,7 @@
           ]
         },
         {
-          "control-id": "DLS.2.1",
+          "control-id": "_8bbca369-db4c-421d-b930-f4257acc1b83",
           "adds": [
             {
               "position": "ending",
@@ -1451,7 +1451,7 @@
           ]
         },
         {
-          "control-id": "KONF.10.5",
+          "control-id": "_7f01dfb0-75b6-4248-a852-16ebca5f1c45",
           "adds": [
             {
               "position": "ending",
@@ -1467,7 +1467,7 @@
           ]
         },
         {
-          "control-id": "KONF.11.1",
+          "control-id": "_6bcd486c-909c-424c-9f78-35ed96588a5c",
           "adds": [
             {
               "position": "ending",
@@ -1483,7 +1483,7 @@
           ]
         },
         {
-          "control-id": "KONF.11.1.2",
+          "control-id": "_7bf1392f-5c43-43da-bb36-498b8a678e28",
           "adds": [
             {
               "position": "ending",
@@ -1505,7 +1505,7 @@
           ]
         },
         {
-          "control-id": "KONF.6.13",
+          "control-id": "_55dfbf64-f1f3-4765-a0d3-78f0a1f00654",
           "adds": [
             {
               "position": "ending",
@@ -1521,7 +1521,7 @@
           ]
         },
         {
-          "control-id": "KONF.6.5",
+          "control-id": "_ced10fd0-a74e-4376-8dac-f3381c6a9482",
           "adds": [
             {
               "position": "ending",

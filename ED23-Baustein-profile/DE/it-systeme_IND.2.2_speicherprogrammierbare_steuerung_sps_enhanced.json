@@ -49,19 +49,19 @@
           "text": "Baustein IND.2.2 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ASST.5.7",
-              "KONF.2.1.1",
-              "KONF.4.5",
-              "TEST.2.1",
-              "TEST.2.2.2"
+              "_a2ecedcb-3515-4d40-b4d3-b745142af15b",
+              "_3b25d629-b441-4365-96fb-d06e2e35b89d",
+              "_92eee157-2b9b-4a80-8f17-4b124590d72f",
+              "_4fb97f16-4d41-49cb-99fe-ff623b2a2874",
+              "_474497ca-0e99-4f0a-8f84-abdea042aa80"
             ]
           }
         ]
@@ -126,10 +126,10 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ASST.5.7",
-                          "KONF.2.1.1",
-                          "TEST.2.1",
-                          "TEST.2.2.2"
+                          "_a2ecedcb-3515-4d40-b4d3-b745142af15b",
+                          "_3b25d629-b441-4365-96fb-d06e2e35b89d",
+                          "_4fb97f16-4d41-49cb-99fe-ff623b2a2874",
+                          "_474497ca-0e99-4f0a-8f84-abdea042aa80"
                         ]
                       }
                     ]
@@ -194,7 +194,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.4.5"
+                          "_92eee157-2b9b-4a80-8f17-4b124590d72f"
                         ]
                       }
                     ]
@@ -209,15 +209,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -245,14 +245,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ASST.5.7",
+          "control-id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.5.7_stm",
+              "by-id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b_smt",
               "parts": [
                 {
-                  "id": "ASST.5.7-m1_custom",
+                  "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -273,19 +273,19 @@
                   "prose": "Wartungsprotokolle liegen teilweise handschriftlich vor.",
                   "parts": [
                     {
-                      "id": "ASST.5.7-m1_custom_gdn",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Notieren Sie Datum und Beteiligte der Wartung."
                     },
                     {
-                      "id": "ASST.5.7-m1_custom_asm",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichten Sie physische Logbücher vor Ort."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.7-m2_custom",
+                  "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -306,19 +306,19 @@
                   "prose": "Wartungen werden digital in einfachen Listen dokumentiert.",
                   "parts": [
                     {
-                      "id": "ASST.5.7-m2_custom_gdn",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erfassen Sie durchgeführte Maßnahmen tabellarisch."
                     },
                     {
-                      "id": "ASST.5.7-m2_custom_asm",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Vollständigkeit der digitalen Listen."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.7-m3_custom",
+                  "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -339,19 +339,19 @@
                   "prose": "Informationen und Assets für IT-Systeme SOLLTE Wartungen mit Asset, Anlass, Zeitpunkt, Beteiligten, durchgefürten Maßnahmen und Ergebnissen dokumentieren.",
                   "parts": [
                     {
-                      "id": "ASST.5.7-m3_custom_gdn",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Jeder Wartungsvorgang muss detailliert protokolliert werden, um Nachvollziehbarkeit und Revisionssicherheit zu gewährleisten."
                     },
                     {
-                      "id": "ASST.5.7-m3_custom_asm",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie Stichproben von Wartungsberichten auf das Vorhandensein aller geforderten Datenpunkte."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.7-m4_custom",
+                  "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -372,19 +372,19 @@
                   "prose": "Dokumentation erfolgt revisionssicher in einem Asset-Management-System.",
                   "parts": [
                     {
-                      "id": "ASST.5.7-m4_custom_gdn",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Verknüpfen Sie Tickets direkt mit den Wartungsprotokollen."
                     },
                     {
-                      "id": "ASST.5.7-m4_custom_asm",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie den Audit-Trail im Managementsystem."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.5.7-m5_custom",
+                  "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -405,12 +405,12 @@
                   "prose": "Automatisierte Erfassung aller Systemänderungen in fälschungssicheren Logs.",
                   "parts": [
                     {
-                      "id": "ASST.5.7-m5_custom_gdn",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie kryptografisch signierte Logs für die Wartungshistorie."
                     },
                     {
-                      "id": "ASST.5.7-m5_custom_asm",
+                      "id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizieren Sie die Signaturintegrität der Wartungsprotokolle."
                     }
@@ -432,14 +432,14 @@
           ]
         },
         {
-          "control-id": "KONF.2.1.1",
+          "control-id": "_3b25d629-b441-4365-96fb-d06e2e35b89d",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.2.1.1_stm",
+              "by-id": "_3b25d629-b441-4365-96fb-d06e2e35b89d_smt",
               "parts": [
                 {
-                  "id": "KONF.2.1.1-m1_custom",
+                  "id": "_3b25d629-b441-4365-96fb-d06e2e35b89d-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -460,19 +460,19 @@
                   "prose": "Alte Konfigurationsdateien werden als Kopie im Dateisystem behalten.",
                   "parts": [
                     {
-                      "id": "KONF.2.1.1-m1_custom_gdn",
+                      "id": "_3b25d629-b441-4365-96fb-d06e2e35b89d-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Speichern Sie Dateien mit dem Suffix .old oder .bak ab."
                     },
                     {
-                      "id": "KONF.2.1.1-m1_custom_asm",
+                      "id": "_3b25d629-b441-4365-96fb-d06e2e35b89d-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Verzeichnisse auf Backup-Dateien."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.1.1-m2_custom",
+                  "id": "_3b25d629-b441-4365-96fb-d06e2e35b89d-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -493,19 +493,19 @@
                   "prose": "Manuelle Archivierung von Konfigurationsständen in Zeitintervallen.",
                   "parts": [
                     {
-                      "id": "KONF.2.1.1-m2_custom_gdn",
+                      "id": "_3b25d629-b441-4365-96fb-d06e2e35b89d-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Kopieren Sie Stände monatlich in ein zentrales Archivverzeichnis."
                     },
                     {
-                      "id": "KONF.2.1.1-m2_custom_asm",
+                      "id": "_3b25d629-b441-4365-96fb-d06e2e35b89d-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Kontrolle des Archivs auf Vollständigkeit und Datum."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.1.1-m3_custom",
+                  "id": "_3b25d629-b441-4365-96fb-d06e2e35b89d-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -526,19 +526,19 @@
                   "prose": "Konfiguration für IT-Systeme SOLLTE eine Versionierung vorheriger Konfigurationen verankern.",
                   "parts": [
                     {
-                      "id": "KONF.2.1.1-m3_custom_gdn",
+                      "id": "_3b25d629-b441-4365-96fb-d06e2e35b89d-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie ein Verfahren zur Nachverfolgbarkeit von Konfigurationsänderungen."
                     },
                     {
-                      "id": "KONF.2.1.1-m3_custom_asm",
+                      "id": "_3b25d629-b441-4365-96fb-d06e2e35b89d-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des Versionierungsprozesses auf Lückenlosigkeit."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.1.1-m4_custom",
+                  "id": "_3b25d629-b441-4365-96fb-d06e2e35b89d-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -559,19 +559,19 @@
                   "prose": "Einsatz von Versionskontrollsystemen wie Git für Konfigurationsdateien.",
                   "parts": [
                     {
-                      "id": "KONF.2.1.1-m4_custom_gdn",
+                      "id": "_3b25d629-b441-4365-96fb-d06e2e35b89d-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Checken Sie jede Änderung mit einem aussagekräftigen Kommentar ein."
                     },
                     {
-                      "id": "KONF.2.1.1-m4_custom_asm",
+                      "id": "_3b25d629-b441-4365-96fb-d06e2e35b89d-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der Commit-Historie in der Revisionskontrolle."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.1.1-m5_custom",
+                  "id": "_3b25d629-b441-4365-96fb-d06e2e35b89d-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -592,7 +592,7 @@
                   "prose": "Automatisierte Versionierung mit Rollback-Funktion bei Fehlkonfiguration.",
                   "parts": [
                     {
-                      "id": "KONF.2.1.1-m5_custom_asm",
+                      "id": "_3b25d629-b441-4365-96fb-d06e2e35b89d-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Simulation eines Rollbacks auf eine vorherige Version via CLI."
                     }
@@ -614,14 +614,14 @@
           ]
         },
         {
-          "control-id": "KONF.4.5",
+          "control-id": "_92eee157-2b9b-4a80-8f17-4b124590d72f",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.4.5_stm",
+              "by-id": "_92eee157-2b9b-4a80-8f17-4b124590d72f_smt",
               "parts": [
                 {
-                  "id": "KONF.4.5-m1_custom",
+                  "id": "_92eee157-2b9b-4a80-8f17-4b124590d72f-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -642,19 +642,19 @@
                   "prose": "Die Systemzeit wird manuell eingestellt, wenn Abweichungen auffallen.",
                   "parts": [
                     {
-                      "id": "KONF.4.5-m1_custom_gdn",
+                      "id": "_92eee157-2b9b-4a80-8f17-4b124590d72f-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Prüfen Sie regelmäßig die Uhrzeit manuell."
                     },
                     {
-                      "id": "KONF.4.5-m1_custom_asm",
+                      "id": "_92eee157-2b9b-4a80-8f17-4b124590d72f-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Vergleich der Systemzeit mit einer Referenzuhr. Shell: `date`"
                     }
                   ]
                 },
                 {
-                  "id": "KONF.4.5-m2_custom",
+                  "id": "_92eee157-2b9b-4a80-8f17-4b124590d72f-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -675,19 +675,19 @@
                   "prose": "Systeme nutzen einen internen NTP-Server ohne Verschlüsselung.",
                   "parts": [
                     {
-                      "id": "KONF.4.5-m2_custom_gdn",
+                      "id": "_92eee157-2b9b-4a80-8f17-4b124590d72f-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Konfigurieren Sie einen lokalen Zeitserver als Quelle."
                     },
                     {
-                      "id": "KONF.4.5-m2_custom_asm",
+                      "id": "_92eee157-2b9b-4a80-8f17-4b124590d72f-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der NTP-Konfiguration. Shell: `ntpq -p`"
                     }
                   ]
                 },
                 {
-                  "id": "KONF.4.5-m3_custom",
+                  "id": "_92eee157-2b9b-4a80-8f17-4b124590d72f-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -708,19 +708,19 @@
                   "prose": "Konfiguration für IT-Systeme SOLLTE Zeitquellen autorisieren.",
                   "parts": [
                     {
-                      "id": "KONF.4.5-m3_custom_gdn",
+                      "id": "_92eee157-2b9b-4a80-8f17-4b124590d72f-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass nur freigegebene und vertrauenswürdige Zeitquellen genutzt werden."
                     },
                     {
-                      "id": "KONF.4.5-m3_custom_asm",
+                      "id": "_92eee157-2b9b-4a80-8f17-4b124590d72f-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizierung der autorisierten Server in der NTP-Konfig. Shell: `grep '^server' /etc/ntp.conf`"
                     }
                   ]
                 },
                 {
-                  "id": "KONF.4.5-m4_custom",
+                  "id": "_92eee157-2b9b-4a80-8f17-4b124590d72f-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -741,19 +741,19 @@
                   "prose": "Nutzung von Network Time Security (NTS) zur Authentifizierung der Zeitquellen.",
                   "parts": [
                     {
-                      "id": "KONF.4.5-m4_custom_gdn",
+                      "id": "_92eee157-2b9b-4a80-8f17-4b124590d72f-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Setzen Sie NTS-fähige NTP-Clients ein."
                     },
                     {
-                      "id": "KONF.4.5-m4_custom_asm",
+                      "id": "_92eee157-2b9b-4a80-8f17-4b124590d72f-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung auf aktive NTS-Verschlüsselung. Shell: `chronyc sources -v`"
                     }
                   ]
                 },
                 {
-                  "id": "KONF.4.5-m5_custom",
+                  "id": "_92eee157-2b9b-4a80-8f17-4b124590d72f-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -774,12 +774,12 @@
                   "prose": "Redundante, hardwaregestützte Zeitquellen mit kontinuierlicher Drift-Überwachung.",
                   "parts": [
                     {
-                      "id": "KONF.4.5-m5_custom_gdn",
+                      "id": "_92eee157-2b9b-4a80-8f17-4b124590d72f-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie PTP oder GPS-gestützte Zeitquellen für höchste Präzision."
                     },
                     {
-                      "id": "KONF.4.5-m5_custom_asm",
+                      "id": "_92eee157-2b9b-4a80-8f17-4b124590d72f-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Automatisches Monitoring der Zeitabweichung via SIEM/Prometheus."
                     }
@@ -801,14 +801,14 @@
           ]
         },
         {
-          "control-id": "TEST.2.1",
+          "control-id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874",
           "adds": [
             {
               "position": "ending",
-              "by-id": "TEST.2.1_stm",
+              "by-id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874_smt",
               "parts": [
                 {
-                  "id": "TEST.2.1-m1_custom",
+                  "id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -829,19 +829,19 @@
                   "prose": "Vereinzelt werden manuelle Backups von Konfigurationsdateien erstellt.",
                   "parts": [
                     {
-                      "id": "TEST.2.1-m1_custom_gdn",
+                      "id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Sicherung erfolgt unregelmäßig durch Kopieren von Dateien mit Zeitstempel (z.B. .bak)."
                     },
                     {
-                      "id": "TEST.2.1-m1_custom_asm",
+                      "id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung auf dem Dateisystem nach redundanten .bak oder .old Dateien."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.1-m2_custom",
+                  "id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -862,19 +862,19 @@
                   "prose": "Änderungen werden manuell in einer zentralen Textdatei oder Tabelle gelistet.",
                   "parts": [
                     {
-                      "id": "TEST.2.1-m2_custom_gdn",
+                      "id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Es existiert eine Liste, die wesentliche Änderungen dokumentiert, jedoch ohne Versionierung des Codes."
                     },
                     {
-                      "id": "TEST.2.1-m2_custom_asm",
+                      "id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsichtnahme in das Change-Log Dokument (z.B. Excel oder Wiki-Seite)."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.1-m3_custom",
+                  "id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -895,19 +895,19 @@
                   "prose": "Änderungen und Tests SOLLTE eine Versionshistorie wesentlicher Änderungen protokollieren.",
                   "parts": [
                     {
-                      "id": "TEST.2.1-m3_custom_gdn",
+                      "id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung eines Versionsverwaltungssystems zur Dokumentation aller Änderungen am Quellcode oder Skripten."
                     },
                     {
-                      "id": "TEST.2.1-m3_custom_asm",
+                      "id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des Git-Repository-Verlaufs. Befehl: `git log --pretty=format:\"%h - %an, %ar : %s\"`."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.1-m4_custom",
+                  "id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -928,19 +928,19 @@
                   "prose": "Automatisierte Protokollierung jeder Änderung inkl. Verknüpfung zu Tickets.",
                   "parts": [
                     {
-                      "id": "TEST.2.1-m4_custom_gdn",
+                      "id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Verpflichtende Kopplung von Commits an Ticket-IDs in einem Change-Management-System."
                     },
                     {
-                      "id": "TEST.2.1-m4_custom_asm",
+                      "id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Prüfung, ob Commits Ticket-IDs enthalten: `git log --grep=\"#[0-9]\"`."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.1-m5_custom",
+                  "id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -961,12 +961,12 @@
                   "prose": "Kontinuierliche Integritätsprüfung der Versionshistorie mittels kryptografischer Signaturen.",
                   "parts": [
                     {
-                      "id": "TEST.2.1-m5_custom_gdn",
+                      "id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Alle Commits müssen signiert sein; automatisierte CI/CD-Pipelines validieren die Historie."
                     },
                     {
-                      "id": "TEST.2.1-m5_custom_asm",
+                      "id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfung der GPG-Signaturen in der Historie. Befehl: `git log --show-signature`."
                     }
@@ -988,14 +988,14 @@
           ]
         },
         {
-          "control-id": "TEST.2.2.2",
+          "control-id": "_474497ca-0e99-4f0a-8f84-abdea042aa80",
           "adds": [
             {
               "position": "ending",
-              "by-id": "TEST.2.2.2_stm",
+              "by-id": "_474497ca-0e99-4f0a-8f84-abdea042aa80_smt",
               "parts": [
                 {
-                  "id": "TEST.2.2.2-m1_custom",
+                  "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1016,19 +1016,19 @@
                   "prose": "Änderungen werden sporadisch in persönlichen Notizen festgehalten.",
                   "parts": [
                     {
-                      "id": "TEST.2.2.2-m1_custom_gdn",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Es gibt keine zentrale Ablage für die Dokumentation von geplanten Änderungen."
                     },
                     {
-                      "id": "TEST.2.2.2-m1_custom_asm",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung von E-Mail-Verläufen oder persönlichen Notizen zu Changes."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.2.2-m2_custom",
+                  "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1049,19 +1049,19 @@
                   "prose": "Zentrale, aber lückenhafte Dokumentation geplanter Änderungen.",
                   "parts": [
                     {
-                      "id": "TEST.2.2.2-m2_custom_gdn",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Änderungen werden in einem gemeinsamen Dokument gelistet, oft fehlen Details."
                     },
                     {
-                      "id": "TEST.2.2.2-m2_custom_asm",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenprüfung des zentralen Dokumentations-Ordners."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.2.2-m3_custom",
+                  "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1082,19 +1082,19 @@
                   "prose": "Änderungen und Tests SOLLTE die geplanten Änderungen dokumentieren.",
                   "parts": [
                     {
-                      "id": "TEST.2.2.2-m3_custom_gdn",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellung eines standardisierten Change-Dokuments für jedes Vorhaben inklusive Zielsetzung."
                     },
                     {
-                      "id": "TEST.2.2.2-m3_custom_asm",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der durchgeführten Änderungen mit den vorhandenen Dokumenten im Ticketsystem."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.2.2-m4_custom",
+                  "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1115,19 +1115,19 @@
                   "prose": "Detaillierte Dokumentation inklusive Rollback-Plan und Erfolgskriterien.",
                   "parts": [
                     {
-                      "id": "TEST.2.2.2-m4_custom_gdn",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Jede Dokumentation muss zwingend Schritte zur Wiederherstellung enthalten."
                     },
                     {
-                      "id": "TEST.2.2.2-m4_custom_asm",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Dokumente auf Vollständigkeit der Rollback-Sektion."
                     }
                   ]
                 },
                 {
-                  "id": "TEST.2.2.2-m5_custom",
+                  "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1148,12 +1148,12 @@
                   "prose": "Automatisierte Generierung der Dokumentation aus Infrastructure-as-Code (IaC).",
                   "parts": [
                     {
-                      "id": "TEST.2.2.2-m5_custom_gdn",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Dokumentation ist integraler Bestandteil des Codes und wird automatisch exportiert."
                     },
                     {
-                      "id": "TEST.2.2.2-m5_custom_asm",
+                      "id": "_474497ca-0e99-4f0a-8f84-abdea042aa80-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des generierten Wiki-Eintrags aus der CI/CD-Pipeline via API."
                     }

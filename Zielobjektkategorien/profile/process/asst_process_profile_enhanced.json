@@ -9,20 +9,20 @@
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ASST.2.2",
-              "ASST.2.4.1",
-              "ASST.3.14",
-              "ASST.3.15",
-              "ASST.3.3",
-              "ASST.4.3",
-              "ASST.6.1",
-              "ASST.6.2",
-              "ASST.7.6",
-              "ASST.7.7"
+              "_b10fc10c-a3be-4b30-977a-6a2d020760d6",
+              "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1",
+              "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10",
+              "_04f05ed2-ec82-4abd-80b3-1669ea62976a",
+              "_627d3364-806b-4ea0-8ef0-43dfefd0b027",
+              "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0",
+              "_7dba0afd-96c5-4484-8b48-12fc45294247",
+              "_74259c1e-dc72-42dc-b2b7-b93d700616e7",
+              "_28fe533e-5e43-496d-abca-0a7ada987143",
+              "_15560885-fab0-4b10-91ac-b1db78ada82b"
             ]
           }
         ]
@@ -31,15 +31,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -50,14 +50,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ASST.2.2",
+          "control-id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.2.2_stm",
+              "by-id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6_smt",
               "parts": [
                 {
-                  "id": "ASST.2.2-m1_custom",
+                  "id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -78,19 +78,19 @@
                   "prose": "IT-Systeme werden ad-hoc bei Beschaffung dokumentiert, oft unvollständig.",
                   "parts": [
                     {
-                      "id": "ASST.2.2-m1_custom_gdn",
+                      "id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Dokumentation beschränkt sich oft auf Rechnungen oder grobe Gerätelisten."
                     },
                     {
-                      "id": "ASST.2.2-m1_custom_asm",
+                      "id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich von physisch vorhandener Hardware mit einer vorhandenen Einkaufsliste."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.2.2-m2_custom",
+                  "id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -111,19 +111,19 @@
                   "prose": "Zentrale Führung einer Hardware-Liste mit Seriennummern und Standorten.",
                   "parts": [
                     {
-                      "id": "ASST.2.2-m2_custom_gdn",
+                      "id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Manuelle Pflege der Systemliste bei Standortwechsel oder Austausch."
                     },
                     {
-                      "id": "ASST.2.2-m2_custom_asm",
+                      "id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Bestandsliste gegen Stichproben vor Ort oder via `ssh hostname`."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.2.2-m3_custom",
+                  "id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -144,19 +144,19 @@
                   "prose": "Informationen und Assets SOLLTE ein Inventar der IT-Systeme einschließlich Identifikationsbezeichnung und letztem bekannten Verbleib dokumentieren.",
                   "parts": [
                     {
-                      "id": "ASST.2.2-m3_custom_gdn",
+                      "id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Dokumentieren Sie jedes System mit eindeutiger ID und dem aktuellen Standort/Besitzer."
                     },
                     {
-                      "id": "ASST.2.2-m3_custom_asm",
+                      "id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Vergleich der Inventardaten mit Netzwerkerkennungstools wie `nmap -sn <network>`."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.2.2-m4_custom",
+                  "id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -177,19 +177,19 @@
                   "prose": "Automatisierte Erfassung der IT-Systeme durch Network Discovery Tools.",
                   "parts": [
                     {
-                      "id": "ASST.2.2-m4_custom_gdn",
+                      "id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Systeme werden automatisch erkannt und bei Abweichungen im Inventar gemeldet."
                     },
                     {
-                      "id": "ASST.2.2-m4_custom_asm",
+                      "id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Discovery-Logs und automatischen Abgleichsprotokolle im Inventory-Tool."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.2.2-m5_custom",
+                  "id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -210,12 +210,12 @@
                   "prose": "Echtzeit-Tracking und Geofencing für mobile Assets integriert in das Inventar.",
                   "parts": [
                     {
-                      "id": "ASST.2.2-m5_custom_gdn",
+                      "id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Bewegungen von Assets führen zu automatischen Status-Updates im Bestandsverzeichnis."
                     },
                     {
-                      "id": "ASST.2.2-m5_custom_asm",
+                      "id": "_b10fc10c-a3be-4b30-977a-6a2d020760d6-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Simulation eines Asset-Umzugs und Verifizierung der Live-Standortaktualisierung in der DB."
                     }
@@ -226,14 +226,14 @@
           ]
         },
         {
-          "control-id": "ASST.2.4.1",
+          "control-id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.2.4.1_stm",
+              "by-id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1_smt",
               "parts": [
                 {
-                  "id": "ASST.2.4.1-m1_custom",
+                  "id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -254,19 +254,19 @@
                   "prose": "Software wird nur bei manuellen Wartungsintervallen stichprobenartig geprüft.",
                   "parts": [
                     {
-                      "id": "ASST.2.4.1-m1_custom_gdn",
+                      "id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Es erfolgt keine systematische Suche nach unbekannter Software im Netz."
                     },
                     {
-                      "id": "ASST.2.4.1-m1_custom_asm",
+                      "id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung der Admins nach dem Vorgehen bei der Suche nach 'Shadow-IT'."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.2.4.1-m2_custom",
+                  "id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -287,19 +287,19 @@
                   "prose": "Regelmäßige manuelle Scans mit Open-Source-Tools zur Softwareerkennung.",
                   "parts": [
                     {
-                      "id": "ASST.2.4.1-m2_custom_gdn",
+                      "id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Tools wie `nmap` oder `osquery` auf ausgewählten Zielsystemen."
                     },
                     {
-                      "id": "ASST.2.4.1-m2_custom_asm",
+                      "id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der Scan-Ergebnisse der letzten drei Monate."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.2.4.1-m3_custom",
+                  "id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -317,22 +317,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Informationen und Assets KANN die Aktualität des Inventars der Anwendungen durch ein automatisiertes Verfahren {{ insert: param, asst.2.4.1-prm1 }} überprüfen.",
+                  "prose": "Informationen und Assets KANN die Aktualität des Inventars der Anwendungen durch ein automatisiertes Verfahren {{ insert: param, _5564e91d-b9a2-474d-8d0e-d5923b0fb3bc }} überprüfen.",
                   "parts": [
                     {
-                      "id": "ASST.2.4.1-m3_custom_gdn",
+                      "id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie automatisierte Discovery-Lösungen zur Validierung des Anwendungsbestands."
                     },
                     {
-                      "id": "ASST.2.4.1-m3_custom_asm",
+                      "id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1-m3_custom_asm",
                       "name": "assessment",
-                      "prose": "Prüfung der Konfiguration des automatisierten Verfahrens {{ insert: param, asst.2.4.1-prm1 }}."
+                      "prose": "Prüfung der Konfiguration des automatisierten Verfahrens {{ insert: param, _5564e91d-b9a2-474d-8d0e-d5923b0fb3bc }}."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.2.4.1-m4_custom",
+                  "id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -353,19 +353,19 @@
                   "prose": "Kontinuierliches Discovery-Verfahren mit sofortiger Alarmierung bei unbekannter Software.",
                   "parts": [
                     {
-                      "id": "ASST.2.4.1-m4_custom_gdn",
+                      "id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Abweichungen zum Soll-Bestand werden unmittelbar an das Security-Team gemeldet."
                     },
                     {
-                      "id": "ASST.2.4.1-m4_custom_asm",
+                      "id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Test: Installation einer Test-Software und Prüfung der Alert-Reaktionszeit."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.2.4.1-m5_custom",
+                  "id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -386,12 +386,12 @@
                   "prose": "Vollautomatisierte Identifikation und Isolation nicht autorisierter Software.",
                   "parts": [
                     {
-                      "id": "ASST.2.4.1-m5_custom_gdn",
+                      "id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nicht im Inventar gelistete Software wird automatisch durch Agenten blockiert."
                     },
                     {
-                      "id": "ASST.2.4.1-m5_custom_asm",
+                      "id": "_be8d7b56-9709-4d1b-aeaa-cb5fa1b0cca1-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Enforcement-Regeln im Endpoint-Protection System via CLI-Check."
                     }
@@ -402,14 +402,14 @@
           ]
         },
         {
-          "control-id": "ASST.3.14",
+          "control-id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.3.14_stm",
+              "by-id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10_smt",
               "parts": [
                 {
-                  "id": "ASST.3.14-m1_custom",
+                  "id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -430,19 +430,19 @@
                   "prose": "Ersatzgeräte werden sporadisch nach Verfügbarkeit im Lager vorgehalten.",
                   "parts": [
                     {
-                      "id": "ASST.3.14-m1_custom_gdn",
+                      "id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Es gibt keine definierte Mindestmenge für kritische Hardware-Komponenten."
                     },
                     {
-                      "id": "ASST.3.14-m1_custom_asm",
+                      "id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Visuelle Inspektion des Lagers auf Vorhandensein von Standard-Ersatzteilen."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.14-m2_custom",
+                  "id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -463,19 +463,19 @@
                   "prose": "Festlegung einer einfachen Liste notwendiger Reserve-Assets ohne formale Strategie.",
                   "parts": [
                     {
-                      "id": "ASST.3.14-m2_custom_gdn",
+                      "id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Kritische Teile (Netzteile, Switches) sind grundsätzlich einmalig vorhanden."
                     },
                     {
-                      "id": "ASST.3.14-m2_custom_asm",
+                      "id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der Lagerbestände mit der internen Mindestbestandsliste."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.14-m3_custom",
+                  "id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -496,19 +496,19 @@
                   "prose": "Informationen und Assets SOLLTE eine Reserve physischer Assets verankern.",
                   "parts": [
                     {
-                      "id": "ASST.3.14-m3_custom_gdn",
+                      "id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass für zeitkritische Funktionen ausreichend Ersatzhardware bereitsteht."
                     },
                     {
-                      "id": "ASST.3.14-m3_custom_asm",
+                      "id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des Notfallkonzepts auf definierte Hardware-Reserven und deren Verfügbarkeit."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.14-m4_custom",
+                  "id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -529,19 +529,19 @@
                   "prose": "Vorkonfigurierte Reserve-Hardware zur schnellen Wiederherstellung des Betriebs.",
                   "parts": [
                     {
-                      "id": "ASST.3.14-m4_custom_gdn",
+                      "id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Reservegeräte werden regelmäßig auf Funktionsfähigkeit und Softwarestand geprüft."
                     },
                     {
-                      "id": "ASST.3.14-m4_custom_asm",
+                      "id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Funktionstest eines Reservegeräts aus dem Lager (Kaltstart-Test)."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.14-m5_custom",
+                  "id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -562,12 +562,12 @@
                   "prose": "Automatisierte Bedarfsplanung und Nachbestellung für den Reservebestand.",
                   "parts": [
                     {
-                      "id": "ASST.3.14-m5_custom_gdn",
+                      "id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integration der Lagerhaltung in das Incident-Management für sofortigen Ersatz."
                     },
                     {
-                      "id": "ASST.3.14-m5_custom_asm",
+                      "id": "_c4fd01b1-f0ff-4e91-bef8-dbe0eb1f3d10-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Schnittstelle zwischen Ticket-System und Lagerverwaltungssystem."
                     }
@@ -578,14 +578,14 @@
           ]
         },
         {
-          "control-id": "ASST.3.15",
+          "control-id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.3.15_stm",
+              "by-id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a_smt",
               "parts": [
                 {
-                  "id": "ASST.3.15-m1_custom",
+                  "id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -606,19 +606,19 @@
                   "prose": "Ausleihe von Geräten erfolgt informell ohne Dokumentation.",
                   "parts": [
                     {
-                      "id": "ASST.3.15-m1_custom_gdn",
+                      "id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Rückgabe basiert auf Vertrauen, keine Übersicht über verliehene Assets."
                     },
                     {
-                      "id": "ASST.3.15-m1_custom_asm",
+                      "id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobe in der Belegschaft: Wer nutzt welche Leihgeräte ohne Eintrag?"
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.15-m2_custom",
+                  "id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -639,19 +639,19 @@
                   "prose": "Manuelle Erfassung von Leihvorgängen in einem einfachen Ausleihbuch.",
                   "parts": [
                     {
-                      "id": "ASST.3.15-m2_custom_gdn",
+                      "id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Führung einer Liste mit Name, Gerät und Datum der Ausgabe/Rückgabe."
                     },
                     {
-                      "id": "ASST.3.15-m2_custom_asm",
+                      "id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsichtnahme in das Ausleihbuch und Prüfung auf offene Rückgaben."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.15-m3_custom",
+                  "id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -672,19 +672,19 @@
                   "prose": "Informationen und Assets KANN einen ausreichenden Ausleihbestand verankern.",
                   "parts": [
                     {
-                      "id": "ASST.3.15-m3_custom_gdn",
+                      "id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Definieren Sie einen Bestand an Geräten für kurzfristigen Bedarf (z.B. Dienstreisen)."
                     },
                     {
-                      "id": "ASST.3.15-m3_custom_asm",
+                      "id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der Inventarliste für Leihgeräte und Prüfung der Verfügbarkeit."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.15-m4_custom",
+                  "id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -705,19 +705,19 @@
                   "prose": "Digitales Ausleihportal mit automatischer Rückgabe-Erinnerung.",
                   "parts": [
                     {
-                      "id": "ASST.3.15-m4_custom_gdn",
+                      "id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzer können Geräte reservieren; Fristen werden systemseitig überwacht."
                     },
                     {
-                      "id": "ASST.3.15-m4_custom_asm",
+                      "id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der automatisierten Benachrichtigungen bei Fristüberschreitung."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.15-m5_custom",
+                  "id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -738,12 +738,12 @@
                   "prose": "Self-Service-Stationen für Assets mit automatischer Nutzerzuordnung.",
                   "parts": [
                     {
-                      "id": "ASST.3.15-m5_custom_gdn",
+                      "id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Automatisierte Protokollierung der Entnahme und Rückgabe via Badge-Reader."
                     },
                     {
-                      "id": "ASST.3.15-m5_custom_asm",
+                      "id": "_04f05ed2-ec82-4abd-80b3-1669ea62976a-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Audit der Zugriffsprotokolle der automatisierten Ausgabestation."
                     }
@@ -754,14 +754,14 @@
           ]
         },
         {
-          "control-id": "ASST.3.3",
+          "control-id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.3.3_stm",
+              "by-id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027_smt",
               "parts": [
                 {
-                  "id": "ASST.3.3-m1_custom",
+                  "id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -782,19 +782,19 @@
                   "prose": "Kennzeichnung erfolgt nur sporadisch bei offensichtlich geheimen Unterlagen.",
                   "parts": [
                     {
-                      "id": "ASST.3.3-m1_custom_gdn",
+                      "id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Keine einheitlichen Vorgaben für die Kennzeichnung von Informationen."
                     },
                     {
-                      "id": "ASST.3.3-m1_custom_asm",
+                      "id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung von Dokumenten im Abfall oder auf Schreibtischen auf Kennzeichnungen."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.3-m2_custom",
+                  "id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -815,19 +815,19 @@
                   "prose": "Standard-Kennzeichnung (z.B. Stempel 'Vertraulich') ist in Grundzügen vorhanden.",
                   "parts": [
                     {
-                      "id": "ASST.3.3-m2_custom_gdn",
+                      "id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Mitarbeiter sind angewiesen, sensible Dokumente manuell zu markieren."
                     },
                     {
-                      "id": "ASST.3.3-m2_custom_asm",
+                      "id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung von Stichproben (Dokumente/E-Mails) auf vorhandene Markierungen."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.3-m3_custom",
+                  "id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -848,19 +848,19 @@
                   "prose": "Informationen und Assets SOLLTE die Kennzeichnung von Informationen verankern.",
                   "parts": [
                     {
-                      "id": "ASST.3.3-m3_custom_gdn",
+                      "id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Legen Sie Regeln zur Kennzeichnung fest, damit Schutzbedarf für jeden erkennbar ist."
                     },
                     {
-                      "id": "ASST.3.3-m3_custom_asm",
+                      "id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Richtlinie zur Informationsklassifizierung und deren Anwendung."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.3-m4_custom",
+                  "id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -881,19 +881,19 @@
                   "prose": "Automatisierte Unterstützung bei der Kennzeichnung in Office-Anwendungen.",
                   "parts": [
                     {
-                      "id": "ASST.3.3-m4_custom_gdn",
+                      "id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Software zwingt Nutzer zur Auswahl einer Klassifizierung beim Speichern."
                     },
                     {
-                      "id": "ASST.3.3-m4_custom_asm",
+                      "id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Test der Speichervorgabe in Standardanwendungen auf Klassifizierungszwang."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.3-m5_custom",
+                  "id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -914,12 +914,12 @@
                   "prose": "Metadaten-basierte Kennzeichnung integriert in DLP- und Verschlüsselungssysteme.",
                   "parts": [
                     {
-                      "id": "ASST.3.3-m5_custom_gdn",
+                      "id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Labels steuern automatisch Zugriffsrechte und Versandoptionen über das Netzwerk."
                     },
                     {
-                      "id": "ASST.3.3-m5_custom_asm",
+                      "id": "_627d3364-806b-4ea0-8ef0-43dfefd0b027-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Metadaten via Script: `exiftool document.pdf | grep 'Classification'`."
                     }
@@ -930,14 +930,14 @@
           ]
         },
         {
-          "control-id": "ASST.4.3",
+          "control-id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.4.3_stm",
+              "by-id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0_smt",
               "parts": [
                 {
-                  "id": "ASST.4.3-m1_custom",
+                  "id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -958,19 +958,19 @@
                   "prose": "Veröffentlichungen erfolgen ad-hoc durch die jeweilige Fachabteilung.",
                   "parts": [
                     {
-                      "id": "ASST.4.3-m1_custom_gdn",
+                      "id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Es gibt keinen formalen Prüfprozess vor der Publikation."
                     },
                     {
-                      "id": "ASST.4.3-m1_custom_asm",
+                      "id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung der Marketingabteilung zum Freigabeprozess von Web-Inhalten."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.4.3-m2_custom",
+                  "id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -991,19 +991,19 @@
                   "prose": "Mündliche oder formlose E-Mail-Freigabe durch den Vorgesetzten ist üblich.",
                   "parts": [
                     {
-                      "id": "ASST.4.3-m2_custom_gdn",
+                      "id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Grundlegende Prüfung auf offensichtliche Fehler findet statt."
                     },
                     {
-                      "id": "ASST.4.3-m2_custom_asm",
+                      "id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in E-Mail-Korrespondenzen zu den letzten drei Publikationen."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.4.3-m3_custom",
+                  "id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1021,22 +1021,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Informationen und Assets SOLLTE Veröffentlichungen durch {{ insert: param, asst.4.3-prm1 }} autorisieren.",
+                  "prose": "Informationen und Assets SOLLTE Veröffentlichungen durch {{ insert: param, _2a8547a2-e883-4311-b7c3-12839d86a3a2 }} autorisieren.",
                   "parts": [
                     {
-                      "id": "ASST.4.3-m3_custom_gdn",
+                      "id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Etablieren Sie einen schriftlich fixierten Freigabeprozess durch die genannte Stelle."
                     },
                     {
-                      "id": "ASST.4.3-m3_custom_asm",
+                      "id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0-m3_custom_asm",
                       "name": "assessment",
-                      "prose": "Prüfung der Freigabeprotokolle für Veröffentlichungen gemäß {{ insert: param, asst.4.3-prm1 }}."
+                      "prose": "Prüfung der Freigabeprotokolle für Veröffentlichungen gemäß {{ insert: param, _2a8547a2-e883-4311-b7c3-12839d86a3a2 }}."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.4.3-m4_custom",
+                  "id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1057,19 +1057,19 @@
                   "prose": "Workflow-basiertes Freigabesystem mit Protokollierung aller Prüfungsschritte.",
                   "parts": [
                     {
-                      "id": "ASST.4.3-m4_custom_gdn",
+                      "id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Mehrstufige Freigabe (z.B. Fachlich, Rechtlich, Security) ist systemisch erzwungen."
                     },
                     {
-                      "id": "ASST.4.3-m4_custom_asm",
+                      "id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Audit des Workflow-History im Content-Management-System."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.4.3-m5_custom",
+                  "id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1090,12 +1090,12 @@
                   "prose": "Automatisierte Inhaltsanalyse auf Sensitivität vor der finalen Autorisierung.",
                   "parts": [
                     {
-                      "id": "ASST.4.3-m5_custom_gdn",
+                      "id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "KI-gestützte Prüfung auf vertrauliche Datenmuster (DLP) im Freigabeprozess."
                     },
                     {
-                      "id": "ASST.4.3-m5_custom_asm",
+                      "id": "_fa86f5b3-1e36-40bd-a61e-c58e7eba11c0-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Simulation einer Publikation mit Test-Sensitivdaten und Prüfung der Blockierung."
                     }
@@ -1106,14 +1106,14 @@
           ]
         },
         {
-          "control-id": "ASST.6.1",
+          "control-id": "_7dba0afd-96c5-4484-8b48-12fc45294247",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.6.1_stm",
+              "by-id": "_7dba0afd-96c5-4484-8b48-12fc45294247_smt",
               "parts": [
                 {
-                  "id": "ASST.6.1-m1_custom",
+                  "id": "_7dba0afd-96c5-4484-8b48-12fc45294247-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1134,19 +1134,19 @@
                   "prose": "Meldung von Verlusten erfolgt rein informell und unsystematisch.",
                   "parts": [
                     {
-                      "id": "ASST.6.1-m1_custom_gdn",
+                      "id": "_7dba0afd-96c5-4484-8b48-12fc45294247-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Es gibt keine festen Ansprechpartner oder Formulare für Asset-Verluste."
                     },
                     {
-                      "id": "ASST.6.1-m1_custom_asm",
+                      "id": "_7dba0afd-96c5-4484-8b48-12fc45294247-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung von Mitarbeitern zum Verhalten bei Verlust eines Notebooks."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.6.1-m2_custom",
+                  "id": "_7dba0afd-96c5-4484-8b48-12fc45294247-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1167,19 +1167,19 @@
                   "prose": "Verlustmeldungen werden zentral gesammelt (z.B. beim Helpdesk).",
                   "parts": [
                     {
-                      "id": "ASST.6.1-m2_custom_gdn",
+                      "id": "_7dba0afd-96c5-4484-8b48-12fc45294247-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Grundlegende Schritte wie Sperrung des Accounts werden manuell eingeleitet."
                     },
                     {
-                      "id": "ASST.6.1-m2_custom_asm",
+                      "id": "_7dba0afd-96c5-4484-8b48-12fc45294247-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der letzten Incident-Tickets zum Thema 'Verlust/Diebstahl'."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.6.1-m3_custom",
+                  "id": "_7dba0afd-96c5-4484-8b48-12fc45294247-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1200,19 +1200,19 @@
                   "prose": "Informationen und Assets SOLLTE eine Vorgehensweise beim Abhandenkommen von Assets verankern.",
                   "parts": [
                     {
-                      "id": "ASST.6.1-m3_custom_gdn",
+                      "id": "_7dba0afd-96c5-4484-8b48-12fc45294247-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie einen Prozess zur Meldung und Behandlung von verloren gegangenen Assets."
                     },
                     {
-                      "id": "ASST.6.1-m3_custom_asm",
+                      "id": "_7dba0afd-96c5-4484-8b48-12fc45294247-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der schriftlichen Prozessbeschreibung und der Meldeketten."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.6.1-m4_custom",
+                  "id": "_7dba0afd-96c5-4484-8b48-12fc45294247-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1233,19 +1233,19 @@
                   "prose": "Automatisierte Incident-Workflows bei Verlustmeldung inkl. Remote-Wipe.",
                   "parts": [
                     {
-                      "id": "ASST.6.1-m4_custom_gdn",
+                      "id": "_7dba0afd-96c5-4484-8b48-12fc45294247-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "MDM-Anbindung ermöglicht sofortige Datenlöschung bei Meldung im Portal."
                     },
                     {
-                      "id": "ASST.6.1-m4_custom_asm",
+                      "id": "_7dba0afd-96c5-4484-8b48-12fc45294247-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfung der MDM-Logs auf erfolgreiche Fernlöschungen im Testfall."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.6.1-m5_custom",
+                  "id": "_7dba0afd-96c5-4484-8b48-12fc45294247-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1266,12 +1266,12 @@
                   "prose": "Vollständig integrierte Asset-Sicherheitsstrategie mit autonomem Selbstschutz.",
                   "parts": [
                     {
-                      "id": "ASST.6.1-m5_custom_gdn",
+                      "id": "_7dba0afd-96c5-4484-8b48-12fc45294247-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Assets verschlüsseln oder löschen sich bei unautorisierter Abweichung (z.B. Geofencing) selbst."
                     },
                     {
-                      "id": "ASST.6.1-m5_custom_asm",
+                      "id": "_7dba0afd-96c5-4484-8b48-12fc45294247-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der automatischen Sperr-Trigger bei simulierter Richtlinienverletzung."
                     }
@@ -1282,14 +1282,14 @@
           ]
         },
         {
-          "control-id": "ASST.6.2",
+          "control-id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.6.2_stm",
+              "by-id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7_smt",
               "parts": [
                 {
-                  "id": "ASST.6.2-m1_custom",
+                  "id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1310,19 +1310,19 @@
                   "prose": "Wiedergefundene Assets werden ohne Prüfung wieder in Betrieb genommen.",
                   "parts": [
                     {
-                      "id": "ASST.6.2-m1_custom_gdn",
+                      "id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Es erfolgt keine Untersuchung auf Manipulationen nach der Rückkehr."
                     },
                     {
-                      "id": "ASST.6.2-m1_custom_asm",
+                      "id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung der IT-Technik zur Handhabung von Rückläufern."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.6.2-m2_custom",
+                  "id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1343,19 +1343,19 @@
                   "prose": "Grobe Sichtprüfung und Neuinstallation des Betriebssystems bei Rückkehr.",
                   "parts": [
                     {
-                      "id": "ASST.6.2-m2_custom_gdn",
+                      "id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Manuelle Standard-Neuinstallation ohne forensische Analyse."
                     },
                     {
-                      "id": "ASST.6.2-m2_custom_asm",
+                      "id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Installationsprotokolle für zurückgekehrte Geräte."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.6.2-m3_custom",
+                  "id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1376,19 +1376,19 @@
                   "prose": "Informationen und Assets SOLLTE eine Vorgehensweise bei Rückkehr von abhandengekommenen Assets verankern.",
                   "parts": [
                     {
-                      "id": "ASST.6.2-m3_custom_gdn",
+                      "id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Legen Sie fest, wie zurückgekehrte Assets vor Wiederverwendung zu prüfen sind."
                     },
                     {
-                      "id": "ASST.6.2-m3_custom_asm",
+                      "id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Checkliste für die Wiederinbetriebnahme von Fundgeräten."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.6.2-m4_custom",
+                  "id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1409,19 +1409,19 @@
                   "prose": "Obligatorische forensische Integritätsprüfung vor der Wiederfreigabe.",
                   "parts": [
                     {
-                      "id": "ASST.6.2-m4_custom_gdn",
+                      "id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Tools zur Erkennung von Firmware-Manipulationen (z.B. UEFI-Check)."
                     },
                     {
-                      "id": "ASST.6.2-m4_custom_asm",
+                      "id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der Prüfberichte der IT-Forensik für zurückgekehrte Hardware."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.6.2-m5_custom",
+                  "id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1442,12 +1442,12 @@
                   "prose": "Vollautomatisierte Sicherheitsvalidierung und Re-Provisionierung im isolierten VLAN.",
                   "parts": [
                     {
-                      "id": "ASST.6.2-m5_custom_gdn",
+                      "id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Rückläufer werden automatisch in eine Sandbox verschoben und dort tiefengeprüft."
                     },
                     {
-                      "id": "ASST.6.2-m5_custom_asm",
+                      "id": "_74259c1e-dc72-42dc-b2b7-b93d700616e7-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der automatisierten Quarantäne-Regeln bei Re-Connect eines Alt-Assets."
                     }
@@ -1458,14 +1458,14 @@
           ]
         },
         {
-          "control-id": "ASST.7.6",
+          "control-id": "_28fe533e-5e43-496d-abca-0a7ada987143",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.7.6_stm",
+              "by-id": "_28fe533e-5e43-496d-abca-0a7ada987143_smt",
               "parts": [
                 {
-                  "id": "ASST.7.6-m1_custom",
+                  "id": "_28fe533e-5e43-496d-abca-0a7ada987143-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1486,19 +1486,19 @@
                   "prose": "Veräußerungen von Assets erfolgen ad-hoc und werden nur vereinzelt durch Vorgesetzte mündlich freigegeben.",
                   "parts": [
                     {
-                      "id": "ASST.7.6-m1_custom_gdn",
+                      "id": "_28fe533e-5e43-496d-abca-0a7ada987143-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie eine informelle Rücksprache vor dem Verkauf oder der Abgabe von Hardware durch."
                     },
                     {
-                      "id": "ASST.7.6-m1_custom_asm",
+                      "id": "_28fe533e-5e43-496d-abca-0a7ada987143-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung von Mitarbeitern zu Stichproben von Veräußerungsvorgängen."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.7.6-m2_custom",
+                  "id": "_28fe533e-5e43-496d-abca-0a7ada987143-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1519,19 +1519,19 @@
                   "prose": "Veräußerungen werden grundsätzlich manuell dokumentiert und durch eine verantwortliche Person abgezeichnet.",
                   "parts": [
                     {
-                      "id": "ASST.7.6-m2_custom_gdn",
+                      "id": "_28fe533e-5e43-496d-abca-0a7ada987143-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie einfache Listen oder E-Mails, um die Freigabe der Veräußerung festzuhalten."
                     },
                     {
-                      "id": "ASST.7.6-m2_custom_asm",
+                      "id": "_28fe533e-5e43-496d-abca-0a7ada987143-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtprüfung der E-Mail-Korrespondenz oder Listen für abgegangene Assets."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.7.6-m3_custom",
+                  "id": "_28fe533e-5e43-496d-abca-0a7ada987143-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1549,22 +1549,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Informationen und Assets SOLLTE Veräußerungen von Assets durch {{ insert: param, asst.7.6-prm1 }} autorisieren.",
+                  "prose": "Informationen und Assets SOLLTE Veräußerungen von Assets durch {{ insert: param, _bde64f63-a41a-4be1-b2ec-094587909cb8 }} autorisieren.",
                   "parts": [
                     {
-                      "id": "ASST.7.6-m3_custom_gdn",
+                      "id": "_28fe533e-5e43-496d-abca-0a7ada987143-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass die benannte Instanz jede Veräußerung prüft und schriftlich oder elektronisch freigibt."
                     },
                     {
-                      "id": "ASST.7.6-m3_custom_asm",
+                      "id": "_28fe533e-5e43-496d-abca-0a7ada987143-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Freigabedokumente gegen die Asset-Abgangsliste. Audit-Check: `diff inventory_old.csv inventory_new.csv`"
                     }
                   ]
                 },
                 {
-                  "id": "ASST.7.6-m4_custom",
+                  "id": "_28fe533e-5e43-496d-abca-0a7ada987143-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1585,19 +1585,19 @@
                   "prose": "Die Autorisierung erfolgt über einen Workflow im IT-Service-Management-System mit digitaler Signatur.",
                   "parts": [
                     {
-                      "id": "ASST.7.6-m4_custom_gdn",
+                      "id": "_28fe533e-5e43-496d-abca-0a7ada987143-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie die Freigabe in das ITSM-Tool, um Revisionssicherheit und Transparenz zu erhöhen."
                     },
                     {
-                      "id": "ASST.7.6-m4_custom_asm",
+                      "id": "_28fe533e-5e43-496d-abca-0a7ada987143-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Export der Workflow-Logs und Abgleich der Zeitstempel der Autorisierung. API-Abfrage des Ticketstatus."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.7.6-m5_custom",
+                  "id": "_28fe533e-5e43-496d-abca-0a7ada987143-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1618,12 +1618,12 @@
                   "prose": "Der gesamte Veräußerungsprozess ist in das ERP-System integriert und erfolgt nach Policy-as-Code-Vorgaben.",
                   "parts": [
                     {
-                      "id": "ASST.7.6-m5_custom_gdn",
+                      "id": "_28fe533e-5e43-496d-abca-0a7ada987143-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Automatisieren Sie den Abgleich zwischen Asset-Status und Verkaufsfreigabe durch systemseitige Sperren."
                     },
                     {
-                      "id": "ASST.7.6-m5_custom_asm",
+                      "id": "_28fe533e-5e43-496d-abca-0a7ada987143-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Automatisierter Test der Systemsperren bei unautorisiertem Statuswechsel im Asset-Management-System."
                     }
@@ -1634,14 +1634,14 @@
           ]
         },
         {
-          "control-id": "ASST.7.7",
+          "control-id": "_15560885-fab0-4b10-91ac-b1db78ada82b",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.7.7_stm",
+              "by-id": "_15560885-fab0-4b10-91ac-b1db78ada82b_smt",
               "parts": [
                 {
-                  "id": "ASST.7.7-m1_custom",
+                  "id": "_15560885-fab0-4b10-91ac-b1db78ada82b-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1662,19 +1662,19 @@
                   "prose": "Offensichtliche Aufkleber werden vor der Veräußerung von Assets nach Ermessen des Bearbeiters entfernt.",
                   "parts": [
                     {
-                      "id": "ASST.7.7-m1_custom_gdn",
+                      "id": "_15560885-fab0-4b10-91ac-b1db78ada82b-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Achten Sie darauf, dass zumindest Firmenlogos von den Gehäusen abgezogen werden."
                     },
                     {
-                      "id": "ASST.7.7-m1_custom_asm",
+                      "id": "_15560885-fab0-4b10-91ac-b1db78ada82b-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Sichtprüfung von zur Abholung bereitstehenden Altgeräten."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.7.7-m2_custom",
+                  "id": "_15560885-fab0-4b10-91ac-b1db78ada82b-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1695,19 +1695,19 @@
                   "prose": "Inventarnummern und Namensschilder werden vor der Veräußerung systematisch manuell entfernt.",
                   "parts": [
                     {
-                      "id": "ASST.7.7-m2_custom_gdn",
+                      "id": "_15560885-fab0-4b10-91ac-b1db78ada82b-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie eine einfache Liste der zu entfernenden Kennzeichnungen für das Personal."
                     },
                     {
-                      "id": "ASST.7.7-m2_custom_asm",
+                      "id": "_15560885-fab0-4b10-91ac-b1db78ada82b-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Kontrolle der Entsorgungsbereiche auf Rückstände von Inventaraufklebern."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.7.7-m3_custom",
+                  "id": "_15560885-fab0-4b10-91ac-b1db78ada82b-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1728,19 +1728,19 @@
                   "prose": "Informationen und Assets SOLLTE alle der Institution zuzuordnenden Beschriftungen vor der Veräußerung von Assets löschen.",
                   "parts": [
                     {
-                      "id": "ASST.7.7-m3_custom_gdn",
+                      "id": "_15560885-fab0-4b10-91ac-b1db78ada82b-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Entfernen Sie Inventaraufkleber, Sicherheitssiegel und interne Markierungen, um Rückschlüsse zu verhindern."
                     },
                     {
-                      "id": "ASST.7.7-m3_custom_asm",
+                      "id": "_15560885-fab0-4b10-91ac-b1db78ada82b-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtprüfung der Hardware und Abgleich mit dem Löschprotokoll. Check: `ls /var/log/clearing_protocol.log`"
                     }
                   ]
                 },
                 {
-                  "id": "ASST.7.7-m4_custom",
+                  "id": "_15560885-fab0-4b10-91ac-b1db78ada82b-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1761,19 +1761,19 @@
                   "prose": "Die Entfernung der Beschriftungen wird nach dem Vier-Augen-Prinzip kontrolliert und im Asset-Log dokumentiert.",
                   "parts": [
                     {
-                      "id": "ASST.7.7-m4_custom_gdn",
+                      "id": "_15560885-fab0-4b10-91ac-b1db78ada82b-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Checklisten, die von einer zweiten Person gegengezeichnet werden müssen."
                     },
                     {
-                      "id": "ASST.7.7-m4_custom_asm",
+                      "id": "_15560885-fab0-4b10-91ac-b1db78ada82b-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der dokumentierten Abnahmen im Asset-Management-Tool. Abfrage: `GET /api/assets/disposed/labels_cleared`."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.7.7-m5_custom",
+                  "id": "_15560885-fab0-4b10-91ac-b1db78ada82b-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1794,12 +1794,12 @@
                   "prose": "Ein zertifizierter Prozess stellt die rückstandsfreie Bereinigung inklusive Fotodokumentation im System sicher.",
                   "parts": [
                     {
-                      "id": "ASST.7.7-m5_custom_gdn",
+                      "id": "_15560885-fab0-4b10-91ac-b1db78ada82b-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie Bilderkennung oder Fotobeweise in den Asset-Lifecycle-Prozess zur lückenlosen Nachweisbarkeit."
                     },
                     {
-                      "id": "ASST.7.7-m5_custom_asm",
+                      "id": "_15560885-fab0-4b10-91ac-b1db78ada82b-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der im System hinterlegten Fotos der bereinigten Assets gegen die Seriennummern-Datenbank."
                     }

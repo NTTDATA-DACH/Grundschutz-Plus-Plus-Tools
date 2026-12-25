@@ -49,20 +49,20 @@
           "text": "Baustein SYS.3.2.4 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ASST.3.1",
-              "BER.2.1",
-              "BER.3.16",
-              "KONF.2.4",
-              "KONF.2.5",
-              "KONF.6.1"
+              "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f",
+              "_f8cb577c-7999-4837-b983-f96e4f33b1b2",
+              "_78e70d76-b423-4707-a3c4-27f416fa7d14",
+              "_24c072af-d71b-4d57-8b8f-119194e5cb8a",
+              "_a37d5c17-d296-4810-ac13-4a15e7b40e97",
+              "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8"
             ]
           }
         ]
@@ -151,7 +151,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.2.4"
+                          "_24c072af-d71b-4d57-8b8f-119194e5cb8a"
                         ]
                       }
                     ]
@@ -195,9 +195,9 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ASST.3.1",
-                          "BER.2.1",
-                          "BER.3.16"
+                          "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f",
+                          "_f8cb577c-7999-4837-b983-f96e4f33b1b2",
+                          "_78e70d76-b423-4707-a3c4-27f416fa7d14"
                         ]
                       }
                     ]
@@ -257,8 +257,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.2.5",
-                          "KONF.6.1"
+                          "_a37d5c17-d296-4810-ac13-4a15e7b40e97",
+                          "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8"
                         ]
                       }
                     ]
@@ -318,15 +318,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -354,14 +354,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ASST.3.1",
+          "control-id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.3.1_stm",
+              "by-id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f_smt",
               "parts": [
                 {
-                  "id": "ASST.3.1-m1_custom",
+                  "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -382,19 +382,19 @@
                   "prose": "Regelungen zur sicheren Nutzung von Informationen und Android-Assets werden nur vereinzelt und informell ohne verbindliche Richtlinie an die Nutzenden kommuniziert.",
                   "parts": [
                     {
-                      "id": "ASST.3.1-m1_custom_gdn",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Kommunizieren Sie zumindest grundlegende Verhaltensregeln für Android-Geräte (z. B. kein Rooten, Bildschirmsperre aktivieren) informell per E-Mail an die Nutzenden."
                     },
                     {
-                      "id": "ASST.3.1-m1_custom_asm",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie stichprobenartig, ob überhaupt Hinweise zur Nutzung von Android-Geräten existieren. Eine automatisierte Prüfung ist auf dieser Ad-hoc-Stufe nicht möglich."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.1-m2_custom",
+                  "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -415,19 +415,19 @@
                   "prose": "Eine grundlegende Nutzungsvereinbarung für Android-Geräte und Informationen liegt vor, wird jedoch manuell verwaltet und nicht regelmäßig aktualisiert.",
                   "parts": [
                     {
-                      "id": "ASST.3.1-m2_custom_gdn",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie ein Basis-Dokument für die Nutzung mobiler Geräte und lassen Sie dieses bei der Übergabe eines Android-Geräts manuell auf Papier oder als PDF gegenzeichnen."
                     },
                     {
-                      "id": "ASST.3.1-m2_custom_asm",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie manuell anhand von Ablagen, ob eine allgemeine Nutzungsrichtlinie existiert und von neuen Mitarbeitenden bei der Geräteausgabe unterschrieben wurde."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.1-m3_custom",
+                  "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -448,19 +448,19 @@
                   "prose": "Informationen und Assets für Nutzende SOLLTE diese zu den Regelungen der Nutzung von Informationen und anderen Assets anweisen.",
                   "parts": [
                     {
-                      "id": "ASST.3.1-m3_custom_gdn",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Definieren Sie verbindliche Nutzungsregeln für Android-Assets (z. B. erlaubte App-Quellen, Umgang mit dienstlichen Daten) und integrieren Sie die Bestätigung fest in den Onboarding-Prozess."
                     },
                     {
-                      "id": "ASST.3.1-m3_custom_asm",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie im Rahmen von Dokumenten-Reviews und Stichproben im MDM-System, ob aktuelle, spezifische Nutzungsvereinbarungen für Android existieren und deren Kenntnisnahme nachweisbar dokumentiert ist."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.1-m4_custom",
+                  "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -481,19 +481,19 @@
                   "prose": "Nutzungsvereinbarungen für Android-Assets werden über das MDM-System ausgerollt; die Zustimmung wird vor der Freischaltung dienstlicher Ressourcen technisch erzwungen und überwacht.",
                   "parts": [
                     {
-                      "id": "ASST.3.1-m4_custom_gdn",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie ein MDM-System, um Nutzungsvereinbarungen direkt beim Enrollment auf dem Android-Gerät anzuzeigen und den Zugriff erst nach digitaler Bestätigung freizuschalten."
                     },
                     {
-                      "id": "ASST.3.1-m4_custom_asm",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie über die MDM-API per Skript, ob für alle aktiven Android-Geräte der Status 'TermsAccepted' auf 'true' steht und die akzeptierte Version der aktuellen Richtlinie entspricht."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.1-m5_custom",
+                  "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -514,12 +514,12 @@
                   "prose": "Die Verwaltung der Nutzungsvereinbarungen ist vollständig automatisiert; bei Richtlinienänderungen oder Compliance-Verstößen auf dem Android-Gerät wird der Zugriff dynamisch eingeschränkt, bis eine erneute Bestätigung erfolgt.",
                   "parts": [
                     {
-                      "id": "ASST.3.1-m5_custom_gdn",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie Policy-as-Code im IAM/MDM: Verknüpfen Sie den Zustimmungsstatus dynamisch mit Conditional Access, sodass bei neuen Richtlinienversionen ein Re-Consent auf dem Gerät erzwungen wird."
                     },
                     {
-                      "id": "ASST.3.1-m5_custom_asm",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validieren Sie automatisiert per Skript gegen die IAM- und MDM-APIs, ob Richtlinienänderungen sofortige Re-Authentifizierungs-Flows triggern und Geräte ohne gültige Zustimmung in Quarantäne versetzt werden."
                     }
@@ -541,14 +541,14 @@
           ]
         },
         {
-          "control-id": "BER.2.1",
+          "control-id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.2.1_stm",
+              "by-id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2_smt",
               "parts": [
                 {
-                  "id": "BER.2.1-m1_custom",
+                  "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -569,19 +569,19 @@
                   "prose": "Nutzeridentit&auml;ten werden ad-hoc ohne strikte Namenskonvention vergeben.",
                   "parts": [
                     {
-                      "id": "BER.2.1-m1_custom_gdn",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Achten Sie darauf, dass keine generischen Accounts f&uuml;r Personen genutzt werden."
                     },
                     {
-                      "id": "BER.2.1-m1_custom_asm",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Suche nach Mehrfachnutzung von Accounts (z. B. 'admin' oder 'user1')."
                     }
                   ]
                 },
                 {
-                  "id": "BER.2.1-m2_custom",
+                  "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -602,19 +602,19 @@
                   "prose": "Es gibt eine Richtlinie f&uuml;r eindeutige IDs, die manuell gepr&uuml;ft wird.",
                   "parts": [
                     {
-                      "id": "BER.2.1-m2_custom_gdn",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwenden Sie eindeutige Personalnummern oder K&uuml;rzel als Basis."
                     },
                     {
-                      "id": "BER.2.1-m2_custom_asm",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich einer Liste von IDs mit dem Personalverzeichnis."
                     }
                   ]
                 },
                 {
-                  "id": "BER.2.1-m3_custom",
+                  "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -635,19 +635,19 @@
                   "prose": "Berechtigung SOLLTE eine eindeutige Identität zu genau einer natürlichen Person oder einem IT-System zuweisen.",
                   "parts": [
                     {
-                      "id": "BER.2.1-m3_custom_gdn",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Weisen Sie jeder Person und jedem System eine unverwechselbare Kennung zu."
                     },
                     {
-                      "id": "BER.2.1-m3_custom_asm",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Pr&uuml;fung der Eindeutigkeit der Kennungen in den f&uuml;hrenden Systemen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.2.1-m4_custom",
+                  "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -668,19 +668,19 @@
                   "prose": "Die Zuweisung erfolgt &uuml;ber einen zentralen Identity-Provider mit Validierungsregeln.",
                   "parts": [
                     {
-                      "id": "BER.2.1-m4_custom_gdn",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Erzwingen Sie die Eindeutigkeit technisch im Verzeichnisdienst."
                     },
                     {
-                      "id": "BER.2.1-m4_custom_asm",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Test der Dublettenpr&uuml;fung durch Versuch der Anlage einer existierenden ID."
                     }
                   ]
                 },
                 {
-                  "id": "BER.2.1-m5_custom",
+                  "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -701,12 +701,12 @@
                   "prose": "Identit&auml;ten sind kryptographisch an Hardware-Token oder Zertifikate gebunden.",
                   "parts": [
                     {
-                      "id": "BER.2.1-m5_custom_gdn",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie hardwarebasierte Identit&auml;tsbindung f&uuml;r maximale Sicherheit."
                     },
                     {
-                      "id": "BER.2.1-m5_custom_asm",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Nachweis der Bindung zwischen Zertifikat/Hardware und Person/System."
                     }
@@ -728,14 +728,14 @@
           ]
         },
         {
-          "control-id": "BER.3.16",
+          "control-id": "_78e70d76-b423-4707-a3c4-27f416fa7d14",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.3.16_stm",
+              "by-id": "_78e70d76-b423-4707-a3c4-27f416fa7d14_smt",
               "parts": [
                 {
-                  "id": "BER.3.16-m1_custom",
+                  "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -756,19 +756,19 @@
                   "prose": "Gruppenkonten existieren informell für geteilte Aufgabenbereiche.",
                   "parts": [
                     {
-                      "id": "BER.3.16-m1_custom_gdn",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Dokumentieren Sie die aktuell genutzten Gruppenkonten."
                     },
                     {
-                      "id": "BER.3.16-m1_custom_asm",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der Passwortliste auf generische Konten."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.16-m2_custom",
+                  "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -789,19 +789,19 @@
                   "prose": "Gruppenkonten sind offiziell nur in Ausnahmefällen gestattet.",
                   "parts": [
                     {
-                      "id": "BER.3.16-m2_custom_gdn",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie eine Liste erlaubter Ausnahmen für Gruppenkonten."
                     },
                     {
-                      "id": "BER.3.16-m2_custom_asm",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Ausnahmegenehmigungen. Check: 'getent passwd' nach Aliasen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.16-m3_custom",
+                  "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -822,19 +822,19 @@
                   "prose": "Berechtigung SOLLTE Gruppenkonten im Regelbetrieb untersagen.",
                   "parts": [
                     {
-                      "id": "BER.3.16-m3_custom_gdn",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Vermeiden Sie die Nutzung von Konten durch mehrere Personen im Alltagsbetrieb."
                     },
                     {
-                      "id": "BER.3.16-m3_custom_asm",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Durchsicht der Benutzerkonten im Verzeichnisdienst auf Mehrfachnutzung."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.16-m4_custom",
+                  "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -855,19 +855,19 @@
                   "prose": "Technische Sperren verhindern die Anmeldung an generischen Konten im Regelnetz.",
                   "parts": [
                     {
-                      "id": "BER.3.16-m4_custom_gdn",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Setzen Sie Kontenrichtlinien ein, die generische Namen blockieren."
                     },
                     {
-                      "id": "BER.3.16-m4_custom_asm",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Versuch der Anmeldung mit einem Gruppenkonto. Prüfung der GPO."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.16-m5_custom",
+                  "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -888,12 +888,12 @@
                   "prose": "Ein Zero-Trust-Modell erzwingt strikt personenbezogene Identitäten ohne Ausnahmen.",
                   "parts": [
                     {
-                      "id": "BER.3.16-m5_custom_gdn",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwenden Sie Hardware-Token, die an eine physische Person gebunden sind."
                     },
                     {
-                      "id": "BER.3.16-m5_custom_asm",
+                      "id": "_78e70d76-b423-4707-a3c4-27f416fa7d14-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Authentifizierungslogs auf hardwaregebundene Identitätssignale."
                     }
@@ -908,21 +908,21 @@
                   "name": "ed23-anforderung",
                   "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                   "value": "SYS.3.2.4.A3",
-                  "remarks": "Herkunft: gpp_ed23_anforderungen (superset-of, Teilanforderung 3): Das Verbot von Gruppenkonten in BER.3.16 stellt sicher, dass Zugangskonten auf Systemen jeweils einzelnen natürlichen Personen zugeordnet sind und nicht geteilt werden. [auch: satz_abdeckung]"
+                  "remarks": "Herkunft: gpp_ed23_anforderungen (superset-of, Teilanforderung 3): Das Verbot von Gruppenkonten in BER.3.5.1 stellt sicher, dass Zugangskonten auf Systemen jeweils einzelnen natürlichen Personen zugeordnet sind und nicht geteilt werden. [auch: satz_abdeckung]"
                 }
               ]
             }
           ]
         },
         {
-          "control-id": "KONF.2.4",
+          "control-id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.2.4_stm",
+              "by-id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a_smt",
               "parts": [
                 {
-                  "id": "KONF.2.4-m1_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -943,19 +943,19 @@
                   "prose": "Offensichtlich unnötige Dienste werden sporadisch durch Anwender deaktiviert.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m1_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Anleitung der Nutzer zum Abschalten von Funktionen wie Bluetooth oder GPS bei Nichtgebrauch."
                     },
                     {
-                      "id": "KONF.2.4-m1_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der aktivierten Dienste auf einem Testgerät. Check: 'adb shell service list'."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m2_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -976,19 +976,19 @@
                   "prose": "Systemfunktionen werden nach einem Basiskatalog manuell bei der Einrichtung deaktiviert.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m2_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Deaktivierung von NFC, WLAN-Hotspot und ungenutzten vorinstallierten Apps (Bloatware)."
                     },
                     {
-                      "id": "KONF.2.4-m2_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der App-Liste mit dem Basiskatalog. Check: 'adb shell pm list packages -d'."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m3_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1009,19 +1009,19 @@
                   "prose": "Konfiguration für IT-Systeme SOLLTE nicht benötigte Systemfunktionen deaktivieren.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m3_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Minimierung der Angriffsfläche durch Abschaltung aller für den Betrieb nicht erforderlichen Dienste."
                     },
                     {
-                      "id": "KONF.2.4-m3_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Konfigurationsvorgaben. Check: MDM-Restriktionsprofil auf inaktive Funktionen prüfen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m4_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1042,19 +1042,19 @@
                   "prose": "Einsatz von Whitelisting-Verfahren zur expliziten Freigabe benötigter Dienste.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m4_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung des Kiosk-Modus oder Enterprise-Profilen zur strikten Funktionskontrolle."
                     },
                     {
-                      "id": "KONF.2.4-m4_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Verifikation der Whitelist im MDM. Check: Versuch, eine nicht freigegebene Funktion zu starten."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m5_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1075,12 +1075,12 @@
                   "prose": "Kontextabhängige, dynamische Deaktivierung von Funktionen (z. B. Geofencing).",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m5_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Automatisierte Abschaltung von Kamera oder WLAN in sensiblen Bereichen via Richtlinie."
                     },
                     {
-                      "id": "KONF.2.4-m5_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Funktionstest der ortsbasierten Restriktion. Check: Triggerung eines Standortwechsels im Test-MDM."
                     }
@@ -1102,14 +1102,14 @@
           ]
         },
         {
-          "control-id": "KONF.2.5",
+          "control-id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.2.5_stm",
+              "by-id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97_smt",
               "parts": [
                 {
-                  "id": "KONF.2.5-m1_custom",
+                  "id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1130,19 +1130,19 @@
                   "prose": "Die Konfiguration wird bei Problemen oder nach größeren Updates manuell geprüft.",
                   "parts": [
                     {
-                      "id": "KONF.2.5-m1_custom_gdn",
+                      "id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Reaktive Prüfung der wichtigsten Sicherheitseinstellungen durch Administratoren."
                     },
                     {
-                      "id": "KONF.2.5-m1_custom_asm",
+                      "id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Nachweis über durchgeführte Stichprobenprüfungen. Check: Sichtprüfung der Systeminfo."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.5-m2_custom",
+                  "id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1163,19 +1163,19 @@
                   "prose": "Regelmäßige manuelle Stichprobenprüfung der Gerätekonfiguration anhand einer Checkliste.",
                   "parts": [
                     {
-                      "id": "KONF.2.5-m2_custom_gdn",
+                      "id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Turnusmäßige Kontrolle (z. B. quartalsweise) von 5% der Bestandsgeräte."
                     },
                     {
-                      "id": "KONF.2.5-m2_custom_asm",
+                      "id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Dokumentation der Prüfergebnisse in einer Liste. Check: Stichprobenhafter Vergleich mit Soll-Werten."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.5-m3_custom",
+                  "id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1193,22 +1193,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Konfiguration für IT-Systeme SOLLTE die Übereinstimmung der tatsächlichen Konfiguration mit dem Referenzzustand {{ insert: param, konf.2.5-prm1 }} überprüfen.",
+                  "prose": "Konfiguration für IT-Systeme SOLLTE die Übereinstimmung der tatsächlichen Konfiguration mit dem Referenzzustand {{ insert: param, _4bd1d437-9d1d-4079-838f-d0d53e709fb1 }} überprüfen.",
                   "parts": [
                     {
-                      "id": "KONF.2.5-m3_custom_gdn",
+                      "id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Sicherstellung der Integrität der Systemeinstellungen durch Abgleich mit dem goldenen Image."
                     },
                     {
-                      "id": "KONF.2.5-m3_custom_asm",
+                      "id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Vergleich der MDM-Ist-Werte mit dem Referenzdokument. Check: Abfrage 'adb shell settings list global'."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.5-m4_custom",
+                  "id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1229,19 +1229,19 @@
                   "prose": "Automatisierte Compliance-Scans durch das MDM mit Alarmierung bei Abweichungen.",
                   "parts": [
                     {
-                      "id": "KONF.2.5-m4_custom_gdn",
+                      "id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Konfiguration von Schwellwerten; bei Drift erfolgt sofortige Meldung an das Dashboard."
                     },
                     {
-                      "id": "KONF.2.5-m4_custom_asm",
+                      "id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Alarmierungskette. Check: Gezielte Änderung eines Wertes und Messung der Meldezeit."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.5-m5_custom",
+                  "id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1262,12 +1262,12 @@
                   "prose": "Continuous Compliance Monitoring mit automatisierter Selbstheilung (Auto-Remediation).",
                   "parts": [
                     {
-                      "id": "KONF.2.5-m5_custom_gdn",
+                      "id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Policy-as-Code; Abweichungen werden sofort automatisch zurückgesetzt."
                     },
                     {
-                      "id": "KONF.2.5-m5_custom_asm",
+                      "id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Audit der Remediation-Logs. Check: Simulation einer Fehlkonfiguration und Prüfung des Rollbacks."
                     }
@@ -1289,14 +1289,14 @@
           ]
         },
         {
-          "control-id": "KONF.6.1",
+          "control-id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.6.1_stm",
+              "by-id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8_smt",
               "parts": [
                 {
-                  "id": "KONF.6.1-m1_custom",
+                  "id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1317,19 +1317,19 @@
                   "prose": "App-Berechtigungen werden nur bei offensichtlichem Missbrauch eingeschränkt.",
                   "parts": [
                     {
-                      "id": "KONF.6.1-m1_custom_gdn",
+                      "id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Reagieren Sie auf Beschwerden über hohen Akkuverbrauch oder Datenvolumen."
                     },
                     {
-                      "id": "KONF.6.1-m1_custom_asm",
+                      "id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Manuelle Durchsicht der installierten Apps auf einem Testgerät."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.1-m2_custom",
+                  "id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1350,19 +1350,19 @@
                   "prose": "Kritische Berechtigungen (Kamera, Mikrofon) werden bei geschäftlichen Apps manuell geprüft.",
                   "parts": [
                     {
-                      "id": "KONF.6.1-m2_custom_gdn",
+                      "id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie eine Liste erlaubter Berechtigungen pro App-Typ."
                     },
                     {
-                      "id": "KONF.6.1-m2_custom_asm",
+                      "id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der App-Einstellungen im Android-Systemmenü."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.1-m3_custom",
+                  "id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1383,19 +1383,19 @@
                   "prose": "Konfiguration für IT-Systeme SOLLTE erforderliche Berechtigungen für Anwendungen einschränken.",
                   "parts": [
                     {
-                      "id": "KONF.6.1-m3_custom_gdn",
+                      "id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Beschränken Sie die Berechtigungen von Apps auf das für den Betrieb absolut notwendige Minimum, um den Zugriff auf sensible Daten und Funktionen zu kontrollieren."
                     },
                     {
-                      "id": "KONF.6.1-m3_custom_asm",
+                      "id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Führen Sie 'adb shell pm list packages' und 'dumpsys package [APP_ID]' aus, um granted Permissions zu validieren."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.1-m4_custom",
+                  "id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1416,19 +1416,19 @@
                   "prose": "Automatisierte Durchsetzung von Berechtigungsprofilen (Runtime Permissions) via MDM.",
                   "parts": [
                     {
-                      "id": "KONF.6.1-m4_custom_gdn",
+                      "id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie 'App Permission Policies' im Enterprise Management."
                     },
                     {
-                      "id": "KONF.6.1-m4_custom_asm",
+                      "id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der MDM-Richtlinie mit dem Status auf dem Endgerät via API."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.1-m5_custom",
+                  "id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1449,12 +1449,12 @@
                   "prose": "Kontextsensitive Berechtigungsvergabe und automatischer Entzug ungenutzter Rechte.",
                   "parts": [
                     {
-                      "id": "KONF.6.1-m5_custom_gdn",
+                      "id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Zero-Trust-Modulen zur dynamischen Rechteverwaltung."
                     },
                     {
-                      "id": "KONF.6.1-m5_custom_asm",
+                      "id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der automatischen Rechte-Revokation nach Inaktivität."
                     }

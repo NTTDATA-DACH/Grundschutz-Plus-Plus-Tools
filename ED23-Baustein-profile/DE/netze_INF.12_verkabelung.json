@@ -49,34 +49,34 @@
           "text": "Baustein INF.12 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581) und dem NG Ergänzungskatalog (NG-ergaenzungskatalog.json, nutzergeneriert). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9) und dem NG Ergänzungskatalog (NG-ergaenzungskatalog.json, nutzergeneriert). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ARCH.1.1.1",
-              "ARCH.2.4",
-              "ARCH.8.2",
-              "ARCH.9.1",
-              "ASST.3.4",
-              "ASST.5.2",
-              "BES.4.8",
-              "BES.7.1",
-              "DET.2.1",
-              "GEB.1.3.1",
-              "GEB.1.4",
-              "GEB.1.5",
-              "GEB.10.2",
-              "GEB.9.1",
-              "GEB.9.1.3",
-              "GEB.9.4",
-              "GEB.9.5",
-              "GEB.9.5.1",
-              "TEST.2.2.2",
-              "TEST.4.2"
+              "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb",
+              "_7b2381fe-9617-4b2a-a8da-7972b81a3909",
+              "_11904e1d-22f5-4855-b2b4-5b82a423c2d7",
+              "_82cfd8da-b3d8-4b87-8770-f39aaf7de728",
+              "_e6bdfec9-97ef-405a-a90f-e5b63f900e21",
+              "_f4508940-fad1-49ff-b7f7-d6612790f145",
+              "_3e56f7c0-63b1-4017-8e30-3a78c1f06693",
+              "_abea6f59-f58b-47c3-b908-7ae68410fde3",
+              "_d1646dc3-5cdb-44a5-999a-d41785bdd34b",
+              "_127de8f4-d265-4b66-83a1-a9d2c5113a17",
+              "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6",
+              "_e51b3488-c9ce-4709-b2d1-c995eee3336a",
+              "_56c85ba9-d534-4b2a-b895-06b24de6ab92",
+              "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
+              "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd",
+              "_dc956422-730a-46c3-987b-3f2cb5ea22f3",
+              "_3324eb2a-6548-46c1-9d15-96192fdae5a9",
+              "_71c569f6-99e4-4fd4-8648-84b9c8a0539e",
+              "_474497ca-0e99-4f0a-8f84-abdea042aa80",
+              "_9a713453-4359-4383-a94d-5cfeeae045b8"
             ]
           }
         ]
@@ -151,7 +151,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "GEB.9.5"
+                          "_3324eb2a-6548-46c1-9d15-96192fdae5a9"
                         ]
                       }
                     ]
@@ -200,7 +200,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "GEB.1.4"
+                          "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6"
                         ]
                       }
                     ]
@@ -208,7 +208,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.5",
+                    "href": "#_3324eb2a-6548-46c1-9d15-96192fdae5a9",
                     "rel": "related",
                     "text": "GEB.9.5 steht unter INF.12.A1"
                   }
@@ -256,9 +256,9 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BES.7.1",
-                          "GEB.9.1",
-                          "GEB.9.5.1"
+                          "_abea6f59-f58b-47c3-b908-7ae68410fde3",
+                          "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
+                          "_71c569f6-99e4-4fd4-8648-84b9c8a0539e"
                         ]
                       }
                     ]
@@ -266,7 +266,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.5",
+                    "href": "#_3324eb2a-6548-46c1-9d15-96192fdae5a9",
                     "rel": "related",
                     "text": "GEB.9.5 steht unter INF.12.A1"
                   }
@@ -311,7 +311,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.1",
+                    "href": "#_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
                     "rel": "related",
                     "text": "GEB.9.1 steht unter INF.12.A3"
                   }
@@ -372,7 +372,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ARCH.9.1"
+                          "_82cfd8da-b3d8-4b87-8770-f39aaf7de728"
                         ]
                       }
                     ]
@@ -380,7 +380,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.5",
+                    "href": "#_3324eb2a-6548-46c1-9d15-96192fdae5a9",
                     "rel": "related",
                     "text": "GEB.9.5 steht unter INF.12.A1"
                   }
@@ -428,9 +428,9 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BES.4.8",
-                          "GEB.1.3.1",
-                          "TEST.4.2"
+                          "_3e56f7c0-63b1-4017-8e30-3a78c1f06693",
+                          "_127de8f4-d265-4b66-83a1-a9d2c5113a17",
+                          "_9a713453-4359-4383-a94d-5cfeeae045b8"
                         ]
                       }
                     ]
@@ -438,12 +438,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#BES.7.1",
+                    "href": "#_abea6f59-f58b-47c3-b908-7ae68410fde3",
                     "rel": "related",
                     "text": "BES.7.1 steht unter INF.12.A3"
                   },
                   {
-                    "href": "#GEB.9.5",
+                    "href": "#_3324eb2a-6548-46c1-9d15-96192fdae5a9",
                     "rel": "related",
                     "text": "GEB.9.5 steht unter INF.12.A1"
                   }
@@ -491,7 +491,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "GEB.9.4"
+                          "_dc956422-730a-46c3-987b-3f2cb5ea22f3"
                         ]
                       }
                     ]
@@ -601,7 +601,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "GEB.10.2"
+                          "_56c85ba9-d534-4b2a-b895-06b24de6ab92"
                         ]
                       }
                     ]
@@ -609,12 +609,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.1",
+                    "href": "#_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
                     "rel": "related",
                     "text": "GEB.9.1 steht unter INF.12.A3"
                   },
                   {
-                    "href": "#GEB.9.5",
+                    "href": "#_3324eb2a-6548-46c1-9d15-96192fdae5a9",
                     "rel": "related",
                     "text": "GEB.9.5 steht unter INF.12.A1"
                   }
@@ -662,11 +662,11 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ARCH.1.1.1",
-                          "ARCH.2.4",
-                          "ASST.3.4",
-                          "GEB.1.5",
-                          "TEST.2.2.2"
+                          "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb",
+                          "_7b2381fe-9617-4b2a-a8da-7972b81a3909",
+                          "_e6bdfec9-97ef-405a-a90f-e5b63f900e21",
+                          "_e51b3488-c9ce-4709-b2d1-c995eee3336a",
+                          "_474497ca-0e99-4f0a-8f84-abdea042aa80"
                         ]
                       }
                     ]
@@ -712,7 +712,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#ASST.3.4",
+                    "href": "#_e6bdfec9-97ef-405a-a90f-e5b63f900e21",
                     "rel": "related",
                     "text": "ASST.3.4 steht unter INF.12.A10"
                   }
@@ -760,8 +760,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ASST.5.2",
-                          "DET.2.1"
+                          "_f4508940-fad1-49ff-b7f7-d6612790f145",
+                          "_d1646dc3-5cdb-44a5-999a-d41785bdd34b"
                         ]
                       }
                     ]
@@ -807,7 +807,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.1",
+                    "href": "#_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
                     "rel": "related",
                     "text": "GEB.9.1 steht unter INF.12.A3"
                   }
@@ -868,7 +868,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "GEB.9.1.3"
+                          "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd"
                         ]
                       }
                     ]
@@ -914,7 +914,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.5.1",
+                    "href": "#_71c569f6-99e4-4fd4-8648-84b9c8a0539e",
                     "rel": "related",
                     "text": "GEB.9.5.1 steht unter INF.12.A3"
                   }
@@ -965,7 +965,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#GEB.9.1",
+                    "href": "#_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
                     "rel": "related",
                     "text": "GEB.9.1 steht unter INF.12.A3"
                   }
@@ -1013,7 +1013,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ARCH.8.2"
+                          "_11904e1d-22f5-4855-b2b4-5b82a423c2d7"
                         ]
                       }
                     ]
@@ -1021,12 +1021,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#ARCH.9.1",
+                    "href": "#_82cfd8da-b3d8-4b87-8770-f39aaf7de728",
                     "rel": "related",
                     "text": "ARCH.9.1 steht unter INF.12.A5"
                   },
                   {
-                    "href": "#ASST.5.2",
+                    "href": "#_f4508940-fad1-49ff-b7f7-d6612790f145",
                     "rel": "related",
                     "text": "ASST.5.2 steht unter INF.12.A12"
                   }
@@ -1040,15 +1040,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -1082,7 +1082,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "23b9a008dfc85ef8836e03335e06dbb435fe43852b215430db991d19b16ffc0b"
+                  "value": "4f0f354a536a3232b9adb46c794a314c07f305ced55c7713d02b2127b471569d"
                 }
               ]
             }
@@ -1093,7 +1093,7 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ARCH.1.1.1",
+          "control-id": "_cc8c3dda-e62f-4dda-9190-bfd4f1aa4feb",
           "adds": [
             {
               "position": "ending",
@@ -1109,7 +1109,7 @@
           ]
         },
         {
-          "control-id": "ARCH.2.4",
+          "control-id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909",
           "adds": [
             {
               "position": "ending",
@@ -1125,7 +1125,7 @@
           ]
         },
         {
-          "control-id": "ARCH.8.2",
+          "control-id": "_11904e1d-22f5-4855-b2b4-5b82a423c2d7",
           "adds": [
             {
               "position": "ending",
@@ -1141,7 +1141,7 @@
           ]
         },
         {
-          "control-id": "ARCH.9.1",
+          "control-id": "_82cfd8da-b3d8-4b87-8770-f39aaf7de728",
           "adds": [
             {
               "position": "ending",
@@ -1163,7 +1163,7 @@
           ]
         },
         {
-          "control-id": "ASST.3.4",
+          "control-id": "_e6bdfec9-97ef-405a-a90f-e5b63f900e21",
           "adds": [
             {
               "position": "ending",
@@ -1185,7 +1185,7 @@
           ]
         },
         {
-          "control-id": "ASST.5.2",
+          "control-id": "_f4508940-fad1-49ff-b7f7-d6612790f145",
           "adds": [
             {
               "position": "ending",
@@ -1207,7 +1207,7 @@
           ]
         },
         {
-          "control-id": "BES.4.8",
+          "control-id": "_3e56f7c0-63b1-4017-8e30-3a78c1f06693",
           "adds": [
             {
               "position": "ending",
@@ -1223,7 +1223,7 @@
           ]
         },
         {
-          "control-id": "BES.7.1",
+          "control-id": "_abea6f59-f58b-47c3-b908-7ae68410fde3",
           "adds": [
             {
               "position": "ending",
@@ -1245,7 +1245,7 @@
           ]
         },
         {
-          "control-id": "DET.2.1",
+          "control-id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b",
           "adds": [
             {
               "position": "ending",
@@ -1261,7 +1261,7 @@
           ]
         },
         {
-          "control-id": "GEB.1.3.1",
+          "control-id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17",
           "adds": [
             {
               "position": "ending",
@@ -1277,7 +1277,7 @@
           ]
         },
         {
-          "control-id": "GEB.1.4",
+          "control-id": "_d5806bcc-a072-4a2e-8fd1-2ff0d30e96d6",
           "adds": [
             {
               "position": "ending",
@@ -1293,7 +1293,7 @@
           ]
         },
         {
-          "control-id": "GEB.1.5",
+          "control-id": "_e51b3488-c9ce-4709-b2d1-c995eee3336a",
           "adds": [
             {
               "position": "ending",
@@ -1309,7 +1309,7 @@
           ]
         },
         {
-          "control-id": "GEB.10.2",
+          "control-id": "_56c85ba9-d534-4b2a-b895-06b24de6ab92",
           "adds": [
             {
               "position": "ending",
@@ -1325,7 +1325,7 @@
           ]
         },
         {
-          "control-id": "GEB.9.1",
+          "control-id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
           "adds": [
             {
               "position": "ending",
@@ -1365,7 +1365,7 @@
           ]
         },
         {
-          "control-id": "GEB.9.1.3",
+          "control-id": "_eeaa8977-05e5-4eaa-a5b7-ea490eb543cd",
           "adds": [
             {
               "position": "ending",
@@ -1381,7 +1381,7 @@
           ]
         },
         {
-          "control-id": "GEB.9.4",
+          "control-id": "_dc956422-730a-46c3-987b-3f2cb5ea22f3",
           "adds": [
             {
               "position": "ending",
@@ -1397,7 +1397,7 @@
           ]
         },
         {
-          "control-id": "GEB.9.5",
+          "control-id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9",
           "adds": [
             {
               "position": "ending",
@@ -1443,7 +1443,7 @@
           ]
         },
         {
-          "control-id": "GEB.9.5.1",
+          "control-id": "_71c569f6-99e4-4fd4-8648-84b9c8a0539e",
           "adds": [
             {
               "position": "ending",
@@ -1465,7 +1465,7 @@
           ]
         },
         {
-          "control-id": "TEST.2.2.2",
+          "control-id": "_474497ca-0e99-4f0a-8f84-abdea042aa80",
           "adds": [
             {
               "position": "ending",
@@ -1481,7 +1481,7 @@
           ]
         },
         {
-          "control-id": "TEST.4.2",
+          "control-id": "_9a713453-4359-4383-a94d-5cfeeae045b8",
           "adds": [
             {
               "position": "ending",

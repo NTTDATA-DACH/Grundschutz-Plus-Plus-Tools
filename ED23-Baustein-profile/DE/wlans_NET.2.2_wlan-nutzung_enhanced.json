@@ -49,32 +49,32 @@
           "text": "Baustein NET.2.2 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ARCH.1.2",
-              "ARCH.2.2.1",
-              "ARCH.3.4",
-              "ASST.3.1",
-              "ASST.4.2",
-              "DET.2.1",
-              "DET.2.1.1",
-              "DET.6.1.3",
-              "KONF.2.4",
-              "PERS.4.2",
-              "SENS.1.1",
-              "SENS.1.1.3",
-              "SENS.2.4.1",
-              "SENS.2.6",
-              "SENS.2.8",
-              "SENS.7.1",
-              "SENS.7.12",
-              "UMS.1.1"
+              "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1",
+              "_56a54bba-30a4-478f-8464-bc5194cae49f",
+              "_45bb11ba-1018-430e-be4f-7cae54407f3c",
+              "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f",
+              "_5ac7299f-708d-4a07-886f-1dd1228526c7",
+              "_d1646dc3-5cdb-44a5-999a-d41785bdd34b",
+              "_89191db5-45b5-4e35-91b6-eb277d2427ac",
+              "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869",
+              "_24c072af-d71b-4d57-8b8f-119194e5cb8a",
+              "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4",
+              "_445eea0b-00dd-46b6-88f1-6fc12c56335b",
+              "_13bf93c2-4f1e-48dd-ab88-61baaa958a41",
+              "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90",
+              "_875e5c3d-64e7-403c-bfc7-456200e5e661",
+              "_fd77e4dd-401d-4b06-a297-bfeded7d53ef",
+              "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6",
+              "_172adca9-01ae-4e68-815d-eff8157dab27",
+              "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9"
             ]
           }
         ]
@@ -139,10 +139,10 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ARCH.1.2",
-                          "ASST.3.1",
-                          "SENS.2.4.1",
-                          "UMS.1.1"
+                          "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1",
+                          "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f",
+                          "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90",
+                          "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9"
                         ]
                       }
                     ]
@@ -191,12 +191,12 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "PERS.4.2",
-                          "SENS.1.1",
-                          "SENS.1.1.3",
-                          "SENS.2.6",
-                          "SENS.7.1",
-                          "SENS.7.12"
+                          "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4",
+                          "_445eea0b-00dd-46b6-88f1-6fc12c56335b",
+                          "_13bf93c2-4f1e-48dd-ab88-61baaa958a41",
+                          "_875e5c3d-64e7-403c-bfc7-456200e5e661",
+                          "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6",
+                          "_172adca9-01ae-4e68-815d-eff8157dab27"
                         ]
                       }
                     ]
@@ -245,10 +245,10 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ARCH.2.2.1",
-                          "ARCH.3.4",
-                          "ASST.4.2",
-                          "KONF.2.4"
+                          "_56a54bba-30a4-478f-8464-bc5194cae49f",
+                          "_45bb11ba-1018-430e-be4f-7cae54407f3c",
+                          "_5ac7299f-708d-4a07-886f-1dd1228526c7",
+                          "_24c072af-d71b-4d57-8b8f-119194e5cb8a"
                         ]
                       }
                     ]
@@ -256,7 +256,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#SENS.7.12",
+                    "href": "#_172adca9-01ae-4e68-815d-eff8157dab27",
                     "rel": "related",
                     "text": "SENS.7.12 steht unter NET.2.2.A2"
                   }
@@ -312,10 +312,10 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DET.2.1",
-                          "DET.2.1.1",
-                          "DET.6.1.3",
-                          "SENS.2.8"
+                          "_d1646dc3-5cdb-44a5-999a-d41785bdd34b",
+                          "_89191db5-45b5-4e35-91b6-eb277d2427ac",
+                          "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869",
+                          "_fd77e4dd-401d-4b06-a297-bfeded7d53ef"
                         ]
                       }
                     ]
@@ -330,15 +330,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -366,14 +366,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ARCH.1.2",
+          "control-id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ARCH.1.2_stm",
+              "by-id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1_smt",
               "parts": [
                 {
-                  "id": "ARCH.1.2-m1_custom",
+                  "id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -394,19 +394,19 @@
                   "prose": "Überprüfung findet nur bei größeren Störungen statt.",
                   "parts": [
                     {
-                      "id": "ARCH.1.2-m1_custom_gdn",
+                      "id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Sichten Sie Regeln, wenn die Architektur instabil wird."
                     },
                     {
-                      "id": "ARCH.1.2-m1_custom_asm",
+                      "id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich von Incident-Reports mit Regelanpassungen."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.1.2-m2_custom",
+                  "id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -427,19 +427,19 @@
                   "prose": "Regelmäßige manuelle Prüfung erfolgt einmal jährlich.",
                   "parts": [
                     {
-                      "id": "ARCH.1.2-m2_custom_gdn",
+                      "id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Setzen Sie einen Kalendertermin für das Architektur-Review."
                     },
                     {
-                      "id": "ARCH.1.2-m2_custom_asm",
+                      "id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in das Review-Protokoll des Vorjahres."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.1.2-m3_custom",
+                  "id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -457,22 +457,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Architektur MUSS die Verfahren und Regelungen {{ insert: param, arch.1.2-prm1 }} und anlassbezogen auf Aktualität überprüfen.",
+                  "prose": "Architektur MUSS die Verfahren und Regelungen {{ insert: param, _b5debb1e-2e67-4b90-bb56-d6824883e9b9 }} und anlassbezogen auf Aktualität überprüfen.",
                   "parts": [
                     {
-                      "id": "ARCH.1.2-m3_custom_gdn",
+                      "id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Prüfung erfolgt nach Zeitplan oder bei Infrastrukturänderungen."
                     },
                     {
-                      "id": "ARCH.1.2-m3_custom_asm",
+                      "id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Check der Änderungslogs: `git log --grep='Review'`."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.1.2-m4_custom",
+                  "id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -493,19 +493,19 @@
                   "prose": "Automatisierte Checks triggern Reviews bei technischem Drift.",
                   "parts": [
                     {
-                      "id": "ARCH.1.2-m4_custom_gdn",
+                      "id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Überwachen Sie Konfigurationsänderungen automatisiert."
                     },
                     {
-                      "id": "ARCH.1.2-m4_custom_asm",
+                      "id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Alert-Konfiguration für Architektur-Abweichungen."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.1.2-m5_custom",
+                  "id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -526,12 +526,12 @@
                   "prose": "Kontinuierliches Assessment durch automatisierte Compliance-Scans.",
                   "parts": [
                     {
-                      "id": "ARCH.1.2-m5_custom_gdn",
+                      "id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Tools wie OpenSCAP für laufende Architekturprüfungen."
                     },
                     {
-                      "id": "ARCH.1.2-m5_custom_asm",
+                      "id": "_16e72553-fd92-4cc2-b3d6-d2c72809e6b1-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der täglichen Compliance-Reports: `oscap-scan-check`."
                     }
@@ -553,14 +553,14 @@
           ]
         },
         {
-          "control-id": "ARCH.2.2.1",
+          "control-id": "_56a54bba-30a4-478f-8464-bc5194cae49f",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ARCH.2.2.1_stm",
+              "by-id": "_56a54bba-30a4-478f-8464-bc5194cae49f_smt",
               "parts": [
                 {
-                  "id": "ARCH.2.2.1-m1_custom",
+                  "id": "_56a54bba-30a4-478f-8464-bc5194cae49f-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -581,19 +581,19 @@
                   "prose": "Externe Netzanschlüsse werden bei Bedarf ohne zentrale Kontrolle eingerichtet.",
                   "parts": [
                     {
-                      "id": "ARCH.2.2.1-m1_custom_gdn",
+                      "id": "_56a54bba-30a4-478f-8464-bc5194cae49f-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Identifizieren Sie alle aktiven Modems oder direkten Internet-Gateways in den Fachabteilungen."
                     },
                     {
-                      "id": "ARCH.2.2.1-m1_custom_asm",
+                      "id": "_56a54bba-30a4-478f-8464-bc5194cae49f-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Begehung der Standorte zur Identifikation nicht autorisierter physischer Leitungen."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.2.1-m2_custom",
+                  "id": "_56a54bba-30a4-478f-8464-bc5194cae49f-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -614,19 +614,19 @@
                   "prose": "Alle externen Verbindungen laufen über zentrale Router, jedoch mit schwacher Filterung.",
                   "parts": [
                     {
-                      "id": "ARCH.2.2.1-m2_custom_gdn",
+                      "id": "_56a54bba-30a4-478f-8464-bc5194cae49f-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Konzentrieren Sie externe Zugänge auf dedizierte Schnittstellen am Perimeter-Router."
                     },
                     {
-                      "id": "ARCH.2.2.1-m2_custom_asm",
+                      "id": "_56a54bba-30a4-478f-8464-bc5194cae49f-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Routing-Tabellen auf unerwartete Default-Gateways oder statische Routen nach außen."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.2.1-m3_custom",
+                  "id": "_56a54bba-30a4-478f-8464-bc5194cae49f-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -647,19 +647,19 @@
                   "prose": "Architektur für Netze SOLLTE Verbindungen über externe Netzanschlüsse einschränken.",
                   "parts": [
                     {
-                      "id": "ARCH.2.2.1-m3_custom_gdn",
+                      "id": "_56a54bba-30a4-478f-8464-bc5194cae49f-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Beschränken Sie die Kommunikation auf notwendige Protokolle und Zieladressen."
                     },
                     {
-                      "id": "ARCH.2.2.1-m3_custom_asm",
+                      "id": "_56a54bba-30a4-478f-8464-bc5194cae49f-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfen Sie die Konfiguration der Außenanbindung auf 'Deny All' als Standard-Regel."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.2.1-m4_custom",
+                  "id": "_56a54bba-30a4-478f-8464-bc5194cae49f-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -680,14 +680,14 @@
                   "prose": "Externe Verbindungen werden mittels IPS/IDS überwacht und bei Anomalien automatisch getrennt.",
                   "parts": [
                     {
-                      "id": "ARCH.2.2.1-m4_custom_gdn",
+                      "id": "_56a54bba-30a4-478f-8464-bc5194cae49f-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Setzen Sie Intrusion Prevention Systeme ein, um schädlichen Traffic in Echtzeit zu blockieren."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.2.1-m5_custom",
+                  "id": "_56a54bba-30a4-478f-8464-bc5194cae49f-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -708,12 +708,12 @@
                   "prose": "Es erfolgt eine vollständige Kapselung externer Verbindungen in isolierten Transit-Netzen mit Content-Disarm.",
                   "parts": [
                     {
-                      "id": "ARCH.2.2.1-m5_custom_gdn",
+                      "id": "_56a54bba-30a4-478f-8464-bc5194cae49f-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie fortgeschrittene Security-Gateways, die Dateiinhalte vor dem Weitertransport bereinigen."
                     },
                     {
-                      "id": "ARCH.2.2.1-m5_custom_asm",
+                      "id": "_56a54bba-30a4-478f-8464-bc5194cae49f-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Simulieren Sie den Transfer schädlicher Test-Muster über die externe Leitung zur Verifikation der Abwehr."
                     }
@@ -735,14 +735,14 @@
           ]
         },
         {
-          "control-id": "ARCH.3.4",
+          "control-id": "_45bb11ba-1018-430e-be4f-7cae54407f3c",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ARCH.3.4_stm",
+              "by-id": "_45bb11ba-1018-430e-be4f-7cae54407f3c_smt",
               "parts": [
                 {
-                  "id": "ARCH.3.4-m1_custom",
+                  "id": "_45bb11ba-1018-430e-be4f-7cae54407f3c-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -763,19 +763,19 @@
                   "prose": "Unverschlüsselte Anbindung der Access Points.",
                   "parts": [
                     {
-                      "id": "ARCH.3.4-m1_custom_gdn",
+                      "id": "_45bb11ba-1018-430e-be4f-7cae54407f3c-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Management- und Datentraffic der APs verläuft im Klartext zum Controller."
                     },
                     {
-                      "id": "ARCH.3.4-m1_custom_asm",
+                      "id": "_45bb11ba-1018-430e-be4f-7cae54407f3c-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Paketanalyse am Uplink-Port auf Klartext-Daten. Check: 'tcpdump -i eth0'."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.3.4-m2_custom",
+                  "id": "_45bb11ba-1018-430e-be4f-7cae54407f3c-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -796,19 +796,19 @@
                   "prose": "Verschlüsselung via Standard-Management-Tunnel (z.B. CAPWAP).",
                   "parts": [
                     {
-                      "id": "ARCH.3.4-m2_custom_gdn",
+                      "id": "_45bb11ba-1018-430e-be4f-7cae54407f3c-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung eingebauter Verschlüsselungsfunktionen des WLAN-Systems."
                     },
                     {
-                      "id": "ARCH.3.4-m2_custom_asm",
+                      "id": "_45bb11ba-1018-430e-be4f-7cae54407f3c-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des Tunnel-Status auf aktive Verschlüsselung (DTLS)."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.3.4-m3_custom",
+                  "id": "_45bb11ba-1018-430e-be4f-7cae54407f3c-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -826,22 +826,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Architektur für WLANs SOLLTE die Netzanbindung {{ insert: param, arch.3.4-prm1 }} verschlüsseln.",
+                  "prose": "Architektur für WLANs SOLLTE die Netzanbindung {{ insert: param, _2931a62b-edc4-4234-84f2-9cdae0b702d9 }} verschlüsseln.",
                   "parts": [
                     {
-                      "id": "ARCH.3.4-m3_custom_gdn",
+                      "id": "_45bb11ba-1018-430e-be4f-7cae54407f3c-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Absicherung der Kommunikation zwischen AP und Infrastruktur gemäß Vorgabe."
                     },
                     {
-                      "id": "ARCH.3.4-m3_custom_asm",
+                      "id": "_45bb11ba-1018-430e-be4f-7cae54407f3c-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Audit der Konfiguration zur Verschlüsselung der Management- und Datenebene."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.3.4-m4_custom",
+                  "id": "_45bb11ba-1018-430e-be4f-7cae54407f3c-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -862,19 +862,19 @@
                   "prose": "Durchgängige IPsec-Verschlüsselung für alle AP-Verbindungen.",
                   "parts": [
                     {
-                      "id": "ARCH.3.4-m4_custom_gdn",
+                      "id": "_45bb11ba-1018-430e-be4f-7cae54407f3c-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Aufbau dedizierter Sicherheitsassoziationen für jeden Access Point."
                     },
                     {
-                      "id": "ARCH.3.4-m4_custom_asm",
+                      "id": "_45bb11ba-1018-430e-be4f-7cae54407f3c-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizierung der IPsec-Tunnel am VPN-Konzentrator. Check: 'ipsec status'."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.3.4-m5_custom",
+                  "id": "_45bb11ba-1018-430e-be4f-7cae54407f3c-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -895,12 +895,12 @@
                   "prose": "MACsec-Verschlüsselung auf Layer 2 für alle Uplinks.",
                   "parts": [
                     {
-                      "id": "ARCH.3.4-m5_custom_gdn",
+                      "id": "_45bb11ba-1018-430e-be4f-7cae54407f3c-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Hardwarebeschleunigte Punkt-zu-Punkt-Verschlüsselung auf dem physischen Link."
                     },
                     {
-                      "id": "ARCH.3.4-m5_custom_asm",
+                      "id": "_45bb11ba-1018-430e-be4f-7cae54407f3c-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Kontrolle des MACsec-Status am Switch-Port. Check: 'show macsec interface'."
                     }
@@ -922,14 +922,14 @@
           ]
         },
         {
-          "control-id": "ASST.3.1",
+          "control-id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.3.1_stm",
+              "by-id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f_smt",
               "parts": [
                 {
-                  "id": "ASST.3.1-m1_custom",
+                  "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -950,19 +950,19 @@
                   "prose": "Vorgaben zur Nutzung von WLAN-Assets und Informationen werden vereinzelt und meist nur mündlich an Nutzende kommuniziert.",
                   "parts": [
                     {
-                      "id": "ASST.3.1-m1_custom_gdn",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Kommunizieren Sie grundlegende Regeln zur Nutzung von WLAN-Assets zumindest ad-hoc bei der Geräteausgabe."
                     },
                     {
-                      "id": "ASST.3.1-m1_custom_asm",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung durch Interviews, ob mündliche oder informelle Vorgaben zur WLAN-Nutzung existieren."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.1-m2_custom",
+                  "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -983,19 +983,19 @@
                   "prose": "Eine allgemeine Nutzungsvereinbarung für IT-Assets existiert in Papierform, wird aber bei Änderungen nicht systematisch aktualisiert.",
                   "parts": [
                     {
-                      "id": "ASST.3.1-m2_custom_gdn",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie eine allgemeine Nutzungsrichtlinie für IT-Assets, die bei Einstellung manuell unterzeichnet wird."
                     },
                     {
-                      "id": "ASST.3.1-m2_custom_asm",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Kontrolle der Personalakten auf unterschriebene allgemeine Nutzungsvereinbarungen."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.1-m3_custom",
+                  "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1016,19 +1016,19 @@
                   "prose": "Informationen und Assets für Nutzende SOLLTE diese zu den Regelungen der Nutzung von Informationen und anderen Assets anweisen.",
                   "parts": [
                     {
-                      "id": "ASST.3.1-m3_custom_gdn",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Etablieren Sie einen dokumentierten Prozess, der sicherstellt, dass Nutzende vor der WLAN-Freischaltung die Nutzungsregeln bestätigen."
                     },
                     {
-                      "id": "ASST.3.1-m3_custom_asm",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Dokumentenlenkung und Nachweise (z. B. via Datenbankabfrage), ob alle Nutzenden die aktuelle Richtlinie bestätigt haben."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.1-m4_custom",
+                  "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1049,19 +1049,19 @@
                   "prose": "Nutzungsvereinbarungen für WLAN-Assets werden digital verwaltet, regelmäßig aktualisiert und erfordern eine periodische Bestätigung.",
                   "parts": [
                     {
-                      "id": "ASST.3.1-m4_custom_gdn",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie ein zentrales Portal, das Nutzende jährlich automatisch zur erneuten Bestätigung der WLAN-Nutzungsregeln auffordert."
                     },
                     {
-                      "id": "ASST.3.1-m4_custom_asm",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfung des Identity-Management-Systems via API, ob der Status der Richtlinienakzeptanz mit der WLAN-Berechtigung verknüpft ist."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.3.1-m5_custom",
+                  "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1082,12 +1082,12 @@
                   "prose": "Die Durchsetzung der Nutzungsvereinbarung erfolgt vollautomatisiert; der WLAN-Zugang ist technisch an die aktuelle digitale Zustimmung gekoppelt.",
                   "parts": [
                     {
-                      "id": "ASST.3.1-m5_custom_gdn",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie die Zustimmung technisch in die Network Access Control (NAC), sodass ohne gültige Bestätigung kein WLAN-Zugang erfolgt."
                     },
                     {
-                      "id": "ASST.3.1-m5_custom_asm",
+                      "id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Automatisierte Prüfung der NAC-Konfiguration (Policy-as-Code), ob bei fehlender Zustimmung der Netzwerkzugriff blockiert wird."
                     }
@@ -1109,14 +1109,14 @@
           ]
         },
         {
-          "control-id": "ASST.4.2",
+          "control-id": "_5ac7299f-708d-4a07-886f-1dd1228526c7",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ASST.4.2_stm",
+              "by-id": "_5ac7299f-708d-4a07-886f-1dd1228526c7_smt",
               "parts": [
                 {
-                  "id": "ASST.4.2-m1_custom",
+                  "id": "_5ac7299f-708d-4a07-886f-1dd1228526c7-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1137,19 +1137,19 @@
                   "prose": "Der Schutz von Daten beim Transport über WLAN erfolgt nur punktuell und liegt in der alleinigen Verantwortung der Nutzenden.",
                   "parts": [
                     {
-                      "id": "ASST.4.2-m1_custom_gdn",
+                      "id": "_5ac7299f-708d-4a07-886f-1dd1228526c7-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass zumindest für kritische Datenübertragungen über WLAN Verschlüsselungstools bereitstehen."
                     },
                     {
-                      "id": "ASST.4.2-m1_custom_asm",
+                      "id": "_5ac7299f-708d-4a07-886f-1dd1228526c7-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Manuelle Überprüfung einzelner Endgeräte auf das Vorhandensein von VPN-Clients oder WPA2/3-Profilen."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.4.2-m2_custom",
+                  "id": "_5ac7299f-708d-4a07-886f-1dd1228526c7-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1170,19 +1170,19 @@
                   "prose": "Vorgaben zur Verschlüsselung beim Datentransport existieren, werden aber technisch oft nur durch Standard-WLAN-Passwörter umgesetzt.",
                   "parts": [
                     {
-                      "id": "ASST.4.2-m2_custom_gdn",
+                      "id": "_5ac7299f-708d-4a07-886f-1dd1228526c7-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Definieren Sie Basisvorgaben für die WLAN-Verschlüsselung und stellen Sie manuell konfigurierbare VPN-Zugänge bereit."
                     },
                     {
-                      "id": "ASST.4.2-m2_custom_asm",
+                      "id": "_5ac7299f-708d-4a07-886f-1dd1228526c7-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der WLAN-Controller-Konfiguration auf aktivierte Standardverschlüsselung (z. B. WPA2-PSK) und Sichtung der Richtlinien."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.4.2-m3_custom",
+                  "id": "_5ac7299f-708d-4a07-886f-1dd1228526c7-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1203,19 +1203,19 @@
                   "prose": "Informationen und Assets für Daten SOLLTE Vertraulichkeit und Integrität beim Transport verankern.",
                   "parts": [
                     {
-                      "id": "ASST.4.2-m3_custom_gdn",
+                      "id": "_5ac7299f-708d-4a07-886f-1dd1228526c7-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Verankern Sie zwingende Vorgaben für starke Kryptografie (z. B. WPA3-Enterprise, TLS 1.3, IPsec) beim Transport über WLANs."
                     },
                     {
-                      "id": "ASST.4.2-m3_custom_asm",
+                      "id": "_5ac7299f-708d-4a07-886f-1dd1228526c7-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Auditierung der Sicherheitsrichtlinien sowie technische Prüfung (z. B. per Skript/Nmap) der erzwungenen TLS/VPN- und WPA2/3-Enterprise-Standards."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.4.2-m4_custom",
+                  "id": "_5ac7299f-708d-4a07-886f-1dd1228526c7-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1236,19 +1236,19 @@
                   "prose": "Vertraulichkeit und Integrität im WLAN werden durch zentral verwaltete Richtlinien (z. B. Zwang zu VPN und WPA3) technisch durchgesetzt.",
                   "parts": [
                     {
-                      "id": "ASST.4.2-m4_custom_gdn",
+                      "id": "_5ac7299f-708d-4a07-886f-1dd1228526c7-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Erzwingen Sie den Einsatz von Always-On-VPNs auf Endgeräten über ein zentrales Gerätemanagement (MDM) bei jeder WLAN-Nutzung."
                     },
                     {
-                      "id": "ASST.4.2-m4_custom_asm",
+                      "id": "_5ac7299f-708d-4a07-886f-1dd1228526c7-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Automatisierter Abruf der MDM-Profile via API zur Prüfung der Always-On-VPN-Konfiguration und Analyse von WIDS-Logs."
                     }
                   ]
                 },
                 {
-                  "id": "ASST.4.2-m5_custom",
+                  "id": "_5ac7299f-708d-4a07-886f-1dd1228526c7-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1269,12 +1269,12 @@
                   "prose": "Datenverkehr über WLANs wird durchgängig nach Zero-Trust-Prinzipien verschlüsselt, kontinuierlich überwacht und bei Anomalien isoliert.",
                   "parts": [
                     {
-                      "id": "ASST.4.2-m5_custom_gdn",
+                      "id": "_5ac7299f-708d-4a07-886f-1dd1228526c7-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie eine Zero-Trust-Architektur mit durchgängiger Ende-zu-Ende-Verschlüsselung (mTLS) und automatischer Zertifikatsrotation."
                     },
                     {
-                      "id": "ASST.4.2-m5_custom_asm",
+                      "id": "_5ac7299f-708d-4a07-886f-1dd1228526c7-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Kontinuierliche automatisierte Prüfung der Zero-Trust-Policies und Kryptografie-Standards mittels Compliance-Scans im Netzwerk."
                     }
@@ -1296,14 +1296,14 @@
           ]
         },
         {
-          "control-id": "DET.2.1",
+          "control-id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DET.2.1_stm",
+              "by-id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b_smt",
               "parts": [
                 {
-                  "id": "DET.2.1-m1_custom",
+                  "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1324,19 +1324,19 @@
                   "prose": "Meldungen erfolgen sporadisch und formlos.",
                   "parts": [
                     {
-                      "id": "DET.2.1-m1_custom_gdn",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Sicherheitsvorfälle werden ad-hoc per E-Mail oder Zuruf gemeldet."
                     },
                     {
-                      "id": "DET.2.1-m1_custom_asm",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung von E-Mail-Postfächern auf informelle Vorfallsmeldungen."
                     }
                   ]
                 },
                 {
-                  "id": "DET.2.1-m2_custom",
+                  "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1357,19 +1357,19 @@
                   "prose": "Es existiert ein grober Prozess für Sicherheitsmeldungen.",
                   "parts": [
                     {
-                      "id": "DET.2.1-m2_custom_gdn",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Grundlegende Kommunikationswege sind bekannt, aber nicht dokumentiert."
                     },
                     {
-                      "id": "DET.2.1-m2_custom_asm",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung von Mitarbeitenden zum Meldeweg bei IT-Störungen."
                     }
                   ]
                 },
                 {
-                  "id": "DET.2.1-m3_custom",
+                  "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1390,19 +1390,19 @@
                   "prose": "Detektion SOLLTE ein Meldeverfahren verankern.",
                   "parts": [
                     {
-                      "id": "DET.2.1-m3_custom_gdn",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Ein formaler Meldeprozess ist definiert und den Anwendern bekannt."
                     },
                     {
-                      "id": "DET.2.1-m3_custom_asm",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in die Prozessdokumentation des Meldeverfahrens."
                     }
                   ]
                 },
                 {
-                  "id": "DET.2.1-m4_custom",
+                  "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1423,19 +1423,19 @@
                   "prose": "Das Meldeverfahren ist in ein zentrales Ticket-System integriert.",
                   "parts": [
                     {
-                      "id": "DET.2.1-m4_custom_gdn",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Automatisierte Zuweisung von Meldungen an das Incident-Team."
                     },
                     {
-                      "id": "DET.2.1-m4_custom_asm",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Ticket-Kategorisierung mittels SQL-Abfrage auf 'Security'."
                     }
                   ]
                 },
                 {
-                  "id": "DET.2.1-m5_custom",
+                  "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1456,12 +1456,12 @@
                   "prose": "Integriertes SIEM-Meldeportal mit Echtzeit-Feedback.",
                   "parts": [
                     {
-                      "id": "DET.2.1-m5_custom_gdn",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Meldungen werden automatisch mit Telemetriedaten angereichert."
                     },
                     {
-                      "id": "DET.2.1-m5_custom_asm",
+                      "id": "_d1646dc3-5cdb-44a5-999a-d41785bdd34b-m5_custom_asm",
                       "name": "assessment",
                       "prose": "API-Check: Prüfen der automatischen Incident-Erstellung via cURL."
                     }
@@ -1483,14 +1483,14 @@
           ]
         },
         {
-          "control-id": "DET.2.1.1",
+          "control-id": "_89191db5-45b5-4e35-91b6-eb277d2427ac",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DET.2.1.1_stm",
+              "by-id": "_89191db5-45b5-4e35-91b6-eb277d2427ac_smt",
               "parts": [
                 {
-                  "id": "DET.2.1.1-m1_custom",
+                  "id": "_89191db5-45b5-4e35-91b6-eb277d2427ac-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1511,19 +1511,19 @@
                   "prose": "Einige Nutzer kennen Verhaltensregeln bei Vorfällen.",
                   "parts": [
                     {
-                      "id": "DET.2.1.1-m1_custom_gdn",
+                      "id": "_89191db5-45b5-4e35-91b6-eb277d2427ac-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Informationen werden punktuell in Meetings geteilt."
                     },
                     {
-                      "id": "DET.2.1.1-m1_custom_asm",
+                      "id": "_89191db5-45b5-4e35-91b6-eb277d2427ac-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Befragung einzelner Nutzer nach Sofortmaßnahmen."
                     }
                   ]
                 },
                 {
-                  "id": "DET.2.1.1-m2_custom",
+                  "id": "_89191db5-45b5-4e35-91b6-eb277d2427ac-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1544,19 +1544,19 @@
                   "prose": "Erste Leitfäden für Sofortmaßnahmen liegen vor.",
                   "parts": [
                     {
-                      "id": "DET.2.1.1-m2_custom_gdn",
+                      "id": "_89191db5-45b5-4e35-91b6-eb277d2427ac-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Checklisten sind im Intranet für alle Nutzer zugänglich."
                     },
                     {
-                      "id": "DET.2.1.1-m2_custom_asm",
+                      "id": "_89191db5-45b5-4e35-91b6-eb277d2427ac-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der im Intranet bereitgestellten Verhaltensregeln."
                     }
                   ]
                 },
                 {
-                  "id": "DET.2.1.1-m3_custom",
+                  "id": "_89191db5-45b5-4e35-91b6-eb277d2427ac-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1577,19 +1577,19 @@
                   "prose": "Detektion SOLLTE Regelungen für Sofortmaßnahmen durch Nutzende verankern.",
                   "parts": [
                     {
-                      "id": "DET.2.1.1-m3_custom_gdn",
+                      "id": "_89191db5-45b5-4e35-91b6-eb277d2427ac-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Verbindliche Richtlinien für das Verhalten bei Anomalien sind etabliert."
                     },
                     {
-                      "id": "DET.2.1.1-m3_custom_asm",
+                      "id": "_89191db5-45b5-4e35-91b6-eb277d2427ac-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Richtlinie auf Vollständigkeit (z.B. Netztrennung)."
                     }
                   ]
                 },
                 {
-                  "id": "DET.2.1.1-m4_custom",
+                  "id": "_89191db5-45b5-4e35-91b6-eb277d2427ac-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1610,19 +1610,19 @@
                   "prose": "Regelmäßige Schulungen zu Sofortmaßnahmen werden durchgeführt.",
                   "parts": [
                     {
-                      "id": "DET.2.1.1-m4_custom_gdn",
+                      "id": "_89191db5-45b5-4e35-91b6-eb277d2427ac-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Interaktive Trainings festigen das Wissen über Sofortreaktionen."
                     },
                     {
-                      "id": "DET.2.1.1-m4_custom_asm",
+                      "id": "_89191db5-45b5-4e35-91b6-eb277d2427ac-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Schulungsnachweise im LMS per Datenbank-Export."
                     }
                   ]
                 },
                 {
-                  "id": "DET.2.1.1-m5_custom",
+                  "id": "_89191db5-45b5-4e35-91b6-eb277d2427ac-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1643,12 +1643,12 @@
                   "prose": "Automatisierte Unterstützung der Nutzer bei Sofortmaßnahmen.",
                   "parts": [
                     {
-                      "id": "DET.2.1.1-m5_custom_gdn",
+                      "id": "_89191db5-45b5-4e35-91b6-eb277d2427ac-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Self-Service-Buttons ermöglichen die sofortige Isolierung des Clients."
                     },
                     {
-                      "id": "DET.2.1.1-m5_custom_asm",
+                      "id": "_89191db5-45b5-4e35-91b6-eb277d2427ac-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Test der Sperrfunktion über das Endpoint-Management-Skript."
                     }
@@ -1670,14 +1670,14 @@
           ]
         },
         {
-          "control-id": "DET.6.1.3",
+          "control-id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DET.6.1.3_stm",
+              "by-id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869_smt",
               "parts": [
                 {
-                  "id": "DET.6.1.3-m1_custom",
+                  "id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1698,19 +1698,19 @@
                   "prose": "Analyseergebnisse werden unstrukturiert als persönliche Notizen festgehalten.",
                   "parts": [
                     {
-                      "id": "DET.6.1.3-m1_custom_gdn",
+                      "id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Sicherstellen, dass wichtige Erkenntnisse schriftlich fixiert werden."
                     },
                     {
-                      "id": "DET.6.1.3-m1_custom_asm",
+                      "id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenhafte Einsicht in Notizen oder E-Mails nach Vorfällen."
                     }
                   ]
                 },
                 {
-                  "id": "DET.6.1.3-m2_custom",
+                  "id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1731,19 +1731,19 @@
                   "prose": "Ergebnisse werden zentral in einem Wiki oder Dokumentenmanagementsystem abgelegt.",
                   "parts": [
                     {
-                      "id": "DET.6.1.3-m2_custom_gdn",
+                      "id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung einer gemeinsamen Ablage für Analyseberichte."
                     },
                     {
-                      "id": "DET.6.1.3-m2_custom_asm",
+                      "id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Existenz eines zentralen Verzeichnisses für Analyseergebnisse."
                     }
                   ]
                 },
                 {
-                  "id": "DET.6.1.3-m3_custom",
+                  "id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1764,19 +1764,19 @@
                   "prose": "Detektion KANN Analyseergebnisse dokumentieren.",
                   "parts": [
                     {
-                      "id": "DET.6.1.3-m3_custom_gdn",
+                      "id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Dokumentation der Ergebnisse zur Nachvollziehbarkeit und Beweissicherung."
                     },
                     {
-                      "id": "DET.6.1.3-m3_custom_asm",
+                      "id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in die Dokumentationshistorie vergangener Sicherheitsereignisse."
                     }
                   ]
                 },
                 {
-                  "id": "DET.6.1.3-m4_custom",
+                  "id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1797,19 +1797,19 @@
                   "prose": "Strukturierte Dokumentation in einem Case-Management-System mit Zeitstempeln.",
                   "parts": [
                     {
-                      "id": "DET.6.1.3-m4_custom_gdn",
+                      "id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwendung standardisierter Vorlagen für Vorfallsberichte."
                     },
                     {
-                      "id": "DET.6.1.3-m4_custom_asm",
+                      "id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Vollständigkeit der Einträge im Ticketing-System für abgeschlossene Cases."
                     }
                   ]
                 },
                 {
-                  "id": "DET.6.1.3-m5_custom",
+                  "id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1830,7 +1830,7 @@
                   "prose": "Automatisierte Erstellung von Incident-Reports inklusive aller forensischen Artefakte.",
                   "parts": [
                     {
-                      "id": "DET.6.1.3-m5_custom_asm",
+                      "id": "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der automatisch generierten Berichte mit den tatsächlichen Systemdaten."
                     }
@@ -1852,14 +1852,14 @@
           ]
         },
         {
-          "control-id": "KONF.2.4",
+          "control-id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.2.4_stm",
+              "by-id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a_smt",
               "parts": [
                 {
-                  "id": "KONF.2.4-m1_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1880,19 +1880,19 @@
                   "prose": "Offensichtlich unnötige Dienste werden manuell gestoppt.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m1_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Keine systematische Härtung, Fokus auf Performance."
                     },
                     {
-                      "id": "KONF.2.4-m1_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung offener Ports mit `netstat -tulpen`."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m2_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1913,19 +1913,19 @@
                   "prose": "Unnötige Standard-Softwarepakete werden bei Installation abgewählt.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m2_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung von 'Minimal Install' Optionen der Betriebssysteme."
                     },
                     {
-                      "id": "KONF.2.4-m2_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich installierter Pakete mit einer Positivliste."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m3_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1946,19 +1946,19 @@
                   "prose": "Konfiguration für IT-Systeme SOLLTE nicht benötigte Systemfunktionen deaktivieren.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m3_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Minimierung der Angriffsfläche durch Abschalten nicht erforderlicher Dienste."
                     },
                     {
-                      "id": "KONF.2.4-m3_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Port-Scan und Service-Review gegen die Soll-Anforderungen des Systems."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m4_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1979,19 +1979,19 @@
                   "prose": "Automatisierte Härtungsskripte (z.B. CIS-Benchmarks) deaktivieren Funktionen.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m4_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwendung von Tools wie OpenSCAP zur Compliance-Prüfung."
                     },
                     {
-                      "id": "KONF.2.4-m4_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Auswertung der SCAP-Scanning-Reports auf Abweichungen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m5_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2012,7 +2012,7 @@
                   "prose": "Verwendung von Immutable Infrastructure oder 'Distroless'-Images.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m5_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Review der Image-Build-Files auf verbleibende Binaries und Dienste."
                     }
@@ -2034,14 +2034,14 @@
           ]
         },
         {
-          "control-id": "PERS.4.2",
+          "control-id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4",
           "adds": [
             {
               "position": "ending",
-              "by-id": "PERS.4.2_stm",
+              "by-id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4_smt",
               "parts": [
                 {
-                  "id": "PERS.4.2-m1_custom",
+                  "id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2062,19 +2062,19 @@
                   "prose": "Schulungen zur WLAN-Sicherheit finden nur sporadisch und ohne Bezug zu spezifischen Rollen oder beim Onboarding statt.",
                   "parts": [
                     {
-                      "id": "PERS.4.2-m1_custom_gdn",
+                      "id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Geben Sie neuen Mitarbeitenden zumindest eine kurze Einführung in die sichere Nutzung der drahtlosen Netzwerke."
                     },
                     {
-                      "id": "PERS.4.2-m1_custom_asm",
+                      "id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung neuer Mitarbeitender, ob bei Eintritt Hinweise zur sicheren WLAN-Nutzung gegeben wurden."
                     }
                   ]
                 },
                 {
-                  "id": "PERS.4.2-m2_custom",
+                  "id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2095,19 +2095,19 @@
                   "prose": "Grundlegende Schulungen bei Neuzugang existieren, sind jedoch generisch und nicht auf spezifische Rollen (z. B. Mobilnutzende) zugeschnitten.",
                   "parts": [
                     {
-                      "id": "PERS.4.2-m2_custom_gdn",
+                      "id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie das Thema WLAN-Sicherheit in die allgemeine Erstunterweisung für alle neuen Mitarbeitenden."
                     },
                     {
-                      "id": "PERS.4.2-m2_custom_asm",
+                      "id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Kontrolle von Teilnehmerlisten der allgemeinen IT-Sicherheitsschulungen für Neuzugänge."
                     }
                   ]
                 },
                 {
-                  "id": "PERS.4.2-m3_custom",
+                  "id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2125,22 +2125,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Personal für Nutzende SOLLTE rollenspezifische Schulungen und Sensibilisierungen im Einklang mit den Anforderungen der Praktik Sensibilisierung bei Neuzugang und {{ insert: param, pers.4.2-prm1 }} ausführen.",
+                  "prose": "Personal für Nutzende SOLLTE rollenspezifische Schulungen und Sensibilisierungen im Einklang mit den Anforderungen der Praktik Sensibilisierung bei Neuzugang und {{ insert: param, _7971e1bd-be02-4c45-856c-a02c6c5fd7ed }} ausführen.",
                   "parts": [
                     {
-                      "id": "PERS.4.2-m3_custom_gdn",
+                      "id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie verbindliche, rollenspezifische Schulungen (z. B. für Außendienst, Admins) zur sicheren WLAN-Nutzung beim Onboarding durch."
                     },
                     {
-                      "id": "PERS.4.2-m3_custom_asm",
+                      "id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Schulungsmatrix und LMS-Datenbankabfrage zur Verifikation der rollenspezifischen Teilnahmequoten."
                     }
                   ]
                 },
                 {
-                  "id": "PERS.4.2-m4_custom",
+                  "id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2161,19 +2161,19 @@
                   "prose": "Rollenspezifische WLAN-Schulungen werden über ein LMS automatisiert zugewiesen, der Lernerfolg wird gemessen und regelmäßig aufgefrischt.",
                   "parts": [
                     {
-                      "id": "PERS.4.2-m4_custom_gdn",
+                      "id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Automatisieren Sie die Zuweisung von Schulungen im Learning-Management-System (LMS) basierend auf IAM-Rollen und prüfen Sie den Lernerfolg."
                     },
                     {
-                      "id": "PERS.4.2-m4_custom_asm",
+                      "id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Automatisierter Abgleich via API zwischen HR-System (Rollenwechsel) und LMS (Zuweisung und Abschluss von WLAN-Schulungsmodulen)."
                     }
                   ]
                 },
                 {
-                  "id": "PERS.4.2-m5_custom",
+                  "id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2194,12 +2194,12 @@
                   "prose": "Das Schulungsprogramm passt sich dynamisch an die aktuelle Bedrohungslage und das individuelle Nutzungsverhalten im WLAN an.",
                   "parts": [
                     {
-                      "id": "PERS.4.2-m5_custom_gdn",
+                      "id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Verknüpfen Sie das LMS mit Sicherheitsereignissen, um bei Fehlverhalten im WLAN sofortiges, kontextbezogenes Micro-Learning auszulösen."
                     },
                     {
-                      "id": "PERS.4.2-m5_custom_asm",
+                      "id": "_f5c0d014-bafa-4672-ad7d-fdb1fb16f3c4-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfung der SIEM/LMS-Integration, ob sicherheitskritisches Verhalten im WLAN automatisch gezielte Micro-Trainings auslöst."
                     }
@@ -2221,14 +2221,14 @@
           ]
         },
         {
-          "control-id": "SENS.1.1",
+          "control-id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b",
           "adds": [
             {
               "position": "ending",
-              "by-id": "SENS.1.1_stm",
+              "by-id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b_smt",
               "parts": [
                 {
-                  "id": "SENS.1.1-m1_custom",
+                  "id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2249,19 +2249,19 @@
                   "prose": "Sensibilisierung findet bei Bedarf durch Aushänge statt.",
                   "parts": [
                     {
-                      "id": "SENS.1.1-m1_custom_gdn",
+                      "id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Platzieren Sie Sicherheitshinweise in Gemeinschaftsräumen."
                     },
                     {
-                      "id": "SENS.1.1-m1_custom_asm",
+                      "id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung vorhandener Infoplakate oder Intranet-Meldungen."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.1.1-m2_custom",
+                  "id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2282,19 +2282,19 @@
                   "prose": "Es gibt jährliche allgemeine Sicherheitsunterweisungen.",
                   "parts": [
                     {
-                      "id": "SENS.1.1-m2_custom_gdn",
+                      "id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie eine Standard-Präsentation für alle Mitarbeiter durch."
                     },
                     {
-                      "id": "SENS.1.1-m2_custom_asm",
+                      "id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Teilnahmelisten der letzten Unterweisung."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.1.1-m3_custom",
+                  "id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2315,19 +2315,19 @@
                   "prose": "Sensibilisierung MUSS Verfahren und Regelungen zur rollenspezifischen Schulung und Sensibilisierung verankern.",
                   "parts": [
                     {
-                      "id": "SENS.1.1-m3_custom_gdn",
+                      "id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie Schulungspläne, die auf verschiedene Nutzergruppen zugeschnitten sind."
                     },
                     {
-                      "id": "SENS.1.1-m3_custom_asm",
+                      "id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich des Schulungsplans mit den vorhandenen Rollen im Unternehmen."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.1.1-m4_custom",
+                  "id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2348,19 +2348,19 @@
                   "prose": "Interaktive E-Learning-Module mit Erfolgskontrolle werden eingesetzt.",
                   "parts": [
                     {
-                      "id": "SENS.1.1-m4_custom_gdn",
+                      "id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Learning-Management-Systeme für zielgerichtete Schulungen."
                     },
                     {
-                      "id": "SENS.1.1-m4_custom_asm",
+                      "id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Auswertung der Bestehensquoten in der Lernplattform."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.1.1-m5_custom",
+                  "id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2381,12 +2381,12 @@
                   "prose": "Kontinuierliche Sensibilisierung durch adaptive Micro-Learnings.",
                   "parts": [
                     {
-                      "id": "SENS.1.1-m5_custom_gdn",
+                      "id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie verhaltensbasierte Trainings, z.B. Phishing-Simulationen."
                     },
                     {
-                      "id": "SENS.1.1-m5_custom_asm",
+                      "id": "_445eea0b-00dd-46b6-88f1-6fc12c56335b-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Analyse der Klickraten bei simulierten Phishing-Kampagnen."
                     }
@@ -2408,14 +2408,14 @@
           ]
         },
         {
-          "control-id": "SENS.1.1.3",
+          "control-id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41",
           "adds": [
             {
               "position": "ending",
-              "by-id": "SENS.1.1.3_stm",
+              "by-id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41_smt",
               "parts": [
                 {
-                  "id": "SENS.1.1.3-m1_custom",
+                  "id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2436,19 +2436,19 @@
                   "prose": "Informationen über Verfahren werden ad-hoc bei Bedarf kommuniziert.",
                   "parts": [
                     {
-                      "id": "SENS.1.1.3-m1_custom_gdn",
+                      "id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Bekanntgabe erfolgt unsystematisch, z. B. in Flurfunkgesprächen."
                     },
                     {
-                      "id": "SENS.1.1.3-m1_custom_asm",
+                      "id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Interviews mit Personal über den Kenntnisstand aktueller Sicherheitsvorgaben."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.1.1.3-m2_custom",
+                  "id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2469,19 +2469,19 @@
                   "prose": "Zuständige Rollen werden über zentrale E-Mail-Verteiler einmalig informiert.",
                   "parts": [
                     {
-                      "id": "SENS.1.1.3-m2_custom_gdn",
+                      "id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Es gibt eine Grundstruktur für die Bekanntgabe, jedoch ohne Erfolgskontrolle."
                     },
                     {
-                      "id": "SENS.1.1.3-m2_custom_asm",
+                      "id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des E-Mail-Archivs auf versendete Informationsschreiben an Rolleninhaber."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.1.1.3-m3_custom",
+                  "id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2502,19 +2502,19 @@
                   "prose": "Sensibilisierung MUSS die zuständigen Personen oder Rollen über die Verfahren und Regelungen informieren.",
                   "parts": [
                     {
-                      "id": "SENS.1.1.3-m3_custom_gdn",
+                      "id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Alle relevanten Akteure erhalten gezielte Informationen über ihre spezifischen Pflichten."
                     },
                     {
-                      "id": "SENS.1.1.3-m3_custom_asm",
+                      "id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Bekanntgabeprotokolle. Verifikation der Informationswege (Intranet, Schulung)."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.1.1.3-m4_custom",
+                  "id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2535,19 +2535,19 @@
                   "prose": "Bekanntgaben erfordern eine digitale Lesebestätigung in einem zentralen Portal.",
                   "parts": [
                     {
-                      "id": "SENS.1.1.3-m4_custom_gdn",
+                      "id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Information ist proaktiv und der Lesestatus wird regelmäßig überwacht."
                     },
                     {
-                      "id": "SENS.1.1.3-m4_custom_asm",
+                      "id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Auswertung der Lesestatistik im DMS. Prüfung: `grep 'confirmed' policy_access_logs.csv`."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.1.1.3-m5_custom",
+                  "id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2568,12 +2568,12 @@
                   "prose": "Integrierte Wissensprüfung stellt sicher, dass Informationen verstanden wurden.",
                   "parts": [
                     {
-                      "id": "SENS.1.1.3-m5_custom_gdn",
+                      "id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Bekanntgabe ist mit einem Learning-Management-System (LMS) und Quiz-Modulen verknüpft."
                     },
                     {
-                      "id": "SENS.1.1.3-m5_custom_asm",
+                      "id": "_13bf93c2-4f1e-48dd-ab88-61baaa958a41-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Review der LMS-Abschlussquoten. API-Check: `/api/lms/compliance-status?course_id=123`."
                     }
@@ -2595,14 +2595,14 @@
           ]
         },
         {
-          "control-id": "SENS.2.4.1",
+          "control-id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90",
           "adds": [
             {
               "position": "ending",
-              "by-id": "SENS.2.4.1_stm",
+              "by-id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90_smt",
               "parts": [
                 {
-                  "id": "SENS.2.4.1-m1_custom",
+                  "id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2623,19 +2623,19 @@
                   "prose": "Nutzende werden nur vereinzelt und anlassbezogen darauf hingewiesen, keine unautorisierten Geräte mit dem Netzwerk zu verbinden.",
                   "parts": [
                     {
-                      "id": "SENS.2.4.1-m1_custom_gdn",
+                      "id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Weisen Sie Nutzende zumindest informell darauf hin, keine privaten WLAN-Router oder Geräte mit dem internen Netz zu verbinden."
                     },
                     {
-                      "id": "SENS.2.4.1-m1_custom_asm",
+                      "id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung von Nutzenden, ob bekannt ist, dass private Geräte oder eigene Access Points nicht angeschlossen werden dürfen."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.2.4.1-m2_custom",
+                  "id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2656,19 +2656,19 @@
                   "prose": "In allgemeinen Richtlinien und Basisschulungen wird das Verbinden unautorisierter IT-Systeme und WLAN-Komponenten pauschal untersagt.",
                   "parts": [
                     {
-                      "id": "SENS.2.4.1-m2_custom_gdn",
+                      "id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nehmen Sie das Verbot von unautorisierten WLAN-Geräten und privaten Endgeräten im internen Netz in die Basis-Sensibilisierung auf."
                     },
                     {
-                      "id": "SENS.2.4.1-m2_custom_asm",
+                      "id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der Schulungsunterlagen und Intranet-Seiten auf Hinweise zum Verbot unautorisierter IT-Systeme (z. B. Rogue APs)."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.2.4.1-m3_custom",
+                  "id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2689,19 +2689,19 @@
                   "prose": "Sensibilisierung für Nutzende SOLLTE die Verbindung unautorisierter IT-Systeme mit internen Netzen oder Schnittstellen untersagen.",
                   "parts": [
                     {
-                      "id": "SENS.2.4.1-m3_custom_gdn",
+                      "id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Sensibilisieren Sie regelmäßig und dokumentiert über die Risiken und das strikte Verbot von Rogue Access Points und fremden Geräten."
                     },
                     {
-                      "id": "SENS.2.4.1-m3_custom_asm",
+                      "id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Schulungsinhalte auf das explizite Verbot sowie Abfrage der Teilnahmenachweise im Schulungssystem."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.2.4.1-m4_custom",
+                  "id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2722,19 +2722,19 @@
                   "prose": "Die Sensibilisierung nutzt praxisnahe Demonstrationen (z. B. Gefahren durch Rogue APs) und wird durch regelmäßige Kampagnen verstärkt.",
                   "parts": [
                     {
-                      "id": "SENS.2.4.1-m4_custom_gdn",
+                      "id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie interaktive Kampagnen zu den Gefahren von Schatten-IT im WLAN durch und messen Sie die Wirksamkeit anhand von Sicherheitsvorfällen."
                     },
                     {
-                      "id": "SENS.2.4.1-m4_custom_asm",
+                      "id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Kampagnenergebnisse und Analyse der WIDS/NAC-Logs auf Rückgang von Vorfällen mit unautorisierten Geräten."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.2.4.1-m5_custom",
+                  "id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2755,12 +2755,12 @@
                   "prose": "Erkennt die Netzwerküberwachung den Versuch, ein unautorisiertes Gerät zu verbinden, erfolgt in Echtzeit eine automatisierte Belehrung.",
                   "parts": [
                     {
-                      "id": "SENS.2.4.1-m5_custom_gdn",
+                      "id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Koppeln Sie NAC-Alarme (z. B. bei Erkennung fremder MAC-Adressen/APs) mit automatisierten Echtzeit-Warnungen und Trainings für Verursachende."
                     },
                     {
-                      "id": "SENS.2.4.1-m5_custom_asm",
+                      "id": "_06cf0eba-817a-4dfb-8e8b-b51044cb5a90-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Testen des automatisierten Workflows (z. B. per NAC-Trigger), ob beim Anschluss fremder Hardware eine Schulungsaufforderung versendet wird."
                     }
@@ -2782,14 +2782,14 @@
           ]
         },
         {
-          "control-id": "SENS.2.6",
+          "control-id": "_875e5c3d-64e7-403c-bfc7-456200e5e661",
           "adds": [
             {
               "position": "ending",
-              "by-id": "SENS.2.6_stm",
+              "by-id": "_875e5c3d-64e7-403c-bfc7-456200e5e661_smt",
               "parts": [
                 {
-                  "id": "SENS.2.6-m1_custom",
+                  "id": "_875e5c3d-64e7-403c-bfc7-456200e5e661-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2810,19 +2810,19 @@
                   "prose": "Warnungen vor dem Umgehen von Sicherheitsfunktionen (z. B. Deaktivieren von VPN im WLAN) erfolgen nur reaktiv bei Vorfällen.",
                   "parts": [
                     {
-                      "id": "SENS.2.6-m1_custom_gdn",
+                      "id": "_875e5c3d-64e7-403c-bfc7-456200e5e661-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Ermahnen Sie Nutzende bei Support-Kontakten, Sicherheitsfunktionen wie VPNs bei langsamen WLAN-Verbindungen nicht abzuschalten."
                     },
                     {
-                      "id": "SENS.2.6-m1_custom_asm",
+                      "id": "_875e5c3d-64e7-403c-bfc7-456200e5e661-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Interviews mit dem IT-Support, ob Nutzende bei Problemen vor der Umgehung von WLAN-Sicherheitsmechanismen gewarnt werden."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.2.6-m2_custom",
+                  "id": "_875e5c3d-64e7-403c-bfc7-456200e5e661-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2843,19 +2843,19 @@
                   "prose": "Im Rahmen der Grundlagenschulung wird allgemein darauf hingewiesen, dass Sicherheitsfunktionen nicht umgangen werden dürfen.",
                   "parts": [
                     {
-                      "id": "SENS.2.6-m2_custom_gdn",
+                      "id": "_875e5c3d-64e7-403c-bfc7-456200e5e661-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie das Verbot der Umgehung von Sicherheitsmechanismen (z. B. Nutzung ungesicherter Hotspots statt VPN) in Standard-Schulungen."
                     },
                     {
-                      "id": "SENS.2.6-m2_custom_asm",
+                      "id": "_875e5c3d-64e7-403c-bfc7-456200e5e661-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der vorhandenen Schulungsfolien auf Inhalte, die das Umgehen von Sicherheitsmaßnahmen thematisieren."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.2.6-m3_custom",
+                  "id": "_875e5c3d-64e7-403c-bfc7-456200e5e661-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2876,19 +2876,19 @@
                   "prose": "Sensibilisierung für Nutzende SOLLTE gegen die Umgehung von Sicherheitsfunktionen sensibilisieren.",
                   "parts": [
                     {
-                      "id": "SENS.2.6-m3_custom_gdn",
+                      "id": "_875e5c3d-64e7-403c-bfc7-456200e5e661-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie strukturierte Sensibilisierungen durch, die erklären, warum WLAN-Sicherheitsfunktionen (z. B. Zertifikatsprüfungen) nicht umgangen werden dürfen."
                     },
                     {
-                      "id": "SENS.2.6-m3_custom_asm",
+                      "id": "_875e5c3d-64e7-403c-bfc7-456200e5e661-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfung der Sensibilisierungskonzepte und Schulungsnachweise bezüglich der Thematisierung von Sicherheitsumgehungen."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.2.6-m4_custom",
+                  "id": "_875e5c3d-64e7-403c-bfc7-456200e5e661-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2909,19 +2909,19 @@
                   "prose": "Nutzende werden durch praxisnahe Szenarien (z. B. Umgang mit SSL/TLS-Warnungen in Captive Portals) aktiv geschult und getestet.",
                   "parts": [
                     {
-                      "id": "SENS.2.6-m4_custom_gdn",
+                      "id": "_875e5c3d-64e7-403c-bfc7-456200e5e661-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Simulationen (z. B. gefälschte WLAN-Zertifikatswarnungen), um das Verhalten der Nutzenden zu testen und gezielt nachzuschulen."
                     },
                     {
-                      "id": "SENS.2.6-m4_custom_asm",
+                      "id": "_875e5c3d-64e7-403c-bfc7-456200e5e661-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Auswertung von simulierten Tests (z. B. provozierte Zertifikatswarnungen im Test-WLAN) und Analyse der Klickraten."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.2.6-m5_custom",
+                  "id": "_875e5c3d-64e7-403c-bfc7-456200e5e661-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2942,12 +2942,12 @@
                   "prose": "Versuche, Sicherheitsfunktionen am Endgerät zu umgehen, werden technisch erkannt und lösen kontextsensitive Echtzeit-Sensibilisierungen aus.",
                   "parts": [
                     {
-                      "id": "SENS.2.6-m5_custom_gdn",
+                      "id": "_875e5c3d-64e7-403c-bfc7-456200e5e661-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Verbinden Sie Endgeräte-Telemetrie mit dem Schulungssystem, sodass Versuche, WLAN-Sicherheitsprofile zu ändern, sofortige Hinweise auslösen."
                     },
                     {
-                      "id": "SENS.2.6-m5_custom_asm",
+                      "id": "_875e5c3d-64e7-403c-bfc7-456200e5e661-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der EDR/MDM-Regeln, ob Versuche zur Deaktivierung von Sicherheitsfeatures geloggt und mit Schulungstriggern verknüpft sind."
                     }
@@ -2969,14 +2969,14 @@
           ]
         },
         {
-          "control-id": "SENS.2.8",
+          "control-id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef",
           "adds": [
             {
               "position": "ending",
-              "by-id": "SENS.2.8_stm",
+              "by-id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef_smt",
               "parts": [
                 {
-                  "id": "SENS.2.8-m1_custom",
+                  "id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2997,19 +2997,19 @@
                   "prose": "Nutzende wissen nur vage, dass Sicherheitsereignisse gemeldet werden sollen; spezifische Meldewege sind kaum bekannt.",
                   "parts": [
                     {
-                      "id": "SENS.2.8-m1_custom_gdn",
+                      "id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Geben Sie Nutzenden zumindest eine zentrale Kontaktadresse (z. B. Helpdesk), an die Sicherheitsprobleme gemeldet werden können."
                     },
                     {
-                      "id": "SENS.2.8-m1_custom_asm",
+                      "id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung von Nutzenden, ob bekannt ist, wem verdächtige WLAN-Vorfälle (z. B. Verbindungsabbrüche, fremde SSIDs) zu melden sind."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.2.8-m2_custom",
+                  "id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3030,19 +3030,19 @@
                   "prose": "Meldewege für Sicherheitsvorfälle sind dokumentiert und werden in allgemeinen Schulungen genannt, jedoch ohne WLAN-spezifische Beispiele.",
                   "parts": [
                     {
-                      "id": "SENS.2.8-m2_custom_gdn",
+                      "id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Kommunizieren Sie in den Basisschulungen klar die Meldewege (E-Mail, Telefon) für sicherheitsrelevante Ereignisse."
                     },
                     {
-                      "id": "SENS.2.8-m2_custom_asm",
+                      "id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des Intranets und der Schulungsunterlagen auf dokumentierte Meldewege für IT-Sicherheitsvorfälle."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.2.8-m3_custom",
+                  "id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3063,19 +3063,19 @@
                   "prose": "Sensibilisierung für Nutzende SOLLTE zum Melden von sicherheitsrelevanten Ereignissen anweisen.",
                   "parts": [
                     {
-                      "id": "SENS.2.8-m3_custom_gdn",
+                      "id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Schulen Sie Nutzende verbindlich darin, welche WLAN-spezifischen Ereignisse (z. B. Evil-Twin-Verdacht, Geräteverlust) wie zu melden sind."
                     },
                     {
-                      "id": "SENS.2.8-m3_custom_asm",
+                      "id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Schulungsunterlagen auf Handlungsanweisungen zur Vorfallmeldung sowie stichprobenartige Befragung der Mitarbeitenden."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.2.8-m4_custom",
+                  "id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3096,19 +3096,19 @@
                   "prose": "Die Meldekultur wird durch einfache Reporting-Tools gefördert, und das Erkennen von WLAN-Anomalien wird aktiv trainiert.",
                   "parts": [
                     {
-                      "id": "SENS.2.8-m4_custom_gdn",
+                      "id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie einfache Melde-Mechanismen bereit und trainieren Sie die Erkennung von WLAN-Anomalien durch regelmäßige Kampagnen."
                     },
                     {
-                      "id": "SENS.2.8-m4_custom_asm",
+                      "id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Auswertung der Ticketsystem-Statistiken zu Nutzermeldungen und Prüfung, ob eine Melde-Funktion auf den Endgeräten installiert ist."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.2.8-m5_custom",
+                  "id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3129,12 +3129,12 @@
                   "prose": "Meldungen erfolgen über integrierte Endgeräte-Funktionen inkl. Telemetriedaten; Nutzende erhalten automatisiertes Feedback zur Meldung.",
                   "parts": [
                     {
-                      "id": "SENS.2.8-m5_custom_gdn",
+                      "id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie einen Ein-Klick-Meldebutton am Endgerät, der automatisch WLAN-Diagnosedaten anhängt und direktes Feedback/Gamification bietet."
                     },
                     {
-                      "id": "SENS.2.8-m5_custom_asm",
+                      "id": "_fd77e4dd-401d-4b06-a297-bfeded7d53ef-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfung der SOAR-Playbooks, ob Nutzermeldungen automatisch mit WIDS-Daten korreliert werden und Feedback generieren."
                     }
@@ -3156,14 +3156,14 @@
           ]
         },
         {
-          "control-id": "SENS.7.1",
+          "control-id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6",
           "adds": [
             {
               "position": "ending",
-              "by-id": "SENS.7.1_stm",
+              "by-id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6_smt",
               "parts": [
                 {
-                  "id": "SENS.7.1-m1_custom",
+                  "id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3184,19 +3184,19 @@
                   "prose": "Spezifische Hinweise zu Schutzmaßnahmen für bestimmte Zielobjekte (wie WLAN) erfolgen nur unstrukturiert und sporadisch.",
                   "parts": [
                     {
-                      "id": "SENS.7.1-m1_custom_gdn",
+                      "id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie bei Einführung neuer WLAN-Technologien zumindest grundlegende Informationen für die Nutzenden bereit."
                     },
                     {
-                      "id": "SENS.7.1-m1_custom_asm",
+                      "id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung, ob es überhaupt Informationsmaterial zu spezifischen Systemen wie dem Unternehmens-WLAN gibt."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.7.1-m2_custom",
+                  "id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3217,19 +3217,19 @@
                   "prose": "Es existieren grundlegende Informationen zu Schutzmaßnahmen für WLANs, diese sind jedoch nicht nach Zielgruppen differenziert.",
                   "parts": [
                     {
-                      "id": "SENS.7.1-m2_custom_gdn",
+                      "id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie ein allgemeines Merkblatt zur sicheren WLAN-Nutzung, das für alle Mitarbeitenden im Intranet abrufbar ist."
                     },
                     {
-                      "id": "SENS.7.1-m2_custom_asm",
+                      "id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der Schulungsunterlagen auf das Vorhandensein von Abschnitten zur WLAN-Sicherheit."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.7.1-m3_custom",
+                  "id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3250,19 +3250,19 @@
                   "prose": "Sensibilisierung für Nutzende SOLLTE zu zielobjektspezifischen Schutzmaßnahmen zielgruppengerecht sensibilisieren.",
                   "parts": [
                     {
-                      "id": "SENS.7.1-m3_custom_gdn",
+                      "id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Sensibilisieren Sie Zielgruppen (z. B. Admins, Mobilnutzende) spezifisch zu den Schutzmaßnahmen der von ihnen genutzten WLAN-Umgebungen."
                     },
                     {
-                      "id": "SENS.7.1-m3_custom_asm",
+                      "id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des Sensibilisierungskonzepts auf Zielgruppenanalyse und zielobjektspezifische Inhalte (z. B. WLAN für Gäste vs. Intern)."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.7.1-m4_custom",
+                  "id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3283,19 +3283,19 @@
                   "prose": "Sensibilisierungsmaßnahmen zu WLAN-Schutzmaßnahmen sind exakt auf verschiedene Zielgruppen abgestimmt und werden regelmäßig evaluiert.",
                   "parts": [
                     {
-                      "id": "SENS.7.1-m4_custom_gdn",
+                      "id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Entwickeln Sie maßgeschneiderte Trainingsmodule für unterschiedliche Nutzergruppen und Geräteklassen (z. B. BYOD, IoT im WLAN)."
                     },
                     {
-                      "id": "SENS.7.1-m4_custom_asm",
+                      "id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfung der LMS-Konfiguration via API auf zielgruppenspezifische Zuweisungsregeln und Analyse der Feedback-Bögen."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.7.1-m5_custom",
+                  "id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3316,12 +3316,12 @@
                   "prose": "Das System erkennt automatisch, welche Zielobjekte und WLANs eine Person nutzt, und spielt hochgradig individualisierte Trainings aus.",
                   "parts": [
                     {
-                      "id": "SENS.7.1-m5_custom_gdn",
+                      "id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Automatisieren Sie die Auslieferung von Micro-Learnings basierend auf den tatsächlich genutzten Zielobjekten und WLAN-Profilen der Person."
                     },
                     {
-                      "id": "SENS.7.1-m5_custom_asm",
+                      "id": "_d988364a-6e20-4f5f-ae5c-dacae6b26cd6-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Automatisierungsregeln im IAM/LMS, ob bei Zuweisung neuer Hardware/WLAN-Profile spezifische Trainings getriggert werden."
                     }
@@ -3343,14 +3343,14 @@
           ]
         },
         {
-          "control-id": "SENS.7.12",
+          "control-id": "_172adca9-01ae-4e68-815d-eff8157dab27",
           "adds": [
             {
               "position": "ending",
-              "by-id": "SENS.7.12_stm",
+              "by-id": "_172adca9-01ae-4e68-815d-eff8157dab27_smt",
               "parts": [
                 {
-                  "id": "SENS.7.12-m1_custom",
+                  "id": "_172adca9-01ae-4e68-815d-eff8157dab27-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3371,19 +3371,19 @@
                   "prose": "Auf Risiken öffentlicher WLANs wird nur vereinzelt, etwa bei der Ausgabe von Laptops vor Reisen, informell hingewiesen.",
                   "parts": [
                     {
-                      "id": "SENS.7.12-m1_custom_gdn",
+                      "id": "_172adca9-01ae-4e68-815d-eff8157dab27-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Weisen Sie Mitarbeitende vor Dienstreisen zumindest mündlich auf die Risiken unverschlüsselter öffentlicher WLANs hin."
                     },
                     {
-                      "id": "SENS.7.12-m1_custom_asm",
+                      "id": "_172adca9-01ae-4e68-815d-eff8157dab27-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung von Mobilnutzenden, ob ihnen die Gefahren von öffentlichen Hotspots (z. B. in Hotels, Zügen) bekannt sind."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.7.12-m2_custom",
+                  "id": "_172adca9-01ae-4e68-815d-eff8157dab27-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3404,19 +3404,19 @@
                   "prose": "Die Risiken öffentlicher WLANs werden in den allgemeinen Sicherheitsschulungen erwähnt, aber nicht speziell für Mobilnutzende vertieft.",
                   "parts": [
                     {
-                      "id": "SENS.7.12-m2_custom_gdn",
+                      "id": "_172adca9-01ae-4e68-815d-eff8157dab27-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nehmen Sie Verhaltensregeln für öffentliche WLANs (z. B. VPN-Pflicht) in die allgemeine Sicherheitsunterweisung auf."
                     },
                     {
-                      "id": "SENS.7.12-m2_custom_asm",
+                      "id": "_172adca9-01ae-4e68-815d-eff8157dab27-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Richtlinien für mobile Endgeräte und der allgemeinen Schulungsunterlagen auf das Thema öffentliche WLANs."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.7.12-m3_custom",
+                  "id": "_172adca9-01ae-4e68-815d-eff8157dab27-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3437,19 +3437,19 @@
                   "prose": "Sensibilisierung für Nutzende von Mobilen Endgeräten SOLLTE gegen die Risiken der Nutzung öffentlicher WLANs sensibilisieren.",
                   "parts": [
                     {
-                      "id": "SENS.7.12-m3_custom_gdn",
+                      "id": "_172adca9-01ae-4e68-815d-eff8157dab27-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Sensibilisieren Sie alle Nutzenden mobiler Endgeräte gezielt über Risiken wie Man-in-the-Middle-Angriffe und Evil Twins in öffentlichen WLANs."
                     },
                     {
-                      "id": "SENS.7.12-m3_custom_asm",
+                      "id": "_172adca9-01ae-4e68-815d-eff8157dab27-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abfrage im LMS, ob alle Nutzenden mit mobilen Endgeräten die spezifische Schulung zu öffentlichen WLANs absolviert haben."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.7.12-m4_custom",
+                  "id": "_172adca9-01ae-4e68-815d-eff8157dab27-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3470,19 +3470,19 @@
                   "prose": "Mobilnutzende erhalten vertiefte, interaktive Trainings zu Risiken öffentlicher WLANs, inklusive praktischer Verhaltensregeln für Reisen.",
                   "parts": [
                     {
-                      "id": "SENS.7.12-m4_custom_gdn",
+                      "id": "_172adca9-01ae-4e68-815d-eff8157dab27-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie Live-Hacking-Demonstrationen zu Gefahren in öffentlichen Hotspots durch und prüfen Sie das Bewusstsein durch Quizze."
                     },
                     {
-                      "id": "SENS.7.12-m4_custom_asm",
+                      "id": "_172adca9-01ae-4e68-815d-eff8157dab27-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Kampagnenmetriken und Auswertung von VPN-Nutzungsstatistiken auf mobilen Endgeräten bei externen Verbindungen."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.7.12-m5_custom",
+                  "id": "_172adca9-01ae-4e68-815d-eff8157dab27-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3503,12 +3503,12 @@
                   "prose": "Verbindet sich ein mobiles Endgerät mit einem öffentlichen WLAN, erfolgt eine kontextbezogene Echtzeit-Sensibilisierung direkt auf dem Gerät.",
                   "parts": [
                     {
-                      "id": "SENS.7.12-m5_custom_gdn",
+                      "id": "_172adca9-01ae-4e68-815d-eff8157dab27-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Konfigurieren Sie Endgeräte so, dass beim Verbinden mit unbekannten/offenen WLANs automatisch ein Sicherheitshinweis eingeblendet wird."
                     },
                     {
-                      "id": "SENS.7.12-m5_custom_asm",
+                      "id": "_172adca9-01ae-4e68-815d-eff8157dab27-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Testen des Endpoint-Agenten auf einem Mobilgerät beim Verbinden mit einem offenen Test-WLAN auf das Erscheinen des Warnhinweises."
                     }
@@ -3536,14 +3536,14 @@
           ]
         },
         {
-          "control-id": "UMS.1.1",
+          "control-id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9",
           "adds": [
             {
               "position": "ending",
-              "by-id": "UMS.1.1_stm",
+              "by-id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9_smt",
               "parts": [
                 {
-                  "id": "UMS.1.1-m1_custom",
+                  "id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3564,19 +3564,19 @@
                   "prose": "Der Umsetzungsstatus wird nur für einzelne, kritische Anforderungen sporadisch ermittelt.",
                   "parts": [
                     {
-                      "id": "UMS.1.1-m1_custom_gdn",
+                      "id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Fokussieren Sie sich auf die offensichtlichsten Sicherheitslücken."
                     },
                     {
-                      "id": "UMS.1.1-m1_custom_asm",
+                      "id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung vorhandener Notizen. Automatisierung: `grep -r 'TODO' ./compliance_checks/`."
                     }
                   ]
                 },
                 {
-                  "id": "UMS.1.1-m2_custom",
+                  "id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3597,19 +3597,19 @@
                   "prose": "Der Umsetzungsstatus wird tabellarisch auf Basis von Selbstauskünften der Fachabteilungen erfasst.",
                   "parts": [
                     {
-                      "id": "UMS.1.1-m2_custom_gdn",
+                      "id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwenden Sie einfache Tabellen zur Konsolidierung der Statusmeldungen."
                     },
                     {
-                      "id": "UMS.1.1-m2_custom_asm",
+                      "id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in die Statustabelle. Automatisierung: `wc -l implementation_status.csv` zur Prüfung der Vollständigkeit."
                     }
                   ]
                 },
                 {
-                  "id": "UMS.1.1-m3_custom",
+                  "id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3627,22 +3627,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Umsetzung MUSS den Umsetzungsstatus der Anforderungen im Anforderungspaket vollständig {{ insert: param, ums.1.1-prm1 }} überprüfen.",
+                  "prose": "Umsetzung MUSS den Umsetzungsstatus der Anforderungen im Anforderungspaket vollständig {{ insert: param, _5e16b7d0-1b96-4624-8a20-ab93a8f5269f }} überprüfen.",
                   "parts": [
                     {
-                      "id": "UMS.1.1-m3_custom_gdn",
+                      "id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Stellen Sie sicher, dass jede Anforderung im Paket einzeln bewertet und der Status belegt ist."
                     },
                     {
-                      "id": "UMS.1.1-m3_custom_asm",
+                      "id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich des Pakets mit der Statusliste. Automatisierung: `python validate_coverage.py --package requirements.json`."
                     }
                   ]
                 },
                 {
-                  "id": "UMS.1.1-m4_custom",
+                  "id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3663,19 +3663,19 @@
                   "prose": "Ein zentrales Dashboard visualisiert den Umsetzungsstatus in Echtzeit basierend auf aggregierten Daten.",
                   "parts": [
                     {
-                      "id": "UMS.1.1-m4_custom_gdn",
+                      "id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie GRC-Tools zur Aggregation der Statusinformationen aus verschiedenen Quellen."
                     },
                     {
-                      "id": "UMS.1.1-m4_custom_asm",
+                      "id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Demonstration des Dashboards. Automatisierung: API-Abfrage `curl -X GET https://grc-tool/api/status`."
                     }
                   ]
                 },
                 {
-                  "id": "UMS.1.1-m5_custom",
+                  "id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3696,12 +3696,12 @@
                   "prose": "Der Umsetzungsstatus wird durch automatisierte technische Kontrollen kontinuierlich validiert und verifiziert.",
                   "parts": [
                     {
-                      "id": "UMS.1.1-m5_custom_gdn",
+                      "id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Verknüpfen Sie Anforderungen direkt mit technischen Scans (z.B. OpenSCAP)."
                     },
                     {
-                      "id": "UMS.1.1-m5_custom_asm",
+                      "id": "_e2c90fc0-e6e5-4a89-8099-39360b6e8eb9-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Scan-Reports. Automatisierung: `oscap xccdf eval --profile standard ssg-rhel8-ds.xml`."
                     }

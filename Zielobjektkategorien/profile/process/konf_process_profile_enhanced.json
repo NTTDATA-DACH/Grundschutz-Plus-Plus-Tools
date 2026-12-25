@@ -9,13 +9,13 @@
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "KONF.1.3",
-              "KONF.1.4",
-              "KONF.1.5"
+              "_b7e62d50-22e1-4900-a24e-33a3b84af297",
+              "_ec046c76-92a1-4742-a056-4a11e51b2049",
+              "_195fff6c-f5c2-466c-8a28-81b3167dad8d"
             ]
           }
         ]
@@ -24,15 +24,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -43,14 +43,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "KONF.1.3",
+          "control-id": "_b7e62d50-22e1-4900-a24e-33a3b84af297",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.1.3_stm",
+              "by-id": "_b7e62d50-22e1-4900-a24e-33a3b84af297_smt",
               "parts": [
                 {
-                  "id": "KONF.1.3-m1_custom",
+                  "id": "_b7e62d50-22e1-4900-a24e-33a3b84af297-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -71,19 +71,19 @@
                   "prose": "Die Dokumentation genutzter Konfigurationswerkzeuge erfolgt nur sporadisch.",
                   "parts": [
                     {
-                      "id": "KONF.1.3-m1_custom_gdn",
+                      "id": "_b7e62d50-22e1-4900-a24e-33a3b84af297-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Werkzeuge werden bei Bedarf ohne strukturiertes Vorgehen notiert."
                     },
                     {
-                      "id": "KONF.1.3-m1_custom_asm",
+                      "id": "_b7e62d50-22e1-4900-a24e-33a3b84af297-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung der Administratoren zu genutzten Hilfsmitteln."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.1.3-m2_custom",
+                  "id": "_b7e62d50-22e1-4900-a24e-33a3b84af297-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -104,19 +104,19 @@
                   "prose": "Es existiert eine einfache Liste der eingesetzten Werkzeuge.",
                   "parts": [
                     {
-                      "id": "KONF.1.3-m2_custom_gdn",
+                      "id": "_b7e62d50-22e1-4900-a24e-33a3b84af297-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Manuelle Erfassung von Toolnamen und grobem Zweck in einer statischen Liste."
                     },
                     {
-                      "id": "KONF.1.3-m2_custom_asm",
+                      "id": "_b7e62d50-22e1-4900-a24e-33a3b84af297-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtprüfung der vorhandenen Werkzeugliste auf Plausibilität."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.1.3-m3_custom",
+                  "id": "_b7e62d50-22e1-4900-a24e-33a3b84af297-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -137,19 +137,19 @@
                   "prose": "Konfiguration SOLLTE verwendete Konfigurationswerkzeuge einschließlich Verwendungszweck und Herkunft dokumentieren.",
                   "parts": [
                     {
-                      "id": "KONF.1.3-m3_custom_gdn",
+                      "id": "_b7e62d50-22e1-4900-a24e-33a3b84af297-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Dokumentation umfasst Zweck, Version und Herkunftsbeschreibung."
                     },
                     {
-                      "id": "KONF.1.3-m3_custom_asm",
+                      "id": "_b7e62d50-22e1-4900-a24e-33a3b84af297-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der Dokumentation mit installierten Paketen via 'dpkg -l' oder 'rpm -qa'."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.1.3-m4_custom",
+                  "id": "_b7e62d50-22e1-4900-a24e-33a3b84af297-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -170,19 +170,19 @@
                   "prose": "Werkzeuge werden in einem zentralen Asset-Management-System gepflegt.",
                   "parts": [
                     {
-                      "id": "KONF.1.3-m4_custom_gdn",
+                      "id": "_b7e62d50-22e1-4900-a24e-33a3b84af297-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Versionskontrolle und Lebenszyklus-Management der Werkzeuge sind definiert."
                     },
                     {
-                      "id": "KONF.1.3-m4_custom_asm",
+                      "id": "_b7e62d50-22e1-4900-a24e-33a3b84af297-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des Asset-Repositorys auf Aktualität und Revisionshistorie."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.1.3-m5_custom",
+                  "id": "_b7e62d50-22e1-4900-a24e-33a3b84af297-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -203,12 +203,12 @@
                   "prose": "Automatisierte Validierung der Werkzeuge gegen eine freigegebene Whitelist.",
                   "parts": [
                     {
-                      "id": "KONF.1.3-m5_custom_gdn",
+                      "id": "_b7e62d50-22e1-4900-a24e-33a3b84af297-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Policies, die nur signierte und dokumentierte Werkzeuge zulassen."
                     },
                     {
-                      "id": "KONF.1.3-m5_custom_asm",
+                      "id": "_b7e62d50-22e1-4900-a24e-33a3b84af297-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Test-Ausführung eines unbekannten Tools und Prüfung der Blockierung."
                     }
@@ -219,14 +219,14 @@
           ]
         },
         {
-          "control-id": "KONF.1.4",
+          "control-id": "_ec046c76-92a1-4742-a056-4a11e51b2049",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.1.4_stm",
+              "by-id": "_ec046c76-92a1-4742-a056-4a11e51b2049_smt",
               "parts": [
                 {
-                  "id": "KONF.1.4-m1_custom",
+                  "id": "_ec046c76-92a1-4742-a056-4a11e51b2049-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -247,19 +247,19 @@
                   "prose": "Zugriffsbeschränkungen auf Dokumentationen sind nur rudimentär vorhanden.",
                   "parts": [
                     {
-                      "id": "KONF.1.4-m1_custom_gdn",
+                      "id": "_ec046c76-92a1-4742-a056-4a11e51b2049-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Dateisystemrechte werden ohne übergreifendes Konzept vergeben."
                     },
                     {
-                      "id": "KONF.1.4-m1_custom_asm",
+                      "id": "_ec046c76-92a1-4742-a056-4a11e51b2049-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Prüfung von Verzeichnisberechtigungen mit 'ls -ld'."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.1.4-m2_custom",
+                  "id": "_ec046c76-92a1-4742-a056-4a11e51b2049-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -280,19 +280,19 @@
                   "prose": "Dokumentationen sind durch einfache Gruppenberechtigungen geschützt.",
                   "parts": [
                     {
-                      "id": "KONF.1.4-m2_custom_gdn",
+                      "id": "_ec046c76-92a1-4742-a056-4a11e51b2049-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung von Verzeichnisdiensten zur Trennung von Admin- und User-Zugriff."
                     },
                     {
-                      "id": "KONF.1.4-m2_custom_asm",
+                      "id": "_ec046c76-92a1-4742-a056-4a11e51b2049-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Gruppenmitgliedschaften im LDAP oder Active Directory."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.1.4-m3_custom",
+                  "id": "_ec046c76-92a1-4742-a056-4a11e51b2049-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -313,19 +313,19 @@
                   "prose": "Konfiguration SOLLTE den Zugriff auf dokumentierte Konfigurationen einschränken.",
                   "parts": [
                     {
-                      "id": "KONF.1.4-m3_custom_gdn",
+                      "id": "_ec046c76-92a1-4742-a056-4a11e51b2049-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Zugriffsschutz erfolgt rollenbasiert gemäß dem Need-to-know-Prinzip."
                     },
                     {
-                      "id": "KONF.1.4-m3_custom_asm",
+                      "id": "_ec046c76-92a1-4742-a056-4a11e51b2049-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Kontrolle der Zugriffskontrolllisten (ACLs) auf den Dokumentationsservern."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.1.4-m4_custom",
+                  "id": "_ec046c76-92a1-4742-a056-4a11e51b2049-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -346,19 +346,19 @@
                   "prose": "Zugriffe auf sensible Dokumentation werden überwacht und protokolliert.",
                   "parts": [
                     {
-                      "id": "KONF.1.4-m4_custom_gdn",
+                      "id": "_ec046c76-92a1-4742-a056-4a11e51b2049-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Einführung eines Audit-Loggings für alle Lesezugriffe auf Konfig-Daten."
                     },
                     {
-                      "id": "KONF.1.4-m4_custom_asm",
+                      "id": "_ec046c76-92a1-4742-a056-4a11e51b2049-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Auswertung der Logfiles auf unbefugte oder massenhafte Zugriffsversuche."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.1.4-m5_custom",
+                  "id": "_ec046c76-92a1-4742-a056-4a11e51b2049-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -379,12 +379,12 @@
                   "prose": "Dynamische Zugriffskontrolle mit Multi-Faktor-Authentisierung (MFA).",
                   "parts": [
                     {
-                      "id": "KONF.1.4-m5_custom_gdn",
+                      "id": "_ec046c76-92a1-4742-a056-4a11e51b2049-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integration von Just-in-Time-Zugriffsberechtigungen für kritische Dokumente."
                     },
                     {
-                      "id": "KONF.1.4-m5_custom_asm",
+                      "id": "_ec046c76-92a1-4742-a056-4a11e51b2049-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der MFA-Konfiguration und der JIT-Bereitstellungsprozesse."
                     }
@@ -395,14 +395,14 @@
           ]
         },
         {
-          "control-id": "KONF.1.5",
+          "control-id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.1.5_stm",
+              "by-id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d_smt",
               "parts": [
                 {
-                  "id": "KONF.1.5-m1_custom",
+                  "id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -423,19 +423,19 @@
                   "prose": "Einige Konfigurationsgeheimnisse werden manuell verschlüsselt.",
                   "parts": [
                     {
-                      "id": "KONF.1.5-m1_custom_gdn",
+                      "id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Einzelne Passwörter werden ad-hoc mit Standardtools gesichert."
                     },
                     {
-                      "id": "KONF.1.5-m1_custom_asm",
+                      "id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Manuelle Suche nach unverschlüsselten Passwörtern mit 'grep -ri password'."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.1.5-m2_custom",
+                  "id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -456,19 +456,19 @@
                   "prose": "Verschlüsselung erfolgt durch systemeigene Standardmechanismen.",
                   "parts": [
                     {
-                      "id": "KONF.1.5-m2_custom_gdn",
+                      "id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung von Tools wie GnuPG oder verschlüsselten Dateisystemen."
                     },
                     {
-                      "id": "KONF.1.5-m2_custom_asm",
+                      "id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Nachweis der Nutzung von Verschlüsselungstools in den Arbeitsanweisungen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.1.5-m3_custom",
+                  "id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -489,19 +489,19 @@
                   "prose": "Konfiguration SOLLTE Konfigurationsgeheimnisse verschlüsseln.",
                   "parts": [
                     {
-                      "id": "KONF.1.5-m3_custom_gdn",
+                      "id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Geheimnisse in Konfigurationsdateien sind grundsätzlich zu verschlüsseln."
                     },
                     {
-                      "id": "KONF.1.5-m3_custom_asm",
+                      "id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Automatisierter Scan der Repositories auf Secrets (z.B. mit 'gitleaks')."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.1.5-m4_custom",
+                  "id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -522,19 +522,19 @@
                   "prose": "Zentrale Verwaltung von Geheimnissen in einem Secret-Management-System.",
                   "parts": [
                     {
-                      "id": "KONF.1.5-m4_custom_gdn",
+                      "id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Lösungen wie HashiCorp Vault zur dynamischen Injection."
                     },
                     {
-                      "id": "KONF.1.5-m4_custom_asm",
+                      "id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Vault-Integration und der Zugriffsberechtigungen (Policies)."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.1.5-m5_custom",
+                  "id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -555,12 +555,12 @@
                   "prose": "Hardware-gestützte Verschlüsselung und automatisierte Rotation.",
                   "parts": [
                     {
-                      "id": "KONF.1.5-m5_custom_gdn",
+                      "id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwendung von HSM oder TPM zur Sicherung der Master-Keys."
                     },
                     {
-                      "id": "KONF.1.5-m5_custom_asm",
+                      "id": "_195fff6c-f5c2-466c-8a28-81b3167dad8d-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Verifikation der Key-Rotation und Hardware-Bindung im Sicherheitskonzept."
                     }

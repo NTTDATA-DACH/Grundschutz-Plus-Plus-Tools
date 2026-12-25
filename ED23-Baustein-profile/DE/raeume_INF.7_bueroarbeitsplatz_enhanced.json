@@ -49,27 +49,27 @@
           "text": "Baustein INF.7 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "GEB.1.1.1",
-              "GEB.1.3",
-              "GEB.1.3.1",
-              "GEB.2.1",
-              "GEB.6.1",
-              "GEB.8.1",
-              "GEB.9.1",
-              "GEB.9.5",
-              "KONF.3.4",
-              "SENS.8.1",
-              "SENS.8.2",
-              "SENS.8.4",
-              "SENS.8.8"
+              "_347d743d-a919-4397-9951-703303e6c613",
+              "_b25c2cfd-431c-4996-9041-47ae0e516432",
+              "_127de8f4-d265-4b66-83a1-a9d2c5113a17",
+              "_b801be80-6655-485d-bba9-3f1ca8953755",
+              "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1",
+              "_fa8a00b9-9190-44f2-875a-68024ff491bd",
+              "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
+              "_3324eb2a-6548-46c1-9d15-96192fdae5a9",
+              "_0984599f-2227-4f74-befe-5a1e11b656b0",
+              "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5",
+              "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e",
+              "_2a761948-b26a-4e19-8a9d-75f78ac19811",
+              "_a5504b88-679b-418b-ab9e-5741317f29ff"
             ]
           }
         ]
@@ -140,9 +140,9 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "GEB.1.3",
-                          "GEB.1.3.1",
-                          "GEB.2.1"
+                          "_b25c2cfd-431c-4996-9041-47ae0e516432",
+                          "_127de8f4-d265-4b66-83a1-a9d2c5113a17",
+                          "_b801be80-6655-485d-bba9-3f1ca8953755"
                         ]
                       }
                     ]
@@ -191,8 +191,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "GEB.1.1.1",
-                          "SENS.8.4"
+                          "_347d743d-a919-4397-9951-703303e6c613",
+                          "_2a761948-b26a-4e19-8a9d-75f78ac19811"
                         ]
                       }
                     ]
@@ -255,8 +255,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "GEB.9.1",
-                          "GEB.9.5"
+                          "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
+                          "_3324eb2a-6548-46c1-9d15-96192fdae5a9"
                         ]
                       }
                     ]
@@ -321,7 +321,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "GEB.6.1"
+                          "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1"
                         ]
                       }
                     ]
@@ -370,8 +370,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "SENS.8.1",
-                          "SENS.8.2"
+                          "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5",
+                          "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e"
                         ]
                       }
                     ]
@@ -420,8 +420,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "GEB.8.1",
-                          "SENS.8.8"
+                          "_fa8a00b9-9190-44f2-875a-68024ff491bd",
+                          "_a5504b88-679b-418b-ab9e-5741317f29ff"
                         ]
                       }
                     ]
@@ -429,7 +429,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#SENS.8.2",
+                    "href": "#_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e",
                     "rel": "related",
                     "text": "SENS.8.2 steht unter INF.7.A6"
                   }
@@ -490,7 +490,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.3.4"
+                          "_0984599f-2227-4f74-befe-5a1e11b656b0"
                         ]
                       }
                     ]
@@ -505,15 +505,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -541,14 +541,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "GEB.1.1.1",
+          "control-id": "_347d743d-a919-4397-9951-703303e6c613",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.1.1.1_stm",
+              "by-id": "_347d743d-a919-4397-9951-703303e6c613_smt",
               "parts": [
                 {
-                  "id": "GEB.1.1.1-m1_custom",
+                  "id": "_347d743d-a919-4397-9951-703303e6c613-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -569,19 +569,19 @@
                   "prose": "Notizen und Entwürfe zu Verfahren existieren, sind aber nicht zentral gesammelt.",
                   "parts": [
                     {
-                      "id": "GEB.1.1.1-m1_custom_gdn",
+                      "id": "_347d743d-a919-4397-9951-703303e6c613-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Sammeln Sie alle vorhandenen Notizen zum physischen Schutz an einem Ort."
                     },
                     {
-                      "id": "GEB.1.1.1-m1_custom_asm",
+                      "id": "_347d743d-a919-4397-9951-703303e6c613-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Suche nach Sicherheitsnotizen in Abteilungsordnern."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.1.1-m2_custom",
+                  "id": "_347d743d-a919-4397-9951-703303e6c613-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -602,19 +602,19 @@
                   "prose": "Eine einfache, unverbindliche Dokumentensammlung zum Gebäudemanagement ist vorhanden.",
                   "parts": [
                     {
-                      "id": "GEB.1.1.1-m2_custom_gdn",
+                      "id": "_347d743d-a919-4397-9951-703303e6c613-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie eine zentrale Dateiablage für alle Sicherheitsanweisungen."
                     },
                     {
-                      "id": "GEB.1.1.1-m2_custom_asm",
+                      "id": "_347d743d-a919-4397-9951-703303e6c613-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Vollständigkeit der abgelegten Dokumente."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.1.1-m3_custom",
+                  "id": "_347d743d-a919-4397-9951-703303e6c613-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -635,19 +635,19 @@
                   "prose": "Gebäudemanagement für Standorte MUSS die Verfahren und Regelungen dokumentieren.",
                   "parts": [
                     {
-                      "id": "GEB.1.1.1-m3_custom_gdn",
+                      "id": "_347d743d-a919-4397-9951-703303e6c613-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Dokumentieren Sie die Verfahren gemäß den internen Standards für Richtlinien."
                     },
                     {
-                      "id": "GEB.1.1.1-m3_custom_asm",
+                      "id": "_347d743d-a919-4397-9951-703303e6c613-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Vollständigkeitsprüfung der Dokumentation gegen das Inhaltsverzeichnis der Sicherheitsregeln."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.1.1-m4_custom",
+                  "id": "_347d743d-a919-4397-9951-703303e6c613-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -668,19 +668,19 @@
                   "prose": "Zentrale, versionierte Dokumentation in einem Tool mit regelmäßigen Review-Zyklen.",
                   "parts": [
                     {
-                      "id": "GEB.1.1.1-m4_custom_gdn",
+                      "id": "_347d743d-a919-4397-9951-703303e6c613-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie ein Wiki oder DMS mit automatischen Wiedervorlagen für die Dokumente."
                     },
                     {
-                      "id": "GEB.1.1.1-m4_custom_asm",
+                      "id": "_347d743d-a919-4397-9951-703303e6c613-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Revisionshistorie im Dokumentenmanagementsystem."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.1.1-m5_custom",
+                  "id": "_347d743d-a919-4397-9951-703303e6c613-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -701,7 +701,7 @@
                   "prose": "Dokumentation als 'Policy as Code' mit automatisierter Konsistenzprüfung zum IST-Zustand.",
                   "parts": [
                     {
-                      "id": "GEB.1.1.1-m5_custom_asm",
+                      "id": "_347d743d-a919-4397-9951-703303e6c613-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Ausführung eines Skripts zur Validierung der Dokumentationsintegrität in Git."
                     }
@@ -723,14 +723,14 @@
           ]
         },
         {
-          "control-id": "GEB.1.3",
+          "control-id": "_b25c2cfd-431c-4996-9041-47ae0e516432",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.1.3_stm",
+              "by-id": "_b25c2cfd-431c-4996-9041-47ae0e516432_smt",
               "parts": [
                 {
-                  "id": "GEB.1.3-m1_custom",
+                  "id": "_b25c2cfd-431c-4996-9041-47ae0e516432-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -751,19 +751,19 @@
                   "prose": "Assets werden dort aufgestellt, wo Platz ist; eine formale Prüfung findet kaum statt.",
                   "parts": [
                     {
-                      "id": "GEB.1.3-m1_custom_gdn",
+                      "id": "_b25c2cfd-431c-4996-9041-47ae0e516432-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Achten Sie darauf, dass IT-Equipment nicht in öffentlich zugänglichen Fluren steht."
                     },
                     {
-                      "id": "GEB.1.3-m1_custom_asm",
+                      "id": "_b25c2cfd-431c-4996-9041-47ae0e516432-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Begehung der Standorte."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.3-m2_custom",
+                  "id": "_b25c2cfd-431c-4996-9041-47ae0e516432-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -784,19 +784,19 @@
                   "prose": "Standorte werden vor der Nutzung grob durch die IT-Leitung gesichtet.",
                   "parts": [
                     {
-                      "id": "GEB.1.3-m2_custom_gdn",
+                      "id": "_b25c2cfd-431c-4996-9041-47ae0e516432-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Legen Sie einfache Kriterien fest, die ein Raum erfüllen muss (z. B. abschließbar)."
                     },
                     {
-                      "id": "GEB.1.3-m2_custom_asm",
+                      "id": "_b25c2cfd-431c-4996-9041-47ae0e516432-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung von Freigabe-E-Mails für neue Server- oder Lagerräume."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.3-m3_custom",
+                  "id": "_b25c2cfd-431c-4996-9041-47ae0e516432-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -817,19 +817,19 @@
                   "prose": "Gebäudemanagement für Standorte SOLLTE Standorte für die Stationierung von Assets autorisieren.",
                   "parts": [
                     {
-                      "id": "GEB.1.3-m3_custom_gdn",
+                      "id": "_b25c2cfd-431c-4996-9041-47ae0e516432-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie einen formellen Autorisierungsprozess für jeden Standort ein."
                     },
                     {
-                      "id": "GEB.1.3-m3_custom_asm",
+                      "id": "_b25c2cfd-431c-4996-9041-47ae0e516432-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Liste autorisierter Standorte gegen das Asset-Inventar."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.3-m4_custom",
+                  "id": "_b25c2cfd-431c-4996-9041-47ae0e516432-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -850,19 +850,19 @@
                   "prose": "Detailliertes Genehmigungsverfahren basierend auf einer Schutzbedarfsfeststellung.",
                   "parts": [
                     {
-                      "id": "GEB.1.3-m4_custom_gdn",
+                      "id": "_b25c2cfd-431c-4996-9041-47ae0e516432-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie Standortprofile, die den maximal zulässigen Schutzbedarf festlegen."
                     },
                     {
-                      "id": "GEB.1.3-m4_custom_asm",
+                      "id": "_b25c2cfd-431c-4996-9041-47ae0e516432-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der Standortprofile mit dem Schutzbedarf der dortigen Assets."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.3-m5_custom",
+                  "id": "_b25c2cfd-431c-4996-9041-47ae0e516432-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -883,7 +883,7 @@
                   "prose": "Automatisierte Standort-Autorisierung integriert in das Provisioning-System für Hardware.",
                   "parts": [
                     {
-                      "id": "GEB.1.3-m5_custom_asm",
+                      "id": "_b25c2cfd-431c-4996-9041-47ae0e516432-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Validierungslogik im Asset-Management-System via API."
                     }
@@ -905,14 +905,14 @@
           ]
         },
         {
-          "control-id": "GEB.1.3.1",
+          "control-id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.1.3.1_stm",
+              "by-id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17_smt",
               "parts": [
                 {
-                  "id": "GEB.1.3.1-m1_custom",
+                  "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -933,19 +933,19 @@
                   "prose": "Neue Standorte werden oberflächlich ohne schriftliche Testkriterien geprüft.",
                   "parts": [
                     {
-                      "id": "GEB.1.3.1-m1_custom_gdn",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Prüfen Sie bei neuen Räumen zumindest Schlösser und Fenster."
                     },
                     {
-                      "id": "GEB.1.3.1-m1_custom_asm",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung der verantwortlichen Techniker zum Abnahmeprozess."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.3.1-m2_custom",
+                  "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -966,19 +966,19 @@
                   "prose": "Einfache Abnahme anhand einer informellen Checkliste ohne tiefgehende Tests.",
                   "parts": [
                     {
-                      "id": "GEB.1.3.1-m2_custom_gdn",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie eine standardisierte Checkliste für die Begehung neuer Räume."
                     },
                     {
-                      "id": "GEB.1.3.1-m2_custom_asm",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in ausgefüllte Begehungsprotokolle."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.3.1-m3_custom",
+                  "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -996,22 +996,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Gebäudemanagement für Standorte SOLLTE Standorte vor Autorisierung anhand von {{ insert: param, geb.1.3.1-prm1 }} testen.",
+                  "prose": "Gebäudemanagement für Standorte SOLLTE Standorte vor Autorisierung anhand von {{ insert: param, _ba947c6c-9450-4bdf-851d-8c1956843913 }} testen.",
                   "parts": [
                     {
-                      "id": "GEB.1.3.1-m3_custom_gdn",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie die Tests gemäß den im Parameter spezifizierten Vorgaben durch."
                     },
                     {
-                      "id": "GEB.1.3.1-m3_custom_asm",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizierung der Testprotokolle gegen die Anforderungen im Parameter."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.3.1-m4_custom",
+                  "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1032,19 +1032,19 @@
                   "prose": "Umfassende technische Abnahme inkl. Funktionsprüfung der Sicherheitstechnik (BMA, EMA).",
                   "parts": [
                     {
-                      "id": "GEB.1.3.1-m4_custom_gdn",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Beziehen Sie externe Sachverständige für technische Sicherheitssysteme ein."
                     },
                     {
-                      "id": "GEB.1.3.1-m4_custom_asm",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Prüfsachverständigen-Berichte und Abnahmeprotokolle."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.1.3.1-m5_custom",
+                  "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1065,7 +1065,7 @@
                   "prose": "Digitaler Zwilling für Standorte zur Simulation und automatisierten Prüfung von Schutzmaßnahmen.",
                   "parts": [
                     {
-                      "id": "GEB.1.3.1-m5_custom_asm",
+                      "id": "_127de8f4-d265-4b66-83a1-a9d2c5113a17-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Abruf des digitalen Abnahmeberichts aus dem Building Information Modeling (BIM) System."
                     }
@@ -1087,14 +1087,14 @@
           ]
         },
         {
-          "control-id": "GEB.2.1",
+          "control-id": "_b801be80-6655-485d-bba9-3f1ca8953755",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.2.1_stm",
+              "by-id": "_b801be80-6655-485d-bba9-3f1ca8953755_smt",
               "parts": [
                 {
-                  "id": "GEB.2.1-m1_custom",
+                  "id": "_b801be80-6655-485d-bba9-3f1ca8953755-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1115,19 +1115,19 @@
                   "prose": "Perimeter sind nur durch einfache Markierungen oder Zäune angedeutet.",
                   "parts": [
                     {
-                      "id": "GEB.2.1-m1_custom_gdn",
+                      "id": "_b801be80-6655-485d-bba9-3f1ca8953755-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Physischer Widerstand gegen Eindringen ist minimal."
                     },
                     {
-                      "id": "GEB.2.1-m1_custom_asm",
+                      "id": "_b801be80-6655-485d-bba9-3f1ca8953755-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Begehung: Identifikation von offensichtlichen Lücken im Außenzaun."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.2.1-m2_custom",
+                  "id": "_b801be80-6655-485d-bba9-3f1ca8953755-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1148,19 +1148,19 @@
                   "prose": "Standardzäune ohne Übersteigschutz sichern das Gelände ab.",
                   "parts": [
                     {
-                      "id": "GEB.2.1-m2_custom_gdn",
+                      "id": "_b801be80-6655-485d-bba9-3f1ca8953755-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Keine Integration von Sensorik oder speziellen Härtungen."
                     },
                     {
-                      "id": "GEB.2.1-m2_custom_asm",
+                      "id": "_b801be80-6655-485d-bba9-3f1ca8953755-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Zaunhöhe und mechanischen Stabilität vor Ort."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.2.1-m3_custom",
+                  "id": "_b801be80-6655-485d-bba9-3f1ca8953755-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1181,19 +1181,19 @@
                   "prose": "Gebäudemanagement für Standorte SOLLTE Sicherheitsperimeter installieren.",
                   "parts": [
                     {
-                      "id": "GEB.2.1-m3_custom_gdn",
+                      "id": "_b801be80-6655-485d-bba9-3f1ca8953755-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Definieren Sie klare Zonen und installieren Sie entsprechende Barrieren."
                     },
                     {
-                      "id": "GEB.2.1-m3_custom_asm",
+                      "id": "_b801be80-6655-485d-bba9-3f1ca8953755-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich des Sicherheitskonzepts mit der realen Perimeter-Installation."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.2.1-m4_custom",
+                  "id": "_b801be80-6655-485d-bba9-3f1ca8953755-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1214,19 +1214,19 @@
                   "prose": "Gehärtete Sicherheitsperimeter mit integrierter Detektion und Beleuchtung.",
                   "parts": [
                     {
-                      "id": "GEB.2.1-m4_custom_gdn",
+                      "id": "_b801be80-6655-485d-bba9-3f1ca8953755-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Automatisierte Alarmierung bei Annäherung an den Perimeter."
                     },
                     {
-                      "id": "GEB.2.1-m4_custom_asm",
+                      "id": "_b801be80-6655-485d-bba9-3f1ca8953755-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Test der Alarmkette durch absichtliche Annäherung (Pen-Test physisch)."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.2.1-m5_custom",
+                  "id": "_b801be80-6655-485d-bba9-3f1ca8953755-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1247,12 +1247,12 @@
                   "prose": "Intelligente, biometrische oder RFID-gestützte Schleusensysteme am Perimeter.",
                   "parts": [
                     {
-                      "id": "GEB.2.1-m5_custom_gdn",
+                      "id": "_b801be80-6655-485d-bba9-3f1ca8953755-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Vollautomatisierte Zutrittskontrolle mit KI-basierter Verhaltensanalyse."
                     },
                     {
-                      "id": "GEB.2.1-m5_custom_asm",
+                      "id": "_b801be80-6655-485d-bba9-3f1ca8953755-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Abfrage der Zutritts-API: `curl https://access-gw/api/perimeter-health`."
                     }
@@ -1274,14 +1274,14 @@
           ]
         },
         {
-          "control-id": "GEB.6.1",
+          "control-id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.6.1_stm",
+              "by-id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1_smt",
               "parts": [
                 {
-                  "id": "GEB.6.1-m1_custom",
+                  "id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1302,19 +1302,19 @@
                   "prose": "Aufstellung von Druckern in nicht-öffentlichen Fluren.",
                   "parts": [
                     {
-                      "id": "GEB.6.1-m1_custom_gdn",
+                      "id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Minimierung des Zugangs durch allgemeine Bürozutrittskontrolle."
                     },
                     {
-                      "id": "GEB.6.1-m1_custom_asm",
+                      "id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Begehung und Prüfung der Sichtbarkeit von Ausgabegeräten."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.6.1-m2_custom",
+                  "id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1335,19 +1335,19 @@
                   "prose": "Platzierung in separaten, abschließbaren Druckerräumen.",
                   "parts": [
                     {
-                      "id": "GEB.6.1-m2_custom_gdn",
+                      "id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Räumliche Beschränkung des Zugangs auf berechtigte Personen."
                     },
                     {
-                      "id": "GEB.6.1-m2_custom_asm",
+                      "id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Zutrittsberechtigungen für die Druckerräume."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.6.1-m3_custom",
+                  "id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1368,19 +1368,19 @@
                   "prose": "Gebäudemanagement für IT-Systeme SOLLTE den Zugang zu nicht-öffentlichen Ausgabesystemen einschränken.",
                   "parts": [
                     {
-                      "id": "GEB.6.1-m3_custom_gdn",
+                      "id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Umsetzung von Maßnahmen zur Zugangsbeschränkung gemäß Sicherheitskonzept."
                     },
                     {
-                      "id": "GEB.6.1-m3_custom_asm",
+                      "id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Kontrolle der physischen Zugangsbarrieren zu den Ausgabesystemen."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.6.1-m4_custom",
+                  "id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1401,19 +1401,19 @@
                   "prose": "Einsatz von Pull-Printing (Follow-me) mit Authentifizierung.",
                   "parts": [
                     {
-                      "id": "GEB.6.1-m4_custom_gdn",
+                      "id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Druckausgabe erfolgt erst nach Identifikation am Gerät via ID-Karte."
                     },
                     {
-                      "id": "GEB.6.1-m4_custom_asm",
+                      "id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Funktionstest der Druckfreigabe mit einer unbefugten Karte."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.6.1-m5_custom",
+                  "id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1434,12 +1434,12 @@
                   "prose": "Zentralisiertes Ausgabemanagement in Hochsicherheitszonen.",
                   "parts": [
                     {
-                      "id": "GEB.6.1-m5_custom_gdn",
+                      "id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Drucker stehen in Zonen mit 24/7 Überwachung und strenger Protokollierung."
                     },
                     {
-                      "id": "GEB.6.1-m5_custom_asm",
+                      "id": "_9c8e26af-7fd2-4a30-ac89-232a0bc418a1-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Review der Sicherheitszone und der Protokollierung der Materialausgabe."
                     }
@@ -1461,14 +1461,14 @@
           ]
         },
         {
-          "control-id": "GEB.8.1",
+          "control-id": "_fa8a00b9-9190-44f2-875a-68024ff491bd",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.8.1_stm",
+              "by-id": "_fa8a00b9-9190-44f2-875a-68024ff491bd_smt",
               "parts": [
                 {
-                  "id": "GEB.8.1-m1_custom",
+                  "id": "_fa8a00b9-9190-44f2-875a-68024ff491bd-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1489,19 +1489,19 @@
                   "prose": "Kritische Medien werden in einfachen, abschließbaren Rollcontainern gelagert.",
                   "parts": [
                     {
-                      "id": "GEB.8.1-m1_custom_gdn",
+                      "id": "_fa8a00b9-9190-44f2-875a-68024ff491bd-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Verschließen Sie Speichermedien nach Gebrauch in Ihrem Schreibtisch."
                     },
                     {
-                      "id": "GEB.8.1-m1_custom_asm",
+                      "id": "_fa8a00b9-9190-44f2-875a-68024ff491bd-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtprüfung der Arbeitsplätze nach Dienstende (Clean Desk Check)."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.8.1-m2_custom",
+                  "id": "_fa8a00b9-9190-44f2-875a-68024ff491bd-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1522,19 +1522,19 @@
                   "prose": "Zentrale Metallschränke mit Standardschloss dienen der Aufbewahrung.",
                   "parts": [
                     {
-                      "id": "GEB.8.1-m2_custom_gdn",
+                      "id": "_fa8a00b9-9190-44f2-875a-68024ff491bd-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Sammeln Sie Backup-Medien in einem zentralen, verschlossenen Schrank im Büro."
                     },
                     {
-                      "id": "GEB.8.1-m2_custom_asm",
+                      "id": "_fa8a00b9-9190-44f2-875a-68024ff491bd-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Schließsicherheit der verwendeten Büroschränke."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.8.1-m3_custom",
+                  "id": "_fa8a00b9-9190-44f2-875a-68024ff491bd-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1555,19 +1555,19 @@
                   "prose": "Gebäudemanagement für Standorte SOLLTE geschäftskritische Speichermedien in verschließbaren Schutzeinrichtungen platzieren.",
                   "parts": [
                     {
-                      "id": "GEB.8.1-m3_custom_gdn",
+                      "id": "_fa8a00b9-9190-44f2-875a-68024ff491bd-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Verwahrung in Schutzeinrichtungen schützt vor Diebstahl und unbefugtem Zugriff auf Daten."
                     },
                     {
-                      "id": "GEB.8.1-m3_custom_asm",
+                      "id": "_fa8a00b9-9190-44f2-875a-68024ff491bd-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Nachweis über die Beschaffung und Nutzung geeigneter Schutzeinrichtungen für Medien."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.8.1-m4_custom",
+                  "id": "_fa8a00b9-9190-44f2-875a-68024ff491bd-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1588,19 +1588,19 @@
                   "prose": "Verwendung von zertifizierten Tresoren mit Widerstandsgrad nach EN 1143-1.",
                   "parts": [
                     {
-                      "id": "GEB.8.1-m4_custom_gdn",
+                      "id": "_fa8a00b9-9190-44f2-875a-68024ff491bd-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Wählen Sie Schutzeinrichtungen, die auch Schutz gegen Feuer und Hitze bieten (S 60 DIS)."
                     },
                     {
-                      "id": "GEB.8.1-m4_custom_asm",
+                      "id": "_fa8a00b9-9190-44f2-875a-68024ff491bd-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Zertifizierungsplaketten an den verwendeten Tresoren."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.8.1-m5_custom",
+                  "id": "_fa8a00b9-9190-44f2-875a-68024ff491bd-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1621,12 +1621,12 @@
                   "prose": "Biometrisch gesicherte Medientresore mit automatischer Zugriffsprotokollierung.",
                   "parts": [
                     {
-                      "id": "GEB.8.1-m5_custom_gdn",
+                      "id": "_fa8a00b9-9190-44f2-875a-68024ff491bd-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Koppeln Sie den Tresorzugang mit dem Alarmierungssystem bei unbefugten Öffnungsversuchen."
                     },
                     {
-                      "id": "GEB.8.1-m5_custom_asm",
+                      "id": "_fa8a00b9-9190-44f2-875a-68024ff491bd-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Abruf der Tresor-Logfiles und Korrelation mit autorisierten Entnahmeanträgen."
                     }
@@ -1648,14 +1648,14 @@
           ]
         },
         {
-          "control-id": "GEB.9.1",
+          "control-id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.9.1_stm",
+              "by-id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e_smt",
               "parts": [
                 {
-                  "id": "GEB.9.1-m1_custom",
+                  "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1676,19 +1676,19 @@
                   "prose": "Stromversorgung erfolgt über Standard-Büroinstallation ohne explizite Bedarfsanalyse.",
                   "parts": [
                     {
-                      "id": "GEB.9.1-m1_custom_gdn",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Vermeiden Sie Mehrfachsteckdosen-Kaskaden in den Büroräumen."
                     },
                     {
-                      "id": "GEB.9.1-m1_custom_asm",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtprüfung auf offensichtliche Überlastung der Steckdosenleisten."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.1-m2_custom",
+                  "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1709,19 +1709,19 @@
                   "prose": "Stromverkabelung basiert auf einer dokumentierten Standard-Raumplanung ohne spezifische IT-Vorgaben.",
                   "parts": [
                     {
-                      "id": "GEB.9.1-m2_custom_gdn",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Sicherstellen, dass Stromkreise für IT und andere Verbraucher getrennt sind."
                     },
                     {
-                      "id": "GEB.9.1-m2_custom_asm",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in die Elektroinstallationspläne des Gebäudes."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.1-m3_custom",
+                  "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1742,19 +1742,19 @@
                   "prose": "Gebäudemanagement für Standorte SOLLTE eine norm- und bedarfsgerechte Stromversorgung und -verkabelung installieren.",
                   "parts": [
                     {
-                      "id": "GEB.9.1-m3_custom_gdn",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Installation muss den geltenden VDE-Normen und dem ermittelten Leistungsbedarf entsprechen."
                     },
                     {
-                      "id": "GEB.9.1-m3_custom_asm",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Abnahmeprotokolle gemäß DIN VDE 0100-600."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.1-m4_custom",
+                  "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1775,19 +1775,19 @@
                   "prose": "Stromversorgung mit regelmäßiger Differenzstrom-Überwachung (RCM) zur frühzeitigen Fehlererkennung.",
                   "parts": [
                     {
-                      "id": "GEB.9.1-m4_custom_gdn",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie Messgeräte zur permanenten Überwachung der Netzqualität."
                     },
                     {
-                      "id": "GEB.9.1-m4_custom_asm",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Abfrage der historischen Messdaten aus dem Gebäudeleittechnik-System."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.1-m5_custom",
+                  "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1808,12 +1808,12 @@
                   "prose": "Vollautomatisierte Stromversorgung mit KI-gestützter Lastoptimierung und präventiver Instandhaltung.",
                   "parts": [
                     {
-                      "id": "GEB.9.1-m5_custom_gdn",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integration der Strommessung in ein zentrales Dashboard zur Echtzeit-Analyse."
                     },
                     {
-                      "id": "GEB.9.1-m5_custom_asm",
+                      "id": "_30ed7bd0-4d41-4bc3-880d-cc0e66fd592e-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizierung der automatisierten Alarmierungskette bei Abweichungen der Netzparameter."
                     }
@@ -1835,14 +1835,14 @@
           ]
         },
         {
-          "control-id": "GEB.9.5",
+          "control-id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9",
           "adds": [
             {
               "position": "ending",
-              "by-id": "GEB.9.5_stm",
+              "by-id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9_smt",
               "parts": [
                 {
-                  "id": "GEB.9.5-m1_custom",
+                  "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1863,19 +1863,19 @@
                   "prose": "Punktuelle Verkabelung nach Bedarf, teilweise fliegende Leitungen.",
                   "parts": [
                     {
-                      "id": "GEB.9.5-m1_custom_gdn",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Vermeiden Sie Stolperfallen durch lose Kabel am Boden."
                     },
                     {
-                      "id": "GEB.9.5-m1_custom_asm",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Begehung der Büroräume zur Identifikation loser Verkabelung."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.5-m2_custom",
+                  "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1896,19 +1896,19 @@
                   "prose": "Fest verlegte Datenleitungen (Cat. 5e oder höher) in Kabelkanälen.",
                   "parts": [
                     {
-                      "id": "GEB.9.5-m2_custom_gdn",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwenden Sie eine eindeutige Beschriftung an Dosen und Patchfeldern."
                     },
                     {
-                      "id": "GEB.9.5-m2_custom_asm",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Prüfung der Beschriftung auf Übereinstimmung."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.5-m3_custom",
+                  "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1929,19 +1929,19 @@
                   "prose": "Gebäudemanagement für Standorte SOLLTE eine norm- und bedarfsgerechte Datenverkabelung installieren.",
                   "parts": [
                     {
-                      "id": "GEB.9.5-m3_custom_gdn",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Verkabelung muss dem aktuellen Stand der Technik (z. B. Cat 6A/7) entsprechen."
                     },
                     {
-                      "id": "GEB.9.5-m3_custom_asm",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Messprotokolle für die Permanent-Links gemäß ISO/IEC 11801."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.5-m4_custom",
+                  "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1962,19 +1962,19 @@
                   "prose": "Vollständig zertifizierte strukturierte Verkabelung mit redundanten Steigleitungen.",
                   "parts": [
                     {
-                      "id": "GEB.9.5-m4_custom_gdn",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie Glasfaseranbindungen über getrennte Wege im Gebäude."
                     },
                     {
-                      "id": "GEB.9.5-m4_custom_asm",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in die Trassenpläne zur Verifizierung der räumlichen Trennung."
                     }
                   ]
                 },
                 {
-                  "id": "GEB.9.5-m5_custom",
+                  "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1995,12 +1995,12 @@
                   "prose": "Einsatz eines Automated Infrastructure Management (AIM) zur Echtzeit-Dokumentation.",
                   "parts": [
                     {
-                      "id": "GEB.9.5-m5_custom_gdn",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie intelligente Patchpanel zur automatischen Erkennung von Änderungen."
                     },
                     {
-                      "id": "GEB.9.5-m5_custom_asm",
+                      "id": "_3324eb2a-6548-46c1-9d15-96192fdae5a9-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der AIM-Software auf Aktualität der Portbelegung."
                     }
@@ -2022,14 +2022,14 @@
           ]
         },
         {
-          "control-id": "KONF.3.4",
+          "control-id": "_0984599f-2227-4f74-befe-5a1e11b656b0",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.3.4_stm",
+              "by-id": "_0984599f-2227-4f74-befe-5a1e11b656b0_smt",
               "parts": [
                 {
-                  "id": "KONF.3.4-m1_custom",
+                  "id": "_0984599f-2227-4f74-befe-5a1e11b656b0-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2050,19 +2050,19 @@
                   "prose": "Physischer Diebstahlschutz für mobile Endgeräte wird vereinzelt und ad-hoc eingesetzt.",
                   "parts": [
                     {
-                      "id": "KONF.3.4-m1_custom_gdn",
+                      "id": "_0984599f-2227-4f74-befe-5a1e11b656b0-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Vereinzelt werden auf Eigeninitiative der Nutzenden Kabelschlösser für mobile Endgeräte im Büro verwendet."
                     },
                     {
-                      "id": "KONF.3.4-m1_custom_asm",
+                      "id": "_0984599f-2227-4f74-befe-5a1e11b656b0-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung durch Stichproben vor Ort, ob vereinzelt Sicherheitsschlösser genutzt werden. Keine automatisierte Prüfung möglich."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.3.4-m2_custom",
+                  "id": "_0984599f-2227-4f74-befe-5a1e11b656b0-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2083,19 +2083,19 @@
                   "prose": "Grundlegender physischer Diebstahlschutz wird für mobile Endgeräte bereitgestellt, aber manuell verwaltet.",
                   "parts": [
                     {
-                      "id": "KONF.3.4-m2_custom_gdn",
+                      "id": "_0984599f-2227-4f74-befe-5a1e11b656b0-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Standardmäßige Ausgabe von Sicherheitsschlössern bei der Bereitstellung mobiler Endgeräte ohne zentrale Richtlinie oder Kontrolle."
                     },
                     {
-                      "id": "KONF.3.4-m2_custom_asm",
+                      "id": "_0984599f-2227-4f74-befe-5a1e11b656b0-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Ausgabelisten im Asset-Management per SQL-Abfrage sowie Stichprobenkontrolle an den Büroarbeitsplätzen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.3.4-m3_custom",
+                  "id": "_0984599f-2227-4f74-befe-5a1e11b656b0-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2116,19 +2116,19 @@
                   "prose": "Konfiguration für Mobile Endgeräte KANN einen physischen Diebstahlschutz installieren.",
                   "parts": [
                     {
-                      "id": "KONF.3.4-m3_custom_gdn",
+                      "id": "_0984599f-2227-4f74-befe-5a1e11b656b0-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Nutzung physischer Sicherungen (z. B. Kabelschlösser, abschließbare Dockingstationen) ist für mobile Geräte am Büroarbeitsplatz definiert."
                     },
                     {
-                      "id": "KONF.3.4-m3_custom_asm",
+                      "id": "_0984599f-2227-4f74-befe-5a1e11b656b0-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Konfigurationsrichtlinie und Asset-Einträge per API-Abfrage im Inventarsystem auf zugewiesene Diebstahlschutz-Hardware."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.3.4-m4_custom",
+                  "id": "_0984599f-2227-4f74-befe-5a1e11b656b0-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2149,19 +2149,19 @@
                   "prose": "Konfiguration für Mobile Endgeräte SOLLTE einen physischen Diebstahlschutz verbindlich vorschreiben und überwachen.",
                   "parts": [
                     {
-                      "id": "KONF.3.4-m4_custom_gdn",
+                      "id": "_0984599f-2227-4f74-befe-5a1e11b656b0-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Verbindliche Vorgabe zur Nutzung abschließbarer Dockingstationen in risikobehafteten Bürobereichen inklusive regelmäßiger Kontrollen."
                     },
                     {
-                      "id": "KONF.3.4-m4_custom_asm",
+                      "id": "_0984599f-2227-4f74-befe-5a1e11b656b0-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Automatisierter Abgleich der ausgegebenen Sicherheitsschlösser mit den aktiven mobilen Geräten über die REST-API des Asset-Managements."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.3.4-m5_custom",
+                  "id": "_0984599f-2227-4f74-befe-5a1e11b656b0-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2182,12 +2182,12 @@
                   "prose": "Physischer Diebstahlschutz ist elektronisch in das Zutrittskontroll- und Monitoring-System integriert.",
                   "parts": [
                     {
-                      "id": "KONF.3.4-m5_custom_gdn",
+                      "id": "_0984599f-2227-4f74-befe-5a1e11b656b0-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz elektronisch verriegelbarer Dockingstationen mit Smartcard-Authentifizierung und automatischer Alarmierung bei Manipulation."
                     },
                     {
-                      "id": "KONF.3.4-m5_custom_asm",
+                      "id": "_0984599f-2227-4f74-befe-5a1e11b656b0-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Kontinuierliche Prüfung der elektronischen Verriegelung von Dockingstationen per SNMP/API-Abfrage und Abgleich mit dem SIEM."
                     }
@@ -2209,14 +2209,14 @@
           ]
         },
         {
-          "control-id": "SENS.8.1",
+          "control-id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5",
           "adds": [
             {
               "position": "ending",
-              "by-id": "SENS.8.1_stm",
+              "by-id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5_smt",
               "parts": [
                 {
-                  "id": "SENS.8.1-m1_custom",
+                  "id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2237,19 +2237,19 @@
                   "prose": "Hinweise zum Sperren von IT-Systemen beim Verlassen des Arbeitsplatzes erfolgen ad-hoc.",
                   "parts": [
                     {
-                      "id": "SENS.8.1-m1_custom_gdn",
+                      "id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Mitarbeitende werden nur sporadisch oder mündlich beim Onboarding auf das Sperren des Bildschirms hingewiesen."
                     },
                     {
-                      "id": "SENS.8.1-m1_custom_asm",
+                      "id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Manuelle Befragung einzelner Mitarbeitender, ob die Notwendigkeit der Bildschirmsperre bekannt ist."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.1-m2_custom",
+                  "id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2270,19 +2270,19 @@
                   "prose": "Grundlegende Informationen zum Sperren von IT-Systemen werden den Nutzenden bereitgestellt.",
                   "parts": [
                     {
-                      "id": "SENS.8.1-m2_custom_gdn",
+                      "id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Anweisung zur Bildschirmsperre ist in den allgemeinen Verhaltensregeln dokumentiert, wird aber nicht aktiv geschult."
                     },
                     {
-                      "id": "SENS.8.1-m2_custom_asm",
+                      "id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung, ob ein Informationsblatt oder Intranet-Beitrag zur Bildschirmsperre existiert (z. B. per HTTP-GET-Skript auf das Intranet)."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.1-m3_custom",
+                  "id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2303,19 +2303,19 @@
                   "prose": "Sensibilisierung für Nutzende SOLLTE zum Sperren von IT-System vor dem Verlassen des Arbeitsplatzes anweisen.",
                   "parts": [
                     {
-                      "id": "SENS.8.1-m3_custom_gdn",
+                      "id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Regelmäßige Sensibilisierungskampagnen weisen Nutzende darauf hin, Systeme beim Verlassen des Arbeitsplatzes manuell zu sperren."
                     },
                     {
-                      "id": "SENS.8.1-m3_custom_asm",
+                      "id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abfrage der Teilnahmestatistiken im Learning-Management-System (LMS) per API für das Modul zur Arbeitsplatzsicherheit."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.1-m4_custom",
+                  "id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2336,19 +2336,19 @@
                   "prose": "Sensibilisierung zum Sperren von IT-Systemen wird verpflichtend durchgeführt und auf Wirksamkeit überprüft.",
                   "parts": [
                     {
-                      "id": "SENS.8.1-m4_custom_gdn",
+                      "id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Pflichtschulungen mit Erfolgskontrolle werden durch unangekündigte Begehungen (Walkthroughs) ergänzt, um das Verhalten zu prüfen."
                     },
                     {
-                      "id": "SENS.8.1-m4_custom_asm",
+                      "id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Automatisierte Auswertung der LMS-Erfolgsquoten per API sowie Korrelation mit OS-Event-Logs (z. B. Idle-Timer vs. manuelle Sperre)."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.1-m5_custom",
+                  "id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2369,12 +2369,12 @@
                   "prose": "Sensibilisierung zum Sperren von IT-Systemen erfolgt kontextbasiert und automatisiert anhand von Nutzungsmetriken.",
                   "parts": [
                     {
-                      "id": "SENS.8.1-m5_custom_gdn",
+                      "id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Kombination aus adaptivem Micro-Learning (ausgelöst bei häufigem Greifen des Idle-Timers) und technischer Präsenz-Erkennung."
                     },
                     {
-                      "id": "SENS.8.1-m5_custom_asm",
+                      "id": "_56f4e238-cbce-4353-b4a8-bc3ee1c665c5-m5_custom_asm",
                       "name": "assessment",
                       "prose": "API-gestützte Auswertung von Metriken des zentralen Konfigurationsmanagements (z. B. Ansible/OSQuery) zu Inaktivitäts-Sperren."
                     }
@@ -2396,14 +2396,14 @@
           ]
         },
         {
-          "control-id": "SENS.8.2",
+          "control-id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e",
           "adds": [
             {
               "position": "ending",
-              "by-id": "SENS.8.2_stm",
+              "by-id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e_smt",
               "parts": [
                 {
-                  "id": "SENS.8.2-m1_custom",
+                  "id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2424,19 +2424,19 @@
                   "prose": "Hinweise zum Aufräumen vertraulicher Dokumente und Datenträger erfolgen sporadisch und informell.",
                   "parts": [
                     {
-                      "id": "SENS.8.2-m1_custom_gdn",
+                      "id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Es gibt vereinzelte, informelle Hinweise durch Vorgesetzte, den Schreibtisch abends aufzuräumen."
                     },
                     {
-                      "id": "SENS.8.2-m1_custom_asm",
+                      "id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Befragung von Mitarbeitenden zur Handhabung vertraulicher Dokumente am Arbeitsplatz."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.2-m2_custom",
+                  "id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2457,19 +2457,19 @@
                   "prose": "Nutzende werden über eine dokumentierte Richtlinie zum Aufräumen des Arbeitsplatzes informiert.",
                   "parts": [
                     {
-                      "id": "SENS.8.2-m2_custom_gdn",
+                      "id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Eine grundlegende Clean-Desk-Regelung ist im Intranet veröffentlicht, wird jedoch nicht aktiv in Schulungen vermittelt."
                     },
                     {
-                      "id": "SENS.8.2-m2_custom_asm",
+                      "id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Bereitstellung der Clean-Desk-Richtlinie im Intranet mittels automatisiertem Web-Scraping-Skript."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.2-m3_custom",
+                  "id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2490,19 +2490,19 @@
                   "prose": "Sensibilisierung für Nutzende SOLLTE zum Aufräumen von vertraulichen Dokumenten und Datenträgern vor dem Verlassen des Arbeitsplatzes anweisen.",
                   "parts": [
                     {
-                      "id": "SENS.8.2-m3_custom_gdn",
+                      "id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "In den regulären Security-Awareness-Schulungen wird das Wegschließen von Dokumenten und Datenträgern thematisiert."
                     },
                     {
-                      "id": "SENS.8.2-m3_custom_asm",
+                      "id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Automatisierter Export und Prüfung der Schulungsnachweise für das Modul 'Clean Desk' über die REST-API des LMS."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.2-m4_custom",
+                  "id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2523,19 +2523,19 @@
                   "prose": "Sensibilisierung zu Clean Desk wird durch regelmäßige Vor-Ort-Audits und gezieltes Feedback verstärkt.",
                   "parts": [
                     {
-                      "id": "SENS.8.2-m4_custom_gdn",
+                      "id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Regelmäßige Clean-Desk-Kontrollen außerhalb der Arbeitszeiten finden statt; bei Verstößen erfolgt eine gezielte Nachsensibilisierung."
                     },
                     {
-                      "id": "SENS.8.2-m4_custom_asm",
+                      "id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e-m4_custom_asm",
                       "name": "assessment",
                       "prose": "API-Abfrage des GRC-Tools auf dokumentierte Audit-Ergebnisse der Clean-Desk-Kontrollen und zugewiesene Nachschulungen."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.2-m5_custom",
+                  "id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2556,12 +2556,12 @@
                   "prose": "Sensibilisierung zu Clean Desk ist in einen kontinuierlichen Verbesserungsprozess mit automatisierten Trainings-Triggern integriert.",
                   "parts": [
                     {
-                      "id": "SENS.8.2-m5_custom_gdn",
+                      "id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Funde aus physischen Sicherheitsbegehungen lösen über das GRC-System vollautomatisch rollenspezifische Micro-Learnings für Betroffene aus."
                     },
                     {
-                      "id": "SENS.8.2-m5_custom_asm",
+                      "id": "_b5fcf9c6-b6e5-4018-bb9b-64344a2e0a4e-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Automatisierte Prüfung der Workflow-Triggers im LMS/GRC-System per API nach Meldung eines Sicherheitsvorfalls."
                     }
@@ -2589,14 +2589,14 @@
           ]
         },
         {
-          "control-id": "SENS.8.4",
+          "control-id": "_2a761948-b26a-4e19-8a9d-75f78ac19811",
           "adds": [
             {
               "position": "ending",
-              "by-id": "SENS.8.4_stm",
+              "by-id": "_2a761948-b26a-4e19-8a9d-75f78ac19811_smt",
               "parts": [
                 {
-                  "id": "SENS.8.4-m1_custom",
+                  "id": "_2a761948-b26a-4e19-8a9d-75f78ac19811-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2617,19 +2617,19 @@
                   "prose": "Aufkleber an den Fenstern erinnern sporadisch an das Schließen.",
                   "parts": [
                     {
-                      "id": "SENS.8.4-m1_custom_gdn",
+                      "id": "_2a761948-b26a-4e19-8a9d-75f78ac19811-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Es gibt keine formale Anweisung; die Verantwortung liegt allein beim Einzelnen ohne Kontrolle."
                     },
                     {
-                      "id": "SENS.8.4-m1_custom_asm",
+                      "id": "_2a761948-b26a-4e19-8a9d-75f78ac19811-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtprüfung auf vorhandene Hinweisschilder."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.4-m2_custom",
+                  "id": "_2a761948-b26a-4e19-8a9d-75f78ac19811-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2650,19 +2650,19 @@
                   "prose": "Schriftliche Anweisung zum Verschließen der Räume beim Verlassen des Gebäudes.",
                   "parts": [
                     {
-                      "id": "SENS.8.4-m2_custom_gdn",
+                      "id": "_2a761948-b26a-4e19-8a9d-75f78ac19811-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Regelung ist Teil der Sicherheitsrichtlinie, wird aber nicht aktiv überwacht."
                     },
                     {
-                      "id": "SENS.8.4-m2_custom_asm",
+                      "id": "_2a761948-b26a-4e19-8a9d-75f78ac19811-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in die allgemeine Sicherheitsrichtlinie für Mitarbeitende."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.4-m3_custom",
+                  "id": "_2a761948-b26a-4e19-8a9d-75f78ac19811-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2683,19 +2683,19 @@
                   "prose": "Sensibilisierung für Nutzende von Gebäuden SOLLTE zum Verschließen von Fenstern und Türen beim Verlassen von Räumlichkeiten anweisen.",
                   "parts": [
                     {
-                      "id": "SENS.8.4-m3_custom_gdn",
+                      "id": "_2a761948-b26a-4e19-8a9d-75f78ac19811-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Ziel ist die Vermeidung unbefugten Zutritts und der Schutz vor Witterungsschäden."
                     },
                     {
-                      "id": "SENS.8.4-m3_custom_asm",
+                      "id": "_2a761948-b26a-4e19-8a9d-75f78ac19811-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Begehung nach Dienstschluss zur Kontrolle offener Fenster und Türen."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.4-m4_custom",
+                  "id": "_2a761948-b26a-4e19-8a9d-75f78ac19811-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2716,19 +2716,19 @@
                   "prose": "Einführung eines elektronischen Schließsystems mit akustischer Warnung bei offenstehenden Türen.",
                   "parts": [
                     {
-                      "id": "SENS.8.4-m4_custom_gdn",
+                      "id": "_2a761948-b26a-4e19-8a9d-75f78ac19811-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Technische Unterstützung ergänzt die Sensibilisierung durch direkte Rückmeldung bei Fehlverhalten."
                     },
                     {
-                      "id": "SENS.8.4-m4_custom_asm",
+                      "id": "_2a761948-b26a-4e19-8a9d-75f78ac19811-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Logfiles des Schließsystems auf Offenzeit-Alarme."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.4-m5_custom",
+                  "id": "_2a761948-b26a-4e19-8a9d-75f78ac19811-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2749,12 +2749,12 @@
                   "prose": "Zentrale Überwachung aller Fenster- und Türkontakte mit automatischer Meldung an den Sicherheitsdienst.",
                   "parts": [
                     {
-                      "id": "SENS.8.4-m5_custom_gdn",
+                      "id": "_2a761948-b26a-4e19-8a9d-75f78ac19811-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Durchgängige Kontrolle ermöglicht sofortige Reaktion bei vergessenen Verschlüssen über das Dashboard."
                     },
                     {
-                      "id": "SENS.8.4-m5_custom_asm",
+                      "id": "_2a761948-b26a-4e19-8a9d-75f78ac19811-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich des Echtzeit-Status der Kontakte im GLT-System mit dem physischen Zustand."
                     }
@@ -2776,14 +2776,14 @@
           ]
         },
         {
-          "control-id": "SENS.8.8",
+          "control-id": "_a5504b88-679b-418b-ab9e-5741317f29ff",
           "adds": [
             {
               "position": "ending",
-              "by-id": "SENS.8.8_stm",
+              "by-id": "_a5504b88-679b-418b-ab9e-5741317f29ff_smt",
               "parts": [
                 {
-                  "id": "SENS.8.8-m1_custom",
+                  "id": "_a5504b88-679b-418b-ab9e-5741317f29ff-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2804,19 +2804,19 @@
                   "prose": "Vereinzelte Plakate weisen auf die Wichtigkeit der sicheren Verwahrung hin.",
                   "parts": [
                     {
-                      "id": "SENS.8.8-m1_custom_gdn",
+                      "id": "_a5504b88-679b-418b-ab9e-5741317f29ff-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Schutz von Datenträgern wird als Eigenverantwortung der Nutzer betrachtet."
                     },
                     {
-                      "id": "SENS.8.8-m1_custom_asm",
+                      "id": "_a5504b88-679b-418b-ab9e-5741317f29ff-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Begehung der Büroräume nach Dienstschluss auf herumliegende Datenträger."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.8-m2_custom",
+                  "id": "_a5504b88-679b-418b-ab9e-5741317f29ff-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2837,19 +2837,19 @@
                   "prose": "Bereitstellung von abschließbaren Rollcontainern für IT-Hardware.",
                   "parts": [
                     {
-                      "id": "SENS.8.8-m2_custom_gdn",
+                      "id": "_a5504b88-679b-418b-ab9e-5741317f29ff-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Es existieren Möbel zur Verwahrung, deren Nutzung wird jedoch nicht formal geprüft."
                     },
                     {
-                      "id": "SENS.8.8-m2_custom_asm",
+                      "id": "_a5504b88-679b-418b-ab9e-5741317f29ff-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Verfügbarkeit und Funktionsfähigkeit von Schließfächern."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.8-m3_custom",
+                  "id": "_a5504b88-679b-418b-ab9e-5741317f29ff-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2870,19 +2870,19 @@
                   "prose": "Sensibilisierung für Nutzende von Räumen SOLLTE zur sicheren Verwahrung von IT-Systemen und Datenträgern sensibilisieren.",
                   "parts": [
                     {
-                      "id": "SENS.8.8-m3_custom_gdn",
+                      "id": "_a5504b88-679b-418b-ab9e-5741317f29ff-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzende müssen für das Risiko von Diebstahl und unbefugtem Zugriff sensibilisiert werden."
                     },
                     {
-                      "id": "SENS.8.8-m3_custom_asm",
+                      "id": "_a5504b88-679b-418b-ab9e-5741317f29ff-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Schulungsmaterialien und Durchführung von Clean-Desk-Audits."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.8-m4_custom",
+                  "id": "_a5504b88-679b-418b-ab9e-5741317f29ff-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2903,19 +2903,19 @@
                   "prose": "Einführung einer strikten Clean-Desk-Policy mit regelmäßigen Compliance-Checks.",
                   "parts": [
                     {
-                      "id": "SENS.8.8-m4_custom_gdn",
+                      "id": "_a5504b88-679b-418b-ab9e-5741317f29ff-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Mitarbeitende sind verpflichtet, alle schutzbedürftigen Objekte täglich sicher zu verschließen."
                     },
                     {
-                      "id": "SENS.8.8-m4_custom_asm",
+                      "id": "_a5504b88-679b-418b-ab9e-5741317f29ff-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Zufällige Audit-Check-Reports des Sicherheitsdienstes auswerten."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.8.8-m5_custom",
+                  "id": "_a5504b88-679b-418b-ab9e-5741317f29ff-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2936,12 +2936,12 @@
                   "prose": "IoT-basierte Überwachung von Verschlusszuständen und automatische Warnung bei Verstößen.",
                   "parts": [
                     {
-                      "id": "SENS.8.8-m5_custom_gdn",
+                      "id": "_a5504b88-679b-418b-ab9e-5741317f29ff-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Möbel und Safes melden den Verschlussstatus digital an ein zentrales Monitoring-System."
                     },
                     {
-                      "id": "SENS.8.8-m5_custom_asm",
+                      "id": "_a5504b88-679b-418b-ab9e-5741317f29ff-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Abfrage der Schrank-Verschlusssensoren via MQTT und Korrelation mit der Mitarbeiterpräsenz."
                     }

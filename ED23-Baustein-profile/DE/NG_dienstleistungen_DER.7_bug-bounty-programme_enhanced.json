@@ -49,22 +49,22 @@
           "text": "Baustein DER.7 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe, NG-Baustein)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (Text des nutzergenerierten Bausteins (NG, NTT DATA), kein BSI-Text); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls. Prozess-Baustein ohne eigene Praktik in Grundschutz++; die Zielobjektkategorie ist nur informativ."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (Text des nutzergenerierten Bausteins (NG, NTT DATA), kein BSI-Text); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls. Prozess-Baustein ohne eigene Praktik in Grundschutz++; die Zielobjektkategorie ist nur informativ."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "DET.1.1.1",
-              "DET.1.1.2",
-              "DET.1.2",
-              "DET.5.1",
-              "DET.5.2",
-              "DET.5.9",
-              "DET.5.9.1",
-              "PERF.4.1.5"
+              "_609e4af3-91aa-47e9-a293-a6d4ec446ae2",
+              "_e77e84bc-da99-4a39-97da-41393c6422ac",
+              "_9801627a-0646-41fe-81d8-945e7b58da50",
+              "_43918e89-a15c-490e-9cb5-94444c7e9299",
+              "_f7550d0a-cf51-4586-a4e8-0c3831a10a79",
+              "_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
+              "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de",
+              "_85b88ff7-5d53-43cc-b824-2b55d6635386"
             ]
           }
         ]
@@ -130,10 +130,10 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DET.5.1",
-                          "DET.5.9",
-                          "DET.1.1.1",
-                          "DET.1.1.2"
+                          "_43918e89-a15c-490e-9cb5-94444c7e9299",
+                          "_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
+                          "_609e4af3-91aa-47e9-a293-a6d4ec446ae2",
+                          "_e77e84bc-da99-4a39-97da-41393c6422ac"
                         ]
                       }
                     ]
@@ -180,7 +180,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -226,7 +226,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -272,7 +272,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -318,7 +318,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -380,7 +380,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DET.5.9.1"
+                          "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de"
                         ]
                       }
                     ]
@@ -388,7 +388,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -434,7 +434,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9.1",
+                    "href": "#_aeb9f98e-0aad-44c1-8ab1-2f7276e387de",
                     "rel": "related",
                     "text": "DET.5.9.1 steht unter DER.7.A6"
                   }
@@ -480,7 +480,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -529,7 +529,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DET.5.2"
+                          "_f7550d0a-cf51-4586-a4e8-0c3831a10a79"
                         ]
                       }
                     ]
@@ -537,12 +537,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.1",
+                    "href": "#_43918e89-a15c-490e-9cb5-94444c7e9299",
                     "rel": "related",
                     "text": "DET.5.1 steht unter DER.7.A1"
                   },
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -588,12 +588,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9.1",
+                    "href": "#_aeb9f98e-0aad-44c1-8ab1-2f7276e387de",
                     "rel": "related",
                     "text": "DET.5.9.1 steht unter DER.7.A6"
                   },
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -652,7 +652,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9.1",
+                    "href": "#_aeb9f98e-0aad-44c1-8ab1-2f7276e387de",
                     "rel": "related",
                     "text": "DET.5.9.1 steht unter DER.7.A6"
                   }
@@ -698,12 +698,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9.1",
+                    "href": "#_aeb9f98e-0aad-44c1-8ab1-2f7276e387de",
                     "rel": "related",
                     "text": "DET.5.9.1 steht unter DER.7.A6"
                   },
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -752,8 +752,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "PERF.4.1.5",
-                          "DET.1.2"
+                          "_85b88ff7-5d53-43cc-b824-2b55d6635386",
+                          "_9801627a-0646-41fe-81d8-945e7b58da50"
                         ]
                       }
                     ]
@@ -761,7 +761,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.9.1",
+                    "href": "#_aeb9f98e-0aad-44c1-8ab1-2f7276e387de",
                     "rel": "related",
                     "text": "DET.5.9.1 steht unter DER.7.A6"
                   }
@@ -807,12 +807,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#DET.5.1",
+                    "href": "#_43918e89-a15c-490e-9cb5-94444c7e9299",
                     "rel": "related",
                     "text": "DET.5.1 steht unter DER.7.A1"
                   },
                   {
-                    "href": "#DET.5.9",
+                    "href": "#_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
                     "rel": "related",
                     "text": "DET.5.9 steht unter DER.7.A1"
                   }
@@ -826,15 +826,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -862,14 +862,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "DET.1.1.1",
+          "control-id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DET.1.1.1_stm",
+              "by-id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2_smt",
               "parts": [
                 {
-                  "id": "DET.1.1.1-m1_custom",
+                  "id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -890,19 +890,19 @@
                   "prose": "Regelungen sind nur fragmentarisch oder als Notizen vorhanden.",
                   "parts": [
                     {
-                      "id": "DET.1.1.1-m1_custom_gdn",
+                      "id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Es gibt keine zentrale Ablage für Detektionsverfahren."
                     },
                     {
-                      "id": "DET.1.1.1-m1_custom_asm",
+                      "id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung von ungeordneten Dokumentenfragmenten."
                     }
                   ]
                 },
                 {
-                  "id": "DET.1.1.1-m2_custom",
+                  "id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -923,19 +923,19 @@
                   "prose": "Verfahren sind in einfachen Dokumenten (z. B. Wiki) festgehalten.",
                   "parts": [
                     {
-                      "id": "DET.1.1.1-m2_custom_gdn",
+                      "id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Grundlegende schriftliche Fixierung der Abläufe ist erfolgt."
                     },
                     {
-                      "id": "DET.1.1.1-m2_custom_asm",
+                      "id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Prüfung des internen Wikis auf Detektionsanleitungen."
                     }
                   ]
                 },
                 {
-                  "id": "DET.1.1.1-m3_custom",
+                  "id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -956,19 +956,19 @@
                   "prose": "Detektion MUSS die Verfahren und Regelungen dokumentieren.",
                   "parts": [
                     {
-                      "id": "DET.1.1.1-m3_custom_gdn",
+                      "id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Alle Verfahren zur Detektion müssen in einer formellen Dokumentation festgehalten werden."
                     },
                     {
-                      "id": "DET.1.1.1-m3_custom_asm",
+                      "id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Vollständigkeitsprüfung der Dokumentation gegen die Anforderungen."
                     }
                   ]
                 },
                 {
-                  "id": "DET.1.1.1-m4_custom",
+                  "id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -989,19 +989,19 @@
                   "prose": "Dokumentation erfolgt versioniert in einem zentralen GRC-System.",
                   "parts": [
                     {
-                      "id": "DET.1.1.1-m4_custom_gdn",
+                      "id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Änderungen an Detektionsregeln werden historisiert und freigegeben."
                     },
                     {
-                      "id": "DET.1.1.1-m4_custom_asm",
+                      "id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Revisionshistorie im Git-Repository der Sicherheitsrichtlinien."
                     }
                   ]
                 },
                 {
-                  "id": "DET.1.1.1-m5_custom",
+                  "id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1022,12 +1022,12 @@
                   "prose": "Dokumentation erfolgt als 'Docs-as-Code' direkt mit den Detektions-Skripten.",
                   "parts": [
                     {
-                      "id": "DET.1.1.1-m5_custom_gdn",
+                      "id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Automatisierte Generierung der Dokumentation aus Konfigurationsdateien (z.B. Sigma Rules)."
                     },
                     {
-                      "id": "DET.1.1.1-m5_custom_asm",
+                      "id": "_609e4af3-91aa-47e9-a293-a6d4ec446ae2-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der CI-Pipeline auf automatische Doku-Builds. Check: 'git log -p docs/'."
                     }
@@ -1049,14 +1049,14 @@
           ]
         },
         {
-          "control-id": "DET.1.1.2",
+          "control-id": "_e77e84bc-da99-4a39-97da-41393c6422ac",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DET.1.1.2_stm",
+              "by-id": "_e77e84bc-da99-4a39-97da-41393c6422ac_smt",
               "parts": [
                 {
-                  "id": "DET.1.1.2-m1_custom",
+                  "id": "_e77e84bc-da99-4a39-97da-41393c6422ac-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1077,19 +1077,19 @@
                   "prose": "Aufgaben werden bei Bedarf spontan zugewiesen.",
                   "parts": [
                     {
-                      "id": "DET.1.1.2-m1_custom_gdn",
+                      "id": "_e77e84bc-da99-4a39-97da-41393c6422ac-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Keine festen Verantwortlichkeiten für Detektionsaufgaben."
                     },
                     {
-                      "id": "DET.1.1.2-m1_custom_asm",
+                      "id": "_e77e84bc-da99-4a39-97da-41393c6422ac-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung der IT-Mitarbeiter nach ihren aktuellen Aufgaben zur Detektion."
                     }
                   ]
                 },
                 {
-                  "id": "DET.1.1.2-m2_custom",
+                  "id": "_e77e84bc-da99-4a39-97da-41393c6422ac-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1110,19 +1110,19 @@
                   "prose": "Aufgaben sind groben Rollen zugeordnet, aber nicht individuell fixiert.",
                   "parts": [
                     {
-                      "id": "DET.1.1.2-m2_custom_gdn",
+                      "id": "_e77e84bc-da99-4a39-97da-41393c6422ac-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Es gibt eine generelle Zuweisung, wer für Monitoring zuständig ist."
                     },
                     {
-                      "id": "DET.1.1.2-m2_custom_asm",
+                      "id": "_e77e84bc-da99-4a39-97da-41393c6422ac-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in ein Organigramm oder eine einfache Aufgabenliste."
                     }
                   ]
                 },
                 {
-                  "id": "DET.1.1.2-m3_custom",
+                  "id": "_e77e84bc-da99-4a39-97da-41393c6422ac-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1140,22 +1140,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Detektion MUSS die mit den Verfahren und Regelungen verbundenen Aufgaben {{ insert: param, det.1.1.2-prm1 }} zuweisen.",
+                  "prose": "Detektion MUSS die mit den Verfahren und Regelungen verbundenen Aufgaben {{ insert: param, _d9cc2f23-3ab3-47d0-97c1-cbfbbae060b6 }} zuweisen.",
                   "parts": [
                     {
-                      "id": "DET.1.1.2-m3_custom_gdn",
+                      "id": "_e77e84bc-da99-4a39-97da-41393c6422ac-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Zuweisung der Detektionsaufgaben gemäß den definierten Parametern an spezifische Rollen."
                     },
                     {
-                      "id": "DET.1.1.2-m3_custom_asm",
+                      "id": "_e77e84bc-da99-4a39-97da-41393c6422ac-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der Rollenbeschreibungen mit der Aufgabenmatrix."
                     }
                   ]
                 },
                 {
-                  "id": "DET.1.1.2-m4_custom",
+                  "id": "_e77e84bc-da99-4a39-97da-41393c6422ac-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1176,12 +1176,12 @@
                   "prose": "Aufgaben sind in einem Ticketsystem mit klaren SLAs hinterlegt.",
                   "parts": [
                     {
-                      "id": "DET.1.1.2-m4_custom_gdn",
+                      "id": "_e77e84bc-da99-4a39-97da-41393c6422ac-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Automatisierte Zuweisung von Detektions-Events an Bearbeiter."
                     },
                     {
-                      "id": "DET.1.1.2-m4_custom_asm",
+                      "id": "_e77e84bc-da99-4a39-97da-41393c6422ac-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Ticket-Historie. Check: 'jira-cli issue list --project SEC'."
                     }
@@ -1203,14 +1203,14 @@
           ]
         },
         {
-          "control-id": "DET.1.2",
+          "control-id": "_9801627a-0646-41fe-81d8-945e7b58da50",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DET.1.2_stm",
+              "by-id": "_9801627a-0646-41fe-81d8-945e7b58da50_smt",
               "parts": [
                 {
-                  "id": "DET.1.2-m1_custom",
+                  "id": "_9801627a-0646-41fe-81d8-945e7b58da50-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1231,19 +1231,19 @@
                   "prose": "Prüfung findet nur bei schweren Störungen statt.",
                   "parts": [
                     {
-                      "id": "DET.1.2-m1_custom_gdn",
+                      "id": "_9801627a-0646-41fe-81d8-945e7b58da50-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Kein geplanter Review-Prozess für Detektionsregeln."
                     },
                     {
-                      "id": "DET.1.2-m1_custom_asm",
+                      "id": "_9801627a-0646-41fe-81d8-945e7b58da50-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung, ob in der Vergangenheit Anpassungen dokumentiert wurden."
                     }
                   ]
                 },
                 {
-                  "id": "DET.1.2-m2_custom",
+                  "id": "_9801627a-0646-41fe-81d8-945e7b58da50-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1264,19 +1264,19 @@
                   "prose": "Unregelmäßige manuelle Durchsicht der Regelungen.",
                   "parts": [
                     {
-                      "id": "DET.1.2-m2_custom_gdn",
+                      "id": "_9801627a-0646-41fe-81d8-945e7b58da50-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Regelungen werden gelegentlich auf Aktualität geprüft."
                     },
                     {
-                      "id": "DET.1.2-m2_custom_asm",
+                      "id": "_9801627a-0646-41fe-81d8-945e7b58da50-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in Protokolle der letzten (unregelmäßigen) Revision."
                     }
                   ]
                 },
                 {
-                  "id": "DET.1.2-m3_custom",
+                  "id": "_9801627a-0646-41fe-81d8-945e7b58da50-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1294,22 +1294,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Detektion MUSS die Verfahren und Regelungen {{ insert: param, det.1.2-prm1 }} und anlassbezogen auf Aktualität überprüfen.",
+                  "prose": "Detektion MUSS die Verfahren und Regelungen {{ insert: param, _95b2686e-9947-4c39-b082-b31d4fb60803 }} und anlassbezogen auf Aktualität überprüfen.",
                   "parts": [
                     {
-                      "id": "DET.1.2-m3_custom_gdn",
+                      "id": "_9801627a-0646-41fe-81d8-945e7b58da50-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Turnusmäßige und ereignisgesteuerte Überprüfung der Detektionsprozesse."
                     },
                     {
-                      "id": "DET.1.2-m3_custom_asm",
+                      "id": "_9801627a-0646-41fe-81d8-945e7b58da50-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der Prüfprotokolle mit dem festgelegten Intervall."
                     }
                   ]
                 },
                 {
-                  "id": "DET.1.2-m4_custom",
+                  "id": "_9801627a-0646-41fe-81d8-945e7b58da50-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1330,19 +1330,19 @@
                   "prose": "Prüfung beinhaltet Effektivitätsmessungen mittels Simulationen.",
                   "parts": [
                     {
-                      "id": "DET.1.2-m4_custom_gdn",
+                      "id": "_9801627a-0646-41fe-81d8-945e7b58da50-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Regelmäßige Breach-and-Attack Simulationen validieren die Regeln."
                     },
                     {
-                      "id": "DET.1.2-m4_custom_asm",
+                      "id": "_9801627a-0646-41fe-81d8-945e7b58da50-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Simulationsberichte. Check: 'grep \"success\" bas_report.log'."
                     }
                   ]
                 },
                 {
-                  "id": "DET.1.2-m5_custom",
+                  "id": "_9801627a-0646-41fe-81d8-945e7b58da50-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1363,12 +1363,12 @@
                   "prose": "Kontinuierliche, automatisierte Validierung der Detektionsqualität.",
                   "parts": [
                     {
-                      "id": "DET.1.2-m5_custom_gdn",
+                      "id": "_9801627a-0646-41fe-81d8-945e7b58da50-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Echtzeit-Metriken (MTTD) steuern den Review-Prozess automatisch."
                     },
                     {
-                      "id": "DET.1.2-m5_custom_asm",
+                      "id": "_9801627a-0646-41fe-81d8-945e7b58da50-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Audit des Dashboards für Detektionseffizienz. API-Check der Metriken."
                     }
@@ -1390,14 +1390,14 @@
           ]
         },
         {
-          "control-id": "DET.5.1",
+          "control-id": "_43918e89-a15c-490e-9cb5-94444c7e9299",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DET.5.1_stm",
+              "by-id": "_43918e89-a15c-490e-9cb5-94444c7e9299_smt",
               "parts": [
                 {
-                  "id": "DET.5.1-m1_custom",
+                  "id": "_43918e89-a15c-490e-9cb5-94444c7e9299-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1418,19 +1418,19 @@
                   "prose": "Schwachstellen werden sporadisch nach Bekanntwerden in Fachmedien gesucht.",
                   "parts": [
                     {
-                      "id": "DET.5.1-m1_custom_gdn",
+                      "id": "_43918e89-a15c-490e-9cb5-94444c7e9299-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Abonnieren Sie Security-Newsletter für Ihre Kernsysteme."
                     },
                     {
-                      "id": "DET.5.1-m1_custom_asm",
+                      "id": "_43918e89-a15c-490e-9cb5-94444c7e9299-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Nachweis: Liste der abonnierten Sicherheits-Mailinglisten."
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.1-m2_custom",
+                  "id": "_43918e89-a15c-490e-9cb5-94444c7e9299-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1451,19 +1451,19 @@
                   "prose": "Regelmäßige manuelle Prüfung der Asset-Bestände auf bekannte Schwachstellen.",
                   "parts": [
                     {
-                      "id": "DET.5.1-m2_custom_gdn",
+                      "id": "_43918e89-a15c-490e-9cb5-94444c7e9299-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie monatliche Abgleiche Ihrer Softwareliste mit CVE-Datenbanken durch."
                     },
                     {
-                      "id": "DET.5.1-m2_custom_asm",
+                      "id": "_43918e89-a15c-490e-9cb5-94444c7e9299-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Audit: Stichprobenartiger Abgleich installierter Softwareversionen gegen CVEs."
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.1-m3_custom",
+                  "id": "_43918e89-a15c-490e-9cb5-94444c7e9299-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1484,19 +1484,19 @@
                   "prose": "Detektion SOLLTE Verfahren und Regelungen zur Erkennung und Behandlung von Schwachstellen verankern.",
                   "parts": [
                     {
-                      "id": "DET.5.1-m3_custom_gdn",
+                      "id": "_43918e89-a15c-490e-9cb5-94444c7e9299-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Etablieren Sie einen formalen Prozess für das Vulnerability Management."
                     },
                     {
-                      "id": "DET.5.1-m3_custom_asm",
+                      "id": "_43918e89-a15c-490e-9cb5-94444c7e9299-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie das schriftliche Konzept zum Umgang mit Sicherheitslücken."
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.1-m4_custom",
+                  "id": "_43918e89-a15c-490e-9cb5-94444c7e9299-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1517,19 +1517,19 @@
                   "prose": "Automatisierte Schwachstellenscans sind in den IT-Betrieb integriert.",
                   "parts": [
                     {
-                      "id": "DET.5.1-m4_custom_gdn",
+                      "id": "_43918e89-a15c-490e-9cb5-94444c7e9299-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Setzen Sie Open-Source-Scanner ein, um wöchentlich das Netzwerk zu prüfen."
                     },
                     {
-                      "id": "DET.5.1-m4_custom_asm",
+                      "id": "_43918e89-a15c-490e-9cb5-94444c7e9299-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Check: `openvas-cli` Report der letzten 7 Tage einsehen."
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.1-m5_custom",
+                  "id": "_43918e89-a15c-490e-9cb5-94444c7e9299-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1550,12 +1550,12 @@
                   "prose": "Kontinuierliches Schwachstellenmanagement mit automatischer Risiko-Priorisierung.",
                   "parts": [
                     {
-                      "id": "DET.5.1-m5_custom_gdn",
+                      "id": "_43918e89-a15c-490e-9cb5-94444c7e9299-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integration von Agents auf allen Endpunkten für Echtzeit-Transparenz."
                     },
                     {
-                      "id": "DET.5.1-m5_custom_asm",
+                      "id": "_43918e89-a15c-490e-9cb5-94444c7e9299-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Audit: Zeitspanne von der Veröffentlichung einer Lücke bis zur Erkennung im System prüfen."
                     }
@@ -1589,14 +1589,14 @@
           ]
         },
         {
-          "control-id": "DET.5.2",
+          "control-id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DET.5.2_stm",
+              "by-id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79_smt",
               "parts": [
                 {
-                  "id": "DET.5.2-m1_custom",
+                  "id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1617,19 +1617,19 @@
                   "prose": "Gefundene Schwachstellen werden in Notizen oder E-Mails festgehalten.",
                   "parts": [
                     {
-                      "id": "DET.5.2-m1_custom_gdn",
+                      "id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Schreiben Sie sich auf, welche Systeme Lücken aufweisen."
                     },
                     {
-                      "id": "DET.5.2-m1_custom_asm",
+                      "id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Audit: Sichten von E-Mails zum Thema 'Vulnerability'."
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.2-m2_custom",
+                  "id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1650,19 +1650,19 @@
                   "prose": "Führen einer zentralen Tabelle (z.B. Excel) aller bekannten Schwachstellen.",
                   "parts": [
                     {
-                      "id": "DET.5.2-m2_custom_gdn",
+                      "id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Listen Sie Asset-Name, CVE-ID und geschätztes Risiko manuell auf."
                     },
                     {
-                      "id": "DET.5.2-m2_custom_asm",
+                      "id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Aktualität der Schwachstellen-Tabelle."
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.2-m3_custom",
+                  "id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1683,19 +1683,19 @@
                   "prose": "Detektion SOLLTE Schwachstellen bei Entdeckung inklusive betroffener Komponenten, Kritikalität und Status dokumentieren.",
                   "parts": [
                     {
-                      "id": "DET.5.2-m3_custom_gdn",
+                      "id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie ein strukturiertes Format zur Erfassung aller relevanten Schwachstellendaten."
                     },
                     {
-                      "id": "DET.5.2-m3_custom_asm",
+                      "id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in das Schwachstellenregister und Abgleich mit Asset-Daten."
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.2-m4_custom",
+                  "id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1716,19 +1716,19 @@
                   "prose": "Einsatz eines Datenbankgestützten Vulnerability Management Systems (VMS).",
                   "parts": [
                     {
-                      "id": "DET.5.2-m4_custom_gdn",
+                      "id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Verknüpfen Sie das Register mit einem Ticketsystem zur Nachverfolgung der Behebung."
                     },
                     {
-                      "id": "DET.5.2-m4_custom_asm",
+                      "id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Audit: Verfolgung einer Schwachstelle vom Scan bis zum 'Closed'-Ticket."
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.2-m5_custom",
+                  "id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1749,12 +1749,12 @@
                   "prose": "Voll integriertes Asset- und Schwachstellenregister mit Real-Time-Dashboard.",
                   "parts": [
                     {
-                      "id": "DET.5.2-m5_custom_gdn",
+                      "id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Automatischer Abgleich mit der CMDB für sofortige Impact-Analyse."
                     },
                     {
-                      "id": "DET.5.2-m5_custom_asm",
+                      "id": "_f7550d0a-cf51-4586-a4e8-0c3831a10a79-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Dashboard-Genauigkeit durch Vergleich mit einem frischen Scan."
                     }
@@ -1776,14 +1776,14 @@
           ]
         },
         {
-          "control-id": "DET.5.9",
+          "control-id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DET.5.9_stm",
+              "by-id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa_smt",
               "parts": [
                 {
-                  "id": "DET.5.9-m1_custom",
+                  "id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1804,19 +1804,19 @@
                   "prose": "Annahme von Meldungen über die allgemeine Kontakt-E-Mail.",
                   "parts": [
                     {
-                      "id": "DET.5.9-m1_custom_gdn",
+                      "id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Leiten Sie externe Security-Mails an die IT weiter."
                     },
                     {
-                      "id": "DET.5.9-m1_custom_asm",
+                      "id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung, ob Meldungen im Support-System ankommen."
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.9-m2_custom",
+                  "id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1837,19 +1837,19 @@
                   "prose": "Bereitstellung einer security@ E-Mail-Adresse.",
                   "parts": [
                     {
-                      "id": "DET.5.9-m2_custom_gdn",
+                      "id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Veröffentlichen Sie den Kontakt im Impressum."
                     },
                     {
-                      "id": "DET.5.9-m2_custom_asm",
+                      "id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Webseiten-Check auf Vorhandensein des Kontakts."
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.9-m3_custom",
+                  "id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1870,19 +1870,19 @@
                   "prose": "Detektion SOLLTE eine Vorgehensweise zur Entgegennahme und Behandlung von externen Schwachstellenmeldungen verankern.",
                   "parts": [
                     {
-                      "id": "DET.5.9-m3_custom_gdn",
+                      "id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie eine Richtlinie für Vulnerability Disclosure."
                     },
                     {
-                      "id": "DET.5.9-m3_custom_asm",
+                      "id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der Disclosure-Policy. `curl /.well-known/security.txt` "
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.9-m4_custom",
+                  "id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1903,19 +1903,19 @@
                   "prose": "Portal für Coordinated Vulnerability Disclosure (CVD).",
                   "parts": [
                     {
-                      "id": "DET.5.9-m4_custom_gdn",
+                      "id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Bieten Sie sichere Upload-Möglichkeiten für Reports an."
                     },
                     {
-                      "id": "DET.5.9-m4_custom_asm",
+                      "id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Test des Meldeportals auf Erreichbarkeit."
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.9-m5_custom",
+                  "id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1936,12 +1936,12 @@
                   "prose": "Betrieb eines Bug-Bounty-Programms mit festen SLAs.",
                   "parts": [
                     {
-                      "id": "DET.5.9-m5_custom_gdn",
+                      "id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Anreizsystem für ethische Hacker zur Meldung von Lücken."
                     },
                     {
-                      "id": "DET.5.9-m5_custom_asm",
+                      "id": "_cb35b6b0-15c3-488f-8759-ad66fe4883fa-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Statistik der behobenen Meldungen prüfen."
                     }
@@ -2023,14 +2023,14 @@
           ]
         },
         {
-          "control-id": "DET.5.9.1",
+          "control-id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DET.5.9.1_stm",
+              "by-id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de_smt",
               "parts": [
                 {
-                  "id": "DET.5.9.1-m1_custom",
+                  "id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2051,19 +2051,19 @@
                   "prose": "Meldungen über Schwachstellen werden sporadisch und formlos entgegengenommen.",
                   "parts": [
                     {
-                      "id": "DET.5.9.1-m1_custom_gdn",
+                      "id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Sicherstellen, dass eine Kontaktmöglichkeit für externe Sicherheitsforscher existiert."
                     },
                     {
-                      "id": "DET.5.9.1-m1_custom_asm",
+                      "id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Website auf ein Impressum oder eine Kontakt-E-Mail für Sicherheitsfragen."
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.9.1-m2_custom",
+                  "id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2084,19 +2084,19 @@
                   "prose": "Ein Vulnerability Disclosure Policy (VDP) ist veröffentlicht, ohne finanzielle Anreize.",
                   "parts": [
                     {
-                      "id": "DET.5.9.1-m2_custom_gdn",
+                      "id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Richtlinie zur Meldung von Schwachstellen auf der Webseite bereitstellen."
                     },
                     {
-                      "id": "DET.5.9.1-m2_custom_asm",
+                      "id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen, ob die VDP-Datei unter /.well-known/security.txt erreichbar ist."
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.9.1-m3_custom",
+                  "id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2117,19 +2117,19 @@
                   "prose": "Detektion KANN ein Bonusprogramm für externe Schwachstellenmeldungen verankern.",
                   "parts": [
                     {
-                      "id": "DET.5.9.1-m3_custom_gdn",
+                      "id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Einführung eines formalen Programms zur Belohnung von Schwachstellenmeldungen."
                     },
                     {
-                      "id": "DET.5.9.1-m3_custom_asm",
+                      "id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Nachweis der Richtlinie für das Bonusprogramm und Dokumentation der Bearbeitungsprozesse."
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.9.1-m4_custom",
+                  "id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2150,19 +2150,19 @@
                   "prose": "Ein aktives Bug-Bounty-Programm mit definiertem Budget und SLA ist etabliert.",
                   "parts": [
                     {
-                      "id": "DET.5.9.1-m4_custom_gdn",
+                      "id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung einer Plattform zur Verwaltung von Meldungen und Auszahlungen."
                     },
                     {
-                      "id": "DET.5.9.1-m4_custom_asm",
+                      "id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in die Plattform-Statistiken und Prüfung der Einhaltung von Reaktionszeiten."
                     }
                   ]
                 },
                 {
-                  "id": "DET.5.9.1-m5_custom",
+                  "id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2183,12 +2183,12 @@
                   "prose": "Integration des Bonusprogramms in den DevSecOps-Zyklus mit automatischer Triage.",
                   "parts": [
                     {
-                      "id": "DET.5.9.1-m5_custom_gdn",
+                      "id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Meldungen werden direkt in das Issue-Tracking-System überführt und priorisiert."
                     },
                     {
-                      "id": "DET.5.9.1-m5_custom_asm",
+                      "id": "_aeb9f98e-0aad-44c1-8ab1-2f7276e387de-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Audit des Workflows von der Meldung bis zum Patch-Deployment via API-Logs."
                     }
@@ -2240,14 +2240,14 @@
           ]
         },
         {
-          "control-id": "PERF.4.1.5",
+          "control-id": "_85b88ff7-5d53-43cc-b824-2b55d6635386",
           "adds": [
             {
               "position": "ending",
-              "by-id": "PERF.4.1.5_stm",
+              "by-id": "_85b88ff7-5d53-43cc-b824-2b55d6635386_smt",
               "parts": [
                 {
-                  "id": "PERF.4.1.5-m1_custom",
+                  "id": "_85b88ff7-5d53-43cc-b824-2b55d6635386-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2268,19 +2268,19 @@
                   "prose": "Maßnahmen werden nur bei offensichtlichem Versagen hinterfragt.",
                   "parts": [
                     {
-                      "id": "PERF.4.1.5-m1_custom_gdn",
+                      "id": "_85b88ff7-5d53-43cc-b824-2b55d6635386-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Reaktive Prüfung der Angemessenheit."
                     },
                     {
-                      "id": "PERF.4.1.5-m1_custom_asm",
+                      "id": "_85b88ff7-5d53-43cc-b824-2b55d6635386-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung zur Wirksamkeitsprüfung nach Vorfällen."
                     }
                   ]
                 },
                 {
-                  "id": "PERF.4.1.5-m2_custom",
+                  "id": "_85b88ff7-5d53-43cc-b824-2b55d6635386-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2301,19 +2301,19 @@
                   "prose": "Es erfolgt eine jährliche Bestätigung, dass Maßnahmen 'grundsätzlich okay' sind.",
                   "parts": [
                     {
-                      "id": "PERF.4.1.5-m2_custom_gdn",
+                      "id": "_85b88ff7-5d53-43cc-b824-2b55d6635386-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Pauschale Bewertung ohne Einzelprüfung."
                     },
                     {
-                      "id": "PERF.4.1.5-m2_custom_asm",
+                      "id": "_85b88ff7-5d53-43cc-b824-2b55d6635386-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in die jährliche Pauschalbestätigung."
                     }
                   ]
                 },
                 {
-                  "id": "PERF.4.1.5-m3_custom",
+                  "id": "_85b88ff7-5d53-43cc-b824-2b55d6635386-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2334,19 +2334,19 @@
                   "prose": "Monitoring-Evaluation SOLLTE eine Evaluation der Eignung umgesetzter Sicherheitsmaßnahmen zur Erreichung der Sicherheitsziele oder ob Maßnahmen geändert oder ergänzt werden müssen als Ergebnis der Überprüfung in einem Managementbericht dokumentieren.",
                   "parts": [
                     {
-                      "id": "PERF.4.1.5-m3_custom_gdn",
+                      "id": "_85b88ff7-5d53-43cc-b824-2b55d6635386-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Bewerten Sie jede Maßnahme gegen die definierten Schutzziele C-I-A."
                     },
                     {
-                      "id": "PERF.4.1.5-m3_custom_asm",
+                      "id": "_85b88ff7-5d53-43cc-b824-2b55d6635386-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Eignungsmatrix im Managementbericht."
                     }
                   ]
                 },
                 {
-                  "id": "PERF.4.1.5-m4_custom",
+                  "id": "_85b88ff7-5d53-43cc-b824-2b55d6635386-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2367,19 +2367,19 @@
                   "prose": "Die Evaluation nutzt Wirksamkeitsmetriken (Key Effectiveness Indicators), um Maßnahmen objektiv zu bewerten.",
                   "parts": [
                     {
-                      "id": "PERF.4.1.5-m4_custom_gdn",
+                      "id": "_85b88ff7-5d53-43cc-b824-2b55d6635386-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Definition von Messgrößen für jede Sicherheitsmaßnahme."
                     },
                     {
-                      "id": "PERF.4.1.5-m4_custom_asm",
+                      "id": "_85b88ff7-5d53-43cc-b824-2b55d6635386-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der Metriken mit den Evaluationsergebnissen."
                     }
                   ]
                 },
                 {
-                  "id": "PERF.4.1.5-m5_custom",
+                  "id": "_85b88ff7-5d53-43cc-b824-2b55d6635386-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2400,12 +2400,12 @@
                   "prose": "Automatisierte Continuous-Security-Testing-Systeme liefern Daten zur tatsächlichen Wirksamkeit für die Evaluation.",
                   "parts": [
                     {
-                      "id": "PERF.4.1.5-m5_custom_gdn",
+                      "id": "_85b88ff7-5d53-43cc-b824-2b55d6635386-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Breach-and-Attack-Simulation (BAS) Tools (Open Source)."
                     },
                     {
-                      "id": "PERF.4.1.5-m5_custom_asm",
+                      "id": "_85b88ff7-5d53-43cc-b824-2b55d6635386-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Simulationsberichte; `cat /var/log/bas_results.json`."
                     }
