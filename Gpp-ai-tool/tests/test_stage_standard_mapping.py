@@ -536,3 +536,12 @@ async def test_soft_pass_adds_partial_matches_only_in_scope_and_marks_them(tmp_p
     again = SoftClient(reject=[target])
     await _run(tmp_path, again, check_mode="quick", work_dir=tmp_path / "w2", soft_scope=[control])
     assert again.calls == []                                                          # fully resumable
+
+
+def test_filter_maker_response_accepts_label_of_requested_control():
+    uid = "_80351189-6ffc-495e-a995-6219b9704724"
+    answered, missing, _ = stage.filter_maker_response(
+        {"ergebnisse": [{"control_id": "GC.1.1", "treffer": [{"id": "A.5.1", "begruendung": "b"}]}]},
+        "control_id", [uid], {"a.5.1": "A.5.1"}, {uid: "GC.1.1"},
+    )
+    assert missing == [] and answered[uid] == [{"id": "A.5.1", "begruendung": "b"}]
