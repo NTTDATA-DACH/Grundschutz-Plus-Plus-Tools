@@ -23,7 +23,7 @@ ABGLEICH = {"ed23_baustein_abgleich": {"meta": {"version": "2026-10-18", "ng_bau
 
 
 def test_builder_groups_marks_and_formats_controls():
-    doc = st.build_ng_katalog(ABGLEICH, BD, {"ASST.3.1": "Inventar"}, "erhöht", "2026-01-01T00:00:00Z")
+    doc = st.build_ng_katalog(ABGLEICH, BD, {"ASST.3.1": "ASST.3.1 Inventar"}, "erhöht", "2026-01-01T00:00:00Z")
     cat = doc["catalog"]
     assert cat["metadata"]["title"].startswith("NG Ergänzungskatalog") and cat["metadata"]["oscal-version"] == "1.2.2"
     assert [l["id"] for l in cat["groups"]] == ["APP", "SYS"]
@@ -40,9 +40,10 @@ def test_builder_groups_marks_and_formats_controls():
     assert props["checker"]["ns"] == ED23_BAUSTEIN_NS and props["checker"]["value"] in ("bestaetigt", "fraglich", "nicht geprüft")
     assert "remarks" not in c  # OSCAL 1.2.2: a control has no remarks; the checker text is a prop
     stm = c["parts"][0]
-    assert stm["id"] == "NG-SYS.1.1.A9_stm" and {p["name"]: p["value"] for p in stm["props"]} == {
+    assert stm["id"] == "NG-SYS.1.1.A9_smt" and {p["name"]: p["value"] for p in stm["props"]} == {
         "target_object_categories": "IT-Systeme", "modal_verb": "MUSS"}
-    assert c["links"][0]["href"].endswith("#ASST.3.1") and "Inventar" in c["links"][0]["text"]
+    assert c["links"][0]["href"].endswith("#ASST.3.1")
+    assert c["links"][0]["text"] == "ASST.3.1 Inventar (Anwenderkatalog Grundschutz++)"
     ki = app["controls"][0]
     assert {p["name"]: p["value"] for p in ki["props"]}["sec_level"] == "erhöht"
     assert [p["name"] for p in ki["parts"][0]["props"]] == ["modal_verb"]  # no categories for a process practice

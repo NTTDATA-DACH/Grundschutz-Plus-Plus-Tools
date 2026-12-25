@@ -171,7 +171,8 @@ def _render_controls_table(control_ids: list, gpp_controls_lookup: dict) -> str:
         data = gpp_controls_lookup.get(ctrl_id, {})
         title = (data.get("title", "") or "").replace("\n", " ")
         prose = (data.get("prose", "") or "").replace("\n", " ")
-        rows.append(f"| {ctrl_id} | {title} | {prose} |")
+        # The readable label (`GC.1.1`); the catalog id is `_<uuid>` since SdT 6d4a2b8.
+        rows.append(f"| {data.get('label') or ctrl_id} | {title} | {prose} |")
     return header + "\n".join(rows)
 
 
@@ -213,8 +214,8 @@ async def generate_maturity_blocks(
     by_id = {normalize_id(item["id"]): item for res in results for item in res if isinstance(item, dict) and "id" in item}
     blocks: Dict[str, Dict[str, Any]] = {}
     for cid in control_ids:
-        data = by_id.get(normalize_id(cid))
         meta = gpp_controls_lookup.get(cid, {})
+        data = by_id.get(normalize_id(cid)) or by_id.get(normalize_id(meta.get("label") or cid))
         if not data:
             logger.warning(f"No maturity data for control {cid} in Baustein {baustein_id}")
             continue
@@ -376,7 +377,9 @@ def herkunft_remark(z: Dict[str, Any]) -> str:
 
 
 def build_merge_groups(baustein_id: str, ordered: List[Dict[str, Any]], abgleich: Dict[str, Any],
-                       first: Dict[str, str], by_anf: Dict[str, List[str]]) -> List[Dict[str, Any]]:
+                       first: Dict[str, str], by_anf: Dict[str, List[str]],
+                       labels: Optional[Dict[str, str]] = None) -> List[Dict[str, Any]]:
+    labels = labels or {}
     levels: Dict[str, Dict[str, Any]] = {}
     for rec in ordered:
         level = rec.get("level") if rec.get("level") in LEVEL_ORDER else "X"
@@ -414,7 +417,7 @@ def build_merge_groups(baustein_id: str, ordered: List[Dict[str, Any]], abgleich
         if own:
             group["insert-controls"] = [{"include-controls": [{"with-ids": own}]}]
         if elsewhere:
-            group["links"] = [{"href": f"#{cid}", "rel": "related", "text": f"{cid} steht unter {first[cid]}"}
+            group["links"] = [{"href": f"#{cid}", "rel": "related", "text": f"{labels.get(cid, cid)} steht unter {first[cid]}"}
                               for cid in elsewhere]
         if not own and not elsewhere:
             if has_unapproved_ki_proposals(entry):
@@ -451,7 +454,9 @@ def build_profile(ctx: Dict[str, Any], variant: str, maturity: Optional[Dict[str
     bid, btitle, zo = ctx["baustein_id"], ctx["baustein_title"], ctx["zielobjekt_name"]
     is_ng = ctx["herkunft"] == "NG"
     first, by_anf, provenance = control_placement(ctx["ordered"], ctx["abgleich"])
-    gpp_ids = sorted(cid for cid in first if not cid.startswith("NG-"))
+    # Catalog ids are `_<uuid>` since SdT 6d4a2b8: order by the readable label, not the uuid.
+    labels = ctx.get("labels") or {}
+    gpp_ids = sorted((cid for cid in first if not cid.startswith("NG-")), key=lambda c: (labels.get(c, c), c))
     ng_ids = sorted(cid for cid in first if cid.startswith("NG-"))
     title = f"{'NG ' if is_ng else ''}{bid} – {btitle} ({zo})" + (" – Enhanced (ED2023)" if variant == "enhanced" else "")
     schicht = "prozess" if bid.split(".")[0] in PROZESSBAUSTEINE_LAYERS else "system"
@@ -487,7 +492,7 @@ def build_profile(ctx: Dict[str, Any], variant: str, maturity: Optional[Dict[str
         "imports": [{"href": pinned_catalog_import_href(), "include-controls": [{"with-ids": gpp_ids}]}],
         "merge": {
             "combine": {"method": "use-first"},
-            "custom": {"groups": build_merge_groups(bid, ctx["ordered"], ctx["abgleich"], first, by_anf)},
+            "custom": {"groups": build_merge_groups(bid, ctx["ordered"], ctx["abgleich"], first, by_anf, labels)},
         },
         "back-matter": {"resources": [pinned_catalog_resource(), pinned_ed23_catalog_resource()]},
     }
@@ -620,6 +625,7 @@ async def run_stage_ED23_profiles_enhanced():
             "baustein_id": baustein_id, "baustein_title": baustein["title"], "zielobjekt_name": zo_name,
             "herkunft": herkunft, "ordered": ordered, "abgleich": abgleich, "version": version,
             "ng_sha256": ng_sha, "ng_total": ng_total, "ng_title": ng_title,
+            "labels": {cid: meta.get("label") or cid for cid, meta in gpp_controls_lookup.items()},
         }
         stem = profile_file_stem(zo_name, baustein_id, baustein["title"], herkunft == "NG")
         for variant, suffix in (("plain", ".json"), ("enhanced", "_enhanced.json")):

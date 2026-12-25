@@ -4,13 +4,15 @@ import asyncio
 from pipeline.stage_base_process_enhanced import run_stage_base_process_enhanced
 
 class TestStageBaseProcessEnhanced(unittest.IsolatedAsyncioTestCase):
+    @patch('pipeline.stage_base_process_enhanced.save_maturity_cache')
+    @patch('pipeline.stage_base_process_enhanced.load_maturity_cache', return_value={"_meta": {}})
     @patch('pipeline.stage_base_process_enhanced.create_dir_if_not_exists')
     @patch('pipeline.stage_base_process_enhanced.read_json_file')
     @patch('pipeline.stage_base_process_enhanced.os.listdir')
     @patch('pipeline.stage_base_process_enhanced.generate_enhanced_profile')
     @patch('pipeline.stage_base_process_enhanced.extract_all_gpp_controls')
     @patch('pipeline.stage_base_process_enhanced.AiClient')
-    async def test_run_stage_base_process_enhanced(self, mock_ai_client, mock_extract, mock_generate, mock_listdir, mock_read_json, mock_create_dir):
+    async def test_run_stage_base_process_enhanced(self, mock_ai_client, mock_extract, mock_generate, mock_listdir, mock_read_json, mock_create_dir, _mock_load_cache, _mock_save_cache):
         # Setup mocks
         mock_read_json.side_effect = [
             {"catalog": {"groups": []}}, # GPP_KOMPENDIUM_JSON_PATH

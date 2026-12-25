@@ -129,7 +129,8 @@ def _render_controls_table(control_ids: list, gpp_controls_lookup: dict) -> str:
         data = gpp_controls_lookup.get(ctrl_id, {})
         title = (data.get("title", "") or "").replace("\n", " ")
         prose = (data.get("prose", "") or "").replace("\n", " ")
-        rows.append(f"| {ctrl_id} | {title} | {prose} |")
+        # The readable label (`GC.1.1`); the catalog id is `_<uuid>` since SdT 6d4a2b8.
+        rows.append(f"| {data.get('label') or ctrl_id} | {title} | {prose} |")
     return header + "\n".join(rows)
 
 
@@ -223,7 +224,8 @@ async def generate_enhanced_profile_data(
         if gpp_control_id in cached_adds:
             alters.append({"control-id": gpp_control_id, "adds": [cached_adds[gpp_control_id]]})
             continue
-        generated_data = ai_results_map.get(normalize_id(gpp_control_id))
+        label = gpp_controls_lookup.get(gpp_control_id, {}).get("label") or gpp_control_id
+        generated_data = ai_results_map.get(normalize_id(gpp_control_id)) or ai_results_map.get(normalize_id(label))
         if not generated_data:
             logger.warning(f"No AI generated data for control {gpp_control_id} in Baustein {baustein_id}")
             continue

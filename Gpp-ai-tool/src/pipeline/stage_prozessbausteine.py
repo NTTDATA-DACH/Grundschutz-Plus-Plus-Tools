@@ -37,7 +37,7 @@ from typing import Any, Dict, List, Tuple
 from config import app_config
 from clients.ai_client import AiClient
 from utils.data_loader import load_json_file, save_json_file
-from utils.oscal_utils import extract_all_gpp_controls, normalize_id
+from utils.oscal_utils import extract_all_gpp_controls, gpp_id_lookup, normalize_id
 from utils.ed23_xml import fetch_official_xml, load_official_xml
 # Reused from the sibling ED2023 stage: display-label builder and the crash-safe
 # checkpoint writer. Duplicating either would risk them drifting apart.
@@ -82,17 +82,17 @@ def collect_prozess_anforderungen(official: Dict[str, Any]) -> List[Dict[str, st
 def build_gpp_corpus(gpp_catalog: Dict[str, Any]) -> Tuple[str, Dict[str, str]]:
     """Renders the G++ catalog as an `id | title | prose` corpus plus a normalized-id lookup.
 
-    The lookup maps `normalize_id(id) → canonical id` so IDs the model returns in a different
-    case or with stray whitespace still validate, while anything not in the catalog is dropped.
+    The corpus shows the readable label (`GC.1.1`; the catalog id is `_<uuid>` since SdT
+    6d4a2b8). The lookup maps `normalize_id(label or id) → canonical id` so IDs the model
+    returns in a different case or with stray whitespace still validate, while anything not
+    in the catalog is dropped.
     """
     controls = extract_all_gpp_controls(gpp_catalog)
     lines = []
-    lookup: Dict[str, str] = {}
     for cid, data in controls.items():
         prose = (data.get("prose", "") or "").replace("\n", " ").strip()
-        lines.append(f"{cid} | {data.get('title', '')} | {prose}")
-        lookup[normalize_id(cid)] = cid
-    return "\n".join(lines), lookup
+        lines.append(f"{data.get('label') or cid} | {data.get('title', '')} | {prose}")
+    return "\n".join(lines), gpp_id_lookup(controls)
 
 
 def _chunk_text(chunk: List[Dict[str, str]]) -> str:

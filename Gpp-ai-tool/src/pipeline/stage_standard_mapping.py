@@ -454,7 +454,7 @@ def _clip(text: str, limit: int) -> str:
 
 def gpp_corpus_text(gpp: Dict[str, Dict[str, str]]) -> str:
     return "\n".join(
-        f"{cid} | {c.get('praktik', '')} | {c.get('title', '')} | {' '.join(c.get('prose', '').split()).strip()}"
+        f"{c.get('label') or cid} | {c.get('praktik', '')} | {c.get('title', '')} | {' '.join(c.get('prose', '').split()).strip()}"
         for cid, c in gpp.items()
     )
 
@@ -474,7 +474,7 @@ def target_block(target: TargetControl) -> str:
 
 def control_block(cid: str, control: Dict[str, str]) -> str:
     return (
-        f"GS++-Control {cid} — {control.get('title', '')} (Praktik \"{control.get('praktik', '')}\")\n"
+        f"GS++-Control {control.get('label') or cid} — {control.get('title', '')} (Praktik \"{control.get('praktik', '')}\")\n"
         f"Anforderungstext: {control.get('prose', '')}\n"
         f"Erläuterung: {control.get('guidance') or '(keine)'}\n"
         f"Nachbar-Maßnahmen derselben Praktik (Negativkontext):\n{control.get('siblings') or '(keine)'}"
@@ -575,16 +575,19 @@ def _unit_key(prefix: str, *parts: Any) -> str:
 
 def filter_maker_response(
     response: Any, id_key: str, requested: Sequence[str], valid_other: Dict[str, str],
+    labels: Optional[Dict[str, str]] = None,
 ) -> Tuple[Dict[str, List[Dict[str, str]]], List[str], int]:
     """Deterministic ID filter of one maker response.
 
     Keeps a result block only for a requested id and a hit only if its id is one of the ids
     the model was sent (`valid_other`: casefolded id -> canonical id). Returns
     `{requested id: [{id, begruendung}]}`, the requested ids the model did not answer, and
-    the number of discarded (invented or unknown) ids.
+    the number of discarded (invented or unknown) ids. `labels` (id -> readable label) lets
+    a block name a requested GS++ control by the label shown in the prompt.
     """
     answered: Dict[str, List[Dict[str, str]]] = {}
-    wanted = {r.casefold(): r for r in requested}
+    wanted = {(labels or {}).get(r, r).casefold(): r for r in requested}
+    wanted.update({r.casefold(): r for r in requested})
     discarded = 0
     for block in (response or {}).get("ergebnisse") or []:
         if not isinstance(block, dict):
@@ -732,7 +735,10 @@ async def run_target_mapping(
     gpp_ids = list(gpp)[:limit] if limit else list(gpp)
     target_ids = [t.id for t in targets][:limit] if limit else [t.id for t in targets]
     valid_targets = {t.id.casefold(): t.id for t in targets}
-    valid_gpp = {cid.casefold(): cid for cid in gpp}
+    # GS++ controls are shown by readable label (`GC.1.1`; ids are `_<uuid>` since SdT 6d4a2b8).
+    gpp_labels = {cid: c.get("label") or cid for cid, c in gpp.items()}
+    valid_gpp = {label.casefold(): cid for cid, label in gpp_labels.items()}
+    valid_gpp.update({cid.casefold(): cid for cid in gpp})
     leak_index = build_leak_index(iso_corpus_texts or []) if spec.check_iso_leak else set()
     if spec.check_iso_leak and not leak_index:
         logger.info(f"[{target_key}] kein lokaler Normtext: Zielkorpus sind die eigenen Beschreibungen, "
@@ -772,7 +778,8 @@ async def run_target_mapping(
             prompt = (f"Ordne die folgenden {len(batch)} GS++-Controls zu.\n\n"
                       + batch_controls_block([(cid, gpp[cid]) for cid in batch]))
             response = await ask(prompt, MAKER_GPP_SCHEMA, f"1a-{batch[0]}..{batch[-1]}", prompts["maker_gpp"], "worker")
-            answered, missing, discarded = filter_maker_response(response, "control_id", batch, valid_targets)
+            answered, missing, discarded = filter_maker_response(response, "control_id", batch, valid_targets,
+                                                                 gpp_labels)
             if missing:
                 raise ValueError(f"Antwort ohne Ergebnis für {missing}")
             await stores["maker_gpp"].put(key, {"ids": batch, "treffer": answered, "verworfene_ids": discarded,
@@ -890,7 +897,7 @@ async def run_target_mapping(
                             parts.append("=== " + control_block(gpp_id, gpp[gpp_id]))
                             last = gpp_id
                         target = by_target[cand["target_id"]]
-                        parts.append(f"[K{n}] zu {gpp_id}: {target.display_id} | {target.label}\n"
+                        parts.append(f"[K{n}] zu {gpp_labels[gpp_id]}: {target.display_id} | {target.label}\n"
                                      f"{_clip(target.statement, QUICK_STATEMENT_CHARS)}")
                     calls["n"] += 1
                     response = await client().generate_validated_json_response(
@@ -945,7 +952,9 @@ async def run_target_mapping(
                             "direction": cand["direction"], "begruendung": remark, "check_status": status})
         # --- soft pass (--soft): partial matches for the controls in scope ------------------
         if soft_scope is not None and check_mode == "quick":
-            scope = set(gpp) if soft_scope == "all" else {c for c in soft_scope if c in gpp}
+            by_label = {label: cid for cid, label in gpp_labels.items()}
+            scope = set(gpp) if soft_scope == "all" else {
+                by_label.get(c, c) for c in soft_scope if by_label.get(c, c) in gpp}
             published = {(p["gpp_id"], p["target_id"]) for p in pairs_u}
             # 1. candidate search once more for scope controls that have no candidate at all
             store_m = UnitStore(run_dir / "soft_maker.jsonl")
@@ -959,7 +968,8 @@ async def run_target_mapping(
                     prompt = (SOFT_MAKER_HINT + f"\n\nOrdne die folgenden {len(batch)} GS++-Controls zu.\n\n"
                               + batch_controls_block([(cid, gpp[cid]) for cid in batch]))
                     response = await ask(prompt, MAKER_GPP_SCHEMA, f"s1-{batch[0]}..{batch[-1]}", prompts["maker_gpp"], "worker")
-                    answered, missing, _discarded = filter_maker_response(response, "control_id", batch, valid_targets)
+                    answered, missing, _discarded = filter_maker_response(response, "control_id", batch,
+                                                                          valid_targets, gpp_labels)
                     if missing:
                         raise ValueError(f"Antwort ohne Ergebnis für {missing}")
                     await store_m.put(key, {"ids": batch, "treffer": answered})

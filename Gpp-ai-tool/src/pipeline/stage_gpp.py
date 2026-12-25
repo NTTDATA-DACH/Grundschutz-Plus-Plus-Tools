@@ -11,6 +11,7 @@ from config import app_config
 from constants import GPP_KOMPENDIUM_JSON_PATH, GPP_CATALOG_PIN_SHA256, ZIELOBJEKTKATEGORIEN_CSV_PATH, ZIELOBJEKT_CONTROLS_JSON_PATH
 from utils.data_loader import load_json_file, save_json_file, load_zielobjekte_csv, zielobjekt_row_name
 from utils.file_utils import json_mapping_is_populated
+from utils.oscal_utils import control_label
 
 logger = logging.getLogger(__name__)
 
@@ -18,7 +19,8 @@ logger = logging.getLogger(__name__)
 # und Risikomanagement (RISK) haben per Definition keine Zielobjektkategorien:
 # alle ihre Controls — auch SOLLTE wie VRB.6.2, VRB.7.1, GC.3.1.2, PERF.2.1 —
 # gehoeren in das Methodik-Profil und nicht in optionale Praktik-Prozesse.
-METHODIK_PRACTICE_PREFIXES = frozenset({"GC", "STM", "UMS", "VRB", "PERF", "RISK"})
+# Seit SdT 6d4a2b8 ist RISK im Risikomanagement-Katalog in RRM/RBU/RBT/RUDK aufgeteilt.
+METHODIK_PRACTICE_PREFIXES = frozenset({"GC", "STM", "UMS", "VRB", "PERF", "RISK", "RRM", "RBU", "RBT", "RUDK"})
 METHODIK_CONTROL_CLASSES = frozenset({
     "BSI-Methodik-Grundschutz-plus-plus",
     "BSI-Anforderungen-zum-Risikomanagement",
@@ -68,8 +70,10 @@ def _process_control(control: Dict[str, Any]) -> Optional[Tuple[List[str], str, 
     if target_obj_val:
         keys = [k.strip() for k in target_obj_val.split(',')]
     else:
-        control_id = control.get("id", "")
-        prefix = control_id.split('.')[0] if '.' in control_id else "GENERAL"
+        # The practice prefix comes from the readable label (`GC.1.1`); since SdT 6d4a2b8
+        # the control id is `_<uuid>` and carries no prefix.
+        label = control_label(control)
+        prefix = label.split('.')[0] if '.' in label else "GENERAL"
         control_class = control.get("class", "")
         if (
             modal_verb == "MUSS"

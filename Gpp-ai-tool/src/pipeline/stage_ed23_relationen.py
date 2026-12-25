@@ -240,7 +240,7 @@ async def _classify_control_chunk(
     """Classifies one control chunk; returns per-pair verdicts or None on failure."""
     prompt = prompt_template.format(
         praktik=control.get("praktik", ""),
-        control_id=control_id,
+        control_id=control.get("label") or control_id,
         title=control.get("title", ""),
         prose=control.get("prose", ""),
         guidance=control.get("guidance") or "(keine)",
@@ -313,7 +313,9 @@ async def run_stage_ed23_relationen() -> None:
 
     control_ids = sorted(per_control)
     if CONTROLS_FILTER:
-        wanted = {c.strip() for c in CONTROLS_FILTER.split(",") if c.strip()}
+        # Readable labels (`KONF.2.4`) or catalog ids (`_<uuid>`) are both accepted.
+        by_label = {ctx.get("label"): cid for cid, ctx in gpp_contexts.items() if ctx.get("label")}
+        wanted = {by_label.get(c.strip(), c.strip()) for c in CONTROLS_FILTER.split(",") if c.strip()}
         missing = wanted - set(control_ids)
         if missing:
             logger.warning(f"ED23_RELATION_CONTROLS unbekannt im Mapping: {sorted(missing)}")

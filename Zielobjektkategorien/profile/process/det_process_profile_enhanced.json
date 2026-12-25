@@ -25,7 +25,6 @@
               "_33c4b36a-263c-4380-9cc4-ab89c3995c22",
               "_c31c5572-5982-4840-8dc3-ada7052bbb6a",
               "_a71bbf22-4b3a-41d0-8ec8-6de7a9790040",
-              "_67fb7507-f287-48da-a16d-f07d46b0aeb0",
               "_43918e89-a15c-490e-9cb5-94444c7e9299",
               "_a9af82d7-44b8-412c-b8a0-becbda9b1da9",
               "_b2c08460-0038-4f49-b459-dba756e55ae9",
@@ -50,7 +49,9 @@
               "_02e94d9c-cd23-4cb4-a6ef-7ccd7efb0869",
               "_0ec29d00-cea9-4337-8f83-b680453b21b2",
               "_5e302b5d-0a5b-4821-8d46-1e2f7fc40c3f",
-              "_51911fce-93f1-455a-b690-d5ddc90c9129"
+              "_51911fce-93f1-455a-b690-d5ddc90c9129",
+              "_a5c394cb-2eb8-4b5d-b842-cb5ee9314cf1",
+              "_47286969-de36-4e85-b7a5-3fe2b732a76e"
             ]
           }
         ]
@@ -2182,182 +2183,6 @@
                       "id": "_a71bbf22-4b3a-41d0-8ec8-6de7a9790040-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Audit: Abgleich der Live-Konfiguration gegen das signierte Git-Repository (Checksumme)."
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "control-id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0",
-          "adds": [
-            {
-              "position": "ending",
-              "by-id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0_smt",
-              "parts": [
-                {
-                  "id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0-m1_custom",
-                  "name": "statement",
-                  "props": [
-                    {
-                      "name": "control_class",
-                      "value": "Technical",
-                      "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
-                    },
-                    {
-                      "name": "phase",
-                      "value": "Operation",
-                      "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
-                    },
-                    {
-                      "name": "label",
-                      "value": "m1"
-                    }
-                  ],
-                  "prose": "Datenabflüsse werden nur bei massivem Bandbreitenverbrauch bemerkt.",
-                  "parts": [
-                    {
-                      "id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0-m1_custom_gdn",
-                      "name": "guidance",
-                      "prose": "Prüfen Sie Firewall-Statistiken manuell auf ungewöhnlich hohe Transfervolumina."
-                    },
-                    {
-                      "id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0-m1_custom_asm",
-                      "name": "assessment",
-                      "prose": "Prüfung: Gibt es Berichte über übermäßigen Traffic an externe IPs?"
-                    }
-                  ]
-                },
-                {
-                  "id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0-m2_custom",
-                  "name": "statement",
-                  "props": [
-                    {
-                      "name": "control_class",
-                      "value": "Technical",
-                      "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
-                    },
-                    {
-                      "name": "phase",
-                      "value": "Operation",
-                      "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
-                    },
-                    {
-                      "name": "label",
-                      "value": "m2"
-                    }
-                  ],
-                  "prose": "Implementierung von Filtern für bekannte Filesharing-Dienste und Cloud-Speicher.",
-                  "parts": [
-                    {
-                      "id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0-m2_custom_gdn",
-                      "name": "guidance",
-                      "prose": "Blockieren oder loggen Sie Zugriffe auf nicht autorisierte Speicher-Websites."
-                    },
-                    {
-                      "id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0-m2_custom_asm",
-                      "name": "assessment",
-                      "prose": "Check: Web-Proxy-Logs nach 'Dropbox' oder 'WeTransfer' filtern."
-                    }
-                  ]
-                },
-                {
-                  "id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0-m3_custom",
-                  "name": "statement",
-                  "props": [
-                    {
-                      "name": "control_class",
-                      "value": "Technical",
-                      "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
-                    },
-                    {
-                      "name": "phase",
-                      "value": "Operation",
-                      "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
-                    },
-                    {
-                      "name": "label",
-                      "value": "m3"
-                    }
-                  ],
-                  "prose": "Detektion KANN unerwünschte Datenabflüsse überwachen.",
-                  "parts": [
-                    {
-                      "id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0-m3_custom_gdn",
-                      "name": "guidance",
-                      "prose": "Nutzen Sie Mechanismen zur Erkennung ungewöhnlicher Datenbewegungen aus dem internen Netz."
-                    },
-                    {
-                      "id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0-m3_custom_asm",
-                      "name": "assessment",
-                      "prose": "Prüfen Sie, ob Schwellenwerte für ausgehenden Traffic definiert und aktiv sind."
-                    }
-                  ]
-                },
-                {
-                  "id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0-m4_custom",
-                  "name": "statement",
-                  "props": [
-                    {
-                      "name": "control_class",
-                      "value": "Technical",
-                      "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
-                    },
-                    {
-                      "name": "phase",
-                      "value": "Operation",
-                      "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
-                    },
-                    {
-                      "name": "label",
-                      "value": "m4"
-                    }
-                  ],
-                  "prose": "Einsatz von Content-Aware Detektionssystemen zur Identifikation sensibler Daten.",
-                  "parts": [
-                    {
-                      "id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0-m4_custom_gdn",
-                      "name": "guidance",
-                      "prose": "Scannen Sie ausgehenden Traffic auf Muster wie Kreditkartennummern oder Schlagworte."
-                    },
-                    {
-                      "id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0-m4_custom_asm",
-                      "name": "assessment",
-                      "prose": "Audit: Testen Sie den Versand einer Testdatei mit sensiblen Schlagworten per E-Mail."
-                    }
-                  ]
-                },
-                {
-                  "id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0-m5_custom",
-                  "name": "statement",
-                  "props": [
-                    {
-                      "name": "control_class",
-                      "value": "Technical",
-                      "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
-                    },
-                    {
-                      "name": "phase",
-                      "value": "Operation",
-                      "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/tree/main/Dokumentation/namespaces/gpp_enhancement_props.md"
-                    },
-                    {
-                      "name": "label",
-                      "value": "m5"
-                    }
-                  ],
-                  "prose": "KI-gestützte Verhaltensanalyse erkennt anomale Exfiltrationsversuche in Echtzeit.",
-                  "parts": [
-                    {
-                      "id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0-m5_custom_gdn",
-                      "name": "guidance",
-                      "prose": "Überwachung von Benutzerverhalten (UEBA) zur Erkennung von Insider-Bedrohungen."
-                    },
-                    {
-                      "id": "_67fb7507-f287-48da-a16d-f07d46b0aeb0-m5_custom_asm",
-                      "name": "assessment",
-                      "prose": "Analyse: Review der ML-Modelle auf Erkennung kleiner, langsamer Datenabflüsse (Low & Slow)."
                     }
                   ]
                 }

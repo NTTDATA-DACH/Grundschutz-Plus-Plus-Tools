@@ -45,7 +45,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from config import app_config
 from clients.ai_client import AiClient
 from utils.data_loader import load_json_file, save_json_file
-from utils.oscal_utils import normalize_id
+from utils.oscal_utils import gpp_id_lookup, normalize_id
 from utils.ed23_xml import BSI_XML_URL, fetch_official_xml, load_official_xml
 from pipeline.stage_ed23_anforderungen import build_gpp_match_contexts
 from constants import (
@@ -219,7 +219,7 @@ async def _verify_candidate(
         anf_saetze=_numbered_saetze(req),
         satz_nr=satz_nr,
         satz_text=req["saetze"][satz_nr - 1],
-        control_id=candidate["control_id"],
+        control_id=control.get("label") or candidate["control_id"],
         praktik=control.get("praktik", ""),
         control_title=control.get("title", ""),
         control_prose=control.get("prose", ""),
@@ -278,9 +278,11 @@ async def run_stage_ed23_satz_abdeckung() -> None:
         logger.error("Failed to load pinned G++ Kompendium. Aborting stage.")
         return
     gpp_contexts = build_gpp_match_contexts(gpp_catalog)
-    gpp_lookup = {normalize_id(cid): cid for cid in gpp_contexts}
+    # The corpus shows readable labels (`GC.1.1`; ids are `_<uuid>` since SdT 6d4a2b8);
+    # answers naming the label or the id both resolve to the catalog id.
+    gpp_lookup = gpp_id_lookup(gpp_contexts)
     corpus_text = "\n".join(
-        f"{cid} | {ctx['title']} | {ctx['prose']}" for cid, ctx in gpp_contexts.items()
+        f"{ctx.get('label') or cid} | {ctx['title']} | {ctx['prose']}" for cid, ctx in gpp_contexts.items()
     )
     logger.info(f"Built G++ corpus with {len(gpp_contexts)} controls ({len(corpus_text)} chars).")
 

@@ -58,7 +58,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from config import app_config
 from clients.ai_client import AiClient
 from utils.data_loader import load_json_file, save_json_file
-from utils.oscal_utils import normalize_id
+from utils.oscal_utils import control_label, normalize_id
 from utils.oscal_mapping import to_oscal_mapping_collection
 from utils.ed23_xml import fetch_official_xml, load_official_xml
 from constants import (
@@ -178,6 +178,8 @@ def build_gpp_match_contexts(gpp_catalog: Dict[str, Any]) -> Dict[str, Dict[str,
             if not statement and control.get("parts"):
                 statement = control["parts"][0].get("prose", "") or ""
             contexts[cid] = {
+                # Readable label shown to the model (`GC.1.1`); the id is `_<uuid>` since SdT 6d4a2b8.
+                "label": control_label(control),
                 "title": control.get("title", "") or "",
                 "prose": _resolve_param_inserts(statement, params).strip(),
                 "guidance": _resolve_param_inserts(guidance, params).strip(),
@@ -193,7 +195,8 @@ def build_gpp_match_contexts(gpp_catalog: Dict[str, Any]) -> Dict[str, Dict[str,
             baustein = baustein_title or title
             if group.get("controls"):
                 gid = group.get("id") or title
-                label = f"{baustein} / {title} ({gid})" if baustein != title else f"{title} ({gid})"
+                glabel = control_label(group) or title
+                label = f"{baustein} / {title} ({glabel})" if baustein != title else f"{title} ({glabel})"
                 for control in group["controls"]:
                     walk_control(control, gid, label)
             walk_groups(group.get("groups"), baustein)
@@ -207,7 +210,7 @@ def build_gpp_match_contexts(gpp_catalog: Dict[str, Any]) -> Dict[str, Dict[str,
     for members in praktik_members.values():
         for cid in members:
             lines = [
-                f"- {sid} | {contexts[sid]['title']}"
+                f"- {contexts[sid]['label']} | {contexts[sid]['title']}"
                 for sid in members if sid != cid
             ]
             contexts[cid]["siblings"] = "\n".join(lines) if lines else "(keine)"
@@ -256,7 +259,7 @@ def batch_controls_block(batch: List[Tuple[str, Dict[str, str]]]) -> str:
     blocks = []
     for control_id, control in batch:
         blocks.append(
-            f"### {control_id} — {control.get('title', '')} "
+            f"### {control.get('label') or control_id} — {control.get('title', '')} "
             f"(Praktik \"{control.get('praktik', '')}\")\n"
             f"Anforderungstext: {control.get('prose', '')}\n"
             f"Erläuterung: {control.get('guidance') or '(keine)'}\n"
@@ -265,19 +268,24 @@ def batch_controls_block(batch: List[Tuple[str, Dict[str, str]]]) -> str:
     return "\n\n".join(blocks)
 
 
-def distribute_batch_response(response: Any, batch_ids: List[str]) -> Dict[str, Optional[list]]:
+def distribute_batch_response(
+    response: Any, batch_ids: List[str], labels: Optional[Dict[str, str]] = None
+) -> Dict[str, Optional[list]]:
     """Maps a batch maker response back to {control_id: raw_treffer or None}.
 
     None marks a requested control the model failed to answer for — the caller records an
     empty candidate list and a warning instead of silently treating it as "no matches".
-    Unknown control_ids in the response are ignored.
+    Unknown control_ids in the response are ignored. The model sees readable labels
+    (`labels`: id → label); a response naming the label maps back to the catalog id.
     """
     wanted = {cid: None for cid in batch_ids}
+    by_label = {lbl: cid for cid, lbl in (labels or {}).items() if cid in wanted}
     if isinstance(response, dict):
         for block in response.get("ergebnisse") or []:
             if not isinstance(block, dict):
                 continue
             cid = (block.get("control_id") or "").strip()
+            cid = cid if cid in wanted else by_label.get(cid, cid)
             if cid in wanted and wanted[cid] is None:
                 wanted[cid] = block.get("treffer") or []
     return wanted
@@ -319,7 +327,9 @@ async def _match_batch(
             logger.warning(f"AI matching failed for batch {batch_ids}: {e}")
             return {cid: [] for cid in batch_ids}
 
-    distributed = distribute_batch_response(response, batch_ids)
+    distributed = distribute_batch_response(
+        response, batch_ids, {cid: control.get("label") or cid for cid, control in batch}
+    )
     result: Dict[str, List[Dict[str, Any]]] = {}
     for cid in batch_ids:
         raw = distributed[cid]
@@ -401,7 +411,7 @@ async def _verify_candidate(
     numbered = "\n".join(f"(S{i}) {s}" for i, s in enumerate(saetze, start=1))
     prompt = verify_prompt_template.format(
         praktik=control.get("praktik", ""),
-        control_id=control_id,
+        control_id=control.get("label") or control_id,
         title=control.get("title", ""),
         prose=control.get("prose", ""),
         guidance=control.get("guidance") or "(keine)",
@@ -473,9 +483,13 @@ def compute_control_input_hash(
     maker_thinking: str,
     checker_thinking: str,
 ) -> str:
-    """Deterministic SHA-256 over all decision-relevant inputs for mapping one G++ control."""
+    """Deterministic SHA-256 over all decision-relevant inputs for mapping one G++ control.
+
+    The model sees the readable label, not the `_<uuid>` id (SdT 6d4a2b8), so the label is
+    what is hashed: an unchanged control keeps its hash across the id-scheme change.
+    """
     return _canonical_sha256({
-        "control_id": control_id,
+        "control_id": control.get("label") or control_id,
         "control": {
             "title": control.get("title", ""),
             "prose": control.get("prose", ""),
