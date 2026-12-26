@@ -1439,7 +1439,7 @@
 
   function pinnedRepoUrl(relPath) {
     const manifest = (typeof gppReleaseManifest !== "undefined") ? gppReleaseManifest.active() : null;
-    const commit = manifest?.toolsCommit || "cc6ada4bef89f070aaa91d44cddf4be56beac81a";
+    const commit = manifest?.toolsCommit || "7f2b05a01d280d0612e5d9145ed7c7ac212ef964";
     return `https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/${commit}/${relPath.replace(/^\/+/, "")}`;
   }
 
@@ -1985,7 +1985,7 @@
       s + (imp["include-controls"] || []).reduce((x, ic) => x + ((ic["with-ids"] || []).length), 0), 0);
 
     if (baseToAdd.length) {
-      const baseResUuid = manifest?.catalog?.resourceUuid || "1743f782-c978-51fd-acd0-81168bc1727f";
+      const baseResUuid = manifest?.catalog?.resourceUuid || "6ac44b3c-472f-50ec-9f9f-be5f03591af1";
       const baseCatUrl = manifest?.catalog?.url || "";
       let baseImp = prof.imports.find(imp => {
         if (imp.href === `#${baseResUuid}`) return true;

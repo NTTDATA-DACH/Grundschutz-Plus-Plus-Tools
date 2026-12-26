@@ -665,11 +665,11 @@ const S={
 
 // --- G++-Katalog-Pin (Handbuch 3.13/3.14, Katalogarbeit-Skill Grundregel 8) ---
 // Gleiche Werte wie Gpp-ai-tool/src/constants.py und die gepinnten Repo-Profile.
-const GPP_CATALOG_PIN_COMMIT='dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35';
-const GPP_CATALOG_PIN_SHA256='9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a';
+const GPP_CATALOG_PIN_COMMIT='6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5';
+const GPP_CATALOG_PIN_SHA256='ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697';
 const CATALOG_URL=`https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/${GPP_CATALOG_PIN_COMMIT}/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json`;
 // uuid5(NAMESPACE_URL, CATALOG_URL) — identisch zu den gepinnten Repo-Profilen.
-const GPP_CATALOG_RESOURCE_UUID='1743f782-c978-51fd-acd0-81168bc1727f';
+const GPP_CATALOG_RESOURCE_UUID='6ac44b3c-472f-50ec-9f9f-be5f03591af1';
 async function sha256Hex(buf){const d=await crypto.subtle.digest('SHA-256',buf);return Array.from(new Uint8Array(d)).map(b=>b.toString(16).padStart(2,'0')).join('')}
 // Back-matter-Resource für den gepinnten Katalog — feldidentisch zur Ausgabe von scripts/pin_profile_imports.py.
 function pinnedCatalogResource(){return{uuid:GPP_CATALOG_RESOURCE_UUID,title:`Grundschutz++-resolved_catalog.json @ ${GPP_CATALOG_PIN_COMMIT.slice(0,12)}`,rlinks:[{href:CATALOG_URL,hashes:[{algorithm:'SHA-256',value:GPP_CATALOG_PIN_SHA256}]}]}}

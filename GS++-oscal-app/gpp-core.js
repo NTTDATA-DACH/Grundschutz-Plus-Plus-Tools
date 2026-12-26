@@ -563,6 +563,37 @@ function gppPrompt(toolId, promptId, fallbackDefault) {
 const GPP_RELEASE_MANIFEST_NS = "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/release-manifest";
 const GPP_RELEASE_MANIFESTS = [
   {
+    id: "release-5.8",
+    label: "GS++ Release 5.8 (BSI SdT 6d4a2b8 · Tools 7f2b05a)",
+    date: "2026-12-26",
+    sdtCommit: "6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5",
+    toolsCommit: "7f2b05a01d280d0612e5d9145ed7c7ac212ef964",
+    catalog: {
+      commit: "6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5",
+      sha256: "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697",
+      resourceUuid: "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+      url: "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+    },
+    bsiItgsMap: {
+      /* BSI-Mapping ITGS → GS++ bleibt auf dc44ea4f: Stand 6d4a2b8b ist dort
+         nur teilweise umgestellt (156/1169 Ziele _<uuid>, 67 veraltete Labels). */
+      commit: "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35",
+      sha256: "df7ea11261ace956a3ebb440f60928851a4815f5545775ac9b24e4d3d22f267f",
+      url: "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Mappings/IT-GS2023-zu-GSpp/ITGS-to-GS%2B%2B-mapping_collection.json",
+    },
+    sources: {
+      "c5-katalog": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/fd0e52731a8e521d55bc3f779d14f5ebc5ba7809/kataloge/c5-2026-oscal-catalog.json",
+      "c3a-katalog": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/1880842a9bb07ce5d47cdda929aa31f713bc2cbf/kataloge/c3a_oscal_catalog.json",
+      "methodik-profil": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/7f2b05a01d280d0612e5d9145ed7c7ac212ef964/Zielobjektkategorien/profile/process/methodik_process_profile.json",
+      "methodik-profil-enhanced": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/7f2b05a01d280d0612e5d9145ed7c7ac212ef964/Zielobjektkategorien/profile/process/methodik_process_profile_enhanced.json",
+      "ed23-anforderungen": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/7f2b05a01d280d0612e5d9145ed7c7ac212ef964/hilfsdateien/gpp_ed23_anforderungen.json",
+      "enisa-nis2-katalog": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/8f53b428966873cfc3376009899ed680a1b8d792/kataloge/enisa-nis2-2024-2690-oscal-catalog.json",
+      "iso27001-mapping": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/7f2b05a01d280d0612e5d9145ed7c7ac212ef964/hilfsdateien/gpp_iso27001_2022_mapping.json",
+      "c5-mapping": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/7f2b05a01d280d0612e5d9145ed7c7ac212ef964/hilfsdateien/gpp_c5_2026_mapping.json",
+      "enisa-nis2-mapping": "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/7f2b05a01d280d0612e5d9145ed7c7ac212ef964/hilfsdateien/gpp_enisa_nis2_mapping.json",
+    },
+  },
+  {
     id: "release-5.2",
     label: "GS++ Release 5.2 (BSI SdT dc44ea4 · Tools 84fcf68)",
     date: "2026-12-15",

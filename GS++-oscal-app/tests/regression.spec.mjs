@@ -434,11 +434,11 @@ test('#8 Atomares Release-Manifest als Standard, Einzel-Overrides nur im Experte
     return { manifestId, expertOff, urlWhenOff, checkDisabled, urlWhenOn, propsWhenOn, checkEnabled };
   });
 
-  expect(check.manifestId).toBe('release-5.2');
+  expect(check.manifestId).toBe('release-5.8');
   expect(check.expertOff).toBe(false);
   expect(check.checkDisabled).toBe(true);
   expect(check.urlWhenOff).not.toContain('example.invalid');
-  expect(check.urlWhenOff).toContain('84fcf68ca039580c2f988ff4c98b29e1c56a63ce');
+  expect(check.urlWhenOff).toContain('7f2b05a01d280d0612e5d9145ed7c7ac212ef964');
   expect(check.checkEnabled).toBe(true);
   expect(check.urlWhenOn).toBe('https://example.invalid/custom.json');
   expect(check.propsWhenOn.some(p => p.name === 'expert-source-overrides' && p.value === 'methodik-profil')).toBe(true);
@@ -906,7 +906,7 @@ test('#15 Katalogarbeit-Agent: verify_kapitel-Torture-Suite, 0-Token-Direktbefeh
           ],
         }],
       },
-    }, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'test', pinned: true });
+    }, { commit: '6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5', sha256: 'test', pinned: true });
 
     const validMd = [
       '| Control | Verbindlichkeit | Dokument |',
@@ -1081,7 +1081,7 @@ test('#16 Katalogarbeit-Agent: Tool-Schleife (thoughtSignature), Freigabekarte (
         metadata: { title: 'GS++ Test', version: '2026-10-22' },
         groups: [{ id: 'GC', title: 'Governance', controls: [{ id: 'GC.1.1', title: 'ISMS', parts: [{ name: 'statement', props: [{ name: 'modal_verb', value: 'MUSS' }], prose: 'ISMS betreiben.' }] }] }],
       },
-    }, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    }, { commit: '6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5', sha256: 'x', pinned: true });
   }, sampleSSP);
 
   // Assistent über Kopfzeile öffnen und Anfrage absenden
@@ -1224,7 +1224,7 @@ test('#17 Katalogarbeit-Agent: automatische Selbstkorrektur bei verify_kapitel-B
           ],
         }],
       },
-    }, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    }, { commit: '6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5', sha256: 'x', pinned: true });
 
     // 1. Standard 300-1 Kap. 4.1.2: keine Risikoakzeptanz fuer MUSS im POA&M
     const mussReject = await gppAgent.tools.find(t => t.name === 'propose_poam_item').execute({
@@ -1495,7 +1495,7 @@ test('#19 Security- & Code-Review-Härtung (S1-S4, C1-C7): Stored-XSS-Schutz, Se
           },
         ],
       },
-    }, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    }, { commit: '6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5', sha256: 'x', pinned: true });
 
     // --- S2: Fremdes Set darf weder per inspect_artefact noch per propose_profile_alter gelesen/geaendert werden ---
     gppArtefacts.setActiveSet('geheim-set');
@@ -1674,7 +1674,7 @@ test('#20 ERRATA E-001: Custom Controls erzeugen OSCAL-konformen Custom Catalog 
     profile: {
       uuid: '22222222-3333-4444-8555-666666666666',
       metadata: { title: 'Methodik Standard', version: '1.0', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
-      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
+      imports: [{ href: '#6ac44b3c-472f-50ec-9f9f-be5f03591af1', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
     },
   });
 
@@ -1690,7 +1690,7 @@ test('#20 ERRATA E-001: Custom Controls erzeugen OSCAL-konformen Custom Catalog 
     };
   }, {
     fixtureSha: mockBaseCatalogSha,
-    pinnedSha: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a',
+    pinnedSha: 'ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697',
   });
 
   await page.route('**/*', (route) => {
@@ -1844,7 +1844,7 @@ test('#20 ERRATA E-001: Custom Controls erzeugen OSCAL-konformen Custom Catalog 
   // 6. Katalogarbeit-Assistent loest ORG.42.1 ueber den Custom Catalog des aktiven Sets auf & inspect_artefact kennt kind="catalog"
   await page.goto('/index.html');
   const agentLookup = await page.evaluate(async (baseCat) => {
-    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: '6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5', sha256: 'x', pinned: true });
     const ctl = await gppAgent.tools.find(t => t.name === 'get_control').execute({ control_id: 'ORG.42.1' });
     const catInspect = await gppAgent.tools.find(t => t.name === 'inspect_artefact').execute({ kind: 'catalog' });
     const ver = await gppAgent.tools.find(t => t.name === 'verify_markdown').execute({
@@ -1932,7 +1932,7 @@ test('#22 Agent P1: gpp-oscal-validate.js Lazy-Load (0 KB Boot), inspect_artefac
   const p1Res = await page.evaluate(async () => {
     const baseCat = {
       catalog: {
-        uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+        uuid: '6ac44b3c-472f-50ec-9f9f-be5f03591af1',
         metadata: { title: 'BSI GS++', version: '2026-10', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
         groups: [{
           id: 'GC', title: 'Governance',
@@ -1945,7 +1945,7 @@ test('#22 Agent P1: gpp-oscal-validate.js Lazy-Load (0 KB Boot), inspect_artefac
         }],
       },
     };
-    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: '6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5', sha256: 'x', pinned: true });
 
     // Fremdes Set fuer Cross-Set-Test anlegen
     gppArtefacts.setActiveSet('foreign-p1');
@@ -2122,7 +2122,7 @@ test('#23 Agent P2: propose_custom_control & propose_ssp_component (Live im ssp_
 
   const mockBaseCatalogObj = {
     catalog: {
-      uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+      uuid: '6ac44b3c-472f-50ec-9f9f-be5f03591af1',
       metadata: { title: 'BSI GS++', version: '2026-10-22', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
       groups: [{
         id: 'GC', title: 'Governance',
@@ -2140,7 +2140,7 @@ test('#23 Agent P2: propose_custom_control & propose_ssp_component (Live im ssp_
     profile: {
       uuid: '22222222-3333-4444-8555-666666666666',
       metadata: { title: 'Methodik Standard', version: '1.0', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
-      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
+      imports: [{ href: '#6ac44b3c-472f-50ec-9f9f-be5f03591af1', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
     },
   });
 
@@ -2154,7 +2154,7 @@ test('#23 Agent P2: propose_custom_control & propose_ssp_component (Live im ssp_
     };
   }, {
     fixtureSha: mockBaseCatalogSha,
-    pinnedSha: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a',
+    pinnedSha: 'ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697',
   });
 
   await page.route('**/*', route => {
@@ -2181,7 +2181,7 @@ test('#23 Agent P2: propose_custom_control & propose_ssp_component (Live im ssp_
 
   // 1. Vorab-Sperren testen: Katalog-Kollision, fehlender Titel, Modalverb-Widerspruch & XSS-Payloads scheitern vor Staging!
   const guards = await page.evaluate(async (baseCat) => {
-    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: '6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5', sha256: 'x', pinned: true });
     const ccTool = gppAgent.tools.find(t => t.name === 'propose_custom_control');
     const compTool = gppAgent.tools.find(t => t.name === 'propose_ssp_component');
     const rCollision = await ccTool.execute({ action: 'upsert', control_id: 'GC.1.1', title: 'Duplikat', statement: 'Die Institution MUSS duplizieren.', modal_verb: 'MUSS' });
@@ -2340,7 +2340,7 @@ test('#24 Agent P3: propose_artefact_init Kette, atomarer propose_batch (All-or-
   await page.evaluate(async () => {
     const baseCat = {
       catalog: {
-        uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+        uuid: '6ac44b3c-472f-50ec-9f9f-be5f03591af1',
         metadata: { title: 'BSI GS++', version: '2026-10', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
         groups: [{
           id: 'GC', title: 'Governance',
@@ -2352,7 +2352,7 @@ test('#24 Agent P3: propose_artefact_init Kette, atomarer propose_batch (All-or-
         }],
       },
     };
-    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: '6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5', sha256: 'x', pinned: true });
 
     gppArtefacts.setActiveSet('other-protected-set');
     const foreignSaved = await gppArtefacts.save({
@@ -2580,7 +2580,7 @@ test('#26 ERRATA E-003: Control-Filter im SSP-Generator sitzt ueberlappungsfrei 
 
   const mockBaseCatalogObj = {
     catalog: {
-      uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+      uuid: '6ac44b3c-472f-50ec-9f9f-be5f03591af1',
       metadata: { title: 'BSI GS++', version: '2026-10-22', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
       groups: [{
         id: 'GC', title: 'Governance',
@@ -2605,7 +2605,7 @@ test('#26 ERRATA E-003: Control-Filter im SSP-Generator sitzt ueberlappungsfrei 
     profile: {
       uuid: '22222222-3333-4444-8555-666666666666',
       metadata: { title: 'Methodik Standard', version: '1.0', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
-      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['GC.1.1', 'NET.1.1'] }] }],
+      imports: [{ href: '#6ac44b3c-472f-50ec-9f9f-be5f03591af1', 'include-controls': [{ 'with-ids': ['GC.1.1', 'NET.1.1'] }] }],
     },
   });
 
@@ -2619,7 +2619,7 @@ test('#26 ERRATA E-003: Control-Filter im SSP-Generator sitzt ueberlappungsfrei 
     };
   }, {
     fixtureSha: mockBaseCatalogSha,
-    pinnedSha: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a',
+    pinnedSha: 'ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697',
   });
 
   await page.route('**/*', route => {
@@ -2720,7 +2720,7 @@ test('#27 ERRATA E-004: list_target_profiles, profilgebundene SSP-Komponenten (h
 
   const mockBaseCatalogObj = {
     catalog: {
-      uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+      uuid: '6ac44b3c-472f-50ec-9f9f-be5f03591af1',
       metadata: { title: 'BSI GS++', version: '2026-10-22', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
       groups: [
         {
@@ -2761,7 +2761,7 @@ test('#27 ERRATA E-004: list_target_profiles, profilgebundene SSP-Komponenten (h
     profile: {
       uuid: '22222222-3333-4444-8555-666666666666',
       metadata: { title: 'Methodik Standard', version: '1.0', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
-      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
+      imports: [{ href: '#6ac44b3c-472f-50ec-9f9f-be5f03591af1', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
     },
   });
 
@@ -2769,14 +2769,14 @@ test('#27 ERRATA E-004: list_target_profiles, profilgebundene SSP-Komponenten (h
     profile: {
       uuid: 'cc30b04b-05e7-5544-b0bb-7cbda5dacf7f',
       metadata: { title: 'Hostsysteme Zielobjektkategorie Profil', version: '0.0.1', 'last-modified': '2026-11-23T00:00:00Z', 'oscal-version': '1.2.2' },
-      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['DET.3.2', 'KONF.2.1'] }] }],
+      imports: [{ href: '#6ac44b3c-472f-50ec-9f9f-be5f03591af1', 'include-controls': [{ 'with-ids': ['DET.3.2', 'KONF.2.1'] }] }],
       'back-matter': {
         resources: [{
-          uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+          uuid: '6ac44b3c-472f-50ec-9f9f-be5f03591af1',
           title: 'BSI Grundschutz++ Anwenderkatalog',
           rlinks: [{
-            href: 'https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json',
-            hashes: [{ algorithm: 'SHA-256', value: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a' }],
+            href: 'https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json',
+            hashes: [{ algorithm: 'SHA-256', value: 'ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697' }],
           }],
         }],
       },
@@ -2793,7 +2793,7 @@ test('#27 ERRATA E-004: list_target_profiles, profilgebundene SSP-Komponenten (h
     };
   }, {
     fixtureSha: mockBaseCatalogSha,
-    pinnedSha: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a',
+    pinnedSha: 'ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697',
   });
 
   let evilFetchAttempted = false;
@@ -2823,7 +2823,7 @@ test('#27 ERRATA E-004: list_target_profiles, profilgebundene SSP-Komponenten (h
 
   // 1. Eigenes Baustein-Profil im Set ablegen + list_target_profiles & Sicherheits-Sperren pruefen
   const discoveryAndGuards = await page.evaluate(async (baseCat) => {
-    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: '6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5', sha256: 'x', pinned: true });
     const setProf = await gppArtefacts.save({
       stage: 'author', kind: 'profile', tool: 'Baustein_2_Profile',
       title: 'SYS.1.8 Speicherloesungen → Dateiserver', filename: 'Dateiserver_Set_Profile.json',
@@ -2834,14 +2834,14 @@ test('#27 ERRATA E-004: list_target_profiles, profilgebundene SSP-Komponenten (h
             title: 'SYS.1.8 Speicherloesungen → Dateiserver', version: '1.0.0', 'last-modified': '2026-12-08T00:00:00Z', 'oscal-version': '1.2.2',
             props: [{ name: 'source-baustein', value: 'SYS.1.8' }],
           },
-          imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['ASST.2.3'] }] }],
+          imports: [{ href: '#6ac44b3c-472f-50ec-9f9f-be5f03591af1', 'include-controls': [{ 'with-ids': ['ASST.2.3'] }] }],
           'back-matter': {
             resources: [{
-              uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+              uuid: '6ac44b3c-472f-50ec-9f9f-be5f03591af1',
               title: 'BSI GS++',
               rlinks: [{
-                href: 'https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json',
-                hashes: [{ algorithm: 'SHA-256', value: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a' }],
+                href: 'https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json',
+                hashes: [{ algorithm: 'SHA-256', value: 'ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697' }],
               }],
             }],
           },
@@ -3130,7 +3130,7 @@ test('#28 ERRATA E-005: Sidebar-Scroll in ssp_ausfuellen (beide DIVs ungeschrump
   const hostCtlIds = Array.from({ length: 12 }, (_, i) => `KONF.2.${i + 1}`);
   const mockBaseCatalogObj = {
     catalog: {
-      uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+      uuid: '6ac44b3c-472f-50ec-9f9f-be5f03591af1',
       metadata: { title: 'BSI GS++', version: '2026-10-22', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
       groups: [
         {
@@ -3164,7 +3164,7 @@ test('#28 ERRATA E-005: Sidebar-Scroll in ssp_ausfuellen (beide DIVs ungeschrump
     profile: {
       uuid: '22222222-3333-4444-8555-666666666666',
       metadata: { title: 'Methodik Standard', version: '1.0', 'last-modified': '2026-10-22T00:00:00Z', 'oscal-version': '1.2.2' },
-      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
+      imports: [{ href: '#6ac44b3c-472f-50ec-9f9f-be5f03591af1', 'include-controls': [{ 'with-ids': ['GC.1.1'] }] }],
     },
   });
 
@@ -3172,7 +3172,7 @@ test('#28 ERRATA E-005: Sidebar-Scroll in ssp_ausfuellen (beide DIVs ungeschrump
     profile: {
       uuid: 'cc30b04b-05e7-5544-b0bb-7cbda5dacf7f',
       metadata: { title: 'Hostsysteme Zielobjektkategorie Profil', version: '0.0.1', 'last-modified': '2026-11-23T00:00:00Z', 'oscal-version': '1.2.2' },
-      imports: [{ href: '#1743f782-c978-51fd-acd0-81168bc1727f', 'include-controls': [{ 'with-ids': hostCtlIds }] }],
+      imports: [{ href: '#6ac44b3c-472f-50ec-9f9f-be5f03591af1', 'include-controls': [{ 'with-ids': hostCtlIds }] }],
     },
   });
 
@@ -3186,7 +3186,7 @@ test('#28 ERRATA E-005: Sidebar-Scroll in ssp_ausfuellen (beide DIVs ungeschrump
     };
   }, {
     fixtureSha: mockBaseCatalogSha,
-    pinnedSha: '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a',
+    pinnedSha: 'ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697',
   });
 
   await page.route('**/*', route => {
@@ -3215,7 +3215,7 @@ test('#28 ERRATA E-005: Sidebar-Scroll in ssp_ausfuellen (beide DIVs ungeschrump
 
   // 1. jörg + 10 weitere Komponenten + Custom Control ORG.1.1 anlegen (12 Profil-Controls + 1 Custom Control = 13 Controls fuer jörg)
   await page.evaluate(async (baseCat) => {
-    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: 'dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35', sha256: 'x', pinned: true });
+    gppAgent.catalogIndex.loadFromObject(baseCat, { commit: '6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5', sha256: 'x', pinned: true });
   }, mockBaseCatalogObj);
 
   await page.locator('#btn-agent').click();
@@ -3786,7 +3786,7 @@ test('#31 ERRATA E-008: SSP-Reimport ohne UUID-Explosion, kanonische Praktik-Ded
   await page.addInitScript(sha => {
     window.__origSubtleDigest = crypto.subtle.digest.bind(crypto.subtle);
     const hexToBuf = h => new Uint8Array(h.match(/.{2}/g).map(b => parseInt(b, 16))).buffer;
-    const expectedCatSha = '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a';
+    const expectedCatSha = 'ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697';
     crypto.subtle.digest = async (alg, data) => {
       const real = await window.__origSubtleDigest(alg, data);
       const hex = Array.from(new Uint8Array(real)).map(b => b.toString(16).padStart(2, '0')).join('');
@@ -3804,7 +3804,7 @@ test('#31 ERRATA E-008: SSP-Reimport ohne UUID-Explosion, kanonische Praktik-Ded
     const procUuid = '55555555-5555-4555-8555-555555555555';
     const aiResUuid = '66666666-6666-4666-8666-666666666666';
     const oldNotUrl = 'https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/refs/heads/main/Zielobjektkategorien/profile/process/not_process_profile.json';
-    const hostUrl = 'https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/84fcf68ca039580c2f988ff4c98b29e1c56a63ce/Zielobjektkategorien/profile/regular/hostsysteme_profile.json';
+    const hostUrl = 'https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/7f2b05a01d280d0612e5d9145ed7c7ac212ef964/Zielobjektkategorien/profile/regular/hostsysteme_profile.json';
 
     const aiAnalysis = {
       schemaVersion: '1.0',
@@ -3968,7 +3968,7 @@ test('#32 ERRATA E-009 / Issue #67: Tailoring-Parameter inline, KI-Zwischenstand
   await page.addInitScript(sha => {
     const orig = crypto.subtle.digest.bind(crypto.subtle);
     const hexToBuf = h => new Uint8Array(h.match(/.{2}/g).map(b => parseInt(b, 16))).buffer;
-    const expectedCatSha = '9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a';
+    const expectedCatSha = 'ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697';
     crypto.subtle.digest = async (alg, data) => {
       const real = await orig(alg, data);
       const hex = Array.from(new Uint8Array(real)).map(b => b.toString(16).padStart(2, '0')).join('');
@@ -4109,7 +4109,7 @@ test('#33 SdT 6d4a2b8 UUID-IDs + label-Prop: alle Werkzeuge zeigen lesbare Contr
   const COMP_UUID = 'aaaaaaaa-1111-4222-8333-bbbbbbbbbbbb';
   const sdt6d4Catalog = {
     catalog: {
-      uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+      uuid: '6ac44b3c-472f-50ec-9f9f-be5f03591af1',
       metadata: { title: 'BSI GS++ (6d4a2b8)', version: '2026-12-18', 'last-modified': '2026-12-18T00:00:00Z', 'oscal-version': '1.2.4' },
       groups: [{
         id: '_11111111-2222-4333-8444-555555555555',

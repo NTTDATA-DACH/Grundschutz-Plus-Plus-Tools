@@ -60,11 +60,15 @@ Alle Werkzeuge lesen **beide Schemas** (`dc44ea4f` und `6d4a2b8b`): Anzeige, Sor
 
 `gpp-core.js` springt auf 5.0 statt 4.10, weil die Seiten die Kernversion numerisch prüfen (`Number("4.10")` wäre 4.1 und damit kleiner als die geforderte 4.3). Nach dem Update einmal mit `Strg+F5` neu laden. `GS++-oscal-app.zip` ist neu gebaut und byte-identisch zum Arbeitsstand.
 
-## Noch offen (mit dem nächsten Release-Manifest)
+## Noch offen
 
-- **Release-Manifest und Pins der Werkzeuge.** `gpp-core.js` (`release-5.2`) und die Katalog-Pins der Werkzeuge bleiben auf `dc44ea4f` + Tools-Commit `84fcf68`; dieser Stand ist in sich konsistent und bleibt unter seinen Commit-URLs erreichbar. Nach dem Merge kommt ein Manifest `release-5.8` mit SdT `6d4a2b8b`, Katalog-SHA-256 `ae9cdc7f…`, Resource-UUID `6ac44b3c…` und dem Merge-Commit dieses Releases als Tools-Commit (Selbst-Pins, ZIP neu bauen).
 - **Mindeststandards** bleiben mit `one-page-apps/mindeststandard-oscal.html` auf `dc44ea4f`; beim Umpinnen mit `mindeststandards/repin.py` und `--id-map hilfsdateien/control_id_moves_dc44ea4_6d4a2b8.json` umstellen (betrifft die aufgelösten `*.catalog.json`, die den neuen Katalogtext brauchen).
 - **Inhaltlicher Neuabgleich (Modelllauf):** Die 13 neuen und die 20 umformulierten Controls sind noch nicht gegen die Edition 2023 abgeglichen (`stage_ed23_anforderungen` inkrementell, danach Relationen und Stufe 8); bis dahin enthalten die ED23-Baustein-Profile die neuen Controls nicht.
+
+## Nachtrag (2026-12-26) – Release-Manifest `release-5.8` & Werkzeug-Pins
+
+- **`gpp-core.js`:** Neues Standard-Manifest **`release-5.8`** (`BSI SdT 6d4a2b8b`, Katalog-SHA-256 `ae9cdc7f…`, Resource-UUID `6ac44b3c-472f-50ec-9f9f-be5f03591af1`, Tools-Commit `7f2b05a0`). `release-5.2` (`dc44ea4f` / `84fcf68`) bleibt in den Einstellungen wählbar; `bsiItgsMap` bleibt auf `dc44ea4f`.
+- **Werkzeuge (`GS++-oscal-app/`):** Katalog- und Selbst-Pins in `GSpp-Viewer.html` (inkl. `WLAN-Personal-und-Gastnetze`), `ssp_generator.html`, `Baustein_2_Profile.html`, `ssp_ausfuellen.html`, `pruefung_ap_ar.html`, `abarbeiten_POAM_generator.html` und `gpp-agent.js` auf `6d4a2b8b` / `7f2b05a0` umgestellt und `GS++-oscal-app.zip` neu gebaut.
 
 ## Hinweis für eigene SSPs und Profile
 
