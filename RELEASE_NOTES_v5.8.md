@@ -57,6 +57,7 @@ Alle Werkzeuge lesen **beide Schemas** (`dc44ea4f` und `6d4a2b8b`): Anzeige, Sor
 | GS++ Explorer (`GSpp-Viewer.html`) | v9.17 |
 | Mindeststandard → OSCAL (`one-page-apps`) | v1.5 (build 1.5.0) |
 | SSP-Generator Edition 2023 (`one-page-apps`) | V1.6.2 |
+| OSCAL ID-Migrator (`one-page-apps/oscal-id-migrator.html`) | v1.0.0 |
 
 `gpp-core.js` springt auf 5.0 statt 4.10, weil die Seiten die Kernversion numerisch prüfen (`Number("4.10")` wäre 4.1 und damit kleiner als die geforderte 4.3). Nach dem Update einmal mit `Strg+F5` neu laden. `GS++-oscal-app.zip` ist neu gebaut und byte-identisch zum Arbeitsstand.
 
@@ -65,11 +66,12 @@ Alle Werkzeuge lesen **beide Schemas** (`dc44ea4f` und `6d4a2b8b`): Anzeige, Sor
 - **Mindeststandards** bleiben mit `one-page-apps/mindeststandard-oscal.html` auf `dc44ea4f`; beim Umpinnen mit `mindeststandards/repin.py` und `--id-map hilfsdateien/control_id_moves_dc44ea4_6d4a2b8.json` umstellen (betrifft die aufgelösten `*.catalog.json`, die den neuen Katalogtext brauchen).
 - **Inhaltlicher Neuabgleich (Modelllauf):** Die 13 neuen und die 20 umformulierten Controls sind noch nicht gegen die Edition 2023 abgeglichen (`stage_ed23_anforderungen` inkrementell, danach Relationen und Stufe 8); bis dahin enthalten die ED23-Baustein-Profile die neuen Controls nicht.
 
-## Nachtrag (2026-12-26) – Release-Manifest `release-5.8` & Werkzeug-Pins
+## Nachtrag (2026-12-26) – Release-Manifest `release-5.8`, Werkzeug-Pins & ID-Migrator
 
 - **`gpp-core.js`:** Neues Standard-Manifest **`release-5.8`** (`BSI SdT 6d4a2b8b`, Katalog-SHA-256 `ae9cdc7f…`, Resource-UUID `6ac44b3c-472f-50ec-9f9f-be5f03591af1`, Tools-Commit `7f2b05a0`). `release-5.2` (`dc44ea4f` / `84fcf68`) bleibt in den Einstellungen wählbar; `bsiItgsMap` bleibt auf `dc44ea4f`.
 - **Werkzeuge (`GS++-oscal-app/`):** Katalog- und Selbst-Pins in `GSpp-Viewer.html` (inkl. `WLAN-Personal-und-Gastnetze`), `ssp_generator.html`, `Baustein_2_Profile.html`, `ssp_ausfuellen.html`, `pruefung_ap_ar.html`, `abarbeiten_POAM_generator.html` und `gpp-agent.js` auf `6d4a2b8b` / `7f2b05a0` umgestellt und `GS++-oscal-app.zip` neu gebaut.
+- **Browser-Migrationswerkzeug (`one-page-apps/oscal-id-migrator.html`, v1.0.0):** Eigenständige One-Page-App (ohne KI / ohne Server) für die Stapel-Migration eigener SSP-, Profil-, AP-, AR-, POA&M- und CDef-JSON-Dateien über `alt-identifier` inkl. Diff-Vorschau, Zielkatalog-Prüfung, Idempotenz-Schutz und ZIP-Download (auch direkt als Release-Asset angehängt).
 
 ## Hinweis für eigene SSPs und Profile
 
-OSCAL referenziert Controls über ihre ID. Dateien gegen `dc44ea4f` bleiben unter ihrer Commit-URL korrekt auflösbar. Wer sie auf `6d4a2b8b` heben will, nimmt `remap_control_ids.py apply --moves hilfsdateien/control_id_moves_dc44ea4_6d4a2b8.json <datei>` – **nicht** Suchen/Ersetzen über das Label, denn 36 alte Labels bezeichnen im neuen Katalog ein anderes Control.
+OSCAL referenziert Controls über ihre ID. Dateien gegen `dc44ea4f` bleiben unter ihrer Commit-URL korrekt auflösbar. Wer bestehende SSPs, Profile, APs, ARs oder POA&Ms auf `6d4a2b8b` heben will, nutzt das eigenständige Browser-Werkzeug `one-page-apps/oscal-id-migrator.html` oder auf der Kommandozeile `remap_control_ids.py apply --moves hilfsdateien/control_id_moves_dc44ea4_6d4a2b8.json <datei>` – **nicht** Suchen/Ersetzen über das Label, denn 36 alte Labels bezeichnen im neuen Katalog ein anderes Control.

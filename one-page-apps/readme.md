@@ -170,3 +170,13 @@ Referenztabellen zu Cloud, MDM und Videokonferenzen verweisen auf die
 Editionen 2022 und 2021, die meisten Anforderungen tragen keine
 Kompendium-Referenz (bei PD 2.1 sind es 23 von 57), und was das Modell
 zuordnet oder neu formuliert, ist erst nach der Review Teil des Profils.
+
+## [OSCAL ID-Migrator (Grundschutz++)](./oscal-id-migrator.html)
+
+Migriert bestehende OSCAL-JSON-Artefakte (**SSP, Profile, Assessment Plan, Assessment Results, POA&M, Component Definition, Mapping-Collection, Kataloge und Arbeitsstand-Exporte**) im Stapel zwischen zwei Katalogständen der Stand-der-Technik-Bibliothek — insbesondere für den Schemawechsel `dc44ea4f` → `6d4a2b8b` (`_<uuid>` als `id`, lesbare Kennung im Prop `label`, `_stm` → `_smt`, Parameter-UUIDs).
+
+Das Werkzeug ist **vollständig deterministisch** (keine KI, keine externen Bibliotheken, kein Upload) und setzt die Logik von `Gpp-ai-tool/scripts/remap_control_ids.py` direkt im Browser um:
+
+- **Ableitung über `alt-identifier`:** Lädt Quell- und Zielkatalog (mit fail-closed SHA-256-Prüfung) oder eine fertige `control_id_moves_*.json` und ordnet Controls und Parameter in **einem Durchgang** zu — so können die 36 wiederverwendeten Labels im Stand `6d4a2b8b` nie doppelt oder auf ein falsches Control wandern.
+- **OSCAL-bewusste Ersetzung:** Exakte ID-Literale (`control-id`, `target-id`, `statement-id`, `param-id`, `by-id`, `with-ids`, `#`-Links, `implemented-statement-id`) werden auf `_<uuid>` / `_<uuid>_smt` umgestellt; menschenlesbare Felder (`title`, `text`, `description`, `remarks`, `prose`, Prop `label`) erhalten das neue lesbare Label. Back-Matter-Pins (Commit, SHA-256, Resource-UUID) werden mitgezogen.
+- **Idempotenz & Nachprüfung:** Bereits migrierte Dateien (Ziel-Commit/SHA-256) oder gemischte Stände werden ohne `--force` abgelehnt. Nach dem Lauf prüft das Werkzeug gültiges JSON, Zielstand, entfallene IDs, Zielkatalog-Abdeckung sowie inhaltlich geänderte Controls (`geaendert_gleiche_uuid`) und exportiert alle migrierten Dateien samt `migrationsbericht.md` als ZIP oder einzeln.

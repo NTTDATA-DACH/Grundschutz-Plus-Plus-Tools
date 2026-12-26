@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSCAL ID-Migrator · Grundschutz++ · v1.0.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  select, option { background-color: #1b1b23; color: #e8e8ef; }
+  select { color-scheme: dark; }
+
+  :root {
+    --bg-deep: oklch(0.13 0.02 280);
+    --bg-elev-1: oklch(0.95 0.005 280 / 0.04);
+    --bg-elev-2: oklch(0.95 0.005 280 / 0.06);
+    --bg-elev-3: oklch(0.95 0.005 280 / 0.08);
+    --border-1: oklch(0.95 0.005 280 / 0.06);
+    --border-2: oklch(0.95 0.005 280 / 0.10);
+    --text-primary: oklch(0.95 0.005 280);
+    --text-secondary: oklch(0.75 0.02 280);
+    --text-tertiary: oklch(0.65 0.02 280);
+    --text-quiet: oklch(0.55 0.02 280);
+    --accent: oklch(0.7 0.18 300);
+    --accent-soft: oklch(0.7 0.18 300 / 0.15);
+    --accent-glow: oklch(0.7 0.18 300 / 0.4);
+    --red: oklch(0.65 0.2 25);
+    --amber: oklch(0.80 0.15 80);
+    --green: oklch(0.75 0.18 145);
+    --blue: oklch(0.70 0.15 240);
+    --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --rail-w: 292px;
+    --topbar-h: 62px;
+    --console-h: 190px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--sans); background: var(--bg-deep); color: var(--text-primary);
+    font-size: 13.5px; line-height: 1.5; overflow: hidden;
+  }
+  ::selection { background: oklch(0.7 0.18 300 / 0.35); color: var(--text-primary); }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--bg-elev-3); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  .blob { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; }
+  .blob-1 { width: 600px; height: 600px; top: -200px; left: -100px; filter: blur(60px);
+    background: radial-gradient(circle, oklch(0.4 0.18 300 / .45), transparent 70%); }
+  .blob-2 { width: 700px; height: 700px; bottom: -300px; right: -200px; filter: blur(80px);
+    background: radial-gradient(circle, oklch(0.4 0.16 240 / .38), transparent 70%); }
+  .noise { position: fixed; inset: 0; opacity: 0.03; pointer-events: none; z-index: 0;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><filter id=%22n%22><feTurbulence baseFrequency=%220.9%22/></filter><rect width=%22100%22 height=%22100%22 filter=%22url(%23n)%22/></svg>'); }
+
+  .glass { background: var(--bg-elev-1); border: 1px solid var(--border-2); backdrop-filter: blur(20px); border-radius: 12px; }
+
+  .shell {
+    position: relative; z-index: 1; display: grid; height: 100vh;
+    grid-template-rows: var(--topbar-h) 1fr var(--console-h);
+    grid-template-columns: var(--rail-w) 6px 1fr;
+    grid-template-areas: "top top top" "rail split main" "console console console";
+  }
+  .topbar {
+    grid-area: top; display: flex; align-items: center; gap: 12px; padding: 0 20px;
+    background: var(--bg-elev-1); border-bottom: 1px solid var(--border-2); backdrop-filter: blur(20px);
+  }
+  .brand { font-weight: 700; letter-spacing: -0.02em; font-size: 15px; }
+  .brand span { color: var(--accent); }
+  .brand small { display: block; font-weight: 400; font-size: 11px; color: var(--text-tertiary); letter-spacing: 0; }
+  .pill {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em; color: var(--text-tertiary);
+    border: 1px solid var(--border-2); border-radius: 5px; padding: 2px 8px; white-space: nowrap;
+  }
+  .pill.ok { color: var(--green); border-color: oklch(0.75 0.18 145 / 0.4); background: oklch(0.75 0.18 145 / 0.08); }
+  .pill.warn { color: var(--amber); border-color: oklch(0.80 0.15 80 / 0.4); background: oklch(0.80 0.15 80 / 0.08); }
+  .pill.err { color: var(--red); border-color: oklch(0.65 0.2 25 / 0.4); background: oklch(0.65 0.2 25 / 0.08); }
+  .pill.info { color: var(--blue); border-color: oklch(0.70 0.15 240 / 0.4); background: oklch(0.70 0.15 240 / 0.08); }
+  .topbar .spacer { flex: 1; }
+
+  .rail {
+    grid-area: rail; overflow-y: auto; min-height: 0; padding: 14px 12px 24px;
+    background: var(--bg-elev-1); border-right: 1px solid var(--border-1);
+  }
+  .splitter { grid-area: split; cursor: col-resize; background: transparent; }
+  .splitter:hover { background: var(--accent-soft); }
+  .main { grid-area: main; overflow-y: auto; min-height: 0; padding: 20px 24px 44px; }
+  .console {
+    grid-area: console; display: flex; flex-direction: column; min-height: 0;
+    background: var(--bg-elev-1); border-top: 1px solid var(--border-2); backdrop-filter: blur(20px);
+  }
+
+  .rail h4 {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-quiet); margin: 16px 8px 6px;
+  }
+  .rail h4:first-child { margin-top: 2px; }
+  .cfg label { display: block; font-size: 11.5px; color: var(--text-tertiary); margin: 8px 8px 3px; }
+  .cfg input[type=text], .cfg input[type=url], .cfg select,
+  .card input[type=text], .card input[type=search], .card select {
+    width: 100%; background: var(--bg-elev-2); border: 1px solid var(--border-2); color: var(--text-primary);
+    border-radius: 7px; padding: 6px 9px; font-family: var(--sans); font-size: 12.5px; outline: none;
+    transition: border-color 150ms ease;
+  }
+  .cfg input[type=text], .cfg input[type=url], .cfg select { width: calc(100% - 16px); margin: 0 8px; }
+  .cfg input:focus, .cfg select:focus, .card input:focus, .card select:focus { border-color: var(--accent); }
+  .cfg .hint { font-size: 10.5px; color: var(--text-quiet); margin: 4px 8px 0; line-height: 1.45; }
+  .cfg .row { display: flex; gap: 6px; margin: 7px 8px 0; flex-wrap: wrap; }
+  .cfg .check {
+    display: flex; align-items: flex-start; gap: 8px; margin: 9px 8px 0;
+    font-size: 12px; color: var(--text-secondary); cursor: pointer;
+  }
+  .cfg .check input { margin-top: 3px; accent-color: var(--accent); }
+  .cfg .divider { height: 1px; background: var(--border-1); margin: 14px 8px; }
+
+  .card { margin-bottom: 18px; }
+  .card-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-1); flex-wrap: wrap; }
+  .card-head h2 {
+    font-size: 11px; font-family: var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-secondary); font-weight: 500;
+  }
+  .card-head .g { color: var(--accent); font-family: var(--mono); }
+  .card-head .meta { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .card-body { padding: 16px; }
+
+  .btn {
+    font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 7px 13px; border-radius: 7px;
+    border: 1px solid var(--border-2); background: var(--bg-elev-2); color: var(--text-secondary);
+    cursor: pointer; transition: all 150ms ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover:not(:disabled) { background: var(--bg-elev-3); color: var(--text-primary); border-color: var(--text-quiet); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn.primary { background: var(--accent); color: oklch(0.13 0.02 280); border-color: transparent; box-shadow: 0 6px 20px var(--accent-glow); }
+  .btn.primary:hover:not(:disabled) { background: oklch(0.75 0.18 300); color: oklch(0.13 0.02 280); }
+  .btn.ok { background: oklch(0.75 0.18 145 / 0.16); color: var(--green); border-color: oklch(0.75 0.18 145 / 0.4); }
+  .btn.ok:hover:not(:disabled) { background: oklch(0.75 0.18 145 / 0.25); color: var(--text-primary); }
+  .btn.sm { font-size: 11.5px; padding: 4px 9px; }
+  .btn.danger { color: var(--red); }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  .btn-row .spacer { flex: 1; }
+
+  .callout {
+    border-radius: 9px; padding: 10px 13px; font-size: 12.5px; line-height: 1.5; margin-bottom: 12px;
+    border: 1px solid var(--border-2); background: var(--bg-elev-2); color: var(--text-secondary);
+  }
+  .callout.warn { border-color: oklch(0.80 0.15 80 / 0.45); background: oklch(0.80 0.15 80 / 0.08); color: var(--text-primary); }
+  .callout.ok { border-color: oklch(0.75 0.18 145 / 0.4); background: oklch(0.75 0.18 145 / 0.07); }
+  .callout.err { border-color: oklch(0.65 0.2 25 / 0.45); background: oklch(0.65 0.2 25 / 0.08); }
+  .callout b { color: var(--text-primary); }
+
+  .drop {
+    border: 2px dashed var(--border-2); border-radius: 10px; padding: 24px 16px; text-align: center;
+    cursor: pointer; position: relative; transition: all 180ms ease;
+  }
+  .drop:hover, .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+  .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .drop .l1 { font-weight: 600; color: var(--text-primary); }
+  .drop .l2 { font-size: 12px; color: var(--text-tertiary); margin-top: 4px; }
+
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .stat { background: var(--bg-elev-2); border: 1px solid var(--border-1); border-radius: 8px; padding: 8px 12px; min-width: 102px; }
+  .stat b { display: block; font-family: var(--mono); font-size: 17px; color: var(--accent); font-weight: 500; }
+  .stat.ok b { color: var(--green); }
+  .stat.warn b { color: var(--amber); }
+  .stat.err b { color: var(--red); }
+  .stat span { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-quiet); }
+
+  .tbl-wrap { max-height: 360px; overflow: auto; border: 1px solid var(--border-1); border-radius: 9px; margin-top: 12px; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.data th {
+    text-align: left; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-quiet); padding: 7px 10px; border-bottom: 1px solid var(--border-2);
+    position: sticky; top: 0; background: oklch(0.16 0.02 280); z-index: 1;
+  }
+  table.data td { padding: 7px 10px; border-bottom: 1px solid var(--border-1); vertical-align: middle; }
+  table.data tr:hover td { background: var(--bg-elev-2); }
+  table.data tr.sel td { background: var(--accent-soft); }
+  .mono { font-family: var(--mono); font-size: 11.5px; }
+  .muted { color: var(--text-tertiary); }
+  .quiet { color: var(--text-quiet); }
+
+  .badge {
+    display: inline-block; font-family: var(--mono); font-size: 10px; padding: 2px 6px; border-radius: 4px;
+    border: 1px solid var(--border-2); color: var(--text-secondary); white-space: nowrap;
+  }
+  .badge.ssp { color: var(--accent); border-color: oklch(0.7 0.18 300 / 0.45); background: oklch(0.7 0.18 300 / 0.10); }
+  .badge.ap, .badge.ar { color: var(--blue); border-color: oklch(0.70 0.15 240 / 0.45); background: oklch(0.70 0.15 240 / 0.10); }
+  .badge.poam { color: var(--amber); border-color: oklch(0.80 0.15 80 / 0.45); background: oklch(0.80 0.15 80 / 0.10); }
+  .badge.profile, .badge.cdef, .badge.catalog { color: var(--green); border-color: oklch(0.75 0.18 145 / 0.45); background: oklch(0.75 0.18 145 / 0.10); }
+  .badge.ok { color: var(--green); border-color: oklch(0.75 0.18 145 / 0.45); background: oklch(0.75 0.18 145 / 0.10); }
+  .badge.warn { color: var(--amber); border-color: oklch(0.80 0.15 80 / 0.45); background: oklch(0.80 0.15 80 / 0.10); }
+  .badge.err { color: var(--red); border-color: oklch(0.65 0.2 25 / 0.45); background: oklch(0.65 0.2 25 / 0.10); }
+
+  .diff-box {
+    margin-top: 12px; border: 1px solid var(--border-2); border-radius: 9px;
+    background: oklch(0.11 0.02 280 / 0.85); padding: 12px; max-height: 320px; overflow: auto;
+  }
+  .diff-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .diff-row { font-family: var(--mono); font-size: 11.5px; padding: 4px 6px; border-bottom: 1px solid var(--border-1); display: grid; grid-template-columns: 76px 1fr; gap: 10px; }
+  .diff-row .old { color: var(--red); word-break: break-all; }
+  .diff-row .new { color: var(--green); word-break: break-all; }
+
+  .console-head {
+    display: flex; align-items: center; gap: 10px; padding: 6px 14px; border-bottom: 1px solid var(--border-1);
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; color: var(--text-tertiary);
+  }
+  .console-head .g { color: var(--accent); }
+  .console-head .spacer { flex: 1; }
+  .console-body { flex: 1; overflow-y: auto; padding: 8px 14px; font-family: var(--mono); font-size: 11.5px; line-height: 1.55; }
+  .log-line { display: flex; gap: 10px; }
+  .log-t { color: var(--text-quiet); flex: 0 0 auto; }
+  .log-lvl { flex: 0 0 42px; font-weight: 600; }
+  .log-lvl.info { color: var(--blue); }
+  .log-lvl.ok { color: var(--green); }
+  .log-lvl.warn { color: var(--amber); }
+  .log-lvl.err { color: var(--red); }
+  .log-msg { color: var(--text-secondary); word-break: break-word; }
+
+  details.fold { margin-top: 12px; }
+  details.fold summary {
+    cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-secondary); padding: 6px 0; user-select: none;
+  }
+  details.fold summary:hover { color: var(--text-primary); }
+
+  .hidden { display: none !important; }
+  @media (max-width: 960px) {
+    .shell { grid-template-columns: 1fr; grid-template-areas: "top" "main" "console"; }
+    .rail, .splitter { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="noise"></div>
+
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      OSCAL <span>ID-Migrator</span>
+      <small>Grundschutz++ · Deterministische Migration über alt-identifier · <span id="build-label">v1.0.0</span></small>
+    </div>
+    <span class="pill" id="pill-target">Zielkatalog: nicht geladen</span>
+    <span class="pill" id="pill-moves">Zuordnung: offen</span>
+    <span class="pill" id="pill-files">Dateien: 0</span>
+    <div class="spacer"></div>
+    <button class="btn primary" id="btn-migrate-top" disabled>▶ Migrieren</button>
+    <button class="btn ok" id="btn-zip-top" disabled>⬇ ZIP laden</button>
+  </header>
+
+  <aside class="rail cfg">
+    <h4>1 · Übergang</h4>
+    <label for="preset-select">Katalog-Übergang</label>
+    <select id="preset-select">
+      <option value="dc44-to-6d4a">dc44ea4f → 6d4a2b8b (v5.8 · _&lt;uuid&gt;)</option>
+      <option value="160c-to-dc44">160c177d → dc44ea4f (v5.2 · 24 Moves)</option>
+      <option value="custom">Eigene Kataloge / moves.json</option>
+    </select>
+    <div class="row">
+      <button class="btn primary sm" id="btn-load-preset" style="width:100%;justify-content:center">⟳ Preset vom BSI laden</button>
+    </div>
+    <p class="hint" id="preset-hint">Lädt Quell- und Zielkatalog mit SHA-256-Prüfung und leitet die alt-identifier-Tabelle direkt im Browser ab.</p>
+
+    <div class="divider"></div>
+    <h4>2 · Zielkatalog (aktuell)</h4>
+    <label for="target-url">Raw-URL (optional)</label>
+    <input type="url" id="target-url" spellcheck="false">
+    <div class="row">
+      <button class="btn sm" id="btn-fetch-target">Vom Netz laden</button>
+      <label class="btn sm" style="margin:0;cursor:pointer">
+        Datei …<input type="file" id="file-target" accept=".json" hidden>
+      </label>
+    </div>
+    <p class="hint" id="target-meta">Gepinnter Zielstand: <code>6d4a2b8b9cd9</code></p>
+
+    <div class="divider"></div>
+    <h4>3 · Quellkatalog / Move-Tabelle</h4>
+    <label for="source-url">Quellkatalog-URL (alt)</label>
+    <input type="url" id="source-url" spellcheck="false">
+    <div class="row">
+      <button class="btn sm" id="btn-fetch-source">Alt laden</button>
+      <label class="btn sm" style="margin:0;cursor:pointer">
+        Alt-Datei …<input type="file" id="file-source" accept=".json" hidden>
+      </label>
+    </div>
+    <div class="row">
+      <button class="btn sm" id="btn-fetch-moves">moves.json (Repo)</button>
+      <label class="btn sm" style="margin:0;cursor:pointer">
+        moves.json …<input type="file" id="file-moves" accept=".json" hidden>
+      </label>
+    </div>
+    <p class="hint" id="source-meta">Kein Quellkatalog geladen.</p>
+
+    <div class="divider"></div>
+    <h4>4 · Schutz &amp; Ausgabe</h4>
+    <label class="check">
+      <input type="checkbox" id="opt-update-pins" checked>
+      <span>Katalog-Pins (Commit, SHA-256, Resource-UUID) aktualisieren</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="opt-force">
+      <span>Dateien ohne Pin / mit anderem Stand trotzdem migrieren (<code>--force</code>)</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="opt-keep-name" checked>
+      <span>Original-Dateinamen im ZIP behalten (sonst <code>_migrated</code>-Suffix)</span>
+    </label>
+    <label for="opt-ignore-commits">Zu ignorierende Commits (kommagetrennt)</label>
+    <input type="text" id="opt-ignore-commits" value="62f080393956331bb202f2c057eb416af8fcd4de" spellcheck="false">
+    <p class="hint">Standard: ED23-Katalog-Commit (wie <code>--ignore-commit</code>).</p>
+
+    <div class="divider"></div>
+    <p class="hint">100 % lokal im Browser. Keine KI, kein Server-Upload, keine Daten verlassen den Rechner.</p>
+  </aside>
+
+  <div class="splitter" id="splitter"></div>
+
+  <main class="main">
+    <!-- Karte 1: Kataloge & Zuordnung -->
+    <section class="card glass">
+      <div class="card-head">
+        <span class="g">◈</span>
+        <h2>1 · Katalogstand &amp; alt-identifier-Zuordnung</h2>
+        <div class="meta">
+          <button class="btn sm" id="btn-dl-moves" disabled>⬇ moves.json</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="callout warn" id="moves-banner">
+          <b>Warum nie über das Label migrieren?</b> Im Stand <code>6d4a2b8b</code> wurden <b>49 Controls umnummeriert</b> und <b>36 alte Labels</b> zeigen jetzt auf ein anderes Control (z. B. wurde das alte <code>DET.4.9</code> zu <code>DET.4.10</code>). Dieses Werkzeug ordnet Controls und Parameter ausschließlich über ihre stabile <code>alt-identifier</code>-UUID in <b>einem Durchgang</b> zu — identisch zu <code>remap_control_ids.py</code>.
+        </div>
+        <div class="btn-row" style="margin-top:0">
+          <button class="btn primary" id="btn-load-preset-main">⟳ Standard-Übergang laden (dc44ea4f → 6d4a2b8b)</button>
+          <button class="btn" id="btn-load-repo-moves-main">⚡ Vorgefertigte moves.json + Zielkatalog laden</button>
+        </div>
+        <div class="stats" id="moves-stats">
+          <div class="stat"><b id="st-controls">–</b><span>Controls</span></div>
+          <div class="stat"><b id="st-params">–</b><span>Parameter</span></div>
+          <div class="stat warn"><b id="st-labels">–</b><span>Umnummeriert</span></div>
+          <div class="stat warn"><b id="st-reused">–</b><span>Wiederverw. Labels</span></div>
+          <div class="stat ok"><b id="st-new">–</b><span>Neue Controls</span></div>
+          <div class="stat"><b id="st-changed">–</b><span>Text geändert</span></div>
+        </div>
+        <details class="fold" id="moves-details">
+          <summary>Mapping-Tabelle durchsuchen (<span id="moves-count-lbl">0</span> Einträge)</summary>
+          <div class="btn-row" style="margin-top:8px">
+            <input type="search" id="moves-search" placeholder="Suche nach alter ID, neuem Label oder UUID …" style="max-width:340px">
+            <select id="moves-filter" style="max-width:240px">
+              <option value="all">Alle Controls</option>
+              <option value="renumbered">Nur umnummerierte Labels</option>
+              <option value="reused">Nur wiederverwendete Labels (Gefahr!)</option>
+              <option value="changed">Nur inhaltlich geänderte Controls</option>
+              <option value="params">Parameter-Mapping</option>
+            </select>
+          </div>
+          <div class="tbl-wrap" style="max-height:260px">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th>Alt (ID)</th>
+                  <th>Neu (OSCAL-ID)</th>
+                  <th>Neues Label</th>
+                  <th>Hinweis</th>
+                </tr>
+              </thead>
+              <tbody id="moves-tbody"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Karte 2: Dateien (SSP, AP, AR, POA&M, Profile, ...) -->
+    <section class="card glass">
+      <div class="card-head">
+        <span class="g">◈</span>
+        <h2>2 · OSCAL-Dateien (SSP, Profil, AP, AR, POA&amp;M, CDef, JSON)</h2>
+        <div class="meta">
+          <span class="pill" id="files-summary-pill">0 bereit</span>
+          <label class="btn sm" style="margin:0;cursor:pointer">
+            📁 Ordner wählen<input type="file" id="folder-input" webkitdirectory multiple hidden>
+          </label>
+          <button class="btn sm danger" id="btn-clear-files" disabled>✕ Leeren</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="drop" id="drop-zone">
+          <input type="file" id="files-input" accept=".json,application/json" multiple>
+          <div class="l1">OSCAL-JSON-Dateien hier ablegen oder anklicken</div>
+          <div class="l2">Unterstützt Stapel aus SSP, Profil, Assessment Plan (AP), Assessment Results (AR), POA&amp;M, Component Definition, Mapping-Collection &amp; Arbeitsstand-Exporten.</div>
+        </div>
+
+        <div class="tbl-wrap hidden" id="files-table-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th style="width:28px"><input type="checkbox" id="chk-all-files" checked title="Alle auswählen"></th>
+                <th>Datei</th>
+                <th>OSCAL-Typ</th>
+                <th>Quellstand</th>
+                <th>Vorschau / Ergebnis</th>
+                <th style="text-align:right">Aktionen</th>
+              </tr>
+            </thead>
+            <tbody id="files-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="btn-migrate" disabled>▶ Ausgewählte Dateien migrieren</button>
+          <button class="btn ok" id="btn-download-zip" disabled>⬇ Migrierte Dateien als ZIP</button>
+          <button class="btn" id="btn-download-report" disabled>⬇ Migrationsbericht (.md)</button>
+          <div class="spacer"></div>
+          <span class="muted mono" id="run-summary"></span>
+        </div>
+
+        <!-- Vorschau / Diff für ausgewählte Datei -->
+        <div class="diff-box hidden" id="diff-box">
+          <div class="diff-head">
+            <strong id="diff-title">Vorschau</strong>
+            <span class="pill" id="diff-meta"></span>
+            <div class="spacer" style="flex:1"></div>
+            <button class="btn sm" id="btn-close-diff">Schließen</button>
+          </div>
+          <div id="diff-warnings"></div>
+          <div id="diff-rows"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="console">
+    <div class="console-head">
+      <span class="g">◈</span>
+      <span>PROTOKOLL</span>
+      <span id="log-count">0 Einträge</span>
+      <div class="spacer"></div>
+      <button class="btn sm" id="btn-copy-log">Kopieren</button>
+      <button class="btn sm" id="btn-clear-log">Leeren</button>
+    </div>
+    <div class="console-body" id="log-body"></div>
+  </section>
+</div>
+
+<script>
+/* ============================================================================
+   OSCAL ID-Migrator · Grundschutz++ (Standalone One-Page App, Build v1.0.0)
+   ----------------------------------------------------------------------------
+   Zweck:
+     Deterministisches Einzelwerkzeug zur Migration bestehender OSCAL-Artefakte
+     (SSP, Profile, Assessment Plan, Assessment Results, POA&M, Component
+     Definition, Mapping-Collection, Kataloge, Workspace-JSONs) zwischen zwei
+     Katalogständen der BSI Stand-der-Technik-Bibliothek — insbesondere für den
+     Schemawechsel dc44ea4f -> 6d4a2b8b (Control-ID `_<uuid>`, lesbare Kennung
+     im Prop `label`, Statement-Part `_smt`, Parameter `_<param-uuid>`).
+
+   Datenfluss:
+     1) Zielkatalog (Standard: 6d4a2b8b, SHA-256 geprüft) + Quellkatalog
+        (Standard: dc44ea4f, SHA-256 geprüft) ODER vorgefertigte moves.json laden.
+     2) Aus beiden Katalogen die alt-identifier-Zuordnung ableiten (exact JS
+        port von `Gpp-ai-tool/scripts/remap_control_ids.py derive`).
+     3) Beliebige OSCAL-JSON-Dateien im Browser prüfen (Quellstand-Erkennung,
+        fail-closed gegen bereits migrierte oder gemischte Dateien), in EINEM
+        Durchgang umschreiben (`remapJsonText` + `updateVersionPins`), nach
+        der Migration auf gültiges JSON, Zielstand, entfallene IDs und
+        Zielkatalog-Abdeckung prüfen und einzeln oder als ZIP herunterladen.
+
+   Invarianten & Idempotenz:
+     - Jede Ersetzung läuft in genau EINEM Regex-Durchgang über das komplette
+       Mapping-Wörterbuch; wiederverwendete Labels (z. B. DET.4.9 -> DET.4.10
+       und DET.4.10 -> DET.4.11) können dadurch nicht doppelt wandern.
+     - Idempotenz-Schutz: Ein zweiter Lauf auf einer bereits migrierten Datei
+       erkennt `status === "already_migrated"` (Ziel-Commit / Ziel-SHA-256)
+       und lehnt eine erneute Anwendung ohne explizites `--force` ab.
+     - Bei Schemawechsel werden exakte OSCAL-ID-Literale (`control-id`,
+       `target-id`, `statement-id`, `param-id`, `by-id`, `with-ids`, `#href`,
+       `implemented-statement-id`) auf die neue ID (`_<uuid>` / `_<uuid>_smt`)
+       umgeschrieben; menschenlesbare Felder (`title`, `text`, `description`,
+       `remarks`, `prose`, Prop `label`) erhalten das neue lesbare Label.
+     - Keine KI, keine externen Bibliotheken, kein Upload; läuft auch offline.
+   ============================================================================ */
+
+const BUILD_VERSION = "v1.0.0";
+
+// Aktueller gepinnter Zielkatalog (identisch zu Gpp-ai-tool/src/constants.py & GS++-oscal-app).
+const GPP_CATALOG_PIN_COMMIT = "6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5";
+const GPP_CATALOG_PIN_SHA256 = "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697";
+const GPP_CATALOG_RESOURCE_UUID = "6ac44b3c-472f-50ec-9f9f-be5f03591af1";
+const GPP_TOOLS_PIN_COMMIT = "7f2b05a01d280d0612e5d9145ed7c7ac212ef964";
+
+const SDT_RAW_BASE = "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/";
+const SDT_CATALOG_PATH = "/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json";
+const TOOLS_RAW_BASE = "https://raw.githubusercontent.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/";
+
+// Presets speichern Altstände in Kleinbuchstaben-Feldern, damit check_pins.py nur den
+// aktiven Ziel-Pin oben als Live-Pin wertet.
+const PRESETS = {
+  "dc44-to-6d4a": {
+    label: "dc44ea4f → 6d4a2b8b (v5.8 · ID-Schema _<uuid>)",
+    oldCommit: "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35",
+    oldSha256: "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a",
+    oldResUuid: "1743f782-c978-51fd-acd0-81168bc1727f",
+    newCommit: GPP_CATALOG_PIN_COMMIT,
+    newSha256: GPP_CATALOG_PIN_SHA256,
+    newResUuid: GPP_CATALOG_RESOURCE_UUID,
+    movesRepoPath: "hilfsdateien/control_id_moves_dc44ea4_6d4a2b8.json",
+  },
+  "160c-to-dc44": {
+    label: "160c177d → dc44ea4f (v5.2 · 24 Umnummerierungen)",
+    oldCommit: "160c177d2cc5c9550108389cf070f74a38f67921",
+    oldSha256: "",
+    oldResUuid: "",
+    newCommit: "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35",
+    newSha256: "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a",
+    newResUuid: "1743f782-c978-51fd-acd0-81168bc1727f",
+    movesRepoPath: "hilfsdateien/control_id_moves_160c177_dc44ea4.json",
+  },
+  "custom": {
+    label: "Benutzerdefiniert",
+    oldCommit: "",
+    oldSha256: "",
+    oldResUuid: "",
+    newCommit: GPP_CATALOG_PIN_COMMIT,
+    newSha256: GPP_CATALOG_PIN_SHA256,
+    newResUuid: GPP_CATALOG_RESOURCE_UUID,
+    movesRepoPath: "",
+  },
+};
+
+const state = {
+  presetId: "dc44-to-6d4a",
+  targetCatalog: null,       // { doc, sha256, commit, origin, index }
+  sourceCatalog: null,       // { doc, sha256, commit, origin }
+  moves: null,               // moves.json Objekt (abgeleitet oder geladen)
+  movesOrigin: "",
+  files: [],                 // Array von FileEntry
+  selectedFileId: null,
+  logs: [],
+};
+
+/* ============================================================================
+   1. Kernlogik: Katalog-Walker, deriveMoves, Versionserkennung, Remapping
+   (Port von Gpp-ai-tool/scripts/remap_control_ids.py v1.2.0)
+   ============================================================================ */
+
+const PIN_CONTEXT_PATTERNS = [
+  /Stand-der-Technik-Bibliothek\/([0-9a-fA-F]{7,40})(?=\/|["'\s]|$)/g,
+  /"(?:gpp_pin|katalog_commit|catalog_commit|gpp_catalog_commit|remap_target_commit)"\s*:\s*"([0-9a-fA-F]{7,40})"/g,
+  /(?:@|\bPin|\bCommit)\s+([0-9a-fA-F]{7,40})(?![0-9a-fA-F])/g,
+];
+
+function escapeRegex(s) {
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function commitMatches(found, expected) {
+  const f = String(found || "").toLowerCase();
+  const e = String(expected || "").toLowerCase();
+  if (f.length < 7 || e.length < 7) return false;
+  return e.startsWith(f) || f.startsWith(e);
+}
+
+function extractCommitFromUrl(url) {
+  const m = /Stand-der-Technik-Bibliothek\/([0-9a-fA-F]{7,40})\//.exec(String(url || ""));
+  return m ? m[1].toLowerCase() : "";
+}
+
+async function sha256Hex(buffer) {
+  const digest = await crypto.subtle.digest("SHA-256", buffer);
+  return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+// RFC 4122 UUIDv5 (SHA-1) für NAMESPACE_URL — identisch zu Python uuid.uuid5(NAMESPACE_URL, url).
+const UUID_NAMESPACE_URL_BYTES = new Uint8Array([
+  0x6b, 0xa7, 0xb8, 0x11, 0x9d, 0xad, 0x11, 0xd1,
+  0x80, 0xb4, 0x00, 0xc0, 0x4f, 0xd4, 0x30, 0xc8,
+]);
+
+async function uuid5Url(url) {
+  const urlBytes = new TextEncoder().encode(url);
+  const input = new Uint8Array(UUID_NAMESPACE_URL_BYTES.length + urlBytes.length);
+  input.set(UUID_NAMESPACE_URL_BYTES, 0);
+  input.set(urlBytes, UUID_NAMESPACE_URL_BYTES.length);
+  const hash = new Uint8Array(await crypto.subtle.digest("SHA-1", input));
+  hash[6] = (hash[6] & 0x0f) | 0x50; // Version 5
+  hash[8] = (hash[8] & 0x3f) | 0x80; // RFC 4122 Variant
+  const hex = Array.from(hash.slice(0, 16)).map(b => b.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
+}
+
+function walkCatalog(doc) {
+  if (!doc || !doc.catalog) throw new Error("JSON enthält kein Top-Level-Objekt 'catalog'.");
+  const out = [];
+  function walkCtl(c) {
+    const props = c.props || [];
+    const alt = (props.find(p => p.name === "alt-identifier") || {}).value || null;
+    const label = (props.find(p => p.name === "label") || {}).value || c.id;
+    const stm = ((c.parts || []).find(p => p.name === "statement") || {}).prose || "";
+    const params = (c.params || []).map(prm => ({
+      id: prm.id,
+      alt: ((prm.props || []).find(p => p.name === "alt-identifier") || {}).value || null,
+    }));
+    const partIds = [];
+    (function collectParts(parts) {
+      for (const pt of parts || []) {
+        if (pt.id) partIds.push(pt.id);
+        if (pt.parts) collectParts(pt.parts);
+      }
+    })(c.parts);
+    out.push({ id: c.id, alt, title: c.title || "", stm, params, label, partIds });
+    for (const sub of c.controls || []) walkCtl(sub);
+  }
+  function walkGroups(groups) {
+    for (const g of groups || []) {
+      for (const c of g.controls || []) walkCtl(c);
+      walkGroups(g.groups);
+    }
+  }
+  walkGroups(doc.catalog.groups);
+  for (const c of doc.catalog.controls || []) walkCtl(c);
+  return out;
+}
+
+function buildTargetIndex(doc) {
+  const entries = walkCatalog(doc);
+  const controlIds = new Set();
+  const paramIds = new Set();
+  const partIds = new Set();
+  const labelById = new Map();
+  const titleById = new Map();
+  for (const e of entries) {
+    controlIds.add(e.id);
+    labelById.set(e.id, e.label);
+    titleById.set(e.id, e.title);
+    for (const p of e.params) paramIds.add(p.id);
+    for (const pid of e.partIds) partIds.add(pid);
+  }
+  return { count: entries.length, controlIds, paramIds, partIds, labelById, titleById };
+}
+
+async function deriveMoves(oldCatalogObj, newCatalogObj) {
+  const oldEntries = walkCatalog(oldCatalogObj.doc);
+  const newEntries = walkCatalog(newCatalogObj.doc);
+
+  const oldMap = new Map();
+  for (const e of oldEntries) if (e.alt) oldMap.set(e.alt, e);
+  const newMap = new Map();
+  for (const e of newEntries) if (e.alt) newMap.set(e.alt, e);
+
+  if (!oldMap.size || !newMap.size) {
+    throw new Error("Mindestens ein Katalog enthält keine 'alt-identifier'-Props an den Controls.");
+  }
+
+  const schemaWechsel = newEntries.some(e => e.id !== e.label);
+  const controls = {};
+  const params = {};
+  const labels = {};
+  const changed = {};
+  const vanished = [];
+
+  for (const [alt, o] of oldMap.entries()) {
+    const n = newMap.get(alt);
+    if (!n) {
+      vanished.push(o.id);
+      continue;
+    }
+    if (n.id !== o.id) controls[o.id] = n.id;
+    if (schemaWechsel && n.label !== o.id) labels[o.id] = n.label;
+
+    const newParamsByAlt = new Map();
+    for (const np of n.params) if (np.alt) newParamsByAlt.set(np.alt, np.id);
+    for (const op of o.params) {
+      if (op.alt && newParamsByAlt.has(op.alt)) {
+        const npid = newParamsByAlt.get(op.alt);
+        if (npid !== op.id) params[op.id] = npid;
+      }
+    }
+
+    let neutralStm = o.stm;
+    for (const [a, b] of Object.entries(params)) {
+      if (neutralStm.includes(a)) neutralStm = neutralStm.split(a).join(b);
+    }
+    if (o.title !== n.title || neutralStm !== n.stm) {
+      changed[schemaWechsel ? n.label : n.id] = {
+        alt_id: o.id,
+        neu_id: n.id,
+        titel: o.title === n.title ? null : { alt: o.title, neu: n.title },
+        statement: neutralStm === n.stm ? null : { alt: o.stm, neu: n.stm },
+      };
+    }
+  }
+
+  const newControls = {};
+  const newLabels = {};
+  for (const [alt, n] of newMap.entries()) {
+    if (!oldMap.has(alt)) {
+      newControls[n.id] = n.title;
+      if (schemaWechsel) newLabels[n.id] = n.label;
+    }
+  }
+
+  const controlVals = new Set(Object.values(controls));
+  const newControlKeys = new Set(Object.keys(newControls));
+  const reusedIds = Object.keys(controls).filter(k => controlVals.has(k) || newControlKeys.has(k)).sort();
+
+  const labelVals = new Set([...Object.values(labels), ...Object.values(newLabels)]);
+  const reusedLabels = schemaWechsel ? Object.keys(labels).filter(k => labelVals.has(k)).sort() : [];
+
+  const altCommit = oldCatalogObj.commit || "custom-old-0000";
+  const neuCommit = newCatalogObj.commit || "custom-new-0000";
+  const altResUuid = oldCatalogObj.commit ? await uuid5Url(SDT_RAW_BASE + oldCatalogObj.commit + SDT_CATALOG_PATH) : "";
+  const neuResUuid = newCatalogObj.commit ? await uuid5Url(SDT_RAW_BASE + newCatalogObj.commit + SDT_CATALOG_PATH) : "";
+
+  const sortObj = obj => Object.fromEntries(Object.keys(obj).sort().map(k => [k, obj[k]]));
+
+  return {
+    meta: {
+      beschreibung: "Abgeleitet im Browser via OSCAL ID-Migrator (" + BUILD_VERSION + ") über alt-identifier.",
+      katalog_alt_commit: altCommit,
+      katalog_neu_commit: neuCommit,
+      katalog_alt_sha256: oldCatalogObj.sha256 || "",
+      katalog_neu_sha256: newCatalogObj.sha256 || "",
+      anzahl_verschoben: Object.keys(controls).length,
+      anzahl_parameter: Object.keys(params).length,
+      anzahl_neu: Object.keys(newControls).length,
+      anzahl_geaendert_gleiche_uuid: Object.keys(changed).length,
+      schema_wechsel: schemaWechsel,
+      katalog_alt_resource_uuid: altResUuid,
+      katalog_neu_resource_uuid: neuResUuid,
+      hinweis: "controls und params in EINEM Durchgang anwenden; wiederverwendete IDs/Labels dürfen nie ein zweites Mal angewendet werden.",
+    },
+    controls: sortObj(controls),
+    params: sortObj(params),
+    labels: sortObj(labels),
+    neue_controls: sortObj(newControls),
+    neue_controls_labels: schemaWechsel ? sortObj(newLabels) : {},
+    entfallene_uuids: vanished.sort(),
+    geaendert_gleiche_uuid: sortObj(changed),
+    wiederverwendete_ids: reusedIds,
+    wiederverwendete_labels: reusedLabels,
+  };
+}
+
+function extractVersionPins(text, altCommit, neuCommit, altSha256, neuSha256, ignoreCommits) {
+  const altHits = new Set();
+  const neuHits = new Set();
+  const otherCommits = new Set();
+
+  for (const rawPat of PIN_CONTEXT_PATTERNS) {
+    const pat = new RegExp(rawPat.source, rawPat.flags);
+    let m;
+    while ((m = pat.exec(text)) !== null) {
+      const commit = m[1].toLowerCase();
+      if (ignoreCommits.some(ign => commitMatches(commit, ign))) continue;
+      const isAlt = commitMatches(commit, altCommit);
+      const isNeu = commitMatches(commit, neuCommit);
+      if (isAlt && !isNeu) altHits.add(commit);
+      else if (isNeu && !isAlt) neuHits.add(commit);
+      else otherCommits.add(commit);
+    }
+  }
+
+  const tokens = [
+    [altCommit, altHits],
+    [altCommit && altCommit.length >= 12 ? altCommit.slice(0, 12) : "", altHits],
+    [neuCommit, neuHits],
+    [neuCommit && neuCommit.length >= 12 ? neuCommit.slice(0, 12) : "", neuHits],
+    [altSha256, altHits],
+    [neuSha256, neuHits],
+  ];
+  for (const [token, bucket] of tokens) {
+    if (!token || token.length < 7) continue;
+    const pat = new RegExp(`(?<![0-9a-fA-F])${escapeRegex(token)}(?![0-9a-fA-F])`, "i");
+    if (pat.test(text)) bucket.add(token.toLowerCase());
+  }
+  return { altHits, neuHits, otherCommits };
+}
+
+function detectFileVersion(text, moves, ignoreCommits) {
+  const meta = moves.meta || {};
+  const altCommit = String(meta.katalog_alt_commit || "");
+  const neuCommit = String(meta.katalog_neu_commit || "");
+  const altSha = String(meta.katalog_alt_sha256 || "");
+  const neuSha = String(meta.katalog_neu_sha256 || "");
+
+  const { altHits, neuHits, otherCommits } = extractVersionPins(text, altCommit, neuCommit, altSha, neuSha, ignoreCommits);
+  if (altHits.size && (neuHits.size || otherCommits.size)) {
+    return { status: "mixed", details: [...new Set([...altHits, ...neuHits, ...otherCommits])].sort() };
+  }
+  if (neuHits.size && otherCommits.size) {
+    return { status: "mixed", details: [...new Set([...neuHits, ...otherCommits])].sort() };
+  }
+  if (altHits.size) return { status: "source", details: [...altHits].sort() };
+  if (neuHits.size) return { status: "already_migrated", details: [...neuHits].sort() };
+  if (otherCommits.size) return { status: "unexpected", details: [...otherCommits].sort() };
+  return { status: "unknown", details: [] };
+}
+
+function updateVersionPins(text, moves, samples) {
+  const meta = moves.meta || {};
+  const altCommit = String(meta.katalog_alt_commit || "");
+  const neuCommit = String(meta.katalog_neu_commit || "");
+  const altSha = String(meta.katalog_alt_sha256 || "");
+  const neuSha = String(meta.katalog_neu_sha256 || "");
+  const altRes = String(meta.katalog_alt_resource_uuid || "");
+  const neuRes = String(meta.katalog_neu_resource_uuid || "");
+  let count = 0;
+
+  function replaceToken(src, dst, kind) {
+    if (!src || !dst || src.toLowerCase() === dst.toLowerCase()) return;
+    const pat = new RegExp(`(?<![0-9a-fA-F])${escapeRegex(src)}(?![0-9a-fA-F])`, "gi");
+    text = text.replace(pat, (match) => {
+      count++;
+      if (samples && samples.length < 150) samples.push({ kind, old: match, neu: dst });
+      return dst;
+    });
+  }
+
+  replaceToken(altCommit, neuCommit, "pin-commit");
+  replaceToken(altSha, neuSha, "pin-sha256");
+  if (altCommit.length >= 12 && neuCommit.length >= 12) {
+    replaceToken(altCommit.slice(0, 12), neuCommit.slice(0, 12), "pin-short");
+  }
+  replaceToken(altRes, neuRes, "pin-uuid");
+
+  for (const rawPat of PIN_CONTEXT_PATTERNS) {
+    const pat = new RegExp(rawPat.source, rawPat.flags);
+    text = text.replace(pat, (full, found) => {
+      if (commitMatches(found, altCommit) && !commitMatches(found, neuCommit)) {
+        const replacement = found.length < neuCommit.length ? neuCommit.slice(0, found.length) : neuCommit;
+        count++;
+        if (samples && samples.length < 150) samples.push({ kind: "pin-ctx", old: found, neu: replacement });
+        return full.replace(found, replacement);
+      }
+      return full;
+    });
+  }
+  return { text, count };
+}
+
+function buildTokenPattern(mapObj) {
+  const keys = Object.keys(mapObj || {});
+  if (!keys.length) return null;
+  keys.sort((a, b) => b.length - a.length);
+  return new RegExp(`(?<![A-Za-z0-9._-])(${keys.map(escapeRegex).join("|")})(?![0-9A-Za-z]|\\.[0-9])`, "g");
+}
+
+const JSON_STRING_RE = /"((?:[^"\\]|\\.)*)"/g;
+// Felder mit menschenlesbarem Text: hier stehen beim Schemawechsel neue Labels, nie Roh-UUIDs.
+const LABEL_CONTEXT_RE = /(?:"(?:text|title|description|remarks|prose)"\s*:\s*|"name"\s*:\s*"label"\s*,\s*(?:"ns"\s*:\s*"[^"]*"\s*,\s*)?"value"\s*:\s*)$/;
+const ID_SUFFIX_RE = /^([^\s_#-]+)([_-][A-Za-z0-9_-]*)?$/;
+const NG_STM_RE = /^(NG-[^\s#]+)_stm$/;
+
+function remapExactId(value, controls, params) {
+  let prefix = "";
+  let rest = value;
+  const hashIdx = value.lastIndexOf("#");
+  if (hashIdx >= 0) {
+    prefix = value.slice(0, hashIdx + 1);
+    rest = value.slice(hashIdx + 1);
+    if (/\s/.test(prefix)) return null;
+  }
+  if (Object.prototype.hasOwnProperty.call(params, rest)) {
+    return { value: prefix + params[rest], kind: "param" };
+  }
+  const m = ID_SUFFIX_RE.exec(rest);
+  if (m && Object.prototype.hasOwnProperty.call(controls, m[1])) {
+    let suffix = m[2] || "";
+    if (suffix === "_stm") suffix = "_smt";
+    return { value: prefix + controls[m[1]] + suffix, kind: suffix ? "part-id" : "control-id" };
+  }
+  const ng = NG_STM_RE.exec(rest);
+  if (ng) {
+    return { value: prefix + ng[1] + "_smt", kind: "ng-part" };
+  }
+  return null;
+}
+
+function remapJsonText(text, moves) {
+  const controls = moves.controls || {};
+  const params = Object.assign({}, moves.params || {});
+  const labels = moves.labels || {};
+  const schemaWechsel = Boolean((moves.meta && moves.meta.schema_wechsel) || Object.keys(labels).length > 0);
+
+  if (!schemaWechsel) {
+    for (const [a, b] of Object.entries(controls)) {
+      const al = a.toLowerCase();
+      if (!Object.prototype.hasOwnProperty.call(params, al)) params[al] = b.toLowerCase();
+    }
+    const cPat = buildTokenPattern(controls);
+    const pPat = buildTokenPattern(params);
+    let idHits = 0;
+    const samples = [];
+    if (cPat) {
+      text = text.replace(cPat, (_, tok) => {
+        idHits++;
+        const neu = controls[tok];
+        if (samples.length < 150) samples.push({ kind: "control-id", old: tok, neu });
+        return neu;
+      });
+    }
+    if (pPat) {
+      text = text.replace(pPat, (_, tok) => {
+        idHits++;
+        const neu = params[tok];
+        if (samples.length < 150) samples.push({ kind: "param", old: tok, neu });
+        return neu;
+      });
+    }
+    return { text, idHits, labelHits: 0, samples };
+  }
+
+  const labelPat = buildTokenPattern(labels);
+  const paramPat = buildTokenPattern(params);
+  let idHits = 0;
+  let labelHits = 0;
+  const samples = [];
+
+  function rewriteProse(val) {
+    let out = val;
+    if (labelPat) {
+      out = out.replace(labelPat, (_, tok) => {
+        labelHits++;
+        const neu = labels[tok];
+        if (samples.length < 150) samples.push({ kind: "label", old: tok, neu });
+        return neu;
+      });
+    }
+    if (paramPat) {
+      out = out.replace(paramPat, (_, tok) => {
+        idHits++;
+        const neu = params[tok];
+        if (samples.length < 150) samples.push({ kind: "param", old: tok, neu });
+        return neu;
+      });
+    }
+    return out;
+  }
+
+  const outText = text.replace(JSON_STRING_RE, (full, inner, offset) => {
+    const before = text.slice(Math.max(0, offset - 140), offset);
+    if (!LABEL_CONTEXT_RE.test(before)) {
+      const res = remapExactId(inner, controls, params);
+      if (res !== null) {
+        if (res.value !== inner) {
+          idHits++;
+          if (samples.length < 150) samples.push({ kind: res.kind, old: inner, neu: res.value });
+        }
+        return `"${res.value}"`;
+      }
+    }
+    return `"${rewriteProse(inner)}"`;
+  });
+
+  return { text: outText, idHits, labelHits, samples };
+}
+
+/* ============================================================================
+   2. OSCAL-Erkennung, Zielkatalog-Prüfung & Inhaltsänderungs-Hinweise
+   ============================================================================ */
+
+function detectOscalKind(doc) {
+  if (!doc || typeof doc !== "object") return { code: "json", label: "JSON", cls: "" };
+  if (doc["system-security-plan"]) return { code: "ssp", label: "SSP", cls: "ssp" };
+  if (doc["assessment-plan"]) return { code: "ap", label: "AP", cls: "ap" };
+  if (doc["assessment-results"]) return { code: "ar", label: "AR", cls: "ar" };
+  if (doc["plan-of-action-and-milestones"]) return { code: "poam", label: "POA&M", cls: "poam" };
+  if (doc["profile"]) return { code: "profile", label: "Profil", cls: "profile" };
+  if (doc["component-definition"]) return { code: "cdef", label: "CDef", cls: "cdef" };
+  if (doc["catalog"]) return { code: "catalog", label: "Katalog", cls: "catalog" };
+  if (doc["mapping-collection"]) return { code: "mapping", label: "Mapping", cls: "profile" };
+  if (doc._t || doc.artefacts) return { code: "workspace", label: "Set/Workspace", cls: "ssp" };
+  return { code: "json", label: "JSON", cls: "" };
+}
+
+// Extrahiert alle OSCAL-Control-Referenzen aus einem geparsten Dokument für die Zielkatalog-Prüfung.
+function collectOscalControlRefs(doc) {
+  const cids = new Set();
+  const pids = new Set();
+  function walk(node, key) {
+    if (!node) return;
+    if (Array.isArray(node)) {
+      for (const item of node) {
+        if (key === "with-ids" && typeof item === "string") cids.add(item);
+        else walk(item, "");
+      }
+      return;
+    }
+    if (typeof node !== "object") return;
+    for (const [k, v] of Object.entries(node)) {
+      if ((k === "control-id" || k === "target-id") && typeof v === "string" && v && v !== "PLACEHOLDER") {
+        // target-id in AR kann ein Control oder ein Part (<cid>_smt / <cid>_obj) sein
+        cids.add(v);
+      } else if (k === "param-id" && typeof v === "string" && v) {
+        pids.add(v);
+      } else {
+        walk(v, k);
+      }
+    }
+  }
+  walk(doc, "");
+  return { cids, pids };
+}
+
+function validateAgainstTargetCatalog(migratedDoc, moves, targetIdx) {
+  const warnings = [];
+  const changedRefs = [];
+  if (!migratedDoc) return { warnings, changedRefs };
+
+  const { cids } = collectOscalControlRefs(migratedDoc);
+  const changedByNewId = new Map();
+  for (const [lbl, info] of Object.entries((moves && moves.geaendert_gleiche_uuid) || {})) {
+    if (info && info.neu_id) changedByNewId.set(info.neu_id, { label: lbl, info });
+    else if (moves && moves.controls && info && info.alt_id && moves.controls[info.alt_id]) {
+      changedByNewId.set(moves.controls[info.alt_id], { label: lbl, info });
+    }
+  }
+
+  const unknownControls = [];
+  for (const ref of cids) {
+    const baseRef = ref.replace(/_(smt|gdn|obj|stm)$/, "");
+    if (changedByNewId.has(baseRef)) {
+      changedRefs.push(changedByNewId.get(baseRef));
+    }
+    if (targetIdx && targetIdx.count > 0) {
+      if (targetIdx.controlIds.has(ref) || targetIdx.partIds.has(ref) || targetIdx.controlIds.has(baseRef)) continue;
+      if (/^NG-/.test(ref)) continue; // Nutzer-Controls (NG) stehen im Ergänzungskatalog
+      // Externe Katalog-IDs (C5, ISO, NIS2, C3A, ED23) sind legitim, aber wir melden unbekannte kurz
+      unknownControls.push(ref);
+    }
+  }
+
+  if (unknownControls.length) {
+    const sample = unknownControls.slice(0, 6).join(", ");
+    warnings.push(`${unknownControls.length} Referenz(en) nicht im G++-Zielkatalog (z. B. Fremdkatalog/Custom): ${sample}${unknownControls.length > 6 ? " …" : ""}`);
+  }
+  if (changedRefs.length) {
+    const lbls = [...new Set(changedRefs.map(x => x.label))].sort();
+    warnings.push(`${lbls.length} referenzierte(s) Control(s) mit inhaltlicher Textänderung im neuen Katalog prüfen: ${lbls.slice(0, 8).join(", ")}${lbls.length > 8 ? " …" : ""}`);
+  }
+  return { warnings, changedRefs };
+}
+
+/* ============================================================================
+   3. Minimaler Pure-JS ZIP-Builder (Store-Modus, CRC-32, UTF-8)
+   ============================================================================ */
+
+const CRC32_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) c = CRC32_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function buildZipBlob(entries) {
+  // entries: [{ name: string, text: string }]
+  const enc = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+  const now = new Date();
+  const dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+  const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+
+  for (const e of entries) {
+    const nameBytes = enc.encode(e.name.replace(/\\/g, "/"));
+    const dataBytes = enc.encode(e.text);
+    const crc = crc32(dataBytes);
+
+    const lh = new ArrayBuffer(30);
+    const lv = new DataView(lh);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true); // UTF-8 Flag
+    lv.setUint16(8, 0, true);      // Store
+    lv.setUint16(10, dosTime, true);
+    lv.setUint16(12, dosDate, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, dataBytes.length, true);
+    lv.setUint32(22, dataBytes.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    localParts.push(new Uint8Array(lh), nameBytes, dataBytes);
+
+    const ch = new ArrayBuffer(46);
+    const cv = new DataView(ch);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, dosTime, true);
+    cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, dataBytes.length, true);
+    cv.setUint32(24, dataBytes.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    centralParts.push(new Uint8Array(ch), nameBytes);
+
+    offset += 30 + nameBytes.length + dataBytes.length;
+  }
+
+  const centralSize = centralParts.reduce((s, a) => s + a.length, 0);
+  const eocd = new ArrayBuffer(22);
+  const ev = new DataView(eocd);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], { type: "application/zip" });
+}
+
+/* ============================================================================
+   4. UI-Helfer, Laden der Kataloge & Stapelverarbeitung
+   ============================================================================ */
+
+const $ = id => document.getElementById(id);
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function log(level, msg) {
+  const now = new Date();
+  const t = now.toTimeString().slice(0, 8);
+  state.logs.push({ t, level, msg });
+  const body = $("log-body");
+  const line = document.createElement("div");
+  line.className = "log-line";
+  line.innerHTML = `<span class="log-t">${t}</span><span class="log-lvl ${level}">${level.toUpperCase()}</span><span class="log-msg">${esc(msg)}</span>`;
+  body.appendChild(line);
+  body.scrollTop = body.scrollHeight;
+  $("log-count").textContent = `${state.logs.length} Einträge`;
+}
+
+function getIgnoreCommits() {
+  return $("opt-ignore-commits").value.split(/[,\s]+/).map(s => s.trim().toLowerCase()).filter(s => s.length >= 7);
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+}
+
+function outputFilename(entry) {
+  if ($("opt-keep-name").checked) return entry.relPath || entry.name;
+  const n = entry.relPath || entry.name;
+  return n.endsWith(".json") ? n.slice(0, -5) + "_migrated.json" : n + "_migrated";
+}
+
+function applyPresetInputs(presetId) {
+  state.presetId = presetId;
+  const p = PRESETS[presetId] || PRESETS["custom"];
+  $("target-url").value = p.newCommit ? (SDT_RAW_BASE + p.newCommit + SDT_CATALOG_PATH) : "";
+  $("source-url").value = p.oldCommit ? (SDT_RAW_BASE + p.oldCommit + SDT_CATALOG_PATH) : "";
+  $("btn-fetch-moves").disabled = !p.movesRepoPath;
+  $("preset-hint").textContent = p.oldCommit
+    ? `Übergang ${p.oldCommit.slice(0, 8)} → ${p.newCommit.slice(0, 8)}. SHA-256 wird bei bekannten Ständen fail-closed geprüft.`
+    : "Eigene Katalog-URLs oder lokale JSON-Dateien (alt + neu) bzw. eine fertige moves.json laden.";
+}
+
+async function fetchCatalog(url, expectedSha256, label) {
+  const t0 = performance.now();
+  log("info", `Lade ${label}: ${url}`);
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error(`${label}: HTTP ${resp.status} ${resp.statusText}`);
+  const buf = await resp.arrayBuffer();
+  const sha = await sha256Hex(buf);
+  if (expectedSha256 && sha.toLowerCase() !== expectedSha256.toLowerCase()) {
+    throw new Error(`${label}: SHA-256-Pin-Verletzung! Erwartet ${expectedSha256.slice(0, 16)}…, erhalten ${sha.slice(0, 16)}…`);
+  }
+  const text = new TextDecoder("utf-8").decode(buf);
+  const doc = JSON.parse(text);
+  const commit = extractCommitFromUrl(url);
+  const ms = Math.round(performance.now() - t0);
+  log("ok", `${label} geladen (${(buf.byteLength / 1024 / 1024).toFixed(2)} MB, ${ms} ms, SHA-256 ${sha.slice(0, 12)}…${expectedSha256 ? " geprüft" : ""}).`);
+  return { doc, sha256: sha, commit, origin: url };
+}
+
+async function loadCatalogFromFile(file, label) {
+  const buf = await file.arrayBuffer();
+  const sha = await sha256Hex(buf);
+  const doc = JSON.parse(new TextDecoder("utf-8").decode(buf));
+  const preset = PRESETS[state.presetId] || {};
+  let commit = "";
+  if (preset.newSha256 && sha === preset.newSha256) commit = preset.newCommit;
+  else if (preset.oldSha256 && sha === preset.oldSha256) commit = preset.oldCommit;
+  log("ok", `${label} lokal geladen: ${file.name} (${(buf.byteLength / 1024 / 1024).toFixed(2)} MB, SHA-256 ${sha.slice(0, 12)}…).`);
+  return { doc, sha256: sha, commit, origin: file.name };
+}
+
+function setTargetCatalog(cat) {
+  cat.index = buildTargetIndex(cat.doc);
+  state.targetCatalog = cat;
+  $("pill-target").textContent = `Ziel: ${cat.index.count} Controls (${(cat.commit || cat.sha256).slice(0, 8)})`;
+  $("pill-target").className = "pill ok";
+  $("target-meta").innerHTML = `Geladen: <code>${esc((cat.commit || cat.sha256).slice(0, 12))}</code> · ${cat.index.count} Controls · ${cat.index.paramIds.size} Parameter`;
+}
+
+function setSourceCatalog(cat) {
+  const count = walkCatalog(cat.doc).length;
+  state.sourceCatalog = cat;
+  $("source-meta").innerHTML = `Alt-Katalog: <code>${esc((cat.commit || cat.sha256).slice(0, 12))}</code> · ${count} Controls`;
+}
+
+async function maybeDeriveMoves() {
+  if (!state.sourceCatalog || !state.targetCatalog) return;
+  const t0 = performance.now();
+  const moves = await deriveMoves(state.sourceCatalog, state.targetCatalog);
+  setMoves(moves, `abgeleitet (${Math.round(performance.now() - t0)} ms)`);
+}
+
+function setMoves(moves, origin) {
+  if (!moves || !moves.controls || !moves.meta) {
+    throw new Error("Ungültige Move-Tabelle: 'meta' oder 'controls' fehlt.");
+  }
+  state.moves = moves;
+  state.movesOrigin = origin;
+  const m = moves.meta;
+  const ctlCount = Object.keys(moves.controls || {}).length;
+  const prmCount = Object.keys(moves.params || {}).length;
+  const lblCount = Object.keys(moves.labels || {}).length;
+  const reusedCount = (moves.wiederverwendete_labels || moves.wiederverwendete_ids || []).length;
+  const newCount = Object.keys(moves.neue_controls || {}).length;
+  const chgCount = Object.keys(moves.geaendert_gleiche_uuid || {}).length;
+
+  $("st-controls").textContent = String(ctlCount);
+  $("st-params").textContent = String(prmCount);
+  $("st-labels").textContent = String(lblCount);
+  $("st-reused").textContent = String(reusedCount);
+  $("st-new").textContent = String(newCount);
+  $("st-changed").textContent = String(chgCount);
+  $("moves-count-lbl").textContent = String(ctlCount);
+
+  $("pill-moves").textContent = `Zuordnung: ${ctlCount} Controls (${origin})`;
+  $("pill-moves").className = "pill ok";
+  $("btn-dl-moves").disabled = false;
+
+  const altShort = String(m.katalog_alt_commit || "alt").slice(0, 8);
+  const neuShort = String(m.katalog_neu_commit || "neu").slice(0, 8);
+  $("moves-banner").className = "callout ok";
+  $("moves-banner").innerHTML =
+    `<b>Zuordnung aktiv (${esc(altShort)} → ${esc(neuShort)}):</b> ${ctlCount} Controls, ${prmCount} Parameter` +
+    (m.schema_wechsel ? `, <b>Schemawechsel</b> (_&lt;uuid&gt; + ${lblCount} umnummerierte Labels, ${reusedCount} wiederverwendete Labels geschützt)` : "") +
+    `. Jetzt unten OSCAL-Dateien ablegen.`;
+
+  log("ok", `Zuordnung bereit (${origin}): ${ctlCount} Controls, ${prmCount} Parameter, ${lblCount} umnummerierte Labels, ${reusedCount} wiederverwendete Labels.`);
+  renderMovesTable();
+  reanalyzeAllFiles();
+}
+
+function renderMovesTable() {
+  const tbody = $("moves-tbody");
+  tbody.innerHTML = "";
+  if (!state.moves) return;
+  const q = $("moves-search").value.trim().toLowerCase();
+  const mode = $("moves-filter").value;
+  const m = state.moves;
+  const reusedSet = new Set(m.wiederverwendete_labels || m.wiederverwendete_ids || []);
+  const changedByAlt = new Map();
+  for (const [lbl, info] of Object.entries(m.geaendert_gleiche_uuid || {})) {
+    if (info && info.alt_id) changedByAlt.set(info.alt_id, lbl);
+  }
+
+  let rows = [];
+  if (mode === "params") {
+    rows = Object.entries(m.params || {}).map(([oldId, newId]) => ({
+      oldId, newId, newLbl: "—", note: "Parameter",
+    }));
+  } else {
+    rows = Object.entries(m.controls || {}).map(([oldId, newId]) => {
+      const newLbl = (m.labels && m.labels[oldId]) || (m.meta.schema_wechsel ? oldId : newId);
+      const notes = [];
+      if (m.labels && m.labels[oldId]) notes.push("umnummeriert");
+      if (reusedSet.has(oldId)) notes.push("wiederverwendet!");
+      if (changedByAlt.has(oldId)) notes.push("Text geändert");
+      return { oldId, newId, newLbl, note: notes.join(" · ") };
+    });
+    if (mode === "renumbered") rows = rows.filter(r => m.labels && Object.prototype.hasOwnProperty.call(m.labels, r.oldId));
+    else if (mode === "reused") rows = rows.filter(r => reusedSet.has(r.oldId));
+    else if (mode === "changed") rows = rows.filter(r => changedByAlt.has(r.oldId));
+  }
+
+  if (q) {
+    rows = rows.filter(r =>
+      r.oldId.toLowerCase().includes(q) ||
+      r.newId.toLowerCase().includes(q) ||
+      r.newLbl.toLowerCase().includes(q) ||
+      r.note.toLowerCase().includes(q)
+    );
+  }
+
+  const limit = 250;
+  const frag = document.createDocumentFragment();
+  for (const r of rows.slice(0, limit)) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td class="mono">${esc(r.oldId)}</td><td class="mono muted">${esc(r.newId)}</td><td class="mono">${esc(r.newLbl)}</td><td>${r.note ? `<span class="badge warn">${esc(r.note)}</span>` : '<span class="quiet">stabil</span>'}</td>`;
+    frag.appendChild(tr);
+  }
+  if (rows.length > limit) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td colspan="4" class="quiet">… und ${rows.length - limit} weitere Einträge (Suchfeld oben eingrenzen).</td>`;
+    frag.appendChild(tr);
+  }
+  tbody.appendChild(frag);
+}
+
+/* ---------- Datei-Analyse & Migration ---------- */
+
+function analyzeEntry(entry) {
+  entry.version = { status: "pending", details: [] };
+  entry.preview = null;
+  entry.migrated = null;
+  entry.error = null;
+
+  if (!entry.parseOk) {
+    entry.error = entry.parseError;
+    return;
+  }
+  if (!state.moves) return;
+
+  const ignoreCommits = getIgnoreCommits();
+  const ver = detectFileVersion(entry.rawText, state.moves, ignoreCommits);
+  entry.version = ver;
+
+  // Trockenlauf für Vorschau-Zahlen
+  const remapRes = remapJsonText(entry.rawText, state.moves);
+  const pinRes = $("opt-update-pins").checked
+    ? updateVersionPins(remapRes.text, state.moves, remapRes.samples)
+    : { text: remapRes.text, count: 0 };
+
+  entry.preview = {
+    idHits: remapRes.idHits,
+    labelHits: remapRes.labelHits,
+    pinHits: pinRes.count,
+    samples: remapRes.samples,
+    text: pinRes.text,
+  };
+}
+
+function canMigrateEntry(entry) {
+  if (!state.moves || !entry.parseOk || !entry.preview) return { ok: false, reason: "Keine Zuordnung / ungültiges JSON" };
+  const force = $("opt-force").checked;
+  const st = entry.version.status;
+  if (st === "source") return { ok: true, reason: "" };
+  if (st === "already_migrated") return { ok: false, reason: "Bereits auf Zielstand (Schutz gegen Doppel-Migration)" };
+  if (force) return { ok: true, reason: `erzwungen (--force, Status: ${st})` };
+  const map = {
+    mixed: "Gemischter Katalogstand (Alt + Neu) — abgelehnt",
+    unexpected: `Anderer Commit-Pin (${entry.version.details.join(", ")})`,
+    unknown: "Kein Katalog-Pin erkannt (zum Migrieren '--force' aktivieren)",
+  };
+  return { ok: false, reason: map[st] || st };
+}
+
+function migrateEntry(entry) {
+  const check = canMigrateEntry(entry);
+  if (!check.ok) {
+    entry.error = check.reason;
+    return false;
+  }
+  const remapRes = remapJsonText(entry.rawText, state.moves);
+  const pinRes = $("opt-update-pins").checked
+    ? updateVersionPins(remapRes.text, state.moves, remapRes.samples)
+    : { text: remapRes.text, count: 0 };
+
+  // Nachprüfung 1: Gültiges JSON?
+  let parsedOut;
+  try {
+    parsedOut = JSON.parse(pinRes.text);
+  } catch (e) {
+    entry.error = `Nachprüfung fehlgeschlagen (ungültiges JSON nach Ersetzung): ${e.message}`;
+    return false;
+  }
+
+  // Nachprüfung 2: Entfallene IDs?
+  const removed = state.moves.entfallene_uuids || [];
+  if (removed.length) {
+    const remPat = buildTokenPattern(Object.fromEntries(removed.map(r => [r, r])));
+    if (remPat && remPat.test(pinRes.text)) {
+      entry.error = "Nachprüfung fehlgeschlagen: Datei enthält noch eine entfallene Control-ID.";
+      return false;
+    }
+  }
+
+  // Nachprüfung 3: Bei Quell-Pin muss danach sauberer Zielstand vorliegen
+  if (entry.version.status === "source" && $("opt-update-pins").checked) {
+    const post = detectFileVersion(pinRes.text, state.moves, getIgnoreCommits());
+    if (post.status !== "already_migrated") {
+      entry.error = `Nachprüfung: Zielstand nicht sauber erreicht (Status=${post.status}, Pins=${post.details.join(", ")})`;
+      return false;
+    }
+  }
+
+  // Nachprüfung 4: Zielkatalog-Abdeckung & inhaltlich geänderte Controls
+  const checkTarget = validateAgainstTargetCatalog(parsedOut, state.moves, state.targetCatalog ? state.targetCatalog.index : null);
+
+  entry.migrated = {
+    text: pinRes.text,
+    idHits: remapRes.idHits,
+    labelHits: remapRes.labelHits,
+    pinHits: pinRes.count,
+    samples: remapRes.samples,
+    warnings: checkTarget.warnings,
+    changedRefs: checkTarget.changedRefs,
+    forced: entry.version.status !== "source",
+  };
+  entry.error = null;
+  return true;
+}
+
+function reanalyzeAllFiles() {
+  for (const e of state.files) analyzeEntry(e);
+  renderFilesTable();
+  if (state.selectedFileId) renderDiffBox(state.selectedFileId);
+}
+
+async function addFiles(fileList) {
+  let added = 0;
+  for (const f of Array.from(fileList)) {
+    if (!f.name.toLowerCase().endsWith(".json")) continue;
+    const relPath = f.webkitRelativePath || f.name;
+    const rawText = await f.text();
+    let doc = null, parseOk = true, parseError = "";
+    try {
+      doc = JSON.parse(rawText);
+    } catch (e) {
+      parseOk = false;
+      parseError = `JSON-Parsefehler: ${e.message}`;
+    }
+    const existingIdx = state.files.findIndex(x => x.relPath === relPath);
+    const entry = {
+      id: existingIdx >= 0 ? state.files[existingIdx].id : `f-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      name: f.name,
+      relPath,
+      size: f.size,
+      rawText,
+      parseOk,
+      parseError,
+      kind: parseOk ? detectOscalKind(doc) : { code: "err", label: "Fehler", cls: "err" },
+      selected: true,
+      version: { status: "pending", details: [] },
+      preview: null,
+      migrated: null,
+      error: null,
+    };
+    analyzeEntry(entry);
+    if (existingIdx >= 0) state.files[existingIdx] = entry;
+    else state.files.push(entry);
+    added++;
+  }
+  if (added) log("info", `${added} JSON-Datei(en) eingelesen (gesamt: ${state.files.length}).`);
+  renderFilesTable();
+}
+
+function renderFilesTable() {
+  const wrap = $("files-table-wrap");
+  const tbody = $("files-tbody");
+  tbody.innerHTML = "";
+  const total = state.files.length;
+  $("pill-files").textContent = `Dateien: ${total}`;
+  $("pill-files").className = total ? "pill info" : "pill";
+  $("btn-clear-files").disabled = !total;
+  wrap.classList.toggle("hidden", !total);
+
+  let readyCount = 0;
+  let migratedCount = 0;
+
+  for (const e of state.files) {
+    const check = canMigrateEntry(e);
+    if (check.ok && e.selected) readyCount++;
+    if (e.migrated) migratedCount++;
+
+    const tr = document.createElement("tr");
+    if (state.selectedFileId === e.id) tr.className = "sel";
+
+    let verBadge = '<span class="badge">wartet auf Tabelle</span>';
+    if (!e.parseOk) {
+      verBadge = `<span class="badge err" title="${esc(e.parseError)}">JSON-Fehler</span>`;
+    } else if (state.moves) {
+      const st = e.version.status;
+      if (st === "source") verBadge = `<span class="badge ok">Quellstand (${esc((e.version.details[0] || "").slice(0, 8))})</span>`;
+      else if (st === "already_migrated") verBadge = `<span class="badge info">bereits Zielstand</span>`;
+      else if (st === "mixed") verBadge = `<span class="badge err">gemischt!</span>`;
+      else if (st === "unexpected") verBadge = `<span class="badge warn" title="${esc(e.version.details.join(", "))}">anderer Pin</span>`;
+      else verBadge = `<span class="badge warn">kein Pin</span>`;
+    }
+
+    let resHtml = '<span class="quiet">—</span>';
+    if (e.error) {
+      resHtml = `<span class="badge err" title="${esc(e.error)}">${esc(e.error.slice(0, 62))}${e.error.length > 62 ? "…" : ""}</span>`;
+    } else if (e.migrated) {
+      const m = e.migrated;
+      resHtml = `<span class="badge ok">✓ ${m.idHits} IDs · ${m.labelHits} Labels · ${m.pinHits} Pins</span>` +
+        (m.warnings.length ? ` <span class="badge warn" title="${esc(m.warnings.join("\n"))}">${m.warnings.length} Hinweis(e)</span>` : "");
+    } else if (e.preview) {
+      const p = e.preview;
+      const tot = p.idHits + p.labelHits + p.pinHits;
+      resHtml = tot
+        ? `<span class="mono muted">${p.idHits} IDs · ${p.labelHits} Labels · ${p.pinHits} Pins</span>`
+        : '<span class="quiet">0 Änderungen</span>';
+      if (!check.ok && e.version.status !== "already_migrated") {
+        resHtml += ` <span class="quiet small">(${esc(check.reason)})</span>`;
+      }
+    }
+
+    tr.innerHTML = `
+      <td><input type="checkbox" class="f-chk" data-id="${esc(e.id)}" ${e.selected ? "checked" : ""}></td>
+      <td class="mono" title="${esc(e.relPath)}">${esc(e.relPath)} <span class="quiet">(${(e.size / 1024).toFixed(1)} KB)</span></td>
+      <td><span class="badge ${esc(e.kind.cls)}">${esc(e.kind.label)}</span></td>
+      <td>${verBadge}</td>
+      <td>${resHtml}</td>
+      <td style="text-align:right;white-space:nowrap">
+        <button class="btn sm btn-diff" data-id="${esc(e.id)}">Vorschau</button>
+        ${e.migrated ? `<button class="btn sm ok btn-dl-one" data-id="${esc(e.id)}">⬇</button>` : ""}
+      </td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+  $("files-summary-pill").textContent = `${readyCount} bereit · ${migratedCount} migriert`;
+  $("files-summary-pill").className = migratedCount ? "pill ok" : (readyCount ? "pill info" : "pill");
+  const canRun = Boolean(state.moves && readyCount > 0);
+  $("btn-migrate").disabled = !canRun;
+  $("btn-migrate-top").disabled = !canRun;
+  $("btn-download-zip").disabled = !migratedCount;
+  $("btn-zip-top").disabled = !migratedCount;
+  $("btn-download-report").disabled = !migratedCount;
+}
+
+function renderDiffBox(fileId) {
+  const entry = state.files.find(x => x.id === fileId);
+  const box = $("diff-box");
+  if (!entry) { box.classList.add("hidden"); return; }
+  state.selectedFileId = fileId;
+  box.classList.remove("hidden");
+
+  const data = entry.migrated || entry.preview;
+  $("diff-title").textContent = `${entry.relPath} (${entry.migrated ? "migriert" : "Vorschau"})`;
+  $("diff-meta").textContent = data
+    ? `${data.idHits} IDs · ${data.labelHits} Labels · ${data.pinHits} Pins`
+    : (entry.error || "keine Daten");
+
+  const warnBox = $("diff-warnings");
+  warnBox.innerHTML = "";
+  const warns = (entry.migrated && entry.migrated.warnings) || [];
+  if (entry.error) {
+    warnBox.innerHTML += `<div class="callout err">${esc(entry.error)}</div>`;
+  }
+  for (const w of warns) {
+    warnBox.innerHTML += `<div class="callout warn">${esc(w)}</div>`;
+  }
+
+  const rows = $("diff-rows");
+  rows.innerHTML = "";
+  const samples = (data && data.samples) || [];
+  if (!samples.length) {
+    rows.innerHTML = '<div class="quiet mono" style="padding:8px">Keine Ersetzungen in dieser Datei.</div>';
+    return;
+  }
+  const seen = new Set();
+  for (const s of samples) {
+    const key = `${s.kind}|${s.old}|${s.neu}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const div = document.createElement("div");
+    div.className = "diff-row";
+    div.innerHTML = `<span class="badge">${esc(s.kind)}</span><div><span class="old">${esc(s.old)}</span> → <span class="new">${esc(s.neu)}</span></div>`;
+    rows.appendChild(div);
+  }
+}
+
+function runBatchMigration() {
+  if (!state.moves) return;
+  const t0 = performance.now();
+  let ok = 0, skipped = 0, failed = 0, totIds = 0, totLbls = 0, totPins = 0;
+
+  for (const e of state.files) {
+    if (!e.selected) { skipped++; continue; }
+    const check = canMigrateEntry(e);
+    if (!check.ok) {
+      if (e.version.status === "already_migrated") {
+        log("info", `Übersprungen (bereits Zielstand): ${e.relPath}`);
+      } else {
+        log("warn", `Abgelehnt: ${e.relPath} — ${check.reason}`);
+      }
+      skipped++;
+      continue;
+    }
+    if (migrateEntry(e)) {
+      ok++;
+      totIds += e.migrated.idHits;
+      totLbls += e.migrated.labelHits;
+      totPins += e.migrated.pinHits;
+      log("ok", `Migriert: ${e.relPath} (${e.migrated.idHits} IDs, ${e.migrated.labelHits} Labels, ${e.migrated.pinHits} Pins${e.migrated.warnings.length ? `, ${e.migrated.warnings.length} Hinweis(e)` : ""})`);
+    } else {
+      failed++;
+      log("err", `Fehler: ${e.relPath} — ${e.error}`);
+    }
+  }
+
+  const ms = Math.round(performance.now() - t0);
+  $("run-summary").textContent = `${ok} migriert · ${skipped} übersprungen · ${failed} Fehler (${ms} ms)`;
+  log(failed ? "warn" : "ok", `Stapellauf beendet (${ms} ms): ${ok} Dateien migriert (${totIds} IDs, ${totLbls} Labels, ${totPins} Pins), ${skipped} übersprungen, ${failed} Fehler.`);
+  renderFilesTable();
+  if (state.selectedFileId) renderDiffBox(state.selectedFileId);
+}
+
+function buildMarkdownReport() {
+  const m = state.moves.meta || {};
+  const lines = [
+    `# OSCAL ID-Migrationsbericht (${BUILD_VERSION})`,
+    "",
+    `- **Zeitpunkt:** ${new Date().toISOString()}`,
+    `- **Übergang:** \`${m.katalog_alt_commit || "?"}\` → \`${m.katalog_neu_commit || "?"}\``,
+    `- **Schemawechsel:** ${m.schema_wechsel ? "ja (`_<uuid>` + Prop `label`)" : "nein"}`,
+    `- **Zuordnung:** ${Object.keys(state.moves.controls || {}).length} Controls, ${Object.keys(state.moves.params || {}).length} Parameter`,
+    "",
+    "| Datei | Typ | Quellstand | IDs | Labels | Pins | Hinweise |",
+    "|---|---|---|---:|---:|---:|---|",
+  ];
+  for (const e of state.files) {
+    const mig = e.migrated;
+    lines.push(`| \`${e.relPath}\` | ${e.kind.label} | ${e.version.status} | ${mig ? mig.idHits : 0} | ${mig ? mig.labelHits : 0} | ${mig ? mig.pinHits : 0} | ${mig ? (mig.warnings.join("; ") || "OK") : (e.error || "übersprungen")} |`);
+  }
+  return lines.join("\n") + "\n";
+}
+
+/* ============================================================================
+   5. Event-Wiring & Initialisierung
+   ============================================================================ */
+
+async function loadPresetFromNetwork() {
+  const p = PRESETS[state.presetId];
+  if (!p || !p.oldCommit || !p.newCommit) {
+    log("warn", "Bitte im Modus 'Benutzerdefiniert' URLs oder lokale Dateien wählen.");
+    return;
+  }
+  try {
+    const [oldCat, newCat] = await Promise.all([
+      fetchCatalog(SDT_RAW_BASE + p.oldCommit + SDT_CATALOG_PATH, p.oldSha256, `Quellkatalog ${p.oldCommit.slice(0, 8)}`),
+      fetchCatalog(SDT_RAW_BASE + p.newCommit + SDT_CATALOG_PATH, p.newSha256, `Zielkatalog ${p.newCommit.slice(0, 8)}`),
+    ]);
+    setSourceCatalog(oldCat);
+    setTargetCatalog(newCat);
+    await maybeDeriveMoves();
+  } catch (e) {
+    log("err", `Preset-Download fehlgeschlagen: ${e.message}`);
+  }
+}
+
+async function loadRepoMovesAndTarget() {
+  const p = PRESETS[state.presetId];
+  if (!p || !p.movesRepoPath) return;
+  try {
+    const movesUrl = TOOLS_RAW_BASE + GPP_TOOLS_PIN_COMMIT + "/" + p.movesRepoPath;
+    log("info", `Lade vorgefertigte Move-Tabelle: ${movesUrl}`);
+    const [mResp, newCat] = await Promise.all([
+      fetch(movesUrl),
+      fetchCatalog(SDT_RAW_BASE + p.newCommit + SDT_CATALOG_PATH, p.newSha256, `Zielkatalog ${p.newCommit.slice(0, 8)}`),
+    ]);
+    if (!mResp.ok) throw new Error(`moves.json: HTTP ${mResp.status}`);
+    const moves = await mResp.json();
+    setTargetCatalog(newCat);
+    setMoves(moves, `Repo ${GPP_TOOLS_PIN_COMMIT.slice(0, 7)}`);
+  } catch (e) {
+    log("err", `Laden fehlgeschlagen: ${e.message}`);
+  }
+}
+
+$("preset-select").addEventListener("change", e => applyPresetInputs(e.target.value));
+$("btn-load-preset").addEventListener("click", loadPresetFromNetwork);
+$("btn-load-preset-main").addEventListener("click", loadPresetFromNetwork);
+$("btn-load-repo-moves-main").addEventListener("click", loadRepoMovesAndTarget);
+
+$("btn-fetch-target").addEventListener("click", async () => {
+  const url = $("target-url").value.trim();
+  if (!url) return;
+  const p = PRESETS[state.presetId] || {};
+  const expectedSha = p.newCommit && url.includes(p.newCommit) ? p.newSha256 : "";
+  try {
+    const cat = await fetchCatalog(url, expectedSha, "Zielkatalog");
+    setTargetCatalog(cat);
+    await maybeDeriveMoves();
+  } catch (e) { log("err", e.message); }
+});
+
+$("btn-fetch-source").addEventListener("click", async () => {
+  const url = $("source-url").value.trim();
+  if (!url) return;
+  const p = PRESETS[state.presetId] || {};
+  const expectedSha = p.oldCommit && url.includes(p.oldCommit) ? p.oldSha256 : "";
+  try {
+    const cat = await fetchCatalog(url, expectedSha, "Quellkatalog");
+    setSourceCatalog(cat);
+    await maybeDeriveMoves();
+  } catch (e) { log("err", e.message); }
+});
+
+$("btn-fetch-moves").addEventListener("click", loadRepoMovesAndTarget);
+
+$("file-target").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  try { setTargetCatalog(await loadCatalogFromFile(f, "Zielkatalog")); await maybeDeriveMoves(); }
+  catch (err) { log("err", `Zielkatalog: ${err.message}`); }
+});
+
+$("file-source").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  try { setSourceCatalog(await loadCatalogFromFile(f, "Quellkatalog")); await maybeDeriveMoves(); }
+  catch (err) { log("err", `Quellkatalog: ${err.message}`); }
+});
+
+$("file-moves").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  try {
+    const moves = JSON.parse(await f.text());
+    setMoves(moves, f.name);
+  } catch (err) { log("err", `moves.json: ${err.message}`); }
+});
+
+$("btn-dl-moves").addEventListener("click", () => {
+  if (!state.moves) return;
+  const m = state.moves.meta || {};
+  const name = `control_id_moves_${String(m.katalog_alt_commit || "alt").slice(0, 7)}_${String(m.katalog_neu_commit || "neu").slice(0, 7)}.json`;
+  downloadBlob(new Blob([JSON.stringify(state.moves, null, 2) + "\n"], { type: "application/json" }), name);
+});
+
+$("moves-search").addEventListener("input", renderMovesTable);
+$("moves-filter").addEventListener("change", renderMovesTable);
+$("opt-force").addEventListener("change", renderFilesTable);
+$("opt-update-pins").addEventListener("change", reanalyzeAllFiles);
+$("opt-ignore-commits").addEventListener("change", reanalyzeAllFiles);
+
+const drop = $("drop-zone");
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", e => {
+  e.preventDefault();
+  drop.classList.remove("over");
+  if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+});
+$("files-input").addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
+$("folder-input").addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
+
+$("chk-all-files").addEventListener("change", e => {
+  const v = e.target.checked;
+  for (const f of state.files) f.selected = v;
+  renderFilesTable();
+});
+
+$("files-tbody").addEventListener("change", e => {
+  if (!e.target.classList.contains("f-chk")) return;
+  const entry = state.files.find(x => x.id === e.target.dataset.id);
+  if (entry) { entry.selected = e.target.checked; renderFilesTable(); }
+});
+
+$("files-tbody").addEventListener("click", e => {
+  const diffBtn = e.target.closest(".btn-diff");
+  if (diffBtn) { renderDiffBox(diffBtn.dataset.id); renderFilesTable(); return; }
+  const dlBtn = e.target.closest(".btn-dl-one");
+  if (dlBtn) {
+    const entry = state.files.find(x => x.id === dlBtn.dataset.id);
+    if (entry && entry.migrated) {
+      downloadBlob(new Blob([entry.migrated.text], { type: "application/json" }), outputFilename(entry).split("/").pop());
+    }
+  }
+});
+
+$("btn-close-diff").addEventListener("click", () => {
+  state.selectedFileId = null;
+  $("diff-box").classList.add("hidden");
+  renderFilesTable();
+});
+
+$("btn-clear-files").addEventListener("click", () => {
+  state.files = [];
+  state.selectedFileId = null;
+  $("diff-box").classList.add("hidden");
+  $("run-summary").textContent = "";
+  renderFilesTable();
+});
+
+$("btn-migrate").addEventListener("click", runBatchMigration);
+$("btn-migrate-top").addEventListener("click", runBatchMigration);
+
+function downloadAllZip() {
+  const migrated = state.files.filter(e => e.migrated);
+  if (!migrated.length) return;
+  const used = new Set();
+  const entries = migrated.map(e => {
+    let name = outputFilename(e);
+    while (used.has(name)) name = name.replace(/(\.json)?$/i, "_dup$1");
+    used.add(name);
+    return { name, text: e.migrated.text };
+  });
+  entries.push({ name: "migrationsbericht.md", text: buildMarkdownReport() });
+  const zip = buildZipBlob(entries);
+  const tag = String((state.moves && state.moves.meta && state.moves.meta.katalog_neu_commit) || "migrated").slice(0, 8);
+  downloadBlob(zip, `oscal-migrated-${tag}.zip`);
+  log("ok", `ZIP erstellt (${migrated.length} Datei(en) + migrationsbericht.md, ${(zip.size / 1024).toFixed(1)} KB).`);
+}
+
+$("btn-download-zip").addEventListener("click", downloadAllZip);
+$("btn-zip-top").addEventListener("click", downloadAllZip);
+
+$("btn-download-report").addEventListener("click", () => {
+  if (!state.moves) return;
+  downloadBlob(new Blob([buildMarkdownReport()], { type: "text/markdown;charset=utf-8" }), "migrationsbericht.md");
+});
+
+$("btn-clear-log").addEventListener("click", () => {
+  state.logs = [];
+  $("log-body").innerHTML = "";
+  $("log-count").textContent = "0 Einträge";
+});
+
+$("btn-copy-log").addEventListener("click", async () => {
+  const text = state.logs.map(l => `${l.t} [${l.level.toUpperCase()}] ${l.msg}`).join("\n");
+  try { await navigator.clipboard.writeText(text); log("ok", "Protokoll in die Zwischenablage kopiert."); }
+  catch (e) { log("warn", `Zwischenablage nicht verfügbar: ${e.message}`); }
+});
+
+// Rail-Splitter
+(() => {
+  const split = $("splitter");
+  const root = document.documentElement;
+  let dragging = false;
+  split.addEventListener("mousedown", () => { dragging = true; document.body.style.userSelect = "none"; });
+  window.addEventListener("mousemove", e => {
+    if (!dragging) return;
+    const w = Math.max(220, Math.min(460, e.clientX));
+    root.style.setProperty("--rail-w", w + "px");
+  });
+  window.addEventListener("mouseup", () => { dragging = false; document.body.style.userSelect = ""; });
+})();
+
+// Test-API (für Headless-Verifikation & Debugging)
+window.__migrator = {
+  state, deriveMoves, detectFileVersion, remapJsonText, updateVersionPins,
+  buildZipBlob, addFiles, runBatchMigration, setTargetCatalog, setSourceCatalog, setMoves,
+};
+
+// Boot
+applyPresetInputs("dc44-to-6d4a");
+log("info", `OSCAL ID-Migrator ${BUILD_VERSION} bereit · Ziel-Pin ${GPP_CATALOG_PIN_COMMIT.slice(0, 12)} (SHA-256 ${GPP_CATALOG_PIN_SHA256.slice(0, 12)}…).`);
+</script>
+</body>
+</html>
