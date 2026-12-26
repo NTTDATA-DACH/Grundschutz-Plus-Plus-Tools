@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""remap_control_ids.py -- v1.1.0
+"""remap_control_ids.py -- v1.2.0
 
 Zieht eine Umnummerierung von Controls des Anwenderkatalogs Grundschutz++ durch die
 Sammlung: Profile, Hilfsdateien (Caches der Pipeline), Mindeststandard-Exporte. Die
@@ -39,6 +39,17 @@ Zwei Unterbefehle:
       und Parameter-IDs) und aktualisiert erkannte Katalog-Pins auf den Zielstand. Nur
       stdlib.
 
+Schemawechsel (Issue #69, SdT 088a667/dc44ea4 -> 6d4a2b8): Seit dem Rolling-Publication-Stand
+2026-12-18 ist die Control-`id` `_<alt-identifier>`, die lesbare Kennung (`GC.1.1`) steht im Prop
+`label`, der Statement-Part heisst `<id>_smt` statt `<id>_stm`, Parameter-IDs sind `_<param-uuid>`.
+`derive` erkennt das (neue IDs != Labels) und schreibt zusaetzlich `labels` {alte ID: neues Label}
+und die Resource-UUIDs der gepinnten Katalog-URLs in `meta`. `apply` arbeitet dann in JSON-Dateien
+je String-Literal: Ein Literal, das genau eine ID ist (`with-ids`-Eintrag, `control-id`, Schluessel,
+`#ID`-Fragment, `ID_stm`, `ID-m1_custom`, Parameter-ID), wird auf die neue ID umgeschrieben (`_stm`
+wird `_smt`, auch fuer die eigenen `NG-`-Controls); in Fliesstext, `title` und `text` werden alte
+IDs durch das NEUE LABEL ersetzt (nie per Label gegen den neuen Katalog: 36 alte Labels bezeichnen
+dort ein anderes Control). Andere Textdateien bekommen nur die Label-Ersetzung.
+
 Selbstpruefung von `apply`: nach dem Lauf enthaelt keine bearbeitete Datei mehr eine der
 ENTFALLENEN alten IDs; ausserdem muss der erkannte Dateistand (ausser bei `--force` auf
 pinlosen Dateien) dem Zielstand entsprechen.
@@ -51,6 +62,7 @@ import hashlib
 import json
 import re
 import sys
+import uuid
 from pathlib import Path
 
 TEXT_SUFFIXES = {".json", ".md", ".txt", ".py", ".csv"}
@@ -85,8 +97,13 @@ def _extract_version_pins(
     neu_commit: str,
     alt_sha256: str = "",
     neu_sha256: str = "",
+    ignore_commits: tuple[str, ...] = (),
 ) -> tuple[set[str], set[str], set[str]]:
-    """Extracts source hits, target hits, and unexpected commit pins from `text`."""
+    """Extracts source hits, target hits, and unexpected commit pins from `text`.
+
+    `ignore_commits` lists pins of other sources (e.g. the ED23 catalog) that may appear in the
+    same file and are neither source nor target of the move table.
+    """
     alt_hits: set[str] = set()
     neu_hits: set[str] = set()
     other_commits: set[str] = set()
@@ -94,6 +111,8 @@ def _extract_version_pins(
     for pat in _PIN_CONTEXT_PATTERNS:
         for m in pat.finditer(text):
             commit = m.group(1).lower()
+            if any(_commit_matches(commit, ign) for ign in ignore_commits):
+                continue
             is_alt = _commit_matches(commit, alt_commit)
             is_neu = _commit_matches(commit, neu_commit)
             if is_alt and not is_neu:
@@ -129,6 +148,7 @@ def detect_file_version(
     neu_commit: str,
     alt_sha256: str = "",
     neu_sha256: str = "",
+    ignore_commits: tuple[str, ...] = (),
 ) -> tuple[str, list[str]]:
     """Classifies a file's catalog version against the move table's source/target pins.
 
@@ -140,7 +160,7 @@ def detect_file_version(
       - 'unknown': contains no recognizable catalog commit or hash marker
     """
     alt_hits, neu_hits, other_commits = _extract_version_pins(
-        text, alt_commit, neu_commit, alt_sha256, neu_sha256
+        text, alt_commit, neu_commit, alt_sha256, neu_sha256, ignore_commits
     )
     if alt_hits and (neu_hits or other_commits):
         return "mixed", sorted(alt_hits | neu_hits | other_commits)
@@ -161,8 +181,10 @@ def update_version_pins(
     neu_commit: str,
     alt_sha256: str = "",
     neu_sha256: str = "",
+    alt_resource_uuid: str = "",
+    neu_resource_uuid: str = "",
 ) -> tuple[str, int]:
-    """Rewrites recognized source commit/hash pins to the target commit/hash."""
+    """Rewrites recognized source commit/hash pins (and the back-matter resource UUID) to the target."""
     count = 0
 
     def _replace_token(src: str, dst: str, content: str) -> tuple[str, int]:
@@ -179,6 +201,9 @@ def update_version_pins(
         count += n
     if len(alt_commit) >= 12 and len(neu_commit) >= 12:
         text, n = _replace_token(alt_commit[:12], neu_commit[:12], text)
+        count += n
+    if alt_resource_uuid and neu_resource_uuid:
+        text, n = _replace_token(alt_resource_uuid, neu_resource_uuid, text)
         count += n
 
     for pat in _PIN_CONTEXT_PATTERNS:
@@ -198,17 +223,29 @@ def update_version_pins(
     return text, count
 
 
+GPP_CATALOG_URL_TEMPLATE = (
+    "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/"
+    "{commit}/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json"
+)
+
+
+def catalog_resource_uuid(commit: str) -> str:
+    """Back-matter resource UUID of the pinned catalog (uuid5 of the pinned URL, as in oscal_utils)."""
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, GPP_CATALOG_URL_TEMPLATE.format(commit=commit)))
+
+
 # ---------------------------------------------------------------- derive
 def _walk_catalog(doc: dict):
-    """Yields (control_id, alt_identifier, title, statement_prose, [(param_id, param_alt)])."""
+    """Yields (control_id, alt_identifier, title, statement_prose, [(param_id, param_alt)], label)."""
     def ctl(c):
         alt = next((p["value"] for p in c.get("props", []) if p.get("name") == "alt-identifier"), None)
+        label = next((p["value"] for p in c.get("props", []) if p.get("name") == "label"), None) or c["id"]
         stm = next((p.get("prose", "") for p in c.get("parts", []) if p.get("name") == "statement"), "")
         params = []
         for prm in c.get("params", []) or []:
             palt = next((p["value"] for p in prm.get("props", []) if p.get("name") == "alt-identifier"), None)
             params.append((prm["id"], palt))
-        yield c["id"], alt, c.get("title", ""), stm, params
+        yield c["id"], alt, c.get("title", ""), stm, params, label
         for s in c.get("controls", []) or []:
             yield from ctl(s)
 
@@ -227,16 +264,20 @@ def _walk_catalog(doc: dict):
 def derive(args) -> int:
     alt_sha256 = _sha256_file(args.alt)
     neu_sha256 = _sha256_file(args.neu)
-    old = {alt: (cid, title, stm, params) for cid, alt, title, stm, params in _walk_catalog(json.loads(args.alt.read_text(encoding="utf-8"))) if alt}
-    new = {alt: (cid, title, stm, params) for cid, alt, title, stm, params in _walk_catalog(json.loads(args.neu.read_text(encoding="utf-8"))) if alt}
-    controls, params, changed, vanished = {}, {}, {}, []
-    for alt, (ocid, otitle, ostm, oparams) in old.items():
+    old = {alt: (cid, title, stm, params, label) for cid, alt, title, stm, params, label in _walk_catalog(json.loads(args.alt.read_text(encoding="utf-8"))) if alt}
+    new = {alt: (cid, title, stm, params, label) for cid, alt, title, stm, params, label in _walk_catalog(json.loads(args.neu.read_text(encoding="utf-8"))) if alt}
+    # Schemawechsel: im neuen Stand sind ID und lesbares Label verschieden (`_<uuid>` vs. `GC.1.1`).
+    schema_wechsel = any(ncid != nlabel for ncid, _t, _s, _p, nlabel in new.values())
+    controls, params, labels, changed, vanished = {}, {}, {}, {}, []
+    for alt, (ocid, otitle, ostm, oparams, _olabel) in old.items():
         if alt not in new:
             vanished.append(ocid)
             continue
-        ncid, ntitle, nstm, nparams = new[alt]
+        ncid, ntitle, nstm, nparams, nlabel = new[alt]
         if ncid != ocid:
             controls[ocid] = ncid
+        if schema_wechsel and nlabel != ocid:
+            labels[ocid] = nlabel
         # Parameter folgen ueber ihre eigene alt-identifier
         new_params_by_alt = {palt: pid for pid, palt in nparams if palt}
         for pid, palt in oparams:
@@ -249,12 +290,13 @@ def derive(args) -> int:
                 stm = stm.replace(a, b)
             return stm
         if otitle != ntitle or neutral(ostm, params) != nstm:
-            changed[ncid] = {
+            changed[nlabel if schema_wechsel else ncid] = {
                 "alt_id": ocid,
                 "titel": None if otitle == ntitle else {"alt": otitle, "neu": ntitle},
                 "statement": None if neutral(ostm, params) == nstm else {"alt": ostm, "neu": nstm},
             }
-    new_controls = {cid: title for alt, (cid, title, _s, _p) in new.items() if alt not in old}
+    new_controls = {cid: title for alt, (cid, title, _s, _p, _l) in new.items() if alt not in old}
+    new_labels = {cid: label for alt, (cid, _t, _s, _p, label) in new.items() if alt not in old}
     out = {
         "meta": {
             "beschreibung": "Umnummerierung von Controls des Anwenderkatalogs Grundschutz++, ueber alt-identifier abgeleitet (Gpp-ai-tool/scripts/remap_control_ids.py derive).",
@@ -266,19 +308,31 @@ def derive(args) -> int:
             "anzahl_parameter": len(params),
             "anzahl_neu": len(new_controls),
             "anzahl_geaendert_gleiche_uuid": len(changed),
+            "schema_wechsel": schema_wechsel,
+            "katalog_alt_resource_uuid": catalog_resource_uuid(args.alt_commit),
+            "katalog_neu_resource_uuid": catalog_resource_uuid(args.neu_commit),
             "hinweis": "controls und params in EINEM Durchgang anwenden (apply); wiederverwendete IDs duerfen nie ein zweites Mal angewendet werden.",
         },
         "controls": dict(sorted(controls.items())),
         "params": dict(sorted(params.items())),
+        "labels": dict(sorted(labels.items())),
         "neue_controls": dict(sorted(new_controls.items())),
+        "neue_controls_labels": dict(sorted(new_labels.items())) if schema_wechsel else {},
         "entfallene_uuids": sorted(vanished),
         "geaendert_gleiche_uuid": dict(sorted(changed.items())),
         "wiederverwendete_ids": sorted(set(controls) & (set(controls.values()) | set(new_controls))),
+        # Alte IDs, die im neuen Stand als Label ein ANDERES Control bezeichnen
+        "wiederverwendete_labels": sorted(
+            o for o in labels if o in set(labels.values()) | set(new_labels.values())
+        ) if schema_wechsel else [],
     }
     args.output.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(controls)} Controls verschoben, {len(params)} Parameter, {len(new_controls)} neu, "
           f"{len(changed)} bei gleicher UUID geaendert, {len(vanished)} UUIDs entfallen, "
-          f"{len(out['wiederverwendete_ids'])} IDs wiederverwendet -> {args.output}")
+          f"{len(out['wiederverwendete_ids'])} IDs wiederverwendet"
+          + (f", Schemawechsel: {len(labels)} Labels geaendert, "
+             f"{len(out['wiederverwendete_labels'])} Labels wiederverwendet" if schema_wechsel else "")
+          + f" -> {args.output}")
     return 0
 
 
@@ -310,6 +364,80 @@ def remap_text(text: str, controls: dict[str, str], params: dict[str, str]) -> t
             return params[m.group(1)]
         text = ppat.sub(psub, text)
     return text, n
+
+
+_JSON_STRING = re.compile(r'"((?:[^"\\]|\\.)*)"')
+_LABEL_CONTEXT = re.compile(
+    r'(?:"(?:text|title)"\s*:\s*|"name"\s*:\s*"label"\s*,\s*(?:"ns"\s*:\s*"[^"]*"\s*,\s*)?"value"\s*:\s*)$'
+)
+_ID_SUFFIX = re.compile(r"^([^\s_#-]+)([_-][A-Za-z0-9_-]*)?$")
+_NG_STM = re.compile(r"^(NG-[^\s#]+)_stm$")
+STATEMENT_SUFFIX_ALT = "_stm"
+STATEMENT_SUFFIX_NEU = "_smt"
+
+
+def _remap_exact_id(value: str, controls: dict[str, str], params: dict[str, str]) -> str | None:
+    """New value if `value` is exactly one ID reference (optionally `<url>#`-prefixed, with part suffix)."""
+    prefix, rest = "", value
+    if "#" in value:
+        idx = value.rindex("#")
+        prefix, rest = value[: idx + 1], value[idx + 1 :]
+        if any(ch.isspace() for ch in prefix):
+            return None
+    if rest in params:
+        return prefix + params[rest]
+    m = _ID_SUFFIX.match(rest)
+    if m and m.group(1) in controls:
+        suffix = m.group(2) or ""
+        if suffix == STATEMENT_SUFFIX_ALT:
+            suffix = STATEMENT_SUFFIX_NEU
+        return prefix + controls[m.group(1)] + suffix
+    m = _NG_STM.match(rest)
+    if m:
+        return prefix + m.group(1) + STATEMENT_SUFFIX_NEU
+    return None
+
+
+def remap_json_text(
+    text: str, controls: dict[str, str], params: dict[str, str], labels: dict[str, str]
+) -> tuple[str, int]:
+    """Schemawechsel: ID-Literale -> neue ID, Fliesstext/`title`/`text` -> neues Label (ein Durchgang).
+
+    Arbeitet auf den String-Literalen des JSON-Texts, damit Formatierung und Schluesselreihenfolge
+    der Datei byte-genau erhalten bleiben.
+    """
+    n = 0
+    label_pat = build_pattern(labels)
+    param_pat = build_pattern(params)
+
+    def prose(value: str) -> str:
+        nonlocal n
+        if label_pat:
+            def lsub(m):
+                nonlocal n
+                n += 1
+                return labels[m.group(1)]
+            value = label_pat.sub(lsub, value)
+        if param_pat:
+            def psub(m):
+                nonlocal n
+                n += 1
+                return params[m.group(1)]
+            value = param_pat.sub(psub, value)
+        return value
+
+    def sub(m: re.Match) -> str:
+        nonlocal n
+        value = m.group(1)
+        if not _LABEL_CONTEXT.search(text[max(0, m.start() - 120) : m.start()]):
+            new = _remap_exact_id(value, controls, params)
+            if new is not None:
+                if new != value:
+                    n += 1
+                return f'"{new}"'
+        return f'"{prose(value)}"'
+
+    return _JSON_STRING.sub(sub, text), n
 
 
 def iter_files(paths) -> list[tuple[Path, bool]]:
@@ -360,16 +488,26 @@ def apply(args) -> int:
 
     controls = dict(moves["controls"])
     params = dict(moves.get("params", {}))
-    # Parameter-IDs, die nur aus der Control-Verschiebung folgen, aber im Katalog keine eigene
-    # alt-identifier tragen, werden aus den Control-Moves erzeugt (det.3.1.7-prm1 -> det.3.1.1-prm1).
-    for a, b in controls.items():
-        params.setdefault(a.lower(), b.lower())
-    # Die Parameter-Tabelle enthaelt dann auch Eintraege ohne `-prm`; der Token-Lookahead
-    # (kein Buchstabe/keine Ziffer danach) laesst `det.3.3` vor `-prm1` zu und verhindert
-    # Treffer mitten in Woertern.
-    removed = set(moves.get("entfallene_uuids", [])) | (set(controls) - set(controls.values()))
+    labels = dict(moves.get("labels") or {})
+    schema_wechsel = bool(moves["meta"].get("schema_wechsel")) or bool(labels)
+    alt_res_uuid = str(moves["meta"].get("katalog_alt_resource_uuid") or "")
+    neu_res_uuid = str(moves["meta"].get("katalog_neu_resource_uuid") or "")
+    if not schema_wechsel:
+        # Parameter-IDs, die nur aus der Control-Verschiebung folgen, aber im Katalog keine eigene
+        # alt-identifier tragen, werden aus den Control-Moves erzeugt (det.3.1.7-prm1 -> det.3.1.1-prm1).
+        for a, b in controls.items():
+            params.setdefault(a.lower(), b.lower())
+        # Die Parameter-Tabelle enthaelt dann auch Eintraege ohne `-prm`; der Token-Lookahead
+        # (kein Buchstabe/keine Ziffer danach) laesst `det.3.3` vor `-prm1` zu und verhindert
+        # Treffer mitten in Woertern.
+    # Beim Schemawechsel leben die alten IDs als Labels im Fliesstext weiter; geprueft werden dann
+    # nur entfallene Controls.
+    removed = set(moves.get("entfallene_uuids", [])) | (
+        set() if schema_wechsel else (set(controls) - set(controls.values()))
+    )
     removed_check = build_pattern({i: i for i in removed})
     force = bool(getattr(args, "force", False))
+    ignore_commits = tuple(c.lower() for c in (getattr(args, "ignore_commit", None) or []) if len(c) >= 7)
 
     # Phase 1: Validate every candidate file BEFORE writing anything (fail closed).
     planned: list[tuple[Path, str, int, int, str]] = []
@@ -381,9 +519,18 @@ def apply(args) -> int:
         except UnicodeDecodeError:
             continue
 
-        status, details = detect_file_version(text, alt_commit, neu_commit, alt_sha256, neu_sha256)
-        remapped_text, id_hits = remap_text(text, controls, params)
-        new_text, pin_hits = update_version_pins(remapped_text, alt_commit, neu_commit, alt_sha256, neu_sha256)
+        status, details = detect_file_version(
+            text, alt_commit, neu_commit, alt_sha256, neu_sha256, ignore_commits
+        )
+        if not schema_wechsel:
+            remapped_text, id_hits = remap_text(text, controls, params)
+        elif f.suffix.lower() == ".json":
+            remapped_text, id_hits = remap_json_text(text, controls, params, labels)
+        else:
+            remapped_text, id_hits = remap_text(text, labels, params)
+        new_text, pin_hits = update_version_pins(
+            remapped_text, alt_commit, neu_commit, alt_sha256, neu_sha256, alt_res_uuid, neu_res_uuid
+        )
 
         if status != "source":
             # In directory scans, ignore completely unrelated files with neither pins nor ID hits.
@@ -438,7 +585,7 @@ def apply(args) -> int:
                 return 1
             if orig_status == "source":
                 post_status, post_details = detect_file_version(
-                    new_text, alt_commit, neu_commit, alt_sha256, neu_sha256
+                    new_text, alt_commit, neu_commit, alt_sha256, neu_sha256, ignore_commits
                 )
                 if post_status != "already_migrated":
                     print(
@@ -472,6 +619,12 @@ def main(argv=None) -> int:
         "--force",
         action="store_true",
         help="Quellversions-Pruefung uebersteuern (erlaubt Anwendung auf Dateien ohne/mit abweichendem Pin)",
+    )
+    a.add_argument(
+        "--ignore-commit",
+        action="append",
+        metavar="SHA",
+        help="Pin einer anderen Quelle (z. B. ED23-Katalog), der bei der Quellstand-Pruefung ignoriert wird; mehrfach moeglich",
     )
     a.add_argument("paths", nargs="+")
     a.set_defaults(func=apply)

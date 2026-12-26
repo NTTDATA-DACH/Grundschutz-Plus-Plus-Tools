@@ -608,7 +608,7 @@ select{color-scheme:dark}
 
 </div>
 
-<script src="gpp-core.js?v=4.9"></script>
+<script src="gpp-core.js?v=5.0"></script>
 <script>
 "use strict";
 if (typeof gppCfg === "undefined" || typeof GPP_CORE_VERSION === "undefined" || Number(GPP_CORE_VERSION) < 2) {
@@ -626,7 +626,7 @@ const GPP_TOOL_ID = "Baustein_2_Profile";
    Konstante; keine handgepflegten Versionsstrings mehr im File.
    ════════════════════════════════════════════════════════════════════════ */
 
-const APP_VERSION = "0.12.4";
+const APP_VERSION = "0.12.5";
 const APP_NAME     = "Baustein_2_Profile";
 
 // Fallback, wenn zentral kein Gemini-Modell gesetzt ist (config.html).
@@ -1224,6 +1224,10 @@ function namesOfAnforderungen(ids) {
   });
 }
 
+/* Label ↔ id gegen den geladenen Anwenderkatalog (gppControlIndex aus gpp-core.js). */
+function s2ResolveId(ref) { return state.catalogIndex ? state.catalogIndex.resolveId(ref) : ""; }
+function s2Label(id) { return state.catalogIndex && state.catalogIndex.byId.has(id) ? state.catalogIndex.label(id) : id; }
+
 function flattenCatalog(cat) {
   const root = cat?.catalog ?? cat;
   const flat = [];
@@ -1289,6 +1293,7 @@ function flattenCatalog(cat) {
 
     flat.push({
       id: ctl.id,
+      label: gppControlLabel(ctl),   // lesbare Kennung (SdT ab 6d4a2b8: id = _<uuid>)
       title: ctl.title || "",
       statement: statement.slice(0, 4000),
       guidance:  guidance.slice(0, 4000),
@@ -1389,6 +1394,7 @@ function setCatalog(json, src) {
   state.catalog = json;
   state.catalogSource = src;
   state.catalogControls = flattenCatalog(json);
+  state.catalogIndex = gppControlIndex(json);
   const title = json?.catalog?.metadata?.title || "ohne Titel";
   $("cat-info").textContent = `${state.catalogControls.length} Controls · ${title} · ${src.length > 80 ? src.slice(0,80) + "…" : src}`;
   l.ok(`catalog flattened · ${state.catalogControls.length} controls`);
@@ -2095,8 +2101,10 @@ async function runStage2_SentenceMapping() {
   const ids = state.poolControlIds;
   l.info(`stage 2 (${state.pipelineMode}) · Pool mit ${ids.length} G++-Controls`);
   const controlsById = new Map(state.catalogControls.map(c => [c.id, c]));
-  const controls = ids.map(id => controlsById.get(id)).filter(Boolean);
-  const missing = ids.filter(id => !controlsById.has(id));
+  /* Pool-Einträge können id ("_<uuid>") oder Label ("GC.1.1") sein — gegen den geladenen Katalog auflösen. */
+  const resolveCtl = id => controlsById.get(id) || controlsById.get(s2ResolveId(id));
+  const controls = [...new Set(ids.map(resolveCtl).filter(Boolean))];
+  const missing = ids.filter(id => !resolveCtl(id));
   if (missing.length) {
     l.warn(`${missing.length}/${ids.length} Pool-Control-IDs nicht im Anwenderkatalog gefunden: ${missing.slice(0,5).join(", ")}${missing.length>5?"…":""}`);
   }
@@ -2132,7 +2140,7 @@ async function runStage2_SentenceMapping() {
   // truncated to keep the per-chunk suffix small.
   const ctxLine = c => {
     const text = (c.statement || "").replace(/\s+/g, " ").trim();
-    return `${c.id} — ${c.title}: ${text.slice(0, 500)}`;
+    return `${c.label || c.id} — ${c.title}: ${text.slice(0, 500)}`;
   };
 
   // 4. Chunk the control pool (variable suffix). ~chunkSize controls per request.
@@ -2166,13 +2174,15 @@ async function runStage2_SentenceMapping() {
 
     try {
       const parsed = await llmJson(prompt, `s2 chunk ${idx+1}/${chunks.length} (${chunk.length} Controls)`, SCHEMA_S2);
-      const validControlIds = new Set(chunk.map(c => c.id));
+      /* Das Modell sieht Labels; Antworten (Label oder id) auf die echte id abbilden. */
+      const chunkIdOf = new Map();
+      chunk.forEach(c => { chunkIdOf.set(c.id, c.id); if (c.label) chunkIdOf.set(c.label, c.id); });
       for (const m of (parsed?.mappings || [])) {
         // Halluzinations-Filter: nur id/idx-Kombinationen, die im vorab geseedeten
         // sentMap existieren. Der Satztext kommt aus dem JS-State, nie vom Modell.
         const slot = sentMap.get(`${m.anforderung_id}#${m.sentence_idx}`);
         if (!slot) continue;  // unknown sentence — silently skip (chunk noise)
-        const validIds = (m.mapped_control_ids || []).filter(id => validControlIds.has(id));
+        const validIds = [...new Set((m.mapped_control_ids || []).map(id => chunkIdOf.get(String(id).trim())).filter(Boolean))];
         for (const id of validIds) slot.ids.add(id);
         if (validIds.length && !slot.rationale) slot.rationale = m.rationale || "";
       }
@@ -2384,7 +2394,7 @@ function buildCustomCatalog(reqs) {
           ],
           parts: [
             {
-              id: `${r.id}_stm`,
+              id: `${r.id}_smt`,
               name: "statement",
               prose: r.text,
               ...(r.modalverb ? { props: [{ name: "modal_verb", value: r.modalverb }] } : {}),
@@ -2446,7 +2456,7 @@ function renderStage2() {
     const moreMapped = (r.mapped_sentences || []).length > 8 ? `<div style="color:var(--text-quiet);font-size:10px">… und ${(r.mapped_sentences || []).length - 8} weitere</div>` : "";
 
     div.innerHTML = `
-      <div class="req-id">${escapeHtml(r.control_id)}<span class="mv">${escapeHtml(r.control_modalverb || "—")}</span></div>
+      <div class="req-id">${escapeHtml(s2Label(r.control_id))}<span class="mv">${escapeHtml(r.control_modalverb || "—")}</span></div>
       <div class="req-title">
         <div style="font-weight:500;margin-bottom:2px">${escapeHtml(r.control_title || "")}</div>
         ${r.pending ? '<div class="rationale"><span class="muted">pending…</span></div>'
@@ -2561,7 +2571,7 @@ async function assembleProfile() {
   const catalogIds = new Set(state.catalogControls.map(c => c.id));
   let uniqueControls;
   if (state.pipelineMode === "ZIELOBJEKT") {
-    const pool = (state.poolControlIds || []).filter(id => catalogIds.has(id));
+    const pool = (state.poolControlIds || []).map(id => catalogIds.has(id) ? id : s2ResolveId(id)).filter(id => catalogIds.has(id));
     uniqueControls = [...new Set([...pool, ...matched.map(r => r.control_id)])];
   } else {
     uniqueControls = [...new Set(matched.map(r => r.control_id))];
@@ -2582,7 +2592,8 @@ async function assembleProfile() {
       const map = await loadEd23Map();
       const prefix = state.baustein.id + ".A";
       const drin = new Set(uniqueControls);
-      for (const [cid, anfs] of Object.entries(map)) {
+      for (const [rawCid, anfs] of Object.entries(map)) {
+        const cid = drin.has(rawCid) ? rawCid : (s2ResolveId(rawCid) || rawCid);   // Datei: id oder Label
         for (const a of (anfs || [])) {
           if (!String(a.id || "").startsWith(prefix)) continue;
           if (!drin.has(cid)) { vorabZahl.ausserhalb++; continue; }
@@ -2823,7 +2834,7 @@ function renderS3Editor() {
   const rows = [
     ...ids.map((cid, idx) => ({ cid, idx, inProfile: true })),
     ...[...s3.removed.entries()].map(([cid, r]) => ({ cid, idx: r.idx, inProfile: false })),
-  ].sort((a, b) => a.idx - b.idx || a.cid.localeCompare(b.cid));
+  ].sort((a, b) => a.idx - b.idx || gppCompareLabels(s2Label(a.cid), s2Label(b.cid)));
   const shown = rows.filter(r => {
     if (filter === "in") return r.inProfile;
     if (filter === "out") return !r.inProfile;
@@ -2837,7 +2848,7 @@ function renderS3Editor() {
     const src = info.sources.slice(0, 4).join(", ") + (info.sources.length > 4 ? "…" : "");
     return `<div class="s3-row${inProfile ? "" : " out"}" data-cid="${escapeHtml(cid)}">
       <input type="checkbox" data-act="toggle" ${inProfile ? "checked" : ""} title="${inProfile ? "aus dem Profil entfernen" : "wieder ins Profil aufnehmen"}">
-      <div class="req-id">${escapeHtml(cid)}${info.modalverb ? `<span class="mv">${escapeHtml(info.modalverb)}</span>` : ""}</div>
+      <div class="req-id">${escapeHtml(s2Label(cid))}${info.modalverb ? `<span class="mv">${escapeHtml(info.modalverb)}</span>` : ""}</div>
       <div>
         <div class="s3-head">
           <span class="s3-ttl">${escapeHtml(info.title || (info.known ? "" : "nicht im geladenen Katalog"))}</span>
@@ -2853,8 +2864,8 @@ function renderS3Editor() {
   s3Chip();
   // Vorschlagsliste fürs Ergänzen: alle Katalog-IDs, die noch nicht im Profil stehen
   const drin = new Set(ids);
-  $("s3-catalog-ids").innerHTML = [...s3KnownIds()].filter(id => !drin.has(id)).sort()
-    .map(id => `<option value="${escapeHtml(id)}">`).join("");
+  $("s3-catalog-ids").innerHTML = [...s3KnownIds()].filter(id => !drin.has(id)).map(s2Label).sort(gppCompareLabels)
+    .map(lbl => `<option value="${escapeHtml(lbl)}">`).join("");
 }
 
 /* Control an-/abwählen. Abgewählte bleiben mit ihrer Ergänzung im Gedächtnis
@@ -2881,19 +2892,20 @@ function s3Toggle(cid, on) {
 }
 function s3AddControl() {
   const inp = $("s3-add-id");
-  const cid = inp.value.trim();
-  if (!cid) return;
+  const eingabe = inp.value.trim();
+  if (!eingabe) return;
+  const cid = s2ResolveId(eingabe) || eingabe;   // Label (GC.1.1) → echte id
   const p = s3Profile(); if (!p) return;
-  if (s3WithIds(p).includes(cid)) { l.warn(`${cid} steht bereits im Profil.`); return; }
+  if (s3WithIds(p).includes(cid)) { l.warn(`${s2Label(cid)} steht bereits im Profil.`); return; }
   if (s3.removed.has(cid)) { s3Toggle(cid, true); inp.value = ""; return; }
   if (!s3KnownIds().has(cid)) {
-    if (!confirm(`„${cid}" ist nicht im geladenen Katalog. Trotzdem aufnehmen?`)) return;
+    if (!confirm(`„${s2Label(cid)}" ist nicht im geladenen Katalog. Trotzdem aufnehmen?`)) return;
   }
   s3WithIds(p).push(cid);
   inp.value = "";
   renderS3Editor();
   s3SaveSoon();
-  l.ok(`${cid} ins Profil aufgenommen.`);
+  l.ok(`${s2Label(cid)} ins Profil aufgenommen.`);
 }
 
 $("s3-controls").addEventListener("change", ev => {
@@ -3195,7 +3207,7 @@ async function runChecker() {
       const sentBlock = (p.mapped_sentences || []).length
         ? (p.mapped_sentences || []).map(m => `  [${m.anforderung_id}, Satz ${m.sentence_idx}] ${m.sentence_text}`).join("\n")
         : "  (keine Sätze gemappt — coverage=missing)";
-      return `=== PAIR ${i+1}: ${p.control_id} ===
+      return `=== PAIR ${i+1}: ${s2Label(p.control_id)} ===
 KERNEL-CONTROL:
   Titel: ${p.control_title || ""}
   Statement: ${(p.control_statement || "").replace(/\s+/g," ").slice(0,900)}
@@ -3216,7 +3228,8 @@ Beurteile, ob diese Sätze inhaltlich tatsächlich zu dem Kernel-Control passen:
     const prompt = buildPrompt("check", { pairs: pairsBlock });
     const parsed = await llmJson(prompt, `checker ${idx+1}/${chunks.length}`, SCHEMA_CHECK, checkerRoute);
     for (const v of (parsed?.validations || [])) {
-      const slot = state.implReqs.find(s => s.control_id === v.item_id);
+      const resolvedItemId = s2ResolveId(v.item_id) || v.item_id;
+      const slot = state.implReqs.find(s => s.control_id === v.item_id || s.control_id === resolvedItemId);
       if (slot) slot.validation = v;
     }
   });
@@ -3614,14 +3627,15 @@ if (typeof gppAgentHost !== "undefined") {
     },
     navigate(args = {}) {
       if (args.controlId) {
-        const el = document.querySelector(`[data-cid="${CSS.escape(args.controlId)}"]`);
+        const cid = s2ResolveId(args.controlId) || args.controlId;
+        const el = document.querySelector(`[data-cid="${CSS.escape(cid)}"]`);
         if (el) {
           el.scrollIntoView({ behavior: "smooth", block: "center" });
           el.classList.add("gpp-agent-flash");
           setTimeout(() => el.classList.remove("gpp-agent-flash"), 1800);
-          return { found: true, controlId: args.controlId };
+          return { found: true, controlId: cid, label: s2Label(cid) };
         }
-        return { found: false, controlId: args.controlId };
+        return { found: false, controlId: cid, label: s2Label(cid) };
       }
       return { ok: true };
     },
@@ -3692,12 +3706,13 @@ if (typeof gppAgentHost !== "undefined") {
         prof.imports[0]["include-controls"] = [{ "with-ids": [] }];
       }
       const list = prof.imports[0]["include-controls"][0]["with-ids"] || (prof.imports[0]["include-controls"][0]["with-ids"] = []);
+      const cid = payload.controlId ? (s2ResolveId(payload.controlId) || payload.controlId) : payload.controlId;
       if (payload.action === "include") {
-        if (!list.includes(payload.controlId)) list.push(payload.controlId);
-        if (typeof s3 !== "undefined" && s3.removed) s3.removed.delete(payload.controlId);
+        if (!list.includes(cid)) list.push(cid);
+        if (typeof s3 !== "undefined" && s3.removed) s3.removed.delete(cid);
       }
       if (payload.action === "exclude") {
-        const filtered = list.filter(id => id !== payload.controlId);
+        const filtered = list.filter(id => id !== cid);
         if (!filtered.length) throw new Error("Das letzte Control eines Profil-Imports darf nicht entfernt werden (OSCAL minItems: 1).");
         prof.imports[0]["include-controls"][0]["with-ids"] = filtered;
       }
@@ -3711,10 +3726,10 @@ if (typeof gppAgentHost !== "undefined") {
       if (payload.action === "add_guidance_part") {
         if (!prof.modify) prof.modify = {};
         if (!Array.isArray(prof.modify.alters)) prof.modify.alters = [];
-        let alt = prof.modify.alters.find(a => a["control-id"] === payload.controlId);
-        if (!alt) { alt = { "control-id": payload.controlId, adds: [] }; prof.modify.alters.push(alt); }
+        let alt = prof.modify.alters.find(a => a["control-id"] === cid);
+        if (!alt) { alt = { "control-id": cid, adds: [] }; prof.modify.alters.push(alt); }
         if (!Array.isArray(alt.adds)) alt.adds = [];
-        const partId = `${payload.controlId}_agent_note`;
+        const partId = `${cid}_agent_note`;
         alt.adds = alt.adds.filter(ad => !(ad.parts || []).some(pt => pt && pt.id === partId));
         alt.adds.push({
           position: "ending",

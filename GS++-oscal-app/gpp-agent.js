@@ -1,4 +1,4 @@
-/* ==GPP-AGENT-START== v1.2.3
+/* ==GPP-AGENT-START== v1.2.4
    In-Browser-Katalogarbeit-Agent fuer die GS++-oscal-app.
 
    Was diese Datei tut:
@@ -37,7 +37,7 @@
   "use strict";
   if (typeof window === "undefined" || window.gppAgent) return;
 
-  const GPP_AGENT_VERSION = "1.2.3";
+  const GPP_AGENT_VERSION = "1.2.4";
   const GPP_AGENT_TOOL_ID = "gpp-agent";
   const EM_DASH = "\u2014";
 
@@ -236,7 +236,10 @@
       if (!cat || !Array.isArray(cat.groups)) throw new Error("Ungültiges OSCAL-Katalogobjekt (groups fehlt).");
       const controls = new Map();
       const byAltId = new Map();
-      const groups = new Map();
+      const byLabel = new Map();   // lesbare Kennung (GC.1.1) → id; SdT ab 6d4a2b8: id = _<uuid>
+      const groups = new Map();    // Schlüssel: volles Gruppen-Label (GC, GC.1)
+      const ctlLabel = c => (typeof gppControlLabel === "function" ? gppControlLabel(c) : String(c.id || ""));
+      const grpLabel = g => (typeof gppGroupLabel === "function" ? gppGroupLabel(g) : String(g.id || ""));
       const topGroups = [];
 
       const countSub = c => {
@@ -272,6 +275,8 @@
         const prose = stmt && stmt.prose ? String(stmt.prose) : "";
         const rec = {
           id: String(ctl.id),
+          label: ctlLabel(ctl),
+          stmtPartId: stmt && stmt.id ? String(stmt.id) : `${ctl.id}_smt`,
           title: String(ctl.title || ""),
           practice: practiceId,
           groupPath,
@@ -293,21 +298,22 @@
           params,
         };
         controls.set(rec.id, rec);
-        if (rec.altId) byAltId.set(rec.altId.toLowerCase(), rec.id);
+        if (rec.altId) byAltId.set(rec.altId.toLowerCase().replace(/^_/, ""), rec.id);
+        if (rec.label && !byLabel.has(rec.label.toUpperCase())) byLabel.set(rec.label.toUpperCase(), rec.id);
         (ctl.controls || []).forEach(sub => walkControl(sub, practiceId, groupPath, depth + 1, rec.id));
       };
 
       const walkGroup = (grp, practiceId, pathArr, depth) => {
-        const gid = String(grp.id || "");
+        const gid = grpLabel(grp);
         const title = String(grp.title || "");
         const nextPath = pathArr.concat(gid ? `${gid} ${title}`.trim() : title);
-        groups.set(gid, { id: gid, title, practice: practiceId, depth, controlCount: countGroup(grp) });
+        groups.set(gid, { id: gid, groupId: String(grp.id || ""), title, practice: practiceId, depth, controlCount: countGroup(grp) });
         (grp.controls || []).forEach(c => walkControl(c, practiceId, nextPath, 0, null));
         (grp.groups || []).forEach(sg => walkGroup(sg, practiceId, nextPath, depth + 1));
       };
 
       (cat.groups || []).forEach(g => {
-        const gid = String(g.id || "");
+        const gid = grpLabel(g);
         topGroups.push({ id: gid, title: String(g.title || ""), count: countGroup(g) });
         walkGroup(g, gid, [], 0);
       });
@@ -324,10 +330,14 @@
         pinned: Boolean(sourceInfo.pinned),
         controls,
         byAltId,
+        byLabel,
         groups,
         topGroups,
         prefixes,
       };
+      if (typeof gppMappings !== "undefined" && typeof gppMappings.useCatalog === "function") {
+        gppMappings.useCatalog(cat);
+      }
       this._loading = null;
       return this._state;
     },
@@ -371,10 +381,22 @@
       if (this._state.controls.has(q)) return this._state.controls.get(q);
       const upper = q.toUpperCase();
       if (this._state.controls.has(upper)) return this._state.controls.get(upper);
-      const viaAlt = this._state.byAltId.get(q.toLowerCase());
+      const viaLabel = this._state.byLabel && this._state.byLabel.get(upper);
+      if (viaLabel) return this._state.controls.get(viaLabel);
+      const viaAlt = this._state.byAltId.get(q.toLowerCase().replace(/^_/, ""));
       return viaAlt ? this._state.controls.get(viaAlt) : null;
     },
   };
+
+  /* Lesbares Control-Label (z. B. GC.1.1 statt _<uuid> ab SdT 6d4a2b8) für UI-, Log- und Titel-Texte. */
+  function ctlDisplay(cid, ctl) {
+    if (ctl && ctl.label) return ctl.label;
+    if (cid && gppCatalogIndex.ready()) {
+      const hit = gppCatalogIndex.resolveControl(cid);
+      if (hit && hit.label) return hit.label;
+    }
+    return cid;
+  }
 
   const gppCatalogVerifier = {
     /* Exakte Portierung von scripts/dump_praktik.py + Statistik wie gen_anhaenge.py */
@@ -399,7 +421,7 @@
         };
       }
       const pKey = String(practiceId).trim().toUpperCase();
-      const list = [...st.controls.values()].filter(c => c.practice.toUpperCase() === pKey || c.id.toUpperCase().startsWith(pKey + "."));
+      const list = [...st.controls.values()].filter(c => c.practice.toUpperCase() === pKey || c.label.toUpperCase().startsWith(pKey + "."));
       if (!list.length) {
         return { ok: false, error: `Praktik oder Gruppe "${practiceId}" kommt im geladenen Katalog nicht vor.` };
       }
@@ -413,7 +435,7 @@
         if (c.effortLevel !== "") efforts[c.effortLevel] = (efforts[c.effortLevel] || 0) + 1;
         if (c.secLevel) secLevels[c.secLevel] = (secLevels[c.secLevel] || 0) + 1;
         if (c.documentation) {
-          (docs[c.documentation] = docs[c.documentation] || []).push(c.id);
+          (docs[c.documentation] = docs[c.documentation] || []).push(c.label);
         } else {
           withoutDoc++;
         }
@@ -431,6 +453,7 @@
         controlsWithoutDocument: withoutDoc,
         controls: list.map(c => ({
           id: c.id,
+          label: c.label,
           title: c.title,
           depth: c.depth,
           modalVerb: c.modalVerb,
@@ -459,7 +482,12 @@
         return { ok: findings.length === 0, catalogLoaded: false, citedIds: [], findings };
       }
 
-      const validIds = new Set([...st.controls.keys(), ...st.groups.keys(), ...extraMap.keys()]);
+      /* Texte zitieren lesbare Labels (GC.1.1); ids (_<uuid>) bleiben gültig. */
+      const ctlByLabel = cid => {
+        const up = String(cid || "").toUpperCase();
+        return st.controls.get(cid) || (st.byLabel && st.byLabel.has(up) ? st.controls.get(st.byLabel.get(up)) : null);
+      };
+      const validIds = new Set([...st.controls.keys(), ...[...st.controls.values()].map(c => c.label), ...st.groups.keys(), ...extraMap.keys()]);
       const escapedPrefixes = st.prefixes.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
       const citedSet = new Set();
 
@@ -483,7 +511,7 @@
       /* 2. Vollstaendigkeit einer Praktik (optional, wie --praktik) */
       if (opts.practice) {
         const pPrefix = String(opts.practice).trim().toUpperCase() + ".";
-        [...st.controls.keys()].sort().forEach(cid => {
+        [...st.controls.values()].map(c => c.label).sort().forEach(cid => {
           if (cid.startsWith(pPrefix) && !raw.includes(cid)) {
             findings.push(`Control fehlt im Text (Praktik ${opts.practice}): ${cid}`);
           }
@@ -496,7 +524,7 @@
       while ((qm = quoteRe.exec(raw)) !== null) {
         const quote = qm[1];
         const cid = qm[2];
-        const ctl = st.controls.get(cid) || extraMap.get(cid);
+        const ctl = ctlByLabel(cid) || extraMap.get(cid);
         if (!ctl) {
           findings.push(`Blockzitat verweist auf unbekannte ID: ${cid}`);
           continue;
@@ -527,7 +555,7 @@
         const idMatch = firstCell.match(/^`?([A-Z][A-Z0-9_-]*\.[\d.]*\d)`?(?:\b|\s|$)/);
         if (!idMatch) continue;
         const rowCid = idMatch[1];
-        const ctl = st.controls.get(rowCid);
+        const ctl = ctlByLabel(rowCid);
         if (!ctl) continue;
 
         for (let i = 1; i < cells.length; i++) {
@@ -705,7 +733,7 @@
       };
       for (const c of st.controls.values()) {
         Object.keys(c.params || {}).forEach(pid => idx.paramIds.add(pid));
-        idx.perControlParts.set(c.id, new Set([`${c.id}_smt`]));
+        idx.perControlParts.set(c.id, new Set([c.stmtPartId || `${c.id}_smt`]));
         idx.controlNodes.set(c.id, { id: c.id, title: c.title });
       }
       refList.push({ label: "BSI-Grundschutz++-Anwenderkatalog", index: idx });
@@ -1001,10 +1029,11 @@
       const visit = c => {
         if (!c || hit) return;
         const alt = ((c.props || []).find(p => p && p.name === "alt-identifier") || {}).value || "";
-        if (c.id === q || String(c.id || "").toLowerCase() === q.toLowerCase() || (alt && alt.toLowerCase() === q.toLowerCase())) {
+        const lbl = (typeof gppControlLabel === "function") ? gppControlLabel(c) : (((c.props || []).find(p => p && p.name === "label") || {}).value || c.id);
+        if (c.id === q || String(c.id || "").toLowerCase() === q.toLowerCase() || (lbl && String(lbl).toLowerCase() === q.toLowerCase()) || (alt && alt.toLowerCase() === q.toLowerCase())) {
           const stmt = (c.parts || []).find(p => p && p.name === "statement");
           const mv = ((stmt?.props || []).find(p => p && p.name === "modal_verb") || (c.props || []).find(p => p && p.name === "modal_verb") || {}).value || "";
-          hit = { id: c.id, title: c.title || c.id, altId: alt, modalVerb: mv, targetCategories: [], params: {}, childIds: [], isCustomControl: true };
+          hit = { id: c.id, label: lbl, title: c.title || lbl, altId: alt, modalVerb: mv, targetCategories: [], params: {}, childIds: [], isCustomControl: true };
         }
         (c.controls || []).forEach(visit);
       };
@@ -2485,7 +2514,7 @@
       notes,
       beforeText,
       afterText: `Status: ${stateVal}\nText: ${cleanDesc}` + (cleanUser ? `\nBearbeiter: ${cleanUser}` : "") + (cleanDate ? `\nDatum: ${cleanDate}` : ""),
-      summaryLine: `SSP-Umsetzung ${cid} @ "${comp.title}" -> ${stateVal}`,
+      summaryLine: `SSP-Umsetzung ${ctlDisplay(cid, ctl)} @ "${comp.title}" -> ${stateVal}`,
     };
   }
 
@@ -2612,7 +2641,8 @@
         let desc = uniformDesc;
         if (mode === "random_test") {
           const bucket = fnv1a32(`${seed}::${comp.uuid}::${cid}`) % 100;
-          const ctlLabel = ctl?.title ? `${cid} (${ctl.title})` : cid;
+          const disp = ctlDisplay(cid, ctl);
+          const ctlLabel = ctl?.title ? `${disp} (${ctl.title})` : disp;
           const safeCompTitle = sanitizeInlineMeta(comp.title, 80);
           if (bucket < 45) {
             stVal = "implemented";
@@ -2739,7 +2769,7 @@
       if (!cleanParamId || !SAFE_ID_RE.test(cleanParamId)) throw new Error("Für set_param ist eine gültige param_id erforderlich.");
       const knownParams = Object.keys(ctl.params || {});
       if (knownParams.length && !knownParams.includes(cleanParamId)) {
-        throw new Error(`Parameter "${cleanParamId}" gehört nicht zu ${ctl.id} (bekannt: ${knownParams.join(", ")}).`);
+        throw new Error(`Parameter "${cleanParamId}" gehört nicht zu ${ctlDisplay(ctl.id, ctl)} (bekannt: ${knownParams.join(", ")}).`);
       }
     }
     const prof = profRec.data.profile;
@@ -2783,9 +2813,10 @@
     const total = (prof.imports || []).reduce((s, imp) => s + (imp["include-controls"] || []).reduce((x, ic) => x + ((ic["with-ids"] || []).length), 0), 0);
     profRec.meta = { ...(profRec.meta || {}), controls: total };
     profRec._dirty = true;
+    const ctlDisp = ctlDisplay(ctl.id, ctl);
     const notes = [];
     if (action === "include" && ctl.childIds.length) {
-      notes.push(`Hinweis (Grundregel 9): ${ctl.id} besitzt Unter-Controls (${ctl.childIds.join(", ")}). In OSCAL zieht with-ids Kinder ohne with-child-controls nicht automatisch mit.`);
+      notes.push(`Hinweis (Grundregel 9): ${ctlDisp} besitzt Unter-Controls (${ctl.childIds.map(id => ctlDisplay(id)).join(", ")}). In OSCAL zieht with-ids Kinder ohne with-child-controls nicht automatisch mit.`);
     }
     return {
       artefactId: profRec.id,
@@ -2798,11 +2829,11 @@
       altId: ctl.altId || "",
       notes,
       beforeText: `Enthalten in imports[0]: ${currentlyIncluded ? "ja" : "nein"}`,
-      afterText: action === "include" ? `Aufnehmen: ${ctl.id} (${ctl.title})`
-        : action === "exclude" ? `Abwählen: ${ctl.id}`
+      afterText: action === "include" ? `Aufnehmen: ${ctlDisp} (${ctl.title})`
+        : action === "exclude" ? `Abwählen: ${ctlDisp}`
         : action === "set_param" ? `set-parameter ${cleanParamId} = "${cleanParamVal}"`
-        : `modify.alters (${ctl.id}): Ergänzungs-Part hinzufügen:\n${cleanProse}`,
-      summaryLine: `Profil "${prof.metadata?.title || profRec.title}": ${action} ${ctl.id}`,
+        : `modify.alters (${ctlDisp}): Ergänzungs-Part hinzufügen:\n${cleanProse}`,
+      summaryLine: `Profil "${prof.metadata?.title || profRec.title}": ${action} ${ctlDisp}`,
     };
   }
 
@@ -2818,12 +2849,13 @@
     try { await gppCatalogIndex.ensure(); } catch (e) {}
     const ctl = resolveKnownControlInVstore(vstore, rawArgs.control_id);
     const cid = ctl ? ctl.id : String(rawArgs.control_id || "").trim();
+    const lbl = ctlDisplay(cid, ctl);
     if (!cid || !CUSTOM_ID_RE.test(cid)) throw new Error(`Ungültige Control-ID "${rawArgs.control_id}".`);
 
     const ssp = sspRec?.data?.["system-security-plan"] || null;
     const sspReqs = ssp?.["control-implementation"]?.["implemented-requirements"] || [];
     const sspReq = sspReqs.find(r => r["control-id"] === cid);
-    if (ssp && sspReqs.length && !sspReq && !ctl) throw new Error(`Control "${cid}" ist weder im SSP noch im Katalog enthalten.`);
+    if (ssp && sspReqs.length && !sspReq && !ctl) throw new Error(`Control "${lbl}" ist weder im SSP noch im Katalog enthalten.`);
 
     const comps = ssp?.["system-implementation"]?.components || [];
     const rawCuuid = String(rawArgs.component_uuid || "").trim();
@@ -2837,7 +2869,7 @@
         effectiveCuuid = "__none";
         compTitle = "Allgemein (ohne Komponente)";
       } else if (sspReq && Array.isArray(sspReq["by-components"]) && !sspReq["by-components"].some(bc => bc["component-uuid"] === effectiveCuuid)) {
-        throw new Error(`Control "${cid}" ist im SSP nicht der Komponente "${compTitle}" zugeordnet.`);
+        throw new Error(`Control "${lbl}" ist im SSP nicht der Komponente "${compTitle}" zugeordnet.`);
       }
     }
     const cleanRemarks = cleanSafeProse(rawArgs.remarks, "remarks");
@@ -2904,7 +2936,7 @@
       obsUuid = crypto.randomUUID();
       res0.observations.push({
         uuid: obsUuid,
-        title: `Beobachtung: ${cid}`,
+        title: `Beobachtung: ${lbl}`,
         description: cleanObs,
         methods: ["EXAMINE"],
         collected: ts,
@@ -2914,8 +2946,8 @@
     if (!f) {
       f = {
         uuid: crypto.randomUUID(),
-        title: `${cid}${effectiveCuuid !== "__none" ? ` (${compTitle || effectiveCuuid})` : ""}`,
-        description: cleanRemarks || cleanObs || `Befund zu ${cid}`,
+        title: `${lbl}${effectiveCuuid !== "__none" ? ` (${compTitle || effectiveCuuid})` : ""}`,
+        description: cleanRemarks || cleanObs || `Befund zu ${lbl}`,
         remarks: cleanRemarks,
         ...(props.length ? { props } : {}),
         ...(obsUuid ? { "related-observations": [{ "observation-uuid": obsUuid }] } : {}),
@@ -2970,7 +3002,7 @@
       observation: cleanObs,
       beforeText,
       afterText: `Bewertung: ${statusVal}\nVermerk: ${cleanRemarks}` + (cleanObs ? `\nBeobachtung: ${cleanObs}` : ""),
-      summaryLine: `AR-Befund ${cid} @ "${compTitle}" -> ${statusVal}`,
+      summaryLine: `AR-Befund ${lbl} @ "${compTitle}" -> ${statusVal}`,
     };
   }
 
@@ -3010,7 +3042,7 @@
     );
     if (!ctl && !inSetDocs) throw new Error(`Control "${rawArgs.control_id}" existiert weder im Katalog noch in SSP/AR des aktiven Sets.`);
     if (ctl && ctl.modalVerb === "MUSS" && (statusVal === "risk-accepted" || statusVal === "deviation-approved")) {
-      throw new Error(`Methodik-Verstoss (Standard 300-1 Kap. 4.1.2): Fuer die MUSS-Anforderung ${ctl.id} ist keine dauerhafte Ausnahme oder Risikoakzeptanz zulaessig.`);
+      throw new Error(`Methodik-Verstoss (Standard 300-1 Kap. 4.1.2): Fuer die MUSS-Anforderung ${ctlDisplay(ctl.id, ctl)} ist keine dauerhafte Ausnahme oder Risikoakzeptanz zulaessig.`);
     }
 
     const ts = new Date().toISOString();
@@ -3142,7 +3174,7 @@
       afterText: `Status: ${statusVal} (${prioVal})\nTitel: ${cleanTitle}\nMaßnahme: ${cleanRem}`
         + (cleanDeadline ? `\nFrist: ${cleanDeadline}` : "")
         + (cleanResp ? `\nVerantwortlich: ${cleanResp}` : ""),
-      summaryLine: `POA&M ${cid} -> ${statusVal} (${prioVal})`,
+      summaryLine: `POA&M ${ctlDisplay(cid, ctl)} -> ${statusVal} (${prioVal})`,
     };
   }
 
@@ -3461,6 +3493,7 @@
       findings.filter(f => f.target?.status?.state === "not-satisfied").forEach(f => {
         const cid = f.target?.["target-id"] || "";
         if (!cid) return;
+        const lbl = ctlDisplay(cid);
         const cuuid = (f.props || []).find(p => p.name === "component-uuid")?.value || "";
         const ctitle = (f.props || []).find(p => p.name === "component-title")?.value || "";
         wsItems.push({
@@ -3468,11 +3501,11 @@
           controlId: cid,
           component: ctitle,
           componentUuid: cuuid === "__none" ? "" : cuuid,
-          title: `Maßnahme zu ${cid}${ctitle && cuuid !== "__none" ? ` (${ctitle})` : ""}`,
-          description: f.remarks || f.description || `Offener Prüfbefund zu ${cid}.`,
+          title: `Maßnahme zu ${lbl}${ctitle && cuuid !== "__none" ? ` (${ctitle})` : ""}`,
+          description: f.remarks || f.description || `Offener Prüfbefund zu ${lbl}.`,
           observationText: "", riskText: "", remarkText: f.remarks || "",
           priority: "high", status: "open", findingUuids: f.uuid ? [f.uuid] : [], riskUuids: [],
-          deadline: "", responsible: "", remediation: f.remarks || f.description || `Umsetzung für ${cid} herstellen.`,
+          deadline: "", responsible: "", remediation: f.remarks || f.description || `Umsetzung für ${lbl} herstellen.`,
           milestones: [], remarks: "", deviationJustification: "", createdAt: ts,
         });
       });
@@ -3482,6 +3515,7 @@
       (ssp["control-implementation"]?.["implemented-requirements"] || []).forEach(r => {
         const cid = r["control-id"];
         if (!cid || cid === "PLACEHOLDER") return;
+        const lbl = ctlDisplay(cid);
         (r["by-components"] || []).forEach(bc => {
           const stVal = bc["implementation-status"]?.state || "planned";
           if (stVal === "implemented" || stVal === "not-applicable") return;
@@ -3492,11 +3526,11 @@
             controlId: cid,
             component: ctitle,
             componentUuid: cuuid,
-            title: `Umsetzung ${cid}${ctitle ? ` (${ctitle})` : ""}`,
-            description: bc.description || `Offene Umsetzung (${stVal}) zu ${cid}.`,
+            title: `Umsetzung ${lbl}${ctitle ? ` (${ctitle})` : ""}`,
+            description: bc.description || `Offene Umsetzung (${stVal}) zu ${lbl}.`,
             observationText: "", riskText: "", remarkText: "",
             priority: "medium", status: "open", findingUuids: [], riskUuids: [],
-            deadline: "", responsible: "", remediation: bc.description || `Umsetzung für ${cid} abschließen.`,
+            deadline: "", responsible: "", remediation: bc.description || `Umsetzung für ${lbl} abschließen.`,
             milestones: [], remarks: "", deviationJustification: "", createdAt: ts,
           });
         });
@@ -3676,12 +3710,13 @@
           ? ctl.childIds
           : ctl.childIds.map(cid => {
               const sub = st.controls.get(cid);
-              return sub ? { id: sub.id, title: sub.title, modalVerb: sub.modalVerb, statement: sub.substitutedProse, documentation: sub.documentation || null } : { id: cid };
+              return sub ? { id: sub.id, label: sub.label, title: sub.title, modalVerb: sub.modalVerb, statement: sub.substitutedProse, documentation: sub.documentation || null } : { id: cid };
             });
         return {
           ok: true,
           control: {
             id: ctl.id,
+            label: ctl.label,
             title: ctl.title,
             practice: ctl.practice,
             groupPath: ctl.groupPath,
@@ -3735,7 +3770,7 @@
         const limit = Math.max(1, Math.min(Number(args.limit) || 25, 80));
         const hits = [];
         for (const c of st.controls.values()) {
-          if (prac && c.practice.toUpperCase() !== prac && !c.id.toUpperCase().startsWith(prac + ".")) continue;
+          if (prac && c.practice.toUpperCase() !== prac && !c.label.toUpperCase().startsWith(prac + ".")) continue;
           if (args.modal_verb && c.modalVerb !== args.modal_verb) continue;
           if (args.sec_level && c.secLevel.toLowerCase() !== String(args.sec_level).toLowerCase()) continue;
           if (args.effort_level != null && String(args.effort_level) !== "" && c.effortLevel !== String(args.effort_level)) continue;
@@ -3744,7 +3779,7 @@
           if (thrQ && !c.threats.some(t => t.toLowerCase().includes(thrQ) || (G0_THREATS[t] || "").toLowerCase().includes(thrQ))) continue;
           if (args.mapped_target && typeof gppMappings !== "undefined" && !gppMappings.matchesTarget(c.id, args.mapped_target)) continue;
           if (q) {
-            const hay = `${c.id} ${c.title} ${c.substitutedProse} ${c.guidance}`.toLowerCase();
+            const hay = `${c.id} ${c.label} ${c.title} ${c.substitutedProse} ${c.guidance}`.toLowerCase();
             if (!hay.includes(q)) continue;
           }
           hits.push(c);
@@ -3755,6 +3790,7 @@
           returned: Math.min(hits.length, limit),
           controls: hits.slice(0, limit).map(c => ({
             id: c.id,
+            label: c.label,
             title: c.title,
             modalVerb: c.modalVerb,
             secLevel: c.secLevel,
@@ -3908,11 +3944,13 @@
           const ctls = [];
           const walkCtl = (c, grpId, grpTitle) => {
             if (!c || !c.id) return;
-            if (!cidQ || String(c.id).toLowerCase().includes(cidQ) || String(c.title || "").toLowerCase().includes(cidQ)) {
+            const cLabel = typeof gppControlLabel === "function" ? gppControlLabel(c) : String(c.id);
+            if (!cidQ || String(c.id).toLowerCase().includes(cidQ) || cLabel.toLowerCase().includes(cidQ) || String(c.title || "").toLowerCase().includes(cidQ)) {
               const stmt = (c.parts || []).find(p => p && p.name === "statement");
               const guid = (c.parts || []).find(p => p && p.name === "guidance");
               ctls.push({
                 id: c.id,
+                label: cLabel,
                 title: c.title || "",
                 groupId: grpId || null,
                 group: grpTitle || null,
@@ -4381,27 +4419,28 @@
           sspRec && (sspRec.data["system-security-plan"]["system-implementation"]?.components || [])
             .some(c => (c.links || []).some(l => l && (l.rel === "profile" || l.rel === "source-profile")))
         );
+        const lbl = ctlDisplay(cid, ctl);
         if (includedAnyProfile && sspTrace && !sspTrace.present) {
           gaps.push({
             code: "profile-without-ssp",
             message: hasProfileLinkedComponents
-              ? `${cid} ist im Profil ausgewählt, besitzt im SSP aber noch keinen dokumentierten Umsetzungs-Eintrag in implemented-requirements (Soll-Controls der Zielobjekte werden im SSP-Editor und in der Prüfung über die Komponenten-Profile rel='profile' aufgelöst).`
-              : `${cid} ist im Profil ausgewählt, fehlt aber in implemented-requirements des SSP.`,
+              ? `${lbl} ist im Profil ausgewählt, besitzt im SSP aber noch keinen dokumentierten Umsetzungs-Eintrag in implemented-requirements (Soll-Controls der Zielobjekte werden im SSP-Editor und in der Prüfung über die Komponenten-Profile rel='profile' aufgelöst).`
+              : `${lbl} ist im Profil ausgewählt, fehlt aber in implemented-requirements des SSP.`,
           });
         }
         if (sspTrace?.present && arTrace && arTrace.findings.length === 0) {
-          gaps.push({ code: "ssp-unassessed-in-ar", message: `${cid} ist im SSP enthalten, besitzt aber noch keinen Prüfbefund in den Assessment Results (AR).` });
+          gaps.push({ code: "ssp-unassessed-in-ar", message: `${lbl} ist im SSP enthalten, besitzt aber noch keinen Prüfbefund in den Assessment Results (AR).` });
         }
         const notSatisfied = (arTrace?.findings || []).filter(f => f.status === "not-satisfied");
         const activePoamItems = (poamTrace?.items || []).filter(it => it.status !== "closed");
         if (notSatisfied.length > 0 && activePoamItems.length === 0) {
-          gaps.push({ code: "not-satisfied-without-poam", message: `${cid} ist in den Assessment Results als 'not-satisfied' bewertet (${notSatisfied.length}×), hat aber keinen offenen Maßnahmeneintrag im POA&M.` });
+          gaps.push({ code: "not-satisfied-without-poam", message: `${lbl} ist in den Assessment Results als 'not-satisfied' bewertet (${notSatisfied.length}×), hat aber keinen offenen Maßnahmeneintrag im POA&M.` });
         }
         if (ctl?.modalVerb === "MUSS" && (poamTrace?.items || []).some(it => it.status === "risk-accepted" || it.status === "deviation-approved")) {
-          gaps.push({ code: "muss-exception-violation", message: `Methodik-Verstoß (Standard 300-1 Kap. 4.1.2): MUSS-Anforderung ${cid} trägt im POA&M eine unzulässige Ausnahme/Risikoakzeptanz.` });
+          gaps.push({ code: "muss-exception-violation", message: `Methodik-Verstoß (Standard 300-1 Kap. 4.1.2): MUSS-Anforderung ${lbl} trägt im POA&M eine unzulässige Ausnahme/Risikoakzeptanz.` });
         }
         if (!sspTrace?.present && ((arTrace?.findings || []).length > 0 || (poamTrace?.items || []).length > 0)) {
-          gaps.push({ code: "downstream-without-ssp", message: `${cid} wird in AR/POA&M geführt, fehlt aber im SSP.` });
+          gaps.push({ code: "downstream-without-ssp", message: `${lbl} wird in AR/POA&M geführt, fehlt aber im SSP.` });
         }
 
         return wrapUntrusted({
@@ -4410,6 +4449,7 @@
           source: {
             origin,
             id: cid,
+            label: lbl,
             title: ctl?.title || null,
             modalVerb: ctl?.modalVerb || null,
             altIdentifierUuid: ctl?.altId || null,
@@ -4619,7 +4659,7 @@
           targetTool: "ssp_ausfuellen",
           baseSha256: sspRec.sha256,
           artefactId: sspRec.id,
-          header: `SSP (Set "${activeSet}") · ${cid} @ ${comp.title}`,
+          header: `SSP (Set "${activeSet}") · ${ctlDisplay(cid, ctl)} @ ${comp.title}`,
           altId: ctl?.altId || "",
           beforeText: prevBc
             ? `Status: ${prevBc["implementation-status"]?.state || "(leer)"}\nText: ${prevBc.description || "(leer)"}`
@@ -4742,8 +4782,9 @@
         const ssp = sspRec?.data?.["system-security-plan"] || null;
         const sspReqs = ssp?.["control-implementation"]?.["implemented-requirements"] || [];
         const sspReq = sspReqs.find(r => r["control-id"] === cid);
+        const lbl = ctlDisplay(cid, ctl);
         if (ssp && sspReqs.length && !sspReq && !ctl) {
-          return { ok: false, error: `Control "${cid}" ist weder im SSP noch im Katalog enthalten.` };
+          return { ok: false, error: `Control "${lbl}" ist weder im SSP noch im Katalog enthalten.` };
         }
         const comps = ssp?.["system-implementation"]?.components || [];
         const rawCuuid = String(args.component_uuid || "").trim();
@@ -4760,7 +4801,7 @@
             effectiveCuuid = "__none";
             compTitle = "Allgemein (ohne Komponente)";
           } else if (sspReq && Array.isArray(sspReq["by-components"]) && !sspReq["by-components"].some(bc => bc["component-uuid"] === effectiveCuuid)) {
-            return { ok: false, error: `Control "${cid}" ist im SSP nicht der Komponente "${compTitle}" zugeordnet.` };
+            return { ok: false, error: `Control "${lbl}" ist im SSP nicht der Komponente "${compTitle}" zugeordnet.` };
           }
         }
         const cleanRemarks = String(args.remarks || "").replaceAll(EM_DASH, " – ").trim();
@@ -4781,7 +4822,7 @@
           baseSha256: arRec ? arRec.sha256 : "",
           baseWsSha256: wsRec ? wsRec.sha256 : "",
           artefactId: arRec ? arRec.id : "",
-          header: `Prüfung (AR · Set "${activeSet}") · ${cid} @ ${compTitle}`,
+          header: `Prüfung (AR · Set "${activeSet}") · ${lbl} @ ${compTitle}`,
           beforeText: prevFinding
             ? `Bewertung: ${prevFinding.target?.status?.state || "(leer)"}\nVermerk: ${prevFinding.remarks || prevFinding.description || "(leer)"}`
             : "(noch nicht bewertet)",
@@ -4850,10 +4891,11 @@
         if (!ctl && !inSetDocs) {
           return { ok: false, error: `Control "${args.control_id}" existiert weder im Katalog noch in SSP/AR des aktiven Sets.` };
         }
+        const lbl = ctlDisplay(cid, ctl);
         if (ctl && ctl.modalVerb === "MUSS" && (args.status === "risk-accepted" || args.status === "deviation-approved")) {
           return {
             ok: false,
-            error: `Methodik-Verstoss (Standard 300-1 Kap. 4.1.2): Fuer die MUSS-Anforderung ${ctl.id} ist keine dauerhafte Ausnahme oder Risikoakzeptanz zulaessig.`,
+            error: `Methodik-Verstoss (Standard 300-1 Kap. 4.1.2): Fuer die MUSS-Anforderung ${lbl} ist keine dauerhafte Ausnahme oder Risikoakzeptanz zulaessig.`,
           };
         }
         const poamRec = await gppArtefacts.latest("poam");
@@ -4874,7 +4916,7 @@
           baseSha256: poamRec ? poamRec.sha256 : "",
           baseWsSha256: wsRec ? wsRec.sha256 : "",
           artefactId: poamRec ? poamRec.id : "",
-          header: `POA&M (Set "${activeSet}") · ${cid}`,
+          header: `POA&M (Set "${activeSet}") · ${lbl}`,
           beforeText: existingWsItem
             ? `Status: ${existingWsItem.status} (${existingWsItem.priority})\nMaßnahme: ${existingWsItem.remediation || "(leer)"}\nFrist: ${existingWsItem.deadline || "-"}`
             : "(neuer POA&M-Eintrag)",
@@ -4947,13 +4989,14 @@
         if (args.action === "add_guidance_part" && !cleanProse) {
           return { ok: false, error: "Für add_guidance_part ist ein nicht-leerer Ergänzungstext (prose) erforderlich." };
         }
+        const ctlDisp = ctlDisplay(ctl.id, ctl);
         if (args.action === "set_param") {
           if (!cleanParamId || !SAFE_ID_RE.test(cleanParamId)) {
             return { ok: false, error: "Für set_param ist eine gültige param_id erforderlich." };
           }
           const knownParams = Object.keys(ctl.params || {});
           if (knownParams.length && !knownParams.includes(cleanParamId)) {
-            return { ok: false, error: `Parameter "${cleanParamId}" gehört nicht zu ${ctl.id} (bekannt: ${knownParams.join(", ")}).` };
+            return { ok: false, error: `Parameter "${cleanParamId}" gehört nicht zu ${ctlDisp} (bekannt: ${knownParams.join(", ")}).` };
           }
         }
         const prof = profRec.data.profile;
@@ -4964,7 +5007,7 @@
         }
         const notes = [];
         if (args.action === "include" && ctl.childIds.length) {
-          notes.push(`Hinweis (Grundregel 9): ${ctl.id} besitzt Unter-Controls (${ctl.childIds.join(", ")}). In OSCAL zieht with-ids Kinder ohne with-child-controls nicht automatisch mit.`);
+          notes.push(`Hinweis (Grundregel 9): ${ctlDisp} besitzt Unter-Controls (${ctl.childIds.map(id => ctlDisplay(id)).join(", ")}). In OSCAL zieht with-ids Kinder ohne with-child-controls nicht automatisch mit.`);
         }
         const lockHint = await checkLockHint();
         if (lockHint) notes.push(lockHint);
@@ -4975,13 +5018,13 @@
           targetTool: "Baustein_2_Profile",
           baseSha256: profRec.sha256,
           artefactId: profRec.id,
-          header: `Profil "${prof.metadata?.title || profRec.title}" (Set "${activeSet}") · ${args.action} ${ctl.id}`,
+          header: `Profil "${prof.metadata?.title || profRec.title}" (Set "${activeSet}") · ${args.action} ${ctlDisp}`,
           altId: ctl.altId || "",
           beforeText: `Enthalten in imports[0]: ${currentlyIncluded ? "ja" : "nein"}`,
-          afterText: args.action === "include" ? `Aufnehmen: ${ctl.id} (${ctl.title})`
-            : args.action === "exclude" ? `Abwählen: ${ctl.id}`
+          afterText: args.action === "include" ? `Aufnehmen: ${ctlDisp} (${ctl.title})`
+            : args.action === "exclude" ? `Abwählen: ${ctlDisp}`
             : args.action === "set_param" ? `set-parameter ${cleanParamId} = "${cleanParamVal}"`
-            : `modify.alters (${ctl.id}): Ergänzungs-Part hinzufügen:\n${cleanProse}`,
+            : `modify.alters (${ctlDisp}): Ergänzungs-Part hinzufügen:\n${cleanProse}`,
           notes,
           payload: {
             artefactId: profRec.id,
@@ -5923,13 +5966,14 @@
             { name: "component-title", value: p.componentTitle || cuuid },
           ]
         : [];
+      const lbl = ctlDisplay(p.controlId);
       let obsUuid = "";
       if (p.observation) {
         if (!Array.isArray(res0.observations)) res0.observations = [];
         obsUuid = crypto.randomUUID();
         res0.observations.push({
           uuid: obsUuid,
-          title: `Beobachtung: ${p.controlId}`,
+          title: `Beobachtung: ${lbl}`,
           description: p.observation,
           methods: ["EXAMINE"],
           collected: ts,
@@ -5939,8 +5983,8 @@
       if (!f) {
         f = {
           uuid: crypto.randomUUID(),
-          title: `${p.controlId}${cuuid !== "__none" ? ` (${p.componentTitle || cuuid})` : ""}`,
-          description: p.remarks || p.observation || `Befund zu ${p.controlId}`,
+          title: `${lbl}${cuuid !== "__none" ? ` (${p.componentTitle || cuuid})` : ""}`,
+          description: p.remarks || p.observation || `Befund zu ${lbl}`,
           remarks: p.remarks,
           ...(props.length ? { props } : {}),
           ...(obsUuid ? { "related-observations": [{ "observation-uuid": obsUuid }] } : {}),
@@ -6204,7 +6248,7 @@
       const m = ov.modalVerbs;
       const docCount = Object.keys(ov.documents).length;
       const rows = ov.controls.slice(0, 50).map(c =>
-        `| ${c.id} | ${"· ".repeat(c.depth)}${c.title} | ${c.modalVerb || "-"} | ${c.effortLevel || "-"} | ${c.documentation || "–"} |`
+        `| ${c.label || c.id} | ${"· ".repeat(c.depth)}${c.title} | ${c.modalVerb || "-"} | ${c.effortLevel || "-"} | ${c.documentation || "–"} |`
       ).join("\n");
       return `### Praktik ${ov.practice}: ${ov.title} (${ov.controlCount} Controls)\n\n` +
         `Verbindlichkeit: **${m.MUSS || 0} MUSS**, **${m.SOLLTE || 0} SOLLTE**, **${m.KANN || 0} KANN** · ` +
@@ -6228,10 +6272,10 @@
       await gppCatalogIndex.ensure();
       const ctl = gppCatalogIndex.resolveControl(raw);
       if (ctl) {
-        return `### ${ctl.id}: ${ctl.title}\n\n` +
+        return `### ${ctl.label || ctl.id}: ${ctl.title}\n\n` +
           `Verbindlichkeit: **${ctl.modalVerb || "–"}** · Niveau: \`${ctl.secLevel || "–"}\` · Aufwand: \`${ctl.effortLevel || "–"}\` · ` +
           `Dokument: **${ctl.documentation || "keines"}** · UUID: \`${ctl.altId || "–"}\`\n\n` +
-          `> „${ctl.substitutedProse}“ (${ctl.id})\n\n` +
+          `> „${ctl.substitutedProse}“ (${ctl.label || ctl.id})\n\n` +
           (ctl.guidance ? `**Guidance (nicht normativ):** ${ctl.guidance}` : "*Keine Guidance im Katalog hinterlegt.*");
       }
     }

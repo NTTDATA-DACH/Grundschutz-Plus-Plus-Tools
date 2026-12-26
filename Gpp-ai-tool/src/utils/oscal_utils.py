@@ -409,12 +409,41 @@ def validate_enhanced_profile_structure(profile: dict) -> list:
 
     return problems
 
+def control_label(obj: dict) -> str:
+    """The human-readable identifier of a catalog control or group (`GC.1.1`, `GC.1`).
+
+    Since SdT 6d4a2b8 (2026-12-18) control, group and parameter `id`s are `_<alt-identifier>`
+    and the readable identifier lives in the `label` prop. Older catalogs (and the NG
+    catalog) carry no `label` prop on controls; there the `id` is the readable identifier.
+    """
+    for prop in obj.get("props", []) or []:
+        if isinstance(prop, dict) and prop.get("name") == "label" and prop.get("value"):
+            return str(prop["value"])
+    return str(obj.get("id", "") or "")
+
+
+def gpp_id_lookup(controls: dict) -> Dict[str, str]:
+    """`normalize_id(id or label) → canonical id` for controls from `extract_all_gpp_controls`.
+
+    Prompts show the readable label; the model may answer with the label or the id, both
+    resolve to the catalog id. Ids win over labels on a (theoretical) collision.
+    """
+    lookup: Dict[str, str] = {}
+    for cid, data in controls.items():
+        label = (data or {}).get("label") or cid
+        lookup.setdefault(normalize_id(label), cid)
+    for cid in controls:
+        lookup[normalize_id(cid)] = cid
+    return lookup
+
+
 def _find_statement_part_id(control: dict) -> str:
     """Returns the id of the control's 'statement' part, or None if it has none.
 
     OSCAL profile `adds` blocks anchor new sub-statements to an existing part via
-    `by-id`. The G++ catalog names statement parts `{control_id}_stm`, but rather than
-    assume that convention we read the actual id of the part whose name is "statement".
+    `by-id`. The G++ catalog names statement parts `{control_id}_smt` (`_stm` before
+    SdT 6d4a2b8), so rather than assume a convention we read the actual id of the part
+    whose name is "statement".
     """
     for part in control.get("parts", []) or []:
         if part.get("name") == "statement" and part.get("id"):
@@ -441,6 +470,7 @@ def extract_all_gpp_controls(catalog: dict) -> dict:
                             prose = part.get("prose", prose)
                             break
                 controls[control_id] = {
+                    "label": control_label(control),
                     "title": control.get("title", ""),
                     "prose": prose,
                     "statement_part_id": stmt_part_id,

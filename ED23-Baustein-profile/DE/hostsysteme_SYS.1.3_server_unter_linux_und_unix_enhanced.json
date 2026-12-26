@@ -49,27 +49,27 @@
           "text": "Baustein SYS.1.3 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581) und dem NG Ergänzungskatalog (NG-ergaenzungskatalog.json, nutzergeneriert). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9) und dem NG Ergänzungskatalog (NG-ergaenzungskatalog.json, nutzergeneriert). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "BER.2.1",
-              "BER.3.1",
-              "BER.4.1",
-              "DEV.4.6",
-              "DEV.4.7",
-              "KONF.2.4",
-              "KONF.3.8",
-              "KONF.6.1.2",
-              "KONF.7.13",
-              "KONF.7.16",
-              "KONF.7.16.1",
-              "KONF.7.9",
-              "SENS.10.2"
+              "_f8cb577c-7999-4837-b983-f96e4f33b1b2",
+              "_0aec1964-0172-4194-836b-90fa6d8002ba",
+              "_0e1f4190-44ad-48f0-9504-781aef585ba0",
+              "_615f77e2-9734-4778-ba5a-95a6b80a92d9",
+              "_973bc793-3acb-4d77-9b7e-9599090c3779",
+              "_24c072af-d71b-4d57-8b8f-119194e5cb8a",
+              "_54314ee4-e904-4ae2-b348-7460f6ebb338",
+              "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934",
+              "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1",
+              "_6056a588-6f3c-402e-a0ac-f1f169030659",
+              "_1ce9e25d-e51a-453a-8383-ecdbac044b7a",
+              "_6bb8fed8-6745-4b58-81cb-ddff66da28d9",
+              "_df690f55-b161-42fd-8cdb-383a553dddfe"
             ]
           }
         ]
@@ -155,9 +155,9 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BER.2.1",
-                          "BER.3.1",
-                          "BER.4.1"
+                          "_f8cb577c-7999-4837-b983-f96e4f33b1b2",
+                          "_0aec1964-0172-4194-836b-90fa6d8002ba",
+                          "_0e1f4190-44ad-48f0-9504-781aef585ba0"
                         ]
                       }
                     ]
@@ -201,7 +201,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.3.8"
+                          "_54314ee4-e904-4ae2-b348-7460f6ebb338"
                         ]
                       }
                     ]
@@ -245,9 +245,9 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.4.6",
-                          "KONF.7.16",
-                          "KONF.7.16.1"
+                          "_615f77e2-9734-4778-ba5a-95a6b80a92d9",
+                          "_6056a588-6f3c-402e-a0ac-f1f169030659",
+                          "_1ce9e25d-e51a-453a-8383-ecdbac044b7a"
                         ]
                       }
                     ]
@@ -291,8 +291,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "DEV.4.7",
-                          "KONF.7.9"
+                          "_973bc793-3acb-4d77-9b7e-9599090c3779",
+                          "_6bb8fed8-6745-4b58-81cb-ddff66da28d9"
                         ]
                       }
                     ]
@@ -415,7 +415,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.2.4"
+                          "_24c072af-d71b-4d57-8b8f-119194e5cb8a"
                         ]
                       }
                     ]
@@ -475,8 +475,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.6.1.2",
-                          "KONF.7.13"
+                          "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934",
+                          "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1"
                         ]
                       }
                     ]
@@ -581,7 +581,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "SENS.10.2"
+                          "_df690f55-b161-42fd-8cdb-383a553dddfe"
                         ]
                       }
                     ]
@@ -589,7 +589,7 @@
                 ],
                 "links": [
                   {
-                    "href": "#BER.4.1",
+                    "href": "#_0e1f4190-44ad-48f0-9504-781aef585ba0",
                     "rel": "related",
                     "text": "BER.4.1 steht unter SYS.1.3.A2"
                   }
@@ -645,12 +645,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#KONF.6.1.2",
+                    "href": "#_d380c6d8-1ab0-4e4b-bcca-2e620b40d934",
                     "rel": "related",
                     "text": "KONF.6.1.2 steht unter SYS.1.3.A10"
                   },
                   {
-                    "href": "#KONF.7.13",
+                    "href": "#_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1",
                     "rel": "related",
                     "text": "KONF.7.13 steht unter SYS.1.3.A10"
                   }
@@ -690,12 +690,12 @@
                 ],
                 "links": [
                   {
-                    "href": "#KONF.7.16",
+                    "href": "#_6056a588-6f3c-402e-a0ac-f1f169030659",
                     "rel": "related",
                     "text": "KONF.7.16 steht unter SYS.1.3.A4"
                   },
                   {
-                    "href": "#KONF.7.16.1",
+                    "href": "#_1ce9e25d-e51a-453a-8383-ecdbac044b7a",
                     "rel": "related",
                     "text": "KONF.7.16.1 steht unter SYS.1.3.A4"
                   }
@@ -709,15 +709,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -751,7 +751,7 @@
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "23b9a008dfc85ef8836e03335e06dbb435fe43852b215430db991d19b16ffc0b"
+                  "value": "4f0f354a536a3232b9adb46c794a314c07f305ced55c7713d02b2127b471569d"
                 }
               ]
             }
@@ -762,14 +762,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "BER.2.1",
+          "control-id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.2.1_stm",
+              "by-id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2_smt",
               "parts": [
                 {
-                  "id": "BER.2.1-m1_custom",
+                  "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -790,19 +790,19 @@
                   "prose": "Nutzeridentit&auml;ten werden ad-hoc ohne strikte Namenskonvention vergeben.",
                   "parts": [
                     {
-                      "id": "BER.2.1-m1_custom_gdn",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Achten Sie darauf, dass keine generischen Accounts f&uuml;r Personen genutzt werden."
                     },
                     {
-                      "id": "BER.2.1-m1_custom_asm",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Suche nach Mehrfachnutzung von Accounts (z. B. 'admin' oder 'user1')."
                     }
                   ]
                 },
                 {
-                  "id": "BER.2.1-m2_custom",
+                  "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -823,19 +823,19 @@
                   "prose": "Es gibt eine Richtlinie f&uuml;r eindeutige IDs, die manuell gepr&uuml;ft wird.",
                   "parts": [
                     {
-                      "id": "BER.2.1-m2_custom_gdn",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwenden Sie eindeutige Personalnummern oder K&uuml;rzel als Basis."
                     },
                     {
-                      "id": "BER.2.1-m2_custom_asm",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich einer Liste von IDs mit dem Personalverzeichnis."
                     }
                   ]
                 },
                 {
-                  "id": "BER.2.1-m3_custom",
+                  "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -856,19 +856,19 @@
                   "prose": "Berechtigung SOLLTE eine eindeutige Identität zu genau einer natürlichen Person oder einem IT-System zuweisen.",
                   "parts": [
                     {
-                      "id": "BER.2.1-m3_custom_gdn",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Weisen Sie jeder Person und jedem System eine unverwechselbare Kennung zu."
                     },
                     {
-                      "id": "BER.2.1-m3_custom_asm",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Pr&uuml;fung der Eindeutigkeit der Kennungen in den f&uuml;hrenden Systemen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.2.1-m4_custom",
+                  "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -889,19 +889,19 @@
                   "prose": "Die Zuweisung erfolgt &uuml;ber einen zentralen Identity-Provider mit Validierungsregeln.",
                   "parts": [
                     {
-                      "id": "BER.2.1-m4_custom_gdn",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Erzwingen Sie die Eindeutigkeit technisch im Verzeichnisdienst."
                     },
                     {
-                      "id": "BER.2.1-m4_custom_asm",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Test der Dublettenpr&uuml;fung durch Versuch der Anlage einer existierenden ID."
                     }
                   ]
                 },
                 {
-                  "id": "BER.2.1-m5_custom",
+                  "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -922,12 +922,12 @@
                   "prose": "Identit&auml;ten sind kryptographisch an Hardware-Token oder Zertifikate gebunden.",
                   "parts": [
                     {
-                      "id": "BER.2.1-m5_custom_gdn",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie hardwarebasierte Identit&auml;tsbindung f&uuml;r maximale Sicherheit."
                     },
                     {
-                      "id": "BER.2.1-m5_custom_asm",
+                      "id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Nachweis der Bindung zwischen Zertifikat/Hardware und Person/System."
                     }
@@ -949,14 +949,14 @@
           ]
         },
         {
-          "control-id": "BER.3.1",
+          "control-id": "_0aec1964-0172-4194-836b-90fa6d8002ba",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.3.1_stm",
+              "by-id": "_0aec1964-0172-4194-836b-90fa6d8002ba_smt",
               "parts": [
                 {
-                  "id": "BER.3.1-m1_custom",
+                  "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -977,19 +977,19 @@
                   "prose": "Die Verwaltung von Zugangskonten erfolgt dezentral in jedem einzelnen System.",
                   "parts": [
                     {
-                      "id": "BER.3.1-m1_custom_gdn",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Minimieren Sie die Anzahl unterschiedlicher Administrationsstellen."
                     },
                     {
-                      "id": "BER.3.1-m1_custom_asm",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Anzahl der unabh&auml;ngigen Nutzerwaltungen ermitteln."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.1-m2_custom",
+                  "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1010,19 +1010,19 @@
                   "prose": "Einige Systeme nutzen einen gemeinsamen LDAP-Verzeichnisdienst.",
                   "parts": [
                     {
-                      "id": "BER.3.1-m2_custom_gdn",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Binden Sie m&ouml;glichst viele Systeme an ein zentrales Verzeichnis an."
                     },
                     {
-                      "id": "BER.3.1-m2_custom_asm",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Pr&uuml;fung der LDAP-Anbindungseinstellungen in Stichproben."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.1-m3_custom",
+                  "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1043,19 +1043,19 @@
                   "prose": "Berechtigung SOLLTE ein zentrales Managementsystem für Zugangskonten installieren.",
                   "parts": [
                     {
-                      "id": "BER.3.1-m3_custom_gdn",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Setzen Sie ein zentrales IAM-System f&uuml;r alle wesentlichen IT-Systeme ein."
                     },
                     {
-                      "id": "BER.3.1-m3_custom_asm",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Pr&uuml;fung der Architektur des zentralen Managementsystems."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.1-m4_custom",
+                  "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1076,19 +1076,19 @@
                   "prose": "Das zentrale Management umfasst SSO und Multi-Faktor-Authentifizierung.",
                   "parts": [
                     {
-                      "id": "BER.3.1-m4_custom_gdn",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie Single-Sign-On (SSO) zur Reduktion der Passwortlast."
                     },
                     {
-                      "id": "BER.3.1-m4_custom_asm",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Verifikation der SSO-Funktionalit&auml;t &uuml;ber verschiedene Applikationen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.3.1-m5_custom",
+                  "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1109,12 +1109,12 @@
                   "prose": "Eine Unified Identity Fabric bietet zentrale Kontrolle &uuml;ber alle Cloud- und On-Prem-Systeme.",
                   "parts": [
                     {
-                      "id": "BER.3.1-m5_custom_gdn",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie moderne Standards wie SCIM zur system&uuml;bergreifenden Provisionierung."
                     },
                     {
-                      "id": "BER.3.1-m5_custom_asm",
+                      "id": "_0aec1964-0172-4194-836b-90fa6d8002ba-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Pr&uuml;fung der SCIM-Endpunkte und Synchronisationslatenz."
                     }
@@ -1136,14 +1136,14 @@
           ]
         },
         {
-          "control-id": "BER.4.1",
+          "control-id": "_0e1f4190-44ad-48f0-9504-781aef585ba0",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BER.4.1_stm",
+              "by-id": "_0e1f4190-44ad-48f0-9504-781aef585ba0_smt",
               "parts": [
                 {
-                  "id": "BER.4.1-m1_custom",
+                  "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1164,19 +1164,19 @@
                   "prose": "Berechtigungen werden grob nach Funktionsgruppen (z. B. Admin/User) vergeben.",
                   "parts": [
                     {
-                      "id": "BER.4.1-m1_custom_gdn",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Vermeiden Sie die Vergabe von Vollzugriff für alle Benutzer."
                     },
                     {
-                      "id": "BER.4.1-m1_custom_asm",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie, ob Benutzer unnötig über Administratorrechte verfügen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1-m2_custom",
+                  "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1197,19 +1197,19 @@
                   "prose": "Berechtigungen orientieren sich grundlegend an den Aufgabenbereichen der Mitarbeiter.",
                   "parts": [
                     {
-                      "id": "BER.4.1-m2_custom_gdn",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Erstellen Sie einfache Aufgabenbeschreibungen zur Berechtigungsvergabe."
                     },
                     {
-                      "id": "BER.4.1-m2_custom_asm",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Vergleichen Sie Stellenbeschreibungen mit den tatsächlichen IT-Berechtigungen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1-m3_custom",
+                  "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1230,19 +1230,19 @@
                   "prose": "Berechtigung SOLLTE die Vergabe von Berechtigungen nach dem Prinzip der geringsten Berechtigungen einschränken.",
                   "parts": [
                     {
-                      "id": "BER.4.1-m3_custom_gdn",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Jeder Benutzer darf nur Zugriff auf Daten und Funktionen haben, die für seine Aufgabe zwingend nötig sind."
                     },
                     {
-                      "id": "BER.4.1-m3_custom_asm",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Auditieren Sie Stichproben der Berechtigungskonfigurationen auf Übermaß."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1-m4_custom",
+                  "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1263,19 +1263,19 @@
                   "prose": "Granulare Berechtigungsprofile minimieren den Zugriff auf das technisch notwendige Minimum.",
                   "parts": [
                     {
-                      "id": "BER.4.1-m4_custom_gdn",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie regelmäßige Least-Privilege-Audits durch."
                     },
                     {
-                      "id": "BER.4.1-m4_custom_asm",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Nutzen Sie automatisierte Tools zur Identifizierung ungenutzter Berechtigungen."
                     }
                   ]
                 },
                 {
-                  "id": "BER.4.1-m5_custom",
+                  "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1296,12 +1296,12 @@
                   "prose": "Ein 'Zero Trust'-Modell stellt sicher, dass Zugriffe dynamisch und nur bei Bedarf gewährt werden.",
                   "parts": [
                     {
-                      "id": "BER.4.1-m5_custom_gdn",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie Policy-as-Code zur Durchsetzung minimaler Rechte."
                     },
                     {
-                      "id": "BER.4.1-m5_custom_asm",
+                      "id": "_0e1f4190-44ad-48f0-9504-781aef585ba0-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Durchsetzung der Policies über automatisierte Compliance-Scans."
                     }
@@ -1329,14 +1329,14 @@
           ]
         },
         {
-          "control-id": "DEV.4.6",
+          "control-id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DEV.4.6_stm",
+              "by-id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9_smt",
               "parts": [
                 {
-                  "id": "DEV.4.6-m1_custom",
+                  "id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1357,19 +1357,19 @@
                   "prose": "Es werden Standard-Compiler-Einstellungen verwendet.",
                   "parts": [
                     {
-                      "id": "DEV.4.6-m1_custom_gdn",
+                      "id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie die Voreinstellungen der IDE."
                     },
                     {
-                      "id": "DEV.4.6-m1_custom_asm",
+                      "id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Compiler-Aufrufe."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.4.6-m2_custom",
+                  "id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1390,19 +1390,19 @@
                   "prose": "Basis-Sicherheitsflags werden manuell in das Build-Skript aufgenommen.",
                   "parts": [
                     {
-                      "id": "DEV.4.6-m2_custom_gdn",
+                      "id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Aktivieren Sie grundlegende Flags wie Stack-Schutz."
                     },
                     {
-                      "id": "DEV.4.6-m2_custom_asm",
+                      "id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Grep nach '-fstack-protector' im Makefile."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.4.6-m3_custom",
+                  "id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1423,19 +1423,19 @@
                   "prose": "Entwicklung für Anwendungen SOLLTE Compileroptionen für Sicherheitsfunktionen vor dem Release aktivieren.",
                   "parts": [
                     {
-                      "id": "DEV.4.6-m3_custom_gdn",
+                      "id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie ASLR, DEP und Stack Canaries konsequent."
                     },
                     {
-                      "id": "DEV.4.6-m3_custom_asm",
+                      "id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Analyse des Binär-Headers (z.B. mit 'checksec')."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.4.6-m4_custom",
+                  "id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1456,19 +1456,19 @@
                   "prose": "Zentralisierte Verwaltung und Erzwingung von gehärteten Compiler-Flags.",
                   "parts": [
                     {
-                      "id": "DEV.4.6-m4_custom_gdn",
+                      "id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie globale Build-Templates für alle Projekte."
                     },
                     {
-                      "id": "DEV.4.6-m4_custom_asm",
+                      "id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Vergleich der Projekt-Konfiguration mit dem Standard-Template."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.4.6-m5_custom",
+                  "id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1489,12 +1489,12 @@
                   "prose": "Policy-as-Code verhindert das Linken von Binärdateien ohne maximale Härtung.",
                   "parts": [
                     {
-                      "id": "DEV.4.6-m5_custom_gdn",
+                      "id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie automatisierte Prüfungen in der Release-Gate-Pipeline."
                     },
                     {
-                      "id": "DEV.4.6-m5_custom_asm",
+                      "id": "_615f77e2-9734-4778-ba5a-95a6b80a92d9-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Test: Build schlägt fehl, wenn Flags fehlen."
                     }
@@ -1516,14 +1516,14 @@
           ]
         },
         {
-          "control-id": "DEV.4.7",
+          "control-id": "_973bc793-3acb-4d77-9b7e-9599090c3779",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DEV.4.7_stm",
+              "by-id": "_973bc793-3acb-4d77-9b7e-9599090c3779_smt",
               "parts": [
                 {
-                  "id": "DEV.4.7-m1_custom",
+                  "id": "_973bc793-3acb-4d77-9b7e-9599090c3779-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1544,19 +1544,19 @@
                   "prose": "Builds sind sporadisch reproduzierbar.",
                   "parts": [
                     {
-                      "id": "DEV.4.7-m1_custom_gdn",
+                      "id": "_973bc793-3acb-4d77-9b7e-9599090c3779-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Versuchen Sie, die Build-Umgebung grob zu beschreiben."
                     },
                     {
-                      "id": "DEV.4.7-m1_custom_asm",
+                      "id": "_973bc793-3acb-4d77-9b7e-9599090c3779-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Vergleich zweier manuell erstellter Builds."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.4.7-m2_custom",
+                  "id": "_973bc793-3acb-4d77-9b7e-9599090c3779-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1577,19 +1577,19 @@
                   "prose": "Die Versionen der Build-Tools sind dokumentiert.",
                   "parts": [
                     {
-                      "id": "DEV.4.7-m2_custom_gdn",
+                      "id": "_973bc793-3acb-4d77-9b7e-9599090c3779-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Halten Sie Compiler- und Library-Versionen fest."
                     },
                     {
-                      "id": "DEV.4.7-m2_custom_asm",
+                      "id": "_973bc793-3acb-4d77-9b7e-9599090c3779-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der 'BUILD_INFO' Datei."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.4.7-m3_custom",
+                  "id": "_973bc793-3acb-4d77-9b7e-9599090c3779-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1610,19 +1610,19 @@
                   "prose": "Entwicklung für Anwendungen KANN eine reproduzierbare Vorgehensweise zur Erstellung eines bestimmten Binärcodes aus dem Quellcode dokumentieren.",
                   "parts": [
                     {
-                      "id": "DEV.4.7-m3_custom_gdn",
+                      "id": "_973bc793-3acb-4d77-9b7e-9599090c3779-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Fixieren Sie Pfade, Zeitstempel und Toolchain-Umgebungen."
                     },
                     {
-                      "id": "DEV.4.7-m3_custom_asm",
+                      "id": "_973bc793-3acb-4d77-9b7e-9599090c3779-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Byte-für-Byte Vergleich zweier Build-Artefakte."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.4.7-m4_custom",
+                  "id": "_973bc793-3acb-4d77-9b7e-9599090c3779-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1643,19 +1643,19 @@
                   "prose": "Einsatz von Container-Technologien zur Bereitstellung einer identischen Build-Umgebung.",
                   "parts": [
                     {
-                      "id": "DEV.4.7-m4_custom_gdn",
+                      "id": "_973bc793-3acb-4d77-9b7e-9599090c3779-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Dockerfiles zur Definition der Build-Umgebung."
                     },
                     {
-                      "id": "DEV.4.7-m4_custom_asm",
+                      "id": "_973bc793-3acb-4d77-9b7e-9599090c3779-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Dockerfiles auf fixierte Versionen."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.4.7-m5_custom",
+                  "id": "_973bc793-3acb-4d77-9b7e-9599090c3779-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1676,12 +1676,12 @@
                   "prose": "Vollständig deterministische Build-Pipeline mit öffentlich verifizierbaren Hashes.",
                   "parts": [
                     {
-                      "id": "DEV.4.7-m5_custom_gdn",
+                      "id": "_973bc793-3acb-4d77-9b7e-9599090c3779-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie 'Reproducible Builds' Standards."
                     },
                     {
-                      "id": "DEV.4.7-m5_custom_asm",
+                      "id": "_973bc793-3acb-4d77-9b7e-9599090c3779-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Automatisierter 'diffoscope' Vergleich in der CI."
                     }
@@ -1703,14 +1703,14 @@
           ]
         },
         {
-          "control-id": "KONF.2.4",
+          "control-id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.2.4_stm",
+              "by-id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a_smt",
               "parts": [
                 {
-                  "id": "KONF.2.4-m1_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1731,19 +1731,19 @@
                   "prose": "Offensichtlich unnötige Dienste werden manuell deaktiviert, falls sie bei der Administration auffallen.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m1_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Gehen Sie die Liste der laufenden Dienste durch und stoppen Sie Unnötiges wie Bluetooth oder Druckdienste."
                     },
                     {
-                      "id": "KONF.2.4-m1_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Ausführung von `systemctl list-units --type=service --state=running` zur Identifikation unnötiger Dienste."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m2_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1764,19 +1764,19 @@
                   "prose": "Verwendung von Minimal-Installations-Images, die nur einen begrenzten Satz an Funktionen enthalten.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m2_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Wählen Sie bei der Betriebssysteminstallation konsequent die Option 'Minimal' oder 'Server'."
                     },
                     {
-                      "id": "KONF.2.4-m2_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der installierten Paketmenge; Vergleich mit einem Referenz-Minimal-System."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m3_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1797,19 +1797,19 @@
                   "prose": "Konfiguration für IT-Systeme SOLLTE nicht benötigte Systemfunktionen deaktivieren.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m3_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Identifizieren und deaktivieren Sie konsequent alle nicht benötigten Systemfunktionen."
                     },
                     {
-                      "id": "KONF.2.4-m3_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfung der Systeme auf aktive, aber nicht benötigte Dienste und Funktionen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m4_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1830,19 +1830,19 @@
                   "prose": "Systemhärtung nach anerkannten Benchmarks (z.B. CIS) durch automatisierte Hardening-Skripte.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m4_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Wenden Sie Härtungsrichtlinien an, die ungenutzte Kernel-Module, Ports und Dienste systematisch abschalten."
                     },
                     {
-                      "id": "KONF.2.4-m4_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Ausführung eines Hardening-Audit-Tools (z.B. Lynis) und Bewertung der Ergebnisse."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.2.4-m5_custom",
+                  "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1863,12 +1863,12 @@
                   "prose": "Zero-Trust Host-Konfiguration: Nur explizit für den Betrieb erforderliche Funktionen sind freigeschaltet.",
                   "parts": [
                     {
-                      "id": "KONF.2.4-m5_custom_gdn",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie eine Whitelist-basierte Steuerung aller Systemfunktionen via Policy-as-Code."
                     },
                     {
-                      "id": "KONF.2.4-m5_custom_asm",
+                      "id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der laufenden Funktionen gegen eine strikte Whitelist in der zentralen Konfigurationsverwaltung."
                     }
@@ -1890,14 +1890,14 @@
           ]
         },
         {
-          "control-id": "KONF.3.8",
+          "control-id": "_54314ee4-e904-4ae2-b348-7460f6ebb338",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.3.8_stm",
+              "by-id": "_54314ee4-e904-4ae2-b348-7460f6ebb338_smt",
               "parts": [
                 {
-                  "id": "KONF.3.8-m1_custom",
+                  "id": "_54314ee4-e904-4ae2-b348-7460f6ebb338-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1918,19 +1918,19 @@
                   "prose": "Automatisches Einbinden ist auf einigen kritischen Systemen manuell deaktiviert.",
                   "parts": [
                     {
-                      "id": "KONF.3.8-m1_custom_gdn",
+                      "id": "_54314ee4-e904-4ae2-b348-7460f6ebb338-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Keine einheitliche Konfiguration; Administratoren deaktivieren Autostart-Funktionen individuell."
                     },
                     {
-                      "id": "KONF.3.8-m1_custom_asm",
+                      "id": "_54314ee4-e904-4ae2-b348-7460f6ebb338-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Desktop-Umgebungseinstellungen (z.B. gsettings) auf Stichprobensystemen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.3.8-m2_custom",
+                  "id": "_54314ee4-e904-4ae2-b348-7460f6ebb338-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1951,19 +1951,19 @@
                   "prose": "Automount-Dienste werden in der Standardinstallation deaktiviert oder eingeschränkt.",
                   "parts": [
                     {
-                      "id": "KONF.3.8-m2_custom_gdn",
+                      "id": "_54314ee4-e904-4ae2-b348-7460f6ebb338-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Deaktivierung von Diensten wie autofs oder Anpassung der udisks-Konfiguration für Standardnutzer."
                     },
                     {
-                      "id": "KONF.3.8-m2_custom_asm",
+                      "id": "_54314ee4-e904-4ae2-b348-7460f6ebb338-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Statusprüfung der Dienste: `systemctl is-enabled autofs`. Prüfung der Mount-Optionen in /etc/fstab."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.3.8-m3_custom",
+                  "id": "_54314ee4-e904-4ae2-b348-7460f6ebb338-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1984,19 +1984,19 @@
                   "prose": "Konfiguration für IT-Systeme SOLLTE das automatische Einbinden von Wechselmedien einschränken.",
                   "parts": [
                     {
-                      "id": "KONF.3.8-m3_custom_gdn",
+                      "id": "_54314ee4-e904-4ae2-b348-7460f6ebb338-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementierung von Mount-Optionen wie 'noexec', 'nodev' und 'nosuid' für Wechseldatenträger."
                     },
                     {
-                      "id": "KONF.3.8-m3_custom_asm",
+                      "id": "_54314ee4-e904-4ae2-b348-7460f6ebb338-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der aktiven Mount-Optionen: `mount | grep -E 'nodev|noexec|nosuid'`."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.3.8-m4_custom",
+                  "id": "_54314ee4-e904-4ae2-b348-7460f6ebb338-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2017,19 +2017,19 @@
                   "prose": "Wechselmedien werden über udev-Regeln strikt kontrolliert und nur für autorisierte Pfade zugelassen.",
                   "parts": [
                     {
-                      "id": "KONF.3.8-m4_custom_gdn",
+                      "id": "_54314ee4-e904-4ae2-b348-7460f6ebb338-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Zentrale Verteilung von udev-Regelsätzen, die das Mounten auf spezifische Dateisysteme beschränken."
                     },
                     {
-                      "id": "KONF.3.8-m4_custom_asm",
+                      "id": "_54314ee4-e904-4ae2-b348-7460f6ebb338-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Test der udev-Regeln durch Einstecken verschiedener Medien und Analyse von `journalctl -u systemd-udevd`."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.3.8-m5_custom",
+                  "id": "_54314ee4-e904-4ae2-b348-7460f6ebb338-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2050,12 +2050,12 @@
                   "prose": "Einbindung von Wechselmedien erfolgt ausschließlich nach erfolgreicher Freigabe durch Security-Policy-Engine.",
                   "parts": [
                     {
-                      "id": "KONF.3.8-m5_custom_gdn",
+                      "id": "_54314ee4-e904-4ae2-b348-7460f6ebb338-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integration von Data Loss Prevention (DLP) Mechanismen auf Dateisystemebene zur Inhaltsprüfung beim Mounten."
                     },
                     {
-                      "id": "KONF.3.8-m5_custom_asm",
+                      "id": "_54314ee4-e904-4ae2-b348-7460f6ebb338-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Automatisierter End-to-End-Test der DLP-Kette und Verifikation der Blockierlogik bei Richtlinienverstoß."
                     }
@@ -2077,14 +2077,14 @@
           ]
         },
         {
-          "control-id": "KONF.6.1.2",
+          "control-id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.6.1.2_stm",
+              "by-id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934_smt",
               "parts": [
                 {
-                  "id": "KONF.6.1.2-m1_custom",
+                  "id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2105,19 +2105,19 @@
                   "prose": "Isolierung wird ad-hoc für einzelne Internet-Dienste angewendet.",
                   "parts": [
                     {
-                      "id": "KONF.6.1.2-m1_custom_gdn",
+                      "id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Betreiben Sie Webserver in einfachen chroot-Umgebungen."
                     },
                     {
-                      "id": "KONF.6.1.2-m1_custom_asm",
+                      "id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Prozessliste auf chroot-Umgebungen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.1.2-m2_custom",
+                  "id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2138,19 +2138,19 @@
                   "prose": "Systemweite Nutzung von User-Namespaces zur Prozessisolierung.",
                   "parts": [
                     {
-                      "id": "KONF.6.1.2-m2_custom_gdn",
+                      "id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Konfigurieren Sie den Kernel zur Unterstützung von Namespaces."
                     },
                     {
-                      "id": "KONF.6.1.2-m2_custom_asm",
+                      "id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Check 'cat /proc/self/uid_map' zur Verifizierung der User-Namespace Abbildung."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.1.2-m3_custom",
+                  "id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2168,22 +2168,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Konfiguration für IT-Systeme KANN die Isolierung von {{ insert: param, konf.6.1.2-prm1 }} aktivieren.",
+                  "prose": "Konfiguration für IT-Systeme KANN die Isolierung von {{ insert: param, _e599991e-6f9f-409d-a770-b12a6e078fd9 }} aktivieren.",
                   "parts": [
                     {
-                      "id": "KONF.6.1.2-m3_custom_gdn",
+                      "id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Aktivieren Sie die Isolierung für die definierten Komponenten, um Seiteneffekte bei Kompromittierung einzelner Dienste zu minimieren."
                     },
                     {
-                      "id": "KONF.6.1.2-m3_custom_asm",
+                      "id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfen Sie, ob die im Parameter genannten Komponenten in isolierten Umgebungen laufen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.1.2-m4_custom",
+                  "id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2204,19 +2204,19 @@
                   "prose": "Vollständige Containerisierung aller Anwendungen mittels OCI-kompatibler Runtimes.",
                   "parts": [
                     {
-                      "id": "KONF.6.1.2-m4_custom_gdn",
+                      "id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Container ohne Root-Privilegien (Rootless Container)."
                     },
                     {
-                      "id": "KONF.6.1.2-m4_custom_asm",
+                      "id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie 'podman ps' oder 'docker info' auf Rootless-Konfiguration."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.6.1.2-m5_custom",
+                  "id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2237,12 +2237,12 @@
                   "prose": "Isolierung durch MicroVMs oder hardwarebasierte TEE (Trusted Execution Environments).",
                   "parts": [
                     {
-                      "id": "KONF.6.1.2-m5_custom_gdn",
+                      "id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Setzen Sie auf Technologien wie Kata Containers für maximale Isolation."
                     },
                     {
-                      "id": "KONF.6.1.2-m5_custom_asm",
+                      "id": "_d380c6d8-1ab0-4e4b-bcca-2e620b40d934-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizieren Sie den Hypervisor-Typ für laufende Container-Instanzen."
                     }
@@ -2270,14 +2270,14 @@
           ]
         },
         {
-          "control-id": "KONF.7.13",
+          "control-id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.7.13_stm",
+              "by-id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1_smt",
               "parts": [
                 {
-                  "id": "KONF.7.13-m1_custom",
+                  "id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2298,19 +2298,19 @@
                   "prose": "Standard-Syscall-Profile für Container-Laufzeiten sind aktiv.",
                   "parts": [
                     {
-                      "id": "KONF.7.13-m1_custom_gdn",
+                      "id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung der Standard-seccomp-Profile von Docker oder Podman ohne manuelle Anpassung."
                     },
                     {
-                      "id": "KONF.7.13-m1_custom_asm",
+                      "id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie 'docker info | grep seccomp'."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.13-m2_custom",
+                  "id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2331,19 +2331,19 @@
                   "prose": "Explizite Deaktivierung gefährlicher Systemaufrufe für kritische Dienste.",
                   "parts": [
                     {
-                      "id": "KONF.7.13-m2_custom_gdn",
+                      "id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Manuelle Erstellung einfacher seccomp-Filter für Dienste via Systemd-Unit-Files."
                     },
                     {
-                      "id": "KONF.7.13-m2_custom_asm",
+                      "id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie Systemd-Units auf 'SystemCallFilter=' Einträge."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.13-m3_custom",
+                  "id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2364,19 +2364,19 @@
                   "prose": "Konfiguration für IT-Systeme KANN Systemaufrufe pro Anwendung einschränken.",
                   "parts": [
                     {
-                      "id": "KONF.7.13-m3_custom_gdn",
+                      "id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Zur Härtung können Mechanismen wie seccomp genutzt werden, um das Risiko durch Kernel-Exploits zu minimieren."
                     },
                     {
-                      "id": "KONF.7.13-m3_custom_asm",
+                      "id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie, ob für Anwendungen seccomp-Profile (z. B. via /proc/[pid]/status) aktiv sind."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.13-m4_custom",
+                  "id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2397,19 +2397,19 @@
                   "prose": "Anwendungsspezifische Syscall-Profile werden automatisiert erstellt und gepflegt.",
                   "parts": [
                     {
-                      "id": "KONF.7.13-m4_custom_gdn",
+                      "id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Tools zur Analyse des Anwendungsverhaltens zur Erstellung minimaler Syscall-Whitelists."
                     },
                     {
-                      "id": "KONF.7.13-m4_custom_asm",
+                      "id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Profile im Verzeichnis /etc/seccomp/ (oder ähnlich) auf Spezifität."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.13-m5_custom",
+                  "id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2430,12 +2430,12 @@
                   "prose": "Dynamische eBPF-basierte Überwachung und Filterung von Systemaufrufen in Echtzeit.",
                   "parts": [
                     {
-                      "id": "KONF.7.13-m5_custom_gdn",
+                      "id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Echtzeit-Blockierung von anomalen Syscall-Mustern durch eBPF-Programme (z.B. via Tetragon)."
                     },
                     {
-                      "id": "KONF.7.13-m5_custom_asm",
+                      "id": "_0d1bb274-a8e2-4fdb-a94e-25dd0565fab1-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validieren Sie die geladenen eBPF-Programme mit 'bpftool prog list'."
                     }
@@ -2463,14 +2463,14 @@
           ]
         },
         {
-          "control-id": "KONF.7.16",
+          "control-id": "_6056a588-6f3c-402e-a0ac-f1f169030659",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.7.16_stm",
+              "by-id": "_6056a588-6f3c-402e-a0ac-f1f169030659_smt",
               "parts": [
                 {
-                  "id": "KONF.7.16-m1_custom",
+                  "id": "_6056a588-6f3c-402e-a0ac-f1f169030659-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2491,19 +2491,19 @@
                   "prose": "Standardmäßige Anti-Exploit-Funktionen des Kernels sind aktiv.",
                   "parts": [
                     {
-                      "id": "KONF.7.16-m1_custom_gdn",
+                      "id": "_6056a588-6f3c-402e-a0ac-f1f169030659-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Standard-Kernel-Einstellungen für ASLR sind auf dem System wirksam."
                     },
                     {
-                      "id": "KONF.7.16-m1_custom_asm",
+                      "id": "_6056a588-6f3c-402e-a0ac-f1f169030659-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie 'cat /proc/sys/kernel/randomize_va_space'."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.16-m2_custom",
+                  "id": "_6056a588-6f3c-402e-a0ac-f1f169030659-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2524,19 +2524,19 @@
                   "prose": "Erweiterte Kernel-Härtungsparameter sind manuell konfiguriert.",
                   "parts": [
                     {
-                      "id": "KONF.7.16-m2_custom_gdn",
+                      "id": "_6056a588-6f3c-402e-a0ac-f1f169030659-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Anpassung von sysctl-Parametern zur Unterbindung von Ptrace und dmesg-Zugriff für Nutzer."
                     },
                     {
-                      "id": "KONF.7.16-m2_custom_asm",
+                      "id": "_6056a588-6f3c-402e-a0ac-f1f169030659-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie '/etc/sysctl.conf' auf Sicherheits-relevante Einträge."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.16-m3_custom",
+                  "id": "_6056a588-6f3c-402e-a0ac-f1f169030659-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2557,19 +2557,19 @@
                   "prose": "Konfiguration für IT-Systeme SOLLTE Systemfunktionen zum Schutz des Systems vor der Ausnutzung bekannter Sicherheitslücken aktivieren.",
                   "parts": [
                     {
-                      "id": "KONF.7.16-m3_custom_gdn",
+                      "id": "_6056a588-6f3c-402e-a0ac-f1f169030659-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung von Kernel-Härtungsmechanismen (z. B. ASLR, DEP/NX, Grsecurity-ähnliche Features)."
                     },
                     {
-                      "id": "KONF.7.16-m3_custom_asm",
+                      "id": "_6056a588-6f3c-402e-a0ac-f1f169030659-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die aktive Kernel-Konfiguration mit 'sysctl -a | grep kernel'."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.16-m4_custom",
+                  "id": "_6056a588-6f3c-402e-a0ac-f1f169030659-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2590,19 +2590,19 @@
                   "prose": "Systemweite Erzwingung von Hardening-Flags für alle Binaries.",
                   "parts": [
                     {
-                      "id": "KONF.7.16-m4_custom_gdn",
+                      "id": "_6056a588-6f3c-402e-a0ac-f1f169030659-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von RELRO, PIE und Stack-Protector für alle installierten Pakete (Distributions-Härtung)."
                     },
                     {
-                      "id": "KONF.7.16-m4_custom_asm",
+                      "id": "_6056a588-6f3c-402e-a0ac-f1f169030659-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie eine Binary mit 'checksec --file /usr/sbin/sshd'."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.16-m5_custom",
+                  "id": "_6056a588-6f3c-402e-a0ac-f1f169030659-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2623,12 +2623,12 @@
                   "prose": "Präventive Laufzeit-Integritätsprüfung und Control Flow Integrity (CFI).",
                   "parts": [
                     {
-                      "id": "KONF.7.16-m5_custom_gdn",
+                      "id": "_6056a588-6f3c-402e-a0ac-f1f169030659-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung modernster CPU-Features (z.B. CET) und Kernel-Features zur Überwachung des Kontrollflusses."
                     },
                     {
-                      "id": "KONF.7.16-m5_custom_asm",
+                      "id": "_6056a588-6f3c-402e-a0ac-f1f169030659-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die CPU-Flags auf Support für 'cet' oder ähnliche Schutzmechanismen."
                     }
@@ -2656,14 +2656,14 @@
           ]
         },
         {
-          "control-id": "KONF.7.16.1",
+          "control-id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.7.16.1_stm",
+              "by-id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a_smt",
               "parts": [
                 {
-                  "id": "KONF.7.16.1-m1_custom",
+                  "id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2684,19 +2684,19 @@
                   "prose": "Hardwarebasierter Speicherschutz (NX-Bit) ist aktiv.",
                   "parts": [
                     {
-                      "id": "KONF.7.16.1-m1_custom_gdn",
+                      "id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzung der vom Prozessor bereitgestellten No-Execute-Funktionalität."
                     },
                     {
-                      "id": "KONF.7.16.1-m1_custom_asm",
+                      "id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie 'dmesg | grep NX'."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.16.1-m2_custom",
+                  "id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2717,19 +2717,19 @@
                   "prose": "Grundlegende Software-Schutzmaßnahmen für den Stack sind aktiv.",
                   "parts": [
                     {
-                      "id": "KONF.7.16.1-m2_custom_gdn",
+                      "id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwendung von Stack Canaries bei kritischen Systemdiensten."
                     },
                     {
-                      "id": "KONF.7.16.1-m2_custom_asm",
+                      "id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie Binaries auf Stack-Schutz: 'hardening-check /bin/bash'."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.16.1-m3_custom",
+                  "id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2750,19 +2750,19 @@
                   "prose": "Konfiguration für IT-Systeme SOLLTE den Schutz des Arbeitsspeichers vor der Ausnutzung bekannter Sicherheitslücken aktivieren.",
                   "parts": [
                     {
-                      "id": "KONF.7.16.1-m3_custom_gdn",
+                      "id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Maßnahmen wie Address Space Layout Randomization (ASLR) müssen auf dem höchsten verfügbaren Level aktiviert sein."
                     },
                     {
-                      "id": "KONF.7.16.1-m3_custom_asm",
+                      "id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie, ob 'kernel.randomize_va_space' auf 2 steht."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.16.1-m4_custom",
+                  "id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2783,19 +2783,19 @@
                   "prose": "Erweiterter Speicherschutz durch restriktives mmap und brk Management.",
                   "parts": [
                     {
-                      "id": "KONF.7.16.1-m4_custom_gdn",
+                      "id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Konfiguration zur Verhinderung von W^X (Write XOR Execute) Verletzungen im Userspace."
                     },
                     {
-                      "id": "KONF.7.16.1-m4_custom_asm",
+                      "id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie Kernel-Logs auf Speicherverletzungen (Segfaults) und deren Ursachen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.16.1-m5_custom",
+                  "id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2816,12 +2816,12 @@
                   "prose": "Hardware-assisted Memory Tagging oder ähnliche Isolationstechniken.",
                   "parts": [
                     {
-                      "id": "KONF.7.16.1-m5_custom_gdn",
+                      "id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von MTE (Memory Tagging Extension) zur Erkennung von Use-after-free und Buffer-Overflows in Echtzeit."
                     },
                     {
-                      "id": "KONF.7.16.1-m5_custom_asm",
+                      "id": "_1ce9e25d-e51a-453a-8383-ecdbac044b7a-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validieren Sie die Hardware-Unterstützung und Aktivierung im Kernel-Boot-Parameter."
                     }
@@ -2849,14 +2849,14 @@
           ]
         },
         {
-          "control-id": "KONF.7.9",
+          "control-id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.7.9_stm",
+              "by-id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9_smt",
               "parts": [
                 {
-                  "id": "KONF.7.9-m1_custom",
+                  "id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2877,19 +2877,19 @@
                   "prose": "Verbot von Installationen per Benutzervorgabe.",
                   "parts": [
                     {
-                      "id": "KONF.7.9-m1_custom_gdn",
+                      "id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Weisen Sie Nutzer an, keine Software zu installieren."
                     },
                     {
-                      "id": "KONF.7.9-m1_custom_asm",
+                      "id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prfung der Nutzungsrichtlinie."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.9-m2_custom",
+                  "id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2910,19 +2910,19 @@
                   "prose": "Entzug von Schreibrechten auf Systemverzeichnisse.",
                   "parts": [
                     {
-                      "id": "KONF.7.9-m2_custom_gdn",
+                      "id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzer drfen nur in Home-Verzeichnissen arbeiten."
                     },
                     {
-                      "id": "KONF.7.9-m2_custom_asm",
+                      "id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Check Berechtigungen: ls -ld /usr/bin"
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.9-m3_custom",
+                  "id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2943,19 +2943,19 @@
                   "prose": "Konfiguration für IT-Systeme SOLLTE die Installation von Anwendungen einschränken.",
                   "parts": [
                     {
-                      "id": "KONF.7.9-m3_custom_gdn",
+                      "id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Setzen Sie technische Sperren fr Softwareinstallationen um."
                     },
                     {
-                      "id": "KONF.7.9-m3_custom_asm",
+                      "id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prfung: sudo -l zeigt keine Paketmanager-Rechte."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.9-m4_custom",
+                  "id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -2976,19 +2976,19 @@
                   "prose": "Einsatz von Whitelisting fr erlaubte Applikationen.",
                   "parts": [
                     {
-                      "id": "KONF.7.9-m4_custom_gdn",
+                      "id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie AppArmor oder SELinux fr Application Control."
                     },
                     {
-                      "id": "KONF.7.9-m4_custom_asm",
+                      "id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Check Status: aa-status oder sestatus"
                     }
                   ]
                 },
                 {
-                  "id": "KONF.7.9-m5_custom",
+                  "id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3009,12 +3009,12 @@
                   "prose": "Unvernderbare Dateisysteme (Read-only Root).",
                   "parts": [
                     {
-                      "id": "KONF.7.9-m5_custom_gdn",
+                      "id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Mounten Sie Systempartitionen nur lesbar."
                     },
                     {
-                      "id": "KONF.7.9-m5_custom_asm",
+                      "id": "_6bb8fed8-6745-4b58-81cb-ddff66da28d9-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prfung Mounts: mount | grep 'ro,'"
                     }
@@ -3036,14 +3036,14 @@
           ]
         },
         {
-          "control-id": "SENS.10.2",
+          "control-id": "_df690f55-b161-42fd-8cdb-383a553dddfe",
           "adds": [
             {
               "position": "ending",
-              "by-id": "SENS.10.2_stm",
+              "by-id": "_df690f55-b161-42fd-8cdb-383a553dddfe_smt",
               "parts": [
                 {
-                  "id": "SENS.10.2-m1_custom",
+                  "id": "_df690f55-b161-42fd-8cdb-383a553dddfe-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3064,19 +3064,19 @@
                   "prose": "Administrierende werden nur vereinzelt und informell auf den sicheren Umgang mit privilegierten Berechtigungen hingewiesen.",
                   "parts": [
                     {
-                      "id": "SENS.10.2-m1_custom_gdn",
+                      "id": "_df690f55-b161-42fd-8cdb-383a553dddfe-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Weisen Sie Administrierende zumindest informell beim Onboarding auf die Gefahren der Nutzung des root-Accounts hin."
                     },
                     {
-                      "id": "SENS.10.2-m1_custom_asm",
+                      "id": "_df690f55-b161-42fd-8cdb-383a553dddfe-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung von Administrierenden, ob sie jemals auf die Risiken von root- und sudo-Rechten hingewiesen wurden."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.10.2-m2_custom",
+                  "id": "_df690f55-b161-42fd-8cdb-383a553dddfe-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3097,19 +3097,19 @@
                   "prose": "Grundlegende Informationen zum Umgang mit privilegierten Berechtigungen sind Teil der allgemeinen Erstunterweisung.",
                   "parts": [
                     {
-                      "id": "SENS.10.2-m2_custom_gdn",
+                      "id": "_df690f55-b161-42fd-8cdb-383a553dddfe-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie Grundregeln zur Nutzung von sudo und dem Verzicht auf direkte root-Logins in allgemeine Sicherheitsschulungen."
                     },
                     {
-                      "id": "SENS.10.2-m2_custom_asm",
+                      "id": "_df690f55-b161-42fd-8cdb-383a553dddfe-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Schulungsunterlagen auf Inhalte zu privilegierten Konten sowie Stichproben der Teilnahmelisten."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.10.2-m3_custom",
+                  "id": "_df690f55-b161-42fd-8cdb-383a553dddfe-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3130,19 +3130,19 @@
                   "prose": "Sensibilisierung für Administrierende SOLLTE zum Umgang mit privilegierten Berechtigungen sensibilisieren.",
                   "parts": [
                     {
-                      "id": "SENS.10.2-m3_custom_gdn",
+                      "id": "_df690f55-b161-42fd-8cdb-383a553dddfe-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Führen Sie dedizierte Schulungen für Linux-Administrierende durch, die das Least-Privilege-Prinzip und sichere sudo-Nutzung behandeln."
                     },
                     {
-                      "id": "SENS.10.2-m3_custom_asm",
+                      "id": "_df690f55-b161-42fd-8cdb-383a553dddfe-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des Schulungskonzepts für Administrierende und Abgleich der Teilnahmenachweise über das Learning-Management-System (LMS) per API."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.10.2-m4_custom",
+                  "id": "_df690f55-b161-42fd-8cdb-383a553dddfe-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3163,19 +3163,19 @@
                   "prose": "Administrierende absolvieren verpflichtende, regelmäßige Trainings mit Fokus auf Linux-Privilege-Escalation und sichere sudo-Konfiguration.",
                   "parts": [
                     {
-                      "id": "SENS.10.2-m4_custom_gdn",
+                      "id": "_df690f55-b161-42fd-8cdb-383a553dddfe-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Verknüpfen Sie die Vergabe von sudo-Rechten mit dem Nachweis regelmäßiger Schulungen und praktischer Übungen zu Privilege-Escalation-Risiken."
                     },
                     {
-                      "id": "SENS.10.2-m4_custom_asm",
+                      "id": "_df690f55-b161-42fd-8cdb-383a553dddfe-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Automatischer Abgleich der Gruppe der sudo-Berechtigten (/etc/sudoers) mit den erfolgreichen LMS-Abschlüssen per Skript."
                     }
                   ]
                 },
                 {
-                  "id": "SENS.10.2-m5_custom",
+                  "id": "_df690f55-b161-42fd-8cdb-383a553dddfe-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -3196,12 +3196,12 @@
                   "prose": "Die Sensibilisierung erfolgt kontinuierlich und kontextbasiert durch automatisiertes Feedback bei detektiertem Fehlverhalten mit privilegierten Rechten.",
                   "parts": [
                     {
-                      "id": "SENS.10.2-m5_custom_gdn",
+                      "id": "_df690f55-b161-42fd-8cdb-383a553dddfe-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie Auditd-Logs, um bei riskantem Verhalten (z. B. interaktive root-Shells) automatisiert gezielte Awareness-Impulse auszulösen."
                     },
                     {
-                      "id": "SENS.10.2-m5_custom_asm",
+                      "id": "_df690f55-b161-42fd-8cdb-383a553dddfe-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der SIEM-Regeln und LMS-Webhooks, ob unsichere sudo-Nutzung (z. B. 'sudo su -') automatisch Mikroschulungen auslöst."
                     }

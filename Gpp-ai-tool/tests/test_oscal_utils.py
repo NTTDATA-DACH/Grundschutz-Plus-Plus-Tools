@@ -60,3 +60,13 @@ def test_validator_flags_the_invariants():
     text = "\n".join(problems)
     assert "inserted twice" in text and "must not hold NG- ids" in text and "use-first" in text
     assert "filename prefix NG_" in text and "never inserted" in text
+
+
+def test_control_label_and_id_lookup_for_uuid_ids():
+    # SdT 6d4a2b8: id `_<uuid>`, readable identifier in the `label` prop; NG/old catalogs: id only.
+    ctl = {"id": "_80351189-6ffc-495e-a995-6219b9704724", "props": [{"name": "label", "value": "GC.1.1"}]}
+    assert ou.control_label(ctl) == "GC.1.1"
+    assert ou.control_label({"id": "NG-SYS.1.1.A9"}) == "NG-SYS.1.1.A9"
+    lookup = ou.gpp_id_lookup({ctl["id"]: {"label": "GC.1.1"}, "NG-X.1": {}})
+    assert lookup["gc.1.1"] == lookup[ctl["id"]] == ctl["id"]
+    assert lookup["ng-x.1"] == "NG-X.1"

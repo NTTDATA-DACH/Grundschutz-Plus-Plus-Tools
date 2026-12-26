@@ -9,14 +9,14 @@
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "DEV.2.1",
-              "DEV.2.4",
-              "DEV.6.1",
-              "DEV.7.1"
+              "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e",
+              "_37367710-3072-43af-a7bf-6c6cec49db0f",
+              "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9",
+              "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1"
             ]
           }
         ]
@@ -25,15 +25,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -44,14 +44,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "DEV.2.1",
+          "control-id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DEV.2.1_stm",
+              "by-id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e_smt",
               "parts": [
                 {
-                  "id": "DEV.2.1-m1_custom",
+                  "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -72,19 +72,19 @@
                   "prose": "Sicherheitsaspekte werden sporadisch bei der Architekturgestaltung berücksichtigt.",
                   "parts": [
                     {
-                      "id": "DEV.2.1-m1_custom_gdn",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Sicherheitsrelevante Merkmale werden fallweise und ohne standardisierten Prozess in die Softwarearchitektur integriert."
                     },
                     {
-                      "id": "DEV.2.1-m1_custom_asm",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung von Architekturdokumenten auf Erwähnung von Sicherheitsfunktionen. Interview mit Entwicklern zur Berücksichtigung von Sicherheit."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.1-m2_custom",
+                  "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -105,19 +105,19 @@
                   "prose": "Grundlegende Sicherheitsvorgaben werden manuell in der Architekturplanung geprüft.",
                   "parts": [
                     {
-                      "id": "DEV.2.1-m2_custom_gdn",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Es existieren initiale Checklisten für Sicherheitsanforderungen, die bei Entwurf neuer Komponenten manuell abgeglichen werden."
                     },
                     {
-                      "id": "DEV.2.1-m2_custom_asm",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in ausgefüllte Sicherheitschecklisten für aktuelle Projekte. Stichprobenartige Prüfung der Umsetzung von Verschlüsselung."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.1-m3_custom",
+                  "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -138,19 +138,19 @@
                   "prose": "Entwicklung SOLLTE die Architektur nach dem Prinzip \"Security by Design\" verankern.",
                   "parts": [
                     {
-                      "id": "DEV.2.1-m3_custom_gdn",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Architekturplanung muss Sicherheitsprinzipien wie Least Privilege und Defense in Depth von Beginn an als integralen Bestandteil einbeziehen."
                     },
                     {
-                      "id": "DEV.2.1-m3_custom_asm",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Review der Architekturvorgaben. Prüfung, ob Bedrohungsanalysen (Threat Modeling) für neue Architekturkomponenten vorliegen."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.1-m4_custom",
+                  "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -171,14 +171,14 @@
                   "prose": "Automatisierte Prüfung von Architekturvorgaben und standardisiertes Threat Modeling.",
                   "parts": [
                     {
-                      "id": "DEV.2.1-m4_custom_gdn",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Verwendung von Standard-Sicherheitsmustern. Threat Modeling ist fest in den Sprint-Zyklus integriert und wird durch Tools unterstützt."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.1-m5_custom",
+                  "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -199,12 +199,12 @@
                   "prose": "Kontinuierliche Validierung der Architektur mittels Policy-as-Code.",
                   "parts": [
                     {
-                      "id": "DEV.2.1-m5_custom_gdn",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Sicherheitsarchitektur wird als Code definiert und in Echtzeit gegen Verstöße in der Infrastruktur und im Code geprüft."
                     },
                     {
-                      "id": "DEV.2.1-m5_custom_asm",
+                      "id": "_c16e1dd2-8fa8-43db-83e9-32c6efd86d8e-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Policy-as-Code Repositorys (z.B. OPA Rego Files). Auswertung automatisierter Architektur-Compliance-Berichte."
                     }
@@ -215,14 +215,14 @@
           ]
         },
         {
-          "control-id": "DEV.2.4",
+          "control-id": "_37367710-3072-43af-a7bf-6c6cec49db0f",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DEV.2.4_stm",
+              "by-id": "_37367710-3072-43af-a7bf-6c6cec49db0f_smt",
               "parts": [
                 {
-                  "id": "DEV.2.4-m1_custom",
+                  "id": "_37367710-3072-43af-a7bf-6c6cec49db0f-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -243,19 +243,19 @@
                   "prose": "Schreibzugriff auf Quellcode erfolgt ad-hoc ohne strikte Zuweisung.",
                   "parts": [
                     {
-                      "id": "DEV.2.4-m1_custom_gdn",
+                      "id": "_37367710-3072-43af-a7bf-6c6cec49db0f-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Zugriffsberechtigungen werden bei Bedarf manuell vergeben, ohne dass ein formaler Genehmigungsprozess etabliert ist."
                     },
                     {
-                      "id": "DEV.2.4-m1_custom_asm",
+                      "id": "_37367710-3072-43af-a7bf-6c6cec49db0f-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Prüfung der Schreibrechte in Git-Repositories. Abgleich mit der Liste der aktuellen Projektmitglieder."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.4-m2_custom",
+                  "id": "_37367710-3072-43af-a7bf-6c6cec49db0f-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -276,19 +276,19 @@
                   "prose": "Rollenbasierte Zugriffskontrolle (RBAC) für Quellcode-Repositories ist manuell definiert.",
                   "parts": [
                     {
-                      "id": "DEV.2.4-m2_custom_gdn",
+                      "id": "_37367710-3072-43af-a7bf-6c6cec49db0f-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Für Repositories werden Rollen (z.B. Developer, Maintainer) vergeben, die den Schreibzugriff steuern."
                     },
                     {
-                      "id": "DEV.2.4-m2_custom_asm",
+                      "id": "_37367710-3072-43af-a7bf-6c6cec49db0f-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Rollendefinitionen im Versionierungssystem. Abfrage der Berechtigungen via `git ls-remote` oder API."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.4-m3_custom",
+                  "id": "_37367710-3072-43af-a7bf-6c6cec49db0f-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -309,19 +309,19 @@
                   "prose": "Entwicklung SOLLTE den schreibenden Zugriff auf Quellcode einschränken.",
                   "parts": [
                     {
-                      "id": "DEV.2.4-m3_custom_gdn",
+                      "id": "_37367710-3072-43af-a7bf-6c6cec49db0f-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Der Zugriff muss auf das für die Aufgabenerfüllung notwendige Maß reduziert werden (Need-to-know Prinzip)."
                     },
                     {
-                      "id": "DEV.2.4-m3_custom_asm",
+                      "id": "_37367710-3072-43af-a7bf-6c6cec49db0f-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Audit der Zugriffsberechtigungen. Prüfung, ob nur autorisierte Personen Schreibrechte auf geschützte Branches besitzen."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.4-m4_custom",
+                  "id": "_37367710-3072-43af-a7bf-6c6cec49db0f-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -342,19 +342,19 @@
                   "prose": "Automatisierte Überwachung der Zugriffsberechtigungen und Branch-Protection.",
                   "parts": [
                     {
-                      "id": "DEV.2.4-m4_custom_gdn",
+                      "id": "_37367710-3072-43af-a7bf-6c6cec49db0f-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Branch Protection Rules (z.B. verpflichtende Code-Reviews vor Merges) und Integration in zentrales IAM."
                     },
                     {
-                      "id": "DEV.2.4-m4_custom_asm",
+                      "id": "_37367710-3072-43af-a7bf-6c6cec49db0f-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Repository-Einstellungen auf aktive Branch-Protections. Check: `gh api repos/:owner/:repo/branches/main/protection`."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.2.4-m5_custom",
+                  "id": "_37367710-3072-43af-a7bf-6c6cec49db0f-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -375,12 +375,12 @@
                   "prose": "Just-In-Time Zugriff und kryptografische Signaturpflicht für alle Commits.",
                   "parts": [
                     {
-                      "id": "DEV.2.4-m5_custom_gdn",
+                      "id": "_37367710-3072-43af-a7bf-6c6cec49db0f-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Schreibrechte werden zeitlich begrenzt vergeben. Das System verweigert Commits ohne gültige kryptografische Signatur (GPG/SSH)."
                     },
                     {
-                      "id": "DEV.2.4-m5_custom_asm",
+                      "id": "_37367710-3072-43af-a7bf-6c6cec49db0f-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Verifizierung der GPG-Signaturpflicht in den Repository-Settings. Prüfung der Zugriffshistorie im IAM-System."
                     }
@@ -391,14 +391,14 @@
           ]
         },
         {
-          "control-id": "DEV.6.1",
+          "control-id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DEV.6.1_stm",
+              "by-id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9_smt",
               "parts": [
                 {
-                  "id": "DEV.6.1-m1_custom",
+                  "id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -419,19 +419,19 @@
                   "prose": "Freigaben erfolgen mündlich oder informell nach Abschluss der Entwicklung.",
                   "parts": [
                     {
-                      "id": "DEV.6.1-m1_custom_gdn",
+                      "id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Es gibt keinen dokumentierten Prozess für die Autorisierung von Softwareänderungen vor der Produktivsetzung."
                     },
                     {
-                      "id": "DEV.6.1-m1_custom_asm",
+                      "id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung der Projektleiter zum Freigabeprozess. Stichprobe der letzten Releases auf informelle Freigabenachweise."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.6.1-m2_custom",
+                  "id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -452,19 +452,19 @@
                   "prose": "Freigaben basieren auf manuellen Checklisten und Testprotokollen.",
                   "parts": [
                     {
-                      "id": "DEV.6.1-m2_custom_gdn",
+                      "id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Vor der Freigabe werden definierte Tests durchgeführt und deren Ergebnisse manuell in einem Protokoll bestätigt."
                     },
                     {
-                      "id": "DEV.6.1-m2_custom_asm",
+                      "id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung vorliegender Testprotokolle und unterzeichneter Freigabeformulare für vergangene Releases."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.6.1-m3_custom",
+                  "id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -485,19 +485,19 @@
                   "prose": "Entwicklung SOLLTE die Freigabe zur Nutzung im Einklang mit den entsprechenden Verfahren und Regelungen für Änderungen und Tests autorisieren.",
                   "parts": [
                     {
-                      "id": "DEV.6.1-m3_custom_gdn",
+                      "id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Ein formaler Freigabeprozess muss sicherstellen, dass alle Änderungen ausreichend getestet und durch befugte Stellen autorisiert sind."
                     },
                     {
-                      "id": "DEV.6.1-m3_custom_asm",
+                      "id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Einsicht in das Change Management System. Abgleich der Testabdeckung mit den Freigabekriterien."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.6.1-m4_custom",
+                  "id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -518,19 +518,19 @@
                   "prose": "Automatisierte Release-Gates integriert in die CI/CD-Pipeline.",
                   "parts": [
                     {
-                      "id": "DEV.6.1-m4_custom_gdn",
+                      "id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Änderungen werden nur freigegeben, wenn automatisierte Tests (Unit, Integration, Sec) eine definierte Qualitätsschwelle erreichen."
                     },
                     {
-                      "id": "DEV.6.1-m4_custom_asm",
+                      "id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Analyse der Pipeline-Konfiguration (z.B. Jenkinsfile/YAML). Prüfung der 'Success'-Kriterien für den automatisierten Release-Stopp."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.6.1-m5_custom",
+                  "id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -551,12 +551,12 @@
                   "prose": "Vollautomatisierte Freigabe mit Continuous Verification und Audit-Trail.",
                   "parts": [
                     {
-                      "id": "DEV.6.1-m5_custom_gdn",
+                      "id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Software wird kontinuierlich evaluiert. Freigabeentscheidungen werden datenbasiert und revisionssicher automatisiert dokumentiert."
                     },
                     {
-                      "id": "DEV.6.1-m5_custom_asm",
+                      "id": "_f89b3d65-b38d-4269-80a1-2d5c6b8a9ad9-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Unveränderbarkeit der Audit-Logs. Validierung der automatisierten Rollback-Mechanismen bei Fehlern nach Freigabe."
                     }
@@ -567,14 +567,14 @@
           ]
         },
         {
-          "control-id": "DEV.7.1",
+          "control-id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1",
           "adds": [
             {
               "position": "ending",
-              "by-id": "DEV.7.1_stm",
+              "by-id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1_smt",
               "parts": [
                 {
-                  "id": "DEV.7.1-m1_custom",
+                  "id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -595,19 +595,19 @@
                   "prose": "Bereitstellung erfolgt manuell durch Kopieren von Dateien auf Zielsysteme.",
                   "parts": [
                     {
-                      "id": "DEV.7.1-m1_custom_gdn",
+                      "id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Der Deployment-Prozess ist nicht standardisiert und hängt von individuellen Kenntnissen der Administratoren ab."
                     },
                     {
-                      "id": "DEV.7.1-m1_custom_asm",
+                      "id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Beobachtung eines Deployment-Vorgangs. Prüfung auf Dokumentation von manuellen Schritten."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.7.1-m2_custom",
+                  "id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -628,19 +628,19 @@
                   "prose": "Einsatz von einfachen Skripten zur Unterstützung der Bereitstellung.",
                   "parts": [
                     {
-                      "id": "DEV.7.1-m2_custom_gdn",
+                      "id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Bereitstellungen werden durch Shell-Skripte oder einfache Automatisierungswerkzeuge in Testumgebungen unterstützt."
                     },
                     {
-                      "id": "DEV.7.1-m2_custom_asm",
+                      "id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Review der Deployment-Skripte. Prüfung, ob Skripte in einem Versionskontrollsystem abgelegt sind."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.7.1-m3_custom",
+                  "id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -661,19 +661,19 @@
                   "prose": "Entwicklung SOLLTE die Bereitstellung im Einklang mit den entsprechenden Verfahren und Regelungen für Änderungen und Tests verankern.",
                   "parts": [
                     {
-                      "id": "DEV.7.1-m3_custom_gdn",
+                      "id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Bereitstellung muss nach festgelegten Regeln erfolgen, die Konsistenz und Nachvollziehbarkeit zwischen Test- und Produktivsystem garantieren."
                     },
                     {
-                      "id": "DEV.7.1-m3_custom_asm",
+                      "id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der Deployment-Dokumentation mit der tatsächlichen Durchführung. Prüfung der Trennung zwischen Test- und Prod-Deployment."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.7.1-m4_custom",
+                  "id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -694,19 +694,19 @@
                   "prose": "Bereitstellung über Infrastructure as Code (IaC) und CI/CD-Pipelines.",
                   "parts": [
                     {
-                      "id": "DEV.7.1-m4_custom_gdn",
+                      "id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Umgebungen werden über IaC-Templates (z.B. Ansible, Terraform) provisioniert. Deployments sind vollständig automatisiert und reproduzierbar."
                     },
                     {
-                      "id": "DEV.7.1-m4_custom_asm",
+                      "id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der IaC-Dateien. Validierung der Pipeline-Logs auf erfolgreiche automatisierte Deployments."
                     }
                   ]
                 },
                 {
-                  "id": "DEV.7.1-m5_custom",
+                  "id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -727,12 +727,12 @@
                   "prose": "Immutable Infrastructure und automatisierte Artefakt-Integritätsprüfung.",
                   "parts": [
                     {
-                      "id": "DEV.7.1-m5_custom_gdn",
+                      "id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Infrastruktur wird bei jedem Deployment neu erstellt. Artefakte werden vor dem Deployment kryptografisch verifiziert (z.B. Sigstore)."
                     },
                     {
-                      "id": "DEV.7.1-m5_custom_asm",
+                      "id": "_8a9a1a39-1ead-4c8a-bcda-5bf14c970df1-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Signaturprüfungsschritte in der Pipeline. Check: `cosign verify <image-url>` im Deployment-Prozess."
                     }

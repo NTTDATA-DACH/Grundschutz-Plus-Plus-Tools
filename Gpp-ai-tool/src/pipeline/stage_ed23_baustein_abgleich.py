@@ -379,19 +379,25 @@ async def _checker(
     ai_client: AiClient, record: Dict[str, Any], baustein: Dict[str, Any], result: Dict[str, Any],
     contexts: Dict[str, Dict[str, str]], template: str, schema: Dict[str, Any], semaphore: asyncio.Semaphore,
 ) -> Optional[Dict[str, Any]]:
+    # The checker sees readable labels (`GC.1.1`); since SdT 6d4a2b8 the catalog id is
+    # `_<uuid>`. Its verdicts are mapped back to the catalog id below.
+    def label(cid: str) -> str:
+        return contexts.get(cid, {}).get("label") or cid
+
     vorschlag = {
         "pruefung": result["pruefung"],
-        "zuordnungen": [{"control_id": z["control_id"], "relation": z["relation"], "konfidenz": z["konfidenz"],
+        "zuordnungen": [{"control_id": label(z["control_id"]), "relation": z["relation"], "konfidenz": z["konfidenz"],
                          "begruendung": z["begruendung"]} for z in result["zuordnungen"]],
     }
     if result.get("neues_control"):
         nc = result["neues_control"]
         vorschlag["neues_control"] = {k: nc[k] for k in ("titel", "statement", "guidance", "praktik",
                                                          "zielobjektkategorien", "verwandte_controls")}
+        vorschlag["neues_control"]["verwandte_controls"] = [label(v) for v in nc.get("verwandte_controls") or []]
     controls = []
     for z in result["zuordnungen"]:
         c = contexts.get(z["control_id"], {})
-        controls.append(f"{z['control_id']} | {c.get('title', '')} | {c.get('praktik', '')}\n"
+        controls.append(f"{label(z['control_id'])} | {c.get('title', '')} | {c.get('praktik', '')}\n"
                         f"Statement: {c.get('prose', '')}\nGuidance: {c.get('guidance') or '(keine)'}")
     prompt = template.format(
         baustein_id=baustein["id"], baustein_titel=baustein["title"], herkunft_satz=herkunft_satz(record),
@@ -401,13 +407,20 @@ async def _checker(
     )
     async with semaphore:
         try:
-            return await ai_client.generate_validated_json_response(
+            verdict = await ai_client.generate_validated_json_response(
                 prompt=prompt, json_schema=schema, request_context_log=f"ED23BausteinCheck-{record['id']}",
                 thinking=app_config.checker_thinking_level, role="judge",
             )
         except Exception as e:  # noqa: BLE001 — recorded as "nicht geprüft" on the result
             logger.warning(f"Checker call failed for {record['id']}: {e}")
             return None
+    back = {normalize_id(label(z["control_id"])): z["control_id"] for z in result["zuordnungen"]}
+    back.update({normalize_id(z["control_id"]): z["control_id"] for z in result["zuordnungen"]})
+    urteile = verdict.get("urteile") if isinstance(verdict, dict) else None
+    for u in urteile if isinstance(urteile, list) else []:
+        if isinstance(u, dict) and u.get("control_id") is not None:
+            u["control_id"] = back.get(normalize_id(str(u["control_id"])), u["control_id"])
+    return verdict
 
 
 # ── checkpoint / output ───────────────────────────────────────────────────────────────────

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSCAL POA&M Generator v2.9</title>
+    <title>OSCAL POA&M Generator v2.10</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -573,7 +573,7 @@ input[type=date].inp{color-scheme:dark}
 
 </div><!-- /app -->
 
-<script src="gpp-core.js?v=4.9"></script>
+<script src="gpp-core.js?v=5.0"></script>
 <script>
 if(typeof gppCfg==='undefined'||typeof GPP_CORE_VERSION==='undefined'||Number(GPP_CORE_VERSION)<2){
     document.body.innerHTML='<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">'+
@@ -587,7 +587,7 @@ gppCollapsibleLog({consoleEl:document.querySelector('.logbox'),
   headEl:document.querySelector('.logbox .log-tools'),toolId:GPP_TOOL_ID});
 /* Kein Speichermenü mehr: das POA&M wird fortlaufend aus den Items erzeugt
    und als Einzelstück ins aktive Set gelegt (Live-Sync weiter unten). */
-const BUILD='v2.9';
+const BUILD='v2.10';
 const P={arFilename:'',sspHref:'',sysName:'',catalog:new Map(),findings:[],observations:[],risks:[],items:[],meta:{title:'',version:'1.0.0',desc:''},responsible:{name:'',role:'system-owner',email:''}};
 // --- G++-Katalog-Pin (Handbuch 3.13/3.14, Katalogarbeit-Skill Grundregel 8) ---
 // Gleiche Werte wie Gpp-ai-tool/src/constants.py und die gepinnten Repo-Profile.
@@ -758,7 +758,7 @@ function indexPoamCatalogObj(catObj, overwrite = true) {
                     if (p && p.prose) pr = p.prose;
                 }
                 if (i.title || pr) {
-                    P.catalog.set(i.id, { title: i.title || '', prose: pr });
+                    P.catalog.set(i.id, { title: i.title || '', prose: pr, label: gppControlLabel(i) });   // label: lesbare Kennung (SdT ab 6d4a2b8: id = _<uuid>)
                     added++;
                 }
             }
@@ -780,6 +780,9 @@ async function loadCatalog(){const cs=document.getElementById('cat-status');cons
     l.ok(`Katalog indiziert: ${P.catalog.size} Controls in ${Math.round(performance.now()-t0)} ms`);endProgress(true,'Katalog bereit')}
     catch(e){cs.textContent='Katalog-Fehler';l.err(`Katalog konnte nicht geladen werden: ${shortErr(e.message)}`);endProgress(false,'Katalog-Fehler')}}
 function ct(cid){return P.catalog.get(cid)||{title:'',prose:''}}
+function ctLabel(cid){return P.catalog.get(cid)?.label||cid||''}
+/* Referenz (id oder Label, z. B. aus dem Agenten) → echte Control-id; unbekannt bleibt unverändert. */
+function ctId(ref){if(!ref||P.catalog.has(ref))return ref||'';for(const [id,c] of P.catalog)if(c.label===ref)return id;return ref}
 
 // FILES
 // Datei-Lader entfallen: AR und Arbeitsstand kommen aus dem aktiven Artefakt-Set.
@@ -849,7 +852,7 @@ function importAR(d,fn){
 
         const rskTxt = rk?.description || '';
         const remTxt = f.remarks || f.description || '';
-        const itemTitle = `Maßnahme: ${f.targetId} — ${ct(f.targetId).title||''}`.trim();
+        const itemTitle = `Maßnahme: ${ctLabel(f.targetId)} — ${ct(f.targetId).title||''}`.trim();
         const fallbackDesc = rskTxt || remTxt;
 
         if (subjectsList.length > 0) {
@@ -1225,7 +1228,7 @@ function buildPrompt(k,kontext){const d=PROMPT_DEFS[k];let tpl=(gppPrompt(GPP_TO
 function itemContext(it,c,mode){
     const L=[`System: ${P.sysName||'(unbenannt)'}`];
     if(it.component)L.push(`Komponente: ${it.component}`);
-    L.push(`Control: ${it.controlId||'(ohne Control-ID)'}${c.title?' — '+c.title:''}`);
+    L.push(`Control: ${it.controlId?ctLabel(it.controlId):'(ohne Control-ID)'}${c.title?' — '+c.title:''}`);
     if(c.prose)L.push(`Anforderung: ${c.prose.substring(0,400)}`);
     if(mode==='rem'){
         const risk=it.riskText||it.description||'';
@@ -1334,7 +1337,7 @@ function filteredPoamItems(){
     const today=new Date().toISOString().split('T')[0];
     return P.items.map((it,index)=>({it,index})).filter(({it})=>{
         const catalog=ct(it.controlId);
-        const haystack=`${it.controlId||''} ${it.title||''} ${catalog.title||''} ${catalog.prose||''} ${it.component||''} ${it.observationText||''} ${it.riskText||''}`.toLowerCase();
+        const haystack=`${it.controlId||''} ${ctLabel(it.controlId)} ${it.title||''} ${catalog.title||''} ${catalog.prose||''} ${it.component||''} ${it.observationText||''} ${it.riskText||''}`.toLowerCase();
         if(term&&!haystack.includes(term))return false;
         if(priority&&it.priority!==priority)return false;
         if(status&&it.status!==status)return false;
@@ -1362,7 +1365,7 @@ function renderItems(){
         h+=`<div class="poam-card bg-slate-900 border border-slate-700 rounded-xl prio-${esc(it.priority)} ${od?'overdue':''}" data-i="${i}" data-cid="${esc((it.controlId||'').toLowerCase())}" data-t="${esc(it.title).toLowerCase()}" data-pr="${esc(it.priority)}" data-st="${esc(it.status)}" data-od="${od?1:0}" data-comp="${compEnc}">
             <div class="flex items-center gap-2 p-3 cursor-pointer flex-wrap" onclick="togI(${i})">
                 <span class="sb ${pm.c}">${pm.l}</span>
-                ${it.controlId?`<span class="font-mono font-bold text-white text-xs">${esc(it.controlId)}</span>`:''}
+                ${it.controlId?`<span class="font-mono font-bold text-white text-xs">${esc(ctLabel(it.controlId))}</span>`:''}
                 <span class="text-xs text-slate-300 truncate max-w-[300px]">${esc(titleText)}</span>
                 ${it.component?`<span class="text-[9px] text-cyan-400 bg-cyan-950/40 px-1.5 py-0.5 rounded border border-cyan-800 font-mono">◇ ${esc(it.component)}</span>`:''}
                 <span class="sb ${sm.c} ml-auto flex-shrink-0">${sm.l}</span>
@@ -1435,7 +1438,7 @@ function updateCompFilter() {
 window.togI=i=>{const auf=!POAM_OPEN.has(i);if(auf)POAM_OPEN.add(i);else POAM_OPEN.delete(i);
     document.getElementById('ib-'+i)?.classList.toggle('open',auf);document.getElementById('ich-'+i)?.classList.toggle('open',auf)};
 window.upd=(i,k,v)=>{P.items[i][k]=v};
-window.delI=i=>{if(!confirm('Löschen?'))return;const it=P.items[i];l.warn(`Item gelöscht: ${it?.controlId||'(ohne Control)'}`);P.items.splice(i,1);render()};
+window.delI=i=>{if(!confirm('Löschen?'))return;const it=P.items[i];l.warn(`Item gelöscht: ${it?.controlId?ctLabel(it.controlId):'(ohne Control)'}`);P.items.splice(i,1);render()};
 window.addMan=()=>{
     /* Filter und Anzeigegrenze zuruecksetzen, sonst faellt der neue Eintrag
        hinter die 100er-Grenze oder durch einen aktiven Komponentenfilter — er
@@ -1463,14 +1466,14 @@ window.showMorePoamItems=()=>{POAM_VIEW.limit+=100;renderItems()};
 // AI
 window.aiRem=async i=>{if(!getAI()){const w=aiMissingReason();l.err(`KI-Aufruf abgelehnt: ${w}`);return alert(`KI konfigurieren — ${w}.`)}
 const it=P.items[i];const c=ct(it.controlId);const btn=document.getElementById('air-'+i);if(btn){btn.disabled=true;btn.textContent='⋯ läuft'}
-const lbl=`Maßnahme ${it.controlId||'#'+(i+1)}`;startProgress(lbl);
+const lbl=`Maßnahme ${it.controlId?ctLabel(it.controlId):'#'+(i+1)}`;startProgress(lbl);
 try{const txt=await callAI(buildPrompt('rem',itemContext(it,c,'rem')),null,aiRetries(),lbl);
 P.items[i].remediation=txt.trim();const ta=document.getElementById('rem-'+i);if(ta)ta.value=txt.trim();endProgress(true,'Maßnahme übernommen')}
 catch(e){endProgress(false,'Fehler');alert('KI: '+shortErr(e.message))}finally{if(btn){btn.disabled=false;btn.textContent='▶ Vorschlag'}}};
 
 window.aiMS=async i=>{if(!getAI()){const w=aiMissingReason();l.err(`KI-Aufruf abgelehnt: ${w}`);return alert(`KI konfigurieren — ${w}.`)}
 const it=P.items[i];const c=ct(it.controlId);const btn=document.getElementById('aim-'+i);if(btn){btn.disabled=true;btn.textContent='⋯ läuft'}
-const lbl=`Meilensteine ${it.controlId||'#'+(i+1)}`;startProgress(lbl);
+const lbl=`Meilensteine ${it.controlId?ctLabel(it.controlId):'#'+(i+1)}`;startProgress(lbl);
 try{const txt=await callAI(buildPrompt('ms',itemContext(it,c,'ms')),MILESTONE_SCHEMA,aiRetries(),lbl);
 const parsed=extractJson(txt);
 const arr=Array.isArray(parsed)?parsed:(parsed?.milestones||[]);
@@ -1487,10 +1490,10 @@ function buildPOAM(){
     // der Original-Status bleibt im poam-item als Prop "status" erhalten.
     const oscalRisks=P.items.filter(it=>it.status!=='closed').map(it=>{
         const r={uuid:it.riskUuids?.[0]||crypto.randomUUID(),title:it.title,description:it.description||it.title,statement:it.riskText||it.description||it.title,status:(it.status==='risk-accepted'||it.status.includes('deviation'))?'deviation-approved':'open'};
-        if(it.remediation){r.remediations=[{uuid:crypto.randomUUID(),lifecycle:'planned',title:`Remediation: ${it.controlId}`,description:it.remediation,
+        if(it.remediation){r.remediations=[{uuid:crypto.randomUUID(),lifecycle:'planned',title:`Remediation: ${ctLabel(it.controlId)}`,description:it.remediation,
             ...(it.milestones.length?{tasks:it.milestones.map(ms=>({uuid:ms.uuid,type:'milestone',title:ms.title,...(ms.dueDate?{timing:{"on-date":{date:`${ms.dueDate}T00:00:00Z`}}}:{}),...(ms.done?{props:[{name:"status",value:"completed"}]}:{})}))}:{})}]}
         if(it.deviationJustification)r['risk-log']={entries:[{uuid:crypto.randomUUID(),title:'Abweichung',description:it.deviationJustification,start:ts}]};return r});
-    const oscalItems=P.items.map(it=>{const item={uuid:it.uuid,title:it.title,description:it.description||`POA&M: ${it.controlId}`,props:[{name:"priority",value:it.priority},{name:"status",value:it.status}]};
+    const oscalItems=P.items.map(it=>{const item={uuid:it.uuid,title:it.title,description:it.description||`POA&M: ${ctLabel(it.controlId)}`,props:[{name:"priority",value:it.priority},{name:"status",value:it.status}]};
         if(it.deadline)item.props.push({name:"deadline",value:it.deadline});if(it.responsible)item.props.push({name:"responsible",value:it.responsible});
         if(it.component)item.props.push({name:"component-title",value:it.component});
         if(it.componentUuid)item.props.push({name:"component-uuid",ns:"http://csrc.nist.gov/ns/oscal",value:it.componentUuid});
@@ -1568,15 +1571,17 @@ if(typeof gppAgentHost!=='undefined'){
             if(args.section&&typeof window.showSection==='function')window.showSection(args.section);
             if(args.controlId){
                 if(typeof window.showSection==='function')window.showSection('items-area');
+                const cid=ctId(args.controlId);
                 const txt=document.getElementById('flt-txt');
-                if(txt){txt.value=args.controlId;window.flt()}
-                return{found:filteredPoamItems().length>0,controlId:args.controlId};
+                if(txt){txt.value=ctLabel(cid);window.flt()}
+                return{found:filteredPoamItems().length>0,controlId:cid};
             }
             return{ok:true};
         },
         async applyProposal({kind,payload}){
             if(kind!=='poam')return{handled:false};
             clearTimeout(_syncT);
+            if(payload.controlId)payload={...payload,controlId:ctId(payload.controlId)};
             let item=P.items.find(it=>it.controlId===payload.controlId&&(!payload.componentUuid||it.componentUuid===payload.componentUuid));
             if(!item){
                 item=mkItem('','',payload.controlId,payload.title,payload.remediation,'',payload.componentUuid||'','','','');

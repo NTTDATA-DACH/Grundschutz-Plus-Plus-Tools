@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSP-Generator / Editor – OSCAL Blaupausen &amp; Risikoanalyse V5.20.0</title>
+    <title>SSP-Generator / Editor – OSCAL Blaupausen &amp; Risikoanalyse V5.21.0</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -665,7 +665,7 @@
 
         <div class="topbar-actions">
             <div id="catalog-status" class="pill"><span class="dot animate-pulse"></span>Lade Basis-Katalog…</div>
-            <div class="pill pill-quiet">BUILD V5.20.0</div>
+            <div class="pill pill-quiet">BUILD V5.21.0</div>
         </div>
 
         <div class="progress-track"><div id="ai-doc-progress-bar" class="progress-fill"></div></div>
@@ -722,7 +722,7 @@
             </div>
         </div>
 
-        <div class="rail-foot">BUILD V5.20.0</div>
+        <div class="rail-foot">BUILD V5.21.0</div>
     </aside>
 
     <div id="rail-splitter" class="splitter" title="Rail-Breite ziehen"></div>
@@ -980,7 +980,7 @@
         </div>
     </div>
 
-<script src="gpp-core.js?v=4.9"></script>
+<script src="gpp-core.js?v=5.0"></script>
     <script>
         if (typeof gppCfg === 'undefined' || typeof GPP_CORE_VERSION === 'undefined' || Number(GPP_CORE_VERSION) < 4.3) {
             document.body.innerHTML = '<div style="font:15px/1.6 system-ui;padding:40px;max-width:60ch;color:#eee;background:#0f172a">' +
@@ -1056,6 +1056,8 @@
         const PRACTICE_ABBREVIATIONS = {
             GC: "Governance und Compliance", STM: "Strukturmodellierung", UMS: "Umsetzung",
             VRB: "Verbesserung", PERF: "Monitoring-Evaluation", RISK: "Risikomanagement",
+            RRM: "Rahmenwerk des Risikomanagements", RBU: "Risikobeurteilung", RBT: "Risikobehandlung",
+            RUDK: "Risikoüberwachung, -dokumentation und -kommunikation",
             ASST: "Informationen und Assets", PERS: "Personal", BES: "Beschaffungsmanagement",
             DLS: "Dienstleistersteuerung", TEST: "Änderungen und Tests", GEB: "Gebäudemanagement",
             SENS: "Sensibilisierung", ARCH: "Architektur", BER: "Berechtigung", NOT: "Notfallplanung",
@@ -1267,7 +1269,7 @@
         // Seitenmarken und Nachtraegen je Quell-ID (Plan Stufe 1).
         const AI_EXTRACTION_CACHE_VERSION = '5';
         const AI_MAX_CHUNKS = 50;
-        const GENERATOR_VERSION = 'V5.20.0';
+        const GENERATOR_VERSION = 'V5.21.0';
         // Laufzeit-Einstellungen (in der UI änderbar, Persistenz in localStorage)
         const AI_RUN_DEFAULTS = { concurrency: 4, chunkSize: 28000, retries: 2, thinkingLevel: 'medium' };
         const AI_RUN_SETTINGS_KEY = 'ssp-generator-ai-run-settings';
@@ -1653,6 +1655,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             modifications: new Map(),
             components: [],
             altIdIndex: new Map(), // alt-identifier (UUID) -> G++ Control-ID, für das Mapping der SdT-Komponenten
+            labelIndex: new Map(), // lesbares Label (GC.1.1) -> echte Control-id (SdT ab 6d4a2b8: _<uuid>)
             riskData: [],
             customControls: new Map(),
             customCatalogUuid: crypto.randomUUID(),
@@ -3307,7 +3310,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
         }
         function aiLooksLikeCatalogId(id) {
             if (!id) return false;
-            if (bpState.controlsIndex?.has?.(id)) return true;
+            if (bpState.controlsIndex?.has?.(id) || bpState.labelIndex?.has?.(id)) return true;
             return /^AI-\d{3,}$/i.test(id) || /^[A-Z]{2,6}(\.\d+)+(\.A\d+)?$/i.test(id) || /^[A-Z]{2,5}-\d{2,}$/.test(id) || /^CS-\d+$/i.test(id);
         }
         /* Feldweise nachtragen: leere Felder verlieren, Listen vereinigen, laengere
@@ -3999,8 +4002,8 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 if (!covered.has(best.id)) { bpState.manualControls.add(best.id); covered.add(best.id); }
                 control.coveredBy = best.id;
                 control.coverageSource = 'bsi-itgs-mapping';
-                const others = sorted.filter(e => e.id !== best.id).slice(0, 4).map(e => `${e.id} (${e.rel}${e.ua ? `, UA.${e.ua}` : ''})`);
-                control.coverageRationale = `${best.rel} laut ${herkunft}${best.ua ? `, Teilanforderung UA.${best.ua}` : ''}; Ziel per alt-identifier ${best.idref && best.idref !== best.id ? `aufgelöst (im Mapping noch ${best.idref})` : 'bestätigt'}${others.length ? `; weitere: ${others.join(', ')}` : ''}`;
+                const others = sorted.filter(e => e.id !== best.id).slice(0, 4).map(e => `${ctlLabel(e.id)} (${e.rel}${e.ua ? `, UA.${e.ua}` : ''})`);
+                control.coverageRationale = `${best.rel} laut ${herkunft}${best.ua ? `, Teilanforderung UA.${best.ua}` : ''}; Ziel ${ctlLabel(best.id)} per alt-identifier ${best.idref && best.idref !== best.id && best.idref !== ctlLabel(best.id) ? `aufgelöst (im Mapping noch ${best.idref})` : 'bestätigt'}${others.length ? `; weitere: ${others.join(', ')}` : ''}`;
                 hits++;
             });
             aiLog(hits ? 'ok' : 'info', `Abdeckung: ${hits}/${candidates.length} Kompendiums-Anforderungen über das BSI-Mapping aufgelöst (${mapping.maps} Maps, Commit ${mapping.commit.slice(0, 7)})`);
@@ -4012,7 +4015,10 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             const covered = collectCoveredControlIds();
             let exactHits = 0;
             analysis.controls.forEach(control => {
-                if (!control.coveredBy && covered.has(control.controlId)) { control.coveredBy = control.controlId; exactHits++; }
+                if (!control.coveredBy) {
+                    const canonId = covered.has(control.controlId) ? control.controlId : findCanonicalCatalogId(control.controlId);
+                    if (canonId && covered.has(canonId)) { control.coveredBy = canonId; exactHits++; }
+                }
             });
             if (exactHits > 0) aiLog('info', `Abdeckung: ${exactHits} Control(s) exakt über ID in Assets/Profilen gefunden`);
             if (analysis.coverageCompletedAt) return;
@@ -4023,10 +4029,10 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 return;
             }
             ensureAIMappingConsent();
-            const candidates = Array.from(covered).sort().map(cid => {
+            const candidates = Array.from(covered).sort((a, b) => gppCompareLabels(ctlLabel(a), ctlLabel(b))).map(cid => {
                 const info = bpState.controlsIndex.get(cid);
                 const text = cleanAIString(info?.text);   // volles Statement (Plan S1.10), vorher 160 Zeichen
-                return { id: cid, line: `${cid}: ${info?.title || ''}${text ? ' — ' + text : ''}` };
+                return { id: cid, line: `${ctlLabel(cid)}: ${info?.title || ''}${text ? ' — ' + text : ''}` };
             });
             const CHUNK = 60;   // Kandidaten je Aufruf; mit vollen Statements statt 250 Kurzfassungen
             const settings = getAIRunSettings();
@@ -4057,7 +4063,8 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             verdicts.filter(Boolean).forEach(({ verdict, ids }) => {
                 (verdict.controls || []).forEach(entry => {
                     const control = open.find(c => c.controlId === cleanAIString(entry.controlId));
-                    const coveredBy = cleanAIString(entry.coveredBy);
+                    const coveredRaw = cleanAIString(entry.coveredBy);
+                    const coveredBy = ids.has(coveredRaw) ? coveredRaw : (findCanonicalCatalogId(coveredRaw) || coveredRaw);
                     if (control && !control.coveredBy && coveredBy && ids.has(coveredBy)) {
                         control.coveredBy = coveredBy;
                         control.coverageRationale = cleanAIString(entry.rationale);
@@ -4076,8 +4083,8 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
         function activateAIDocumentAnalysis(normalized) {
             const covered = collectCoveredControlIds();
             normalized.controls.forEach(control => {
-                if (control.coveredBy || covered.has(control.controlId)) return;
                 const canonicalCatalogId = findCanonicalCatalogId(control.controlId);
+                if (control.coveredBy || covered.has(control.controlId) || (canonicalCatalogId && covered.has(canonicalCatalogId))) return;
                 if (canonicalCatalogId) {
                     bpState.manualControls.add(canonicalCatalogId);
                     bpState.aiImportedControlIds.add(canonicalCatalogId);
@@ -4255,8 +4262,8 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     try { await generateSSPDescription(true); } catch (e) { aiLog('warn', `SSP-Beschreibung nicht generierbar: ${e.message}`); }
                 }
                 const candidates = Array.from(bpState.controlsIndex.entries())
-                    .map(([id, info]) => `${id}: ${cleanAIString(info?.title).slice(0, 100)}`)
-                    .sort();
+                    .map(([id, info]) => `${info?.label || id}: ${cleanAIString(info?.title).slice(0, 100)}`)
+                    .sort((a, b) => gppCompareLabels(a, b));
                 const prompt = fillAIPrompt('risk', {
                     kontext: buildWorkspaceAIContext(),
                     controls: candidates.join('\n')
@@ -4273,7 +4280,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     const component = componentByName.get(cleanAIString(entry.targetAsset).toLowerCase());
                     const targetComponent = component ? component.id : 'global';
                     const mitigatingControls = stringArray(entry.mitigatingControlIds)
-                        .map(id => controlIdLookup.get(id.toUpperCase()))
+                        .map(id => controlIdLookup.get(id.toUpperCase()) || findCanonicalCatalogId(id))
                         .filter(Boolean)
                         .map(id => ({ id, source: 'catalog' }));
                     mitigatingControls.forEach(c => {
@@ -4319,10 +4326,13 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             const controls = new Map();
             const isModalverbProp = p => p.name === 'modal_verb' || p.name === 'modalverb';
 
-            function indexCat(items) {
+            function indexCat(items, isGroup) {
                 if (!items) return;
                 items.forEach(i => {
                     if (i.id) {
+                        /* Lesbares Label (SdT ab 6d4a2b8: id = _<uuid>, Label im Prop) */
+                        const label = isGroup ? gppGroupLabel(i) : gppControlLabel(i);
+                        if (label && label !== i.id && !bpState.labelIndex.has(label)) bpState.labelIndex.set(label, i.id);
                         let text = i.title;
                         let modalverb = '';
                         if (i.props) {
@@ -4355,6 +4365,8 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                         })).filter(p => p.id);
                         controls.set(i.id, {
                             title: i.title,
+                            label: label,
+                            stmtPartId: isGroup ? '' : gppStatementPartId(i),
                             text: text,
                             modalverb: modalverb,
                             ...(params.length ? { params } : {}),
@@ -4362,13 +4374,13 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                             catalogName: catalogRef.name || catalogData?.catalog?.metadata?.title || 'OSCAL Katalog'
                         });
                     }
-                    if (i.controls) indexCat(i.controls);
-                    if (i.groups) indexCat(i.groups);
+                    if (i.controls) indexCat(i.controls, false);
+                    if (i.groups) indexCat(i.groups, true);
                 });
             }
 
-            indexCat(catalogData?.catalog?.groups);
-            indexCat(catalogData?.catalog?.controls);
+            indexCat(catalogData?.catalog?.groups, true);
+            indexCat(catalogData?.catalog?.controls, false);
             return controls;
         }
 
@@ -4389,6 +4401,9 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 items.forEach(i => {
                     if (i.id && i.title) {
                         bpState.groupTitles.set(String(i.id).toUpperCase(), i.title);
+                        /* Praktik-Kürzel/Gruppenlabel ("GC", "GC.1") auch bei _<uuid>-Gruppen-ids */
+                        const gl = gppGroupLabel(i);
+                        if (gl && gl !== i.id) bpState.groupTitles.set(gl.toUpperCase(), i.title);
                     }
                     if (i.groups) walk(i.groups);
                 });
@@ -4415,6 +4430,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 baseCatalog.controls = new Set(controlEntries.keys());
                 mergeControlsIntoIndex(controlEntries);
                 indexCatalogGroups(data);
+                gppMappings.useCatalog(data);
 
                 statusEl.className = 'pill pill-ok';
                 statusEl.innerHTML = `✓ Katalog aktiv (${bpState.controlsIndex.size} Controls)`;
@@ -4849,7 +4865,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             const modify = mst.profile?.modify || {}; const by = mst.name;
             const conflict = (cid, feld, erste, a, b) => {
                 bpState.mstConflicts.push({ cid, feld, erste, zweite: by, a, b });
-                aiLog('warn', `Konflikt an ${cid}: ${erste} und ${by} ändern „${feld}“ unterschiedlich — ${erste} gewinnt (Reihenfolge der Aktivierung, use-first)`);
+                aiLog('warn', `Konflikt an ${ctlLabel(cid)}: ${erste} und ${by} ändern „${feld}“ unterschiedlich — ${erste} gewinnt (Reihenfolge der Aktivierung, use-first)`);
             };
             (modify['set-parameters'] || []).forEach(sp => {
                 const pid = sp['param-id']; const cid = paramOwner.get(pid); const e = cid && bpState.controlsIndex.get(cid); if (!e) return;
@@ -4888,7 +4904,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             if (!bpState.mstConflicts.length) { box.innerHTML = ''; box.classList.add('hidden'); return; }
             box.classList.remove('hidden');
             box.innerHTML = `<div class="text-xs font-bold text-amber-300 mb-1">▲ ${bpState.mstConflicts.length} Konflikt${bpState.mstConflicts.length === 1 ? '' : 'e'} zwischen Mindeststandards — es gilt die Reihenfolge der Aktivierung (use-first)</div>` +
-                bpState.mstConflicts.map(k => `<div class="text-[11px] text-slate-300 mb-1"><span class="font-mono text-white">${escapeHTML(k.cid)}</span> · ${escapeHTML(k.feld)}: <span class="text-emerald-300">${escapeHTML(k.erste)}</span> „${escapeHTML(String(k.a).slice(0, 160))}“ gewinnt gegen <span class="text-amber-300">${escapeHTML(k.zweite)}</span> „${escapeHTML(String(k.b).slice(0, 160))}“</div>`).join('');
+                bpState.mstConflicts.map(k => `<div class="text-[11px] text-slate-300 mb-1"><span class="font-mono text-white">${escapeHTML(ctlLabel(k.cid))}</span> · ${escapeHTML(k.feld)}: <span class="text-emerald-300">${escapeHTML(k.erste)}</span> „${escapeHTML(String(k.a).slice(0, 160))}“ gewinnt gegen <span class="text-amber-300">${escapeHTML(k.zweite)}</span> „${escapeHTML(String(k.b).slice(0, 160))}“</div>`).join('');
         }
 
         function renderCatalogsList() {
@@ -5167,7 +5183,8 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
 
         // Methodik-Praktiken, deren Controls (auch SOLLTE wie VRB.6.2 / VRB.7.1)
         // vollständig im Basis-Methodik-Profil enthalten sind — keine eigenen optionalen Prozesse.
-        const METHODIK_ONLY_PRACTICES = new Set(['GC', 'STM', 'UMS', 'VRB', 'PERF', 'RISK']);
+        // RISK = Gruppe bis SdT dc44ea4; ab 6d4a2b8 RRM/RBU/RBT/RUDK (Controls behalten RISK.1.x-Labels).
+        const METHODIK_ONLY_PRACTICES = new Set(['GC', 'STM', 'UMS', 'VRB', 'PERF', 'RISK', 'RRM', 'RBU', 'RBT', 'RUDK']);
 
         /* Kanonisches Praktik-Kürzel aus einer Profil-URL oder einem Prozessnamen
            ableiten — unabhängig vom Commit-SHA oder Branch in der URL (ERRATA E-008,
@@ -6063,6 +6080,11 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             return id;
         }
 
+        /* Anzeige-/Prompt-Kennung eines Controls: Label (GC.1.1) statt _<uuid>-id. */
+        function ctlLabel(id) {
+            return bpState.controlsIndex.get(id)?.label || id;
+        }
+
         function findCanonicalCatalogId(rawId) {
             const q = String(rawId || '').trim();
             if (!q) return null;
@@ -6071,6 +6093,11 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             if (bpState.controlsIndex.has(upper)) return upper;
             for (const k of bpState.controlsIndex.keys()) {
                 if (k.toLowerCase() === q.toLowerCase()) return k;
+            }
+            /* Lesbares Label (GC.1.1) → echte id (_<uuid>); ids gewinnen oben. */
+            if (bpState.labelIndex.has(q)) return bpState.labelIndex.get(q);
+            for (const [l, id] of bpState.labelIndex) {
+                if (l.toLowerCase() === q.toLowerCase()) return id;
             }
             return null;
         }
@@ -6348,7 +6375,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                           <div class="flex justify-between items-center">
                             <div class="flex-1 min-w-0 pr-4">
                                 <div class="flex items-center gap-2 mb-1">
-                                    <span class="font-bold text-white font-mono text-sm">${escapeHTML(cid)}</span>
+                                    <span class="font-bold text-white font-mono text-sm">${escapeHTML(ctlLabel(cid))}</span>
                                     ${badges}
                                 </div>
                                 <div class="text-xs font-semibold text-slate-300 truncate">${escapeHTML(info?.title || 'Titel nicht im Basis-Katalog')}</div>
@@ -6376,10 +6403,10 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             const activeSources = term ? sources : sources.filter(source => source.id === tailoringView.selectedSourceId);
             const groups = activeSources.map(source => ({
                 source,
-                controls: Array.from(source.controls).sort().filter(cid => {
+                controls: Array.from(source.controls).sort((a, b) => gppCompareLabels(ctlLabel(a), ctlLabel(b))).filter(cid => {
                     if (!term) return true;
                     const info = resolveTailoringControlInfo(cid);
-                    return cid.toLowerCase().includes(term) || (info?.title || '').toLowerCase().includes(term) || (info?.text || '').toLowerCase().includes(term);
+                    return cid.toLowerCase().includes(term) || ctlLabel(cid).toLowerCase().includes(term) || (info?.title || '').toLowerCase().includes(term) || (info?.text || '').toLowerCase().includes(term);
                 })
             })).filter(group => group.controls.length);
             const total = groups.reduce((sum, group) => sum + group.controls.length, 0);
@@ -6447,7 +6474,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             currentActiveControlId = cid;
             currentModifySourceId = sourceId;
 
-            document.getElementById('m-control-id').textContent = cid;
+            document.getElementById('m-control-id').textContent = ctlLabel(cid);
             document.getElementById('m-context-name').textContent = sourceName;
 
             const info = resolveTailoringControlInfo(cid);
@@ -6709,7 +6736,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                     : `<span class="ml-2 px-2 text-[10px] uppercase font-bold rounded-full bg-emerald-900 text-emerald-300 border border-emerald-700">Custom</span>`;
                 controlsHtml += `
                     <li class="flex justify-between items-center p-2.5 bg-slate-900 border border-slate-700 rounded-lg">
-                        <span class="text-sm text-white font-mono">${c.id} ${badge}</span>
+                        <span class="text-sm text-white font-mono">${escapeHTML(ctlLabel(c.id))} ${badge}</span>
                         <button onclick="removeControlFromRisk('${risk.uuid}', ${idx})" class="text-red-400 hover:text-red-300 font-bold px-2">✕</button>
                     </li>`;
             });
@@ -6982,12 +7009,13 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 }
             }
             for (const [id, data] of bpState.controlsIndex.entries()) {
-                if (query.length === 0 || id.toLowerCase().includes(query) || data.title.toLowerCase().includes(query)) {
-                    results.push({ id, title: data.title, source: 'catalog' });
+                const label = data.label || id;
+                if (query.length === 0 || id.toLowerCase().includes(query) || label.toLowerCase().includes(query) || data.title.toLowerCase().includes(query)) {
+                    results.push({ id, label, title: data.title, source: 'catalog' });
                 }
             }
 
-            results.sort((a, b) => (a.source === b.source ? a.id.localeCompare(b.id) : (a.source === 'custom' ? -1 : 1)));
+            results.sort((a, b) => (a.source === b.source ? gppCompareLabels(a.label || a.id, b.label || b.id) : (a.source === 'custom' ? -1 : 1)));
             const limit = results.slice(0, 100);
 
             resultsDiv.innerHTML = limit.length === 0 ? '<p class="text-slate-500 text-sm p-3">Keine gefunden.</p>' : limit.map(r => {
@@ -6995,7 +7023,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 return `
                 <div class="search-result-item p-3 rounded-lg cursor-pointer flex justify-between items-center border-b border-slate-700 last:border-0" onclick="addControlToRisk({id:decodeURIComponent('${argId}'), source:'${r.source}'})">
                     <div>
-                        <p class="font-bold text-white font-mono text-sm">${escapeHTML(r.id)} ${r.source === 'custom' ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-teal-900/70 text-teal-300 text-[10px]">✦ CUSTOM</span>' : ''}</p>
+                        <p class="font-bold text-white font-mono text-sm">${escapeHTML(r.label || r.id)} ${r.source === 'custom' ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-teal-900/70 text-teal-300 text-[10px]">✦ CUSTOM</span>' : ''}</p>
                         <p class="text-xs text-slate-400 mt-0.5">${escapeHTML(r.title)}</p>
                     </div>
                     <span class="text-emerald-400 font-bold px-2">+</span>
@@ -7124,6 +7152,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             bpState.catalogs = [baseCatalog];
             bpState.controlsIndex = new Map();
             bpState.groupTitles = new Map();
+            bpState.labelIndex = new Map();
             // Re-index base catalog
             try {
                 const res = await fetch(baseCatalog.href);
@@ -8619,7 +8648,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                         const props = [];
                         if (aiControl.coverageSource === 'bsi-itgs-mapping' && aiControl.controlId !== cid) props.push({
                             name: 'coverage-source', ns: OSCAL_NAMESPACES.aiDocumentAnalysis,
-                            value: `${aiControl.controlId} → ${cid}`, remarks: aiControl.coverageRationale || undefined
+                            value: `${aiControl.controlId} → ${ctlLabel(cid)}`, remarks: aiControl.coverageRationale || undefined
                         });
                         // Issue #29: Verantwortlichkeit als auflösbare responsible-role
                         // führen, wenn sie sich einer der metadata/roles zuordnen lässt.
@@ -9209,12 +9238,14 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 navigate(args = {}) {
                     if (args.section && typeof navigateToSection === 'function') navigateToSection(args.section);
                     if (args.controlId) {
+                        const canonId = findCanonicalCatalogId(args.controlId) || args.controlId;
+                        const q = ctlLabel(canonId);
                         const inp = document.getElementById('tailoring-search-input');
-                        if (inp) inp.value = args.controlId;
-                        tailoringFilterDock?.set('q', args.controlId);
+                        if (inp) inp.value = q;
+                        tailoringFilterDock?.set('q', q);
                         if (typeof navigateToSection === 'function') navigateToSection('sec-tailoring');
-                        renderTailoredList(args.controlId);
-                        return { found: true, controlId: args.controlId };
+                        renderTailoredList(q);
+                        return { found: true, controlId: canonId };
                     }
                     return { ok: true };
                 },

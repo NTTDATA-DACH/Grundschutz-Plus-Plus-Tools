@@ -104,13 +104,13 @@ def build_ng_control(anf_id: str, rec: Dict[str, Any], gpp_titles: Dict[str, str
     if nc.get("zielobjektkategorien"):
         stm_props.append(_prop("target_object_categories", ", ".join(nc["zielobjektkategorien"]), SDT_TARGET_OBJECT_NS))
     stm_props.append(_prop("modal_verb", nc["modalverb"], SDT_MODAL_VERB_NS))
-    parts = [{"id": f"{cid}_stm", "name": "statement", "props": stm_props, "prose": nc["statement"]}]
+    parts = [{"id": f"{cid}_smt", "name": "statement", "props": stm_props, "prose": nc["statement"]}]
     if nc.get("guidance"):
         parts.append({"id": f"{cid}_gdn", "name": "guidance", "prose": nc["guidance"]})
     control = {"id": cid, "class": "ng-ergaenzung", "title": ng_title(nc["titel"]), "props": props, "parts": parts}
     links = [
         {"href": f"{GPP_KOMPENDIUM_JSON_PATH}#{rel}", "rel": "related",
-         "text": f"{rel} {gpp_titles.get(rel, '')} (Anwenderkatalog Grundschutz++)".strip()}
+         "text": f"{gpp_titles.get(rel) or rel} (Anwenderkatalog Grundschutz++)".strip()}
         for rel in nc.get("verwandte_controls") or []
     ]
     if links:
@@ -218,7 +218,11 @@ def run_stage_ng_katalog() -> None:
     abgleich = read_json_file(ED23_BAUSTEIN_ABGLEICH_JSON_PATH)
     bd, _plain = load_ed23_catalogs()
     gpp_catalog = load_json_file(GPP_KOMPENDIUM_JSON_PATH, expected_sha256=GPP_CATALOG_PIN_SHA256)
-    gpp_titles = {cid: (c.get("title") or "") for cid, c in extract_all_gpp_controls(gpp_catalog).items()}
+    # Link text: readable label + title (`GC.1.1 Titel`); the href carries the catalog id.
+    gpp_titles = {
+        cid: f"{c.get('label') or cid} {c.get('title') or ''}".strip()
+        for cid, c in extract_all_gpp_controls(gpp_catalog).items()
+    }
     hoch_token = load_hoch_token()
 
     existing = read_json_file(NG_KATALOG_PATH) if os.path.exists(NG_KATALOG_PATH) else None

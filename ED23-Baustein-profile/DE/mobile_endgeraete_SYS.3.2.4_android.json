@@ -49,20 +49,20 @@
           "text": "Baustein SYS.3.2.4 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ASST.3.1",
-              "BER.2.1",
-              "BER.3.16",
-              "KONF.2.4",
-              "KONF.2.5",
-              "KONF.6.1"
+              "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f",
+              "_f8cb577c-7999-4837-b983-f96e4f33b1b2",
+              "_78e70d76-b423-4707-a3c4-27f416fa7d14",
+              "_24c072af-d71b-4d57-8b8f-119194e5cb8a",
+              "_a37d5c17-d296-4810-ac13-4a15e7b40e97",
+              "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8"
             ]
           }
         ]
@@ -151,7 +151,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.2.4"
+                          "_24c072af-d71b-4d57-8b8f-119194e5cb8a"
                         ]
                       }
                     ]
@@ -195,9 +195,9 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ASST.3.1",
-                          "BER.2.1",
-                          "BER.3.16"
+                          "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f",
+                          "_f8cb577c-7999-4837-b983-f96e4f33b1b2",
+                          "_78e70d76-b423-4707-a3c4-27f416fa7d14"
                         ]
                       }
                     ]
@@ -257,8 +257,8 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.2.5",
-                          "KONF.6.1"
+                          "_a37d5c17-d296-4810-ac13-4a15e7b40e97",
+                          "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8"
                         ]
                       }
                     ]
@@ -318,15 +318,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -354,7 +354,7 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ASST.3.1",
+          "control-id": "_ec6bc7aa-7f8c-4cb1-a564-73e39401051f",
           "adds": [
             {
               "position": "ending",
@@ -370,7 +370,7 @@
           ]
         },
         {
-          "control-id": "BER.2.1",
+          "control-id": "_f8cb577c-7999-4837-b983-f96e4f33b1b2",
           "adds": [
             {
               "position": "ending",
@@ -386,7 +386,7 @@
           ]
         },
         {
-          "control-id": "BER.3.16",
+          "control-id": "_78e70d76-b423-4707-a3c4-27f416fa7d14",
           "adds": [
             {
               "position": "ending",
@@ -395,14 +395,14 @@
                   "name": "ed23-anforderung",
                   "ns": "https://github.com/NTT-Data-Deutschland-SE/Grundschutz-Plus-Plus-Tools/ns/ed23-baustein",
                   "value": "SYS.3.2.4.A3",
-                  "remarks": "Herkunft: gpp_ed23_anforderungen (superset-of, Teilanforderung 3): Das Verbot von Gruppenkonten in BER.3.16 stellt sicher, dass Zugangskonten auf Systemen jeweils einzelnen natürlichen Personen zugeordnet sind und nicht geteilt werden. [auch: satz_abdeckung]"
+                  "remarks": "Herkunft: gpp_ed23_anforderungen (superset-of, Teilanforderung 3): Das Verbot von Gruppenkonten in BER.3.5.1 stellt sicher, dass Zugangskonten auf Systemen jeweils einzelnen natürlichen Personen zugeordnet sind und nicht geteilt werden. [auch: satz_abdeckung]"
                 }
               ]
             }
           ]
         },
         {
-          "control-id": "KONF.2.4",
+          "control-id": "_24c072af-d71b-4d57-8b8f-119194e5cb8a",
           "adds": [
             {
               "position": "ending",
@@ -418,7 +418,7 @@
           ]
         },
         {
-          "control-id": "KONF.2.5",
+          "control-id": "_a37d5c17-d296-4810-ac13-4a15e7b40e97",
           "adds": [
             {
               "position": "ending",
@@ -434,7 +434,7 @@
           ]
         },
         {
-          "control-id": "KONF.6.1",
+          "control-id": "_cc6a9a9d-cb65-4e22-aad5-d93f73e522b8",
           "adds": [
             {
               "position": "ending",

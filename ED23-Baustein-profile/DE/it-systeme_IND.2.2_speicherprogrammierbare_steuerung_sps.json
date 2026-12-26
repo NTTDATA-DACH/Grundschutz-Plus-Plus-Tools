@@ -49,19 +49,19 @@
           "text": "Baustein IND.2.2 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ASST.5.7",
-              "KONF.2.1.1",
-              "KONF.4.5",
-              "TEST.2.1",
-              "TEST.2.2.2"
+              "_a2ecedcb-3515-4d40-b4d3-b745142af15b",
+              "_3b25d629-b441-4365-96fb-d06e2e35b89d",
+              "_92eee157-2b9b-4a80-8f17-4b124590d72f",
+              "_4fb97f16-4d41-49cb-99fe-ff623b2a2874",
+              "_474497ca-0e99-4f0a-8f84-abdea042aa80"
             ]
           }
         ]
@@ -126,10 +126,10 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ASST.5.7",
-                          "KONF.2.1.1",
-                          "TEST.2.1",
-                          "TEST.2.2.2"
+                          "_a2ecedcb-3515-4d40-b4d3-b745142af15b",
+                          "_3b25d629-b441-4365-96fb-d06e2e35b89d",
+                          "_4fb97f16-4d41-49cb-99fe-ff623b2a2874",
+                          "_474497ca-0e99-4f0a-8f84-abdea042aa80"
                         ]
                       }
                     ]
@@ -194,7 +194,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "KONF.4.5"
+                          "_92eee157-2b9b-4a80-8f17-4b124590d72f"
                         ]
                       }
                     ]
@@ -209,15 +209,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -245,7 +245,7 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ASST.5.7",
+          "control-id": "_a2ecedcb-3515-4d40-b4d3-b745142af15b",
           "adds": [
             {
               "position": "ending",
@@ -261,7 +261,7 @@
           ]
         },
         {
-          "control-id": "KONF.2.1.1",
+          "control-id": "_3b25d629-b441-4365-96fb-d06e2e35b89d",
           "adds": [
             {
               "position": "ending",
@@ -277,7 +277,7 @@
           ]
         },
         {
-          "control-id": "KONF.4.5",
+          "control-id": "_92eee157-2b9b-4a80-8f17-4b124590d72f",
           "adds": [
             {
               "position": "ending",
@@ -293,7 +293,7 @@
           ]
         },
         {
-          "control-id": "TEST.2.1",
+          "control-id": "_4fb97f16-4d41-49cb-99fe-ff623b2a2874",
           "adds": [
             {
               "position": "ending",
@@ -309,7 +309,7 @@
           ]
         },
         {
-          "control-id": "TEST.2.2.2",
+          "control-id": "_474497ca-0e99-4f0a-8f84-abdea042aa80",
           "adds": [
             {
               "position": "ending",

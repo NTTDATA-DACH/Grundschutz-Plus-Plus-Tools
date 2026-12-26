@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSCAL SSP Generator — BSI IT-Grundschutz Edition 2023 V1.6.1</title>
+    <title>OSCAL SSP Generator — BSI IT-Grundschutz Edition 2023 V1.6.2</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -766,7 +766,7 @@
         <div class="topbar-brand">
             <span class="brand-mark">◈</span>
             <span class="brand-name">OSCAL SSP Generator</span>
-            <span class="brand-sub">Edition 2023 · Build V1.6.1</span>
+            <span class="brand-sub">Edition 2023 · Build V1.6.2</span>
         </div>
         <div class="topbar-spacer"></div>
         <div id="catalog-status" class="meta-pill">
@@ -5887,7 +5887,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                         controls: Array.from(bpState.customControls.values()).map(c => ({
                             id: c.id,
                             title: c.title,
-                            parts: [{ id: `${c.id}_stm`, name: "statement", prose: c.statement }]
+                            parts: [{ id: `${c.id}_smt`, name: "statement", prose: c.statement }]
                         }))
                     }
                 };

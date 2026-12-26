@@ -9,12 +9,12 @@
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ARCH.2.2.12",
-              "ARCH.2.4"
+              "_c907e5e0-bccc-4467-9962-7f4972b0ad8f",
+              "_7b2381fe-9617-4b2a-a8da-7972b81a3909"
             ]
           }
         ]
@@ -23,15 +23,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -42,14 +42,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ARCH.2.2.12",
+          "control-id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ARCH.2.2.12_stm",
+              "by-id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f_smt",
               "parts": [
                 {
-                  "id": "ARCH.2.2.12-m1_custom",
+                  "id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -70,19 +70,19 @@
                   "prose": "Ad-hoc Fernwartungszugänge werden vereinzelt ohne zentrale Architekturvorgaben genutzt.",
                   "parts": [
                     {
-                      "id": "ARCH.2.2.12-m1_custom_gdn",
+                      "id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "In diesem Stadium existieren keine dedizierten Sprungserver; Administratoren greifen direkt auf Zielsysteme zu."
                     },
                     {
-                      "id": "ARCH.2.2.12-m1_custom_asm",
+                      "id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Stichprobenartige Prüfung von Systemlogs auf direkte SSH- oder RDP-Verbindungen von Arbeitsplatzrechnern."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.2.12-m2_custom",
+                  "id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -103,19 +103,19 @@
                   "prose": "Dedizierte Wartungshosts sind für kritische Systeme manuell eingerichtet worden.",
                   "parts": [
                     {
-                      "id": "ARCH.2.2.12-m2_custom_gdn",
+                      "id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Es existieren statische Jump-Hosts, die jedoch nicht zentral verwaltet oder einheitlich gehärtet sind."
                     },
                     {
-                      "id": "ARCH.2.2.12-m2_custom_asm",
+                      "id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der Zugriffslisten auf Firewalls, ob administrative Zugriffe nur über bestimmte Quell-IPs erfolgen."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.2.12-m3_custom",
+                  "id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -136,19 +136,19 @@
                   "prose": "Architektur KANN Sprungserver installieren.",
                   "parts": [
                     {
-                      "id": "ARCH.2.2.12-m3_custom_gdn",
+                      "id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Architektur sieht die optionale Installation von Sprungservern zur Absicherung administrativer Zugriffe vor."
                     },
                     {
-                      "id": "ARCH.2.2.12-m3_custom_asm",
+                      "id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Architekturvorgaben und Validierung installierter Sprungserver gegen den Netzplan."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.2.12-m4_custom",
+                  "id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -169,19 +169,19 @@
                   "prose": "Gehärtete Sprungserver mit zentralem Logging und Mehr-Faktor-Authentisierung (MFA) sind implementiert.",
                   "parts": [
                     {
-                      "id": "ARCH.2.2.12-m4_custom_gdn",
+                      "id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Sprungserver sind obligatorisch und nutzen MFA. Alle Sitzungen werden zentral protokolliert."
                     },
                     {
-                      "id": "ARCH.2.2.12-m4_custom_asm",
+                      "id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Check: 'grep -i MFA /etc/ssh/sshd_config' auf Jump-Hosts ausführen und Log-Versand an Syslog-Server prüfen."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.2.12-m5_custom",
+                  "id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -202,12 +202,12 @@
                   "prose": "Automatisierte Bereitstellung kurzlebiger Jump-Hosts mit Session-Recording und Just-in-Time-Berechtigungen.",
                   "parts": [
                     {
-                      "id": "ARCH.2.2.12-m5_custom_gdn",
+                      "id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Jump-Hosts werden bei Bedarf automatisiert erstellt (Ephemeral) und nach Gebrauch vernichtet."
                     },
                     {
-                      "id": "ARCH.2.2.12-m5_custom_asm",
+                      "id": "_c907e5e0-bccc-4467-9962-7f4972b0ad8f-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der CI/CD-Pipelines für Jump-Hosts; Test der API-gesteuerten Sitzungsaufzeichnung via OpenSource Tools."
                     }
@@ -218,14 +218,14 @@
           ]
         },
         {
-          "control-id": "ARCH.2.4",
+          "control-id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ARCH.2.4_stm",
+              "by-id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909_smt",
               "parts": [
                 {
-                  "id": "ARCH.2.4-m1_custom",
+                  "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -246,19 +246,19 @@
                   "prose": "Es existieren unvollständige Aufzeichnungen über genutzte IP-Bereiche und Netzsegmente.",
                   "parts": [
                     {
-                      "id": "ARCH.2.4-m1_custom_gdn",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Dokumentation ist lückenhaft und wird nur bei Bedarf oder bei Fehlern aktualisiert."
                     },
                     {
-                      "id": "ARCH.2.4-m1_custom_asm",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung vorhandener Textdateien oder manueller Notizen zur Netzwerkkonfiguration."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.4-m2_custom",
+                  "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -279,19 +279,19 @@
                   "prose": "Eine manuell gepflegte Liste der physischen und logischen Netzsegmente liegt vor.",
                   "parts": [
                     {
-                      "id": "ARCH.2.4-m2_custom_gdn",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Dokumentation erfolgt meist in Tabellenform (z. B. Excel) und umfasst die wichtigsten Segmente."
                     },
                     {
-                      "id": "ARCH.2.4-m2_custom_asm",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der Dokumentation mit Routing-Tabellen via 'ip route show' oder 'netstat -rn' auf Gateways."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.4-m3_custom",
+                  "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -312,19 +312,19 @@
                   "prose": "Architektur SOLLTE ein Inventar der Netze einschließlich interner Segmente, externer Netzanschlüsse und deren Verwendungszweck dokumentieren.",
                   "parts": [
                     {
-                      "id": "ARCH.2.4-m3_custom_gdn",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Es muss eine strukturierte Dokumentation aller Netzsegmente und deren Zweck vorhanden sein."
                     },
                     {
-                      "id": "ARCH.2.4-m3_custom_asm",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Vollständigkeitsprüfung des Netzinventars gegen die aktuelle Netzwerktopologie und Firewall-Regelwerke."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.4-m4_custom",
+                  "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -345,19 +345,19 @@
                   "prose": "Ein automatisiertes Inventarsystem erfasst regelmäßig alle aktiven Netzsegmente und Anschlüsse.",
                   "parts": [
                     {
-                      "id": "ARCH.2.4-m4_custom_gdn",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Discovery-Tools gleichen den Soll-Zustand des Inventars kontinuierlich mit dem Ist-Zustand ab."
                     },
                     {
-                      "id": "ARCH.2.4-m4_custom_asm",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Check: 'nmap -sP 10.0.0.0/8' ausführen und Ergebnis automatisiert gegen die Inventar-Datenbank prüfen."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.4-m5_custom",
+                  "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -378,12 +378,12 @@
                   "prose": "Echtzeit-Inventarisierung durch Integration in SDN-Controller mit automatischer Klassifizierung.",
                   "parts": [
                     {
-                      "id": "ARCH.2.4-m5_custom_gdn",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Neue Segmente werden sofort erkannt, dokumentiert und gemäß Policy-as-Code klassifiziert."
                     },
                     {
-                      "id": "ARCH.2.4-m5_custom_asm",
+                      "id": "_7b2381fe-9617-4b2a-a8da-7972b81a3909-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Abfrage der API des SDN-Controllers (z.B. mittels curl) zur Verifizierung der Echtzeit-Dokumentation."
                     }

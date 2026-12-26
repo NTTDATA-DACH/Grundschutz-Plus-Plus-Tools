@@ -9,11 +9,11 @@
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "SENS.1.2"
+              "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de"
             ]
           }
         ]
@@ -22,15 +22,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -41,14 +41,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "SENS.1.2",
+          "control-id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de",
           "adds": [
             {
               "position": "ending",
-              "by-id": "SENS.1.2_stm",
+              "by-id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de_smt",
               "parts": [
                 {
-                  "id": "SENS.1.2-m1_custom",
+                  "id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -69,19 +69,19 @@
                   "prose": "Sporadische Feedback-Einholung nach einzelnen Schulungsmaßnahmen.",
                   "parts": [
                     {
-                      "id": "SENS.1.2-m1_custom_gdn",
+                      "id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Informelle Rückfragen zur Akzeptanz ohne standardisierte Metriken."
                     },
                     {
-                      "id": "SENS.1.2-m1_custom_asm",
+                      "id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Befragung der Verantwortlichen. Prüfung von Feedback-Mails oder Dokumenten: `ls /var/log/awareness/feedback/`"
                     }
                   ]
                 },
                 {
-                  "id": "SENS.1.2-m2_custom",
+                  "id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -102,19 +102,19 @@
                   "prose": "Erfassung von Teilnehmerquoten und Bestehensraten in Tests.",
                   "parts": [
                     {
-                      "id": "SENS.1.2-m2_custom_gdn",
+                      "id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Manuelle Dokumentation der Teilnahme zur Feststellung der Reichweite."
                     },
                     {
-                      "id": "SENS.1.2-m2_custom_asm",
+                      "id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der Teilnehmerlisten in Excel/PDF. Kommandozeilencheck: `grep -c 'bestanden' trainings_ergebnisse.csv`"
                     }
                   ]
                 },
                 {
-                  "id": "SENS.1.2-m3_custom",
+                  "id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -132,22 +132,22 @@
                       "value": "m3"
                     }
                   ],
-                  "prose": "Sensibilisierung SOLLTE den Erfolg der Sensibilisierung anhand {{ insert: param, sens.1.2-prm1 }} {{ insert: param, sens.1.2-prm2 }} überprüfen.",
+                  "prose": "Sensibilisierung SOLLTE den Erfolg der Sensibilisierung anhand {{ insert: param, _3387f68e-35e1-4d10-afb1-3fb7facb2bdb }} {{ insert: param, _55aa9322-b3eb-4d44-a30f-bc28c6b60cd7 }} überprüfen.",
                   "parts": [
                     {
-                      "id": "SENS.1.2-m3_custom_gdn",
+                      "id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Systematische Überprüfung der Wirksamkeit basierend auf den definierten Parametern."
                     },
                     {
-                      "id": "SENS.1.2-m3_custom_asm",
+                      "id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de-m3_custom_asm",
                       "name": "assessment",
-                      "prose": "Audit der Messprotokolle. SQL-Abfrage: `SELECT score FROM awareness_results WHERE metric_id = 'sens.1.2-prm1';`"
+                      "prose": "Audit der Messprotokolle. SQL-Abfrage: `SELECT score FROM awareness_results WHERE metric_id = '_3387f68e-35e1-4d10-afb1-3fb7facb2bdb';`"
                     }
                   ]
                 },
                 {
-                  "id": "SENS.1.2-m4_custom",
+                  "id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -168,19 +168,19 @@
                   "prose": "Automatisierte Erfolgsmessung mittels Phishing-Simulationen und KPIs.",
                   "parts": [
                     {
-                      "id": "SENS.1.2-m4_custom_gdn",
+                      "id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz technischer Metriken (Klickraten, Meldequoten) zur objektiven Verhaltensmessung."
                     },
                     {
-                      "id": "SENS.1.2-m4_custom_asm",
+                      "id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Review der Simulationsreports. API-Check: `curl -s https://lms.local/api/stats | jq '.phishing_reporting_rate'`"
                     }
                   ]
                 },
                 {
-                  "id": "SENS.1.2-m5_custom",
+                  "id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -201,12 +201,12 @@
                   "prose": "Datengetriebene Optimierung durch Korrelation mit Real-Time Incident-Daten.",
                   "parts": [
                     {
-                      "id": "SENS.1.2-m5_custom_gdn",
+                      "id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Integration von SIEM-Events zur Messung der realen Awareness-Effektivität und KI-basierte Kursanpassung."
                     },
                     {
-                      "id": "SENS.1.2-m5_custom_asm",
+                      "id": "_9d6cd1f9-6aa0-4042-a9dd-9d696a75a6de-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validierung der SIEM-Dashboard-Metriken zur Korrelation von Training und reduzierten Incident-Zahlen."
                     }

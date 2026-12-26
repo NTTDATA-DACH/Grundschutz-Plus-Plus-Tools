@@ -506,3 +506,10 @@ async def test_run_stage_ed23_anforderungen_input_hash_cache_and_selective_recom
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_distribute_batch_response_maps_labels_back_to_ids():
+    uid = "_80351189-6ffc-495e-a995-6219b9704724"
+    response = {"ergebnisse": [{"control_id": "GC.1.1", "treffer": [{"x": 1}]}, {"control_id": "XX.9", "treffer": []}]}
+    assert distribute_batch_response(response, [uid], {uid: "GC.1.1"}) == {uid: [{"x": 1}]}
+    assert distribute_batch_response(response, [uid]) == {uid: None}

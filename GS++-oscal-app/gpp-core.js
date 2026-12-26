@@ -40,8 +40,8 @@
    4.9: Methodik-Profile auf 84fcf68c (alle 19 SOLLTE-Methodik-Controls inkl.
    VRB.6.2/VRB.7.1) umgepinnt; gppRegisterPrompts meldet Registrierungen per
    CustomEvent/postMessage an config.html (Issue #67). */
-const GPP_CORE_VERSION = "4.9";
-const GPP_AGENT_SCRIPT_VERSION = "1.2.3";
+const GPP_CORE_VERSION = "5.0";
+const GPP_AGENT_SCRIPT_VERSION = "1.2.4";
 const GPP_CFG_PREFIX = "gpp:cfg:";
 const _GPP_CORE_BASE_URL = (typeof document !== "undefined" && document.currentScript && document.currentScript.src)
   ? document.currentScript.src.replace(/[^/?#]+(?:\?.*)?(?:#.*)?$/, "")
@@ -655,6 +655,112 @@ const gppReleaseManifest = {
     return props;
   },
 };
+
+/* ---------- Control-IDs vs. Labels (SdT-ID-Schema, Issue #69) ----------
+   Bis SdT dc44ea4 war die Control-ID lesbar ("GC.1.1"); ab 6d4a2b8 ist sie
+   "_<alt-identifier-UUID>" und die lesbare Kennung steht im Prop "label".
+   Gruppen: alt id "GC.1" mit Label "1" (nur letztes Segment), neu id "_<uuid>"
+   mit Label "GC.1". Statement-Part: alt "GC.1.1_stm", neu "_<uuid>_smt".
+   Regel für alle Apps: anzeigen, sortieren, Praktik ableiten, KI-Prompts → Label;
+   OSCAL-Referenzen (with-ids, control-id, by-id, href, param-id) → echte id.
+   Die Helfer funktionieren mit beiden Schemata, damit ein Umpinnen reiner
+   Pin-Wechsel bleibt. Alte Labels nie per Label auf neue Controls übersetzen
+   (49 Controls wurden umnummeriert) — Index nur gegen den geladenen Katalog. */
+function _gppPropValue(obj, name) {
+  const p = ((obj && obj.props) || []).find(x => x && x.name === name && x.value != null && x.value !== "");
+  return p ? String(p.value) : "";
+}
+/* Lesbare Kennung eines Controls (Prop "label", sonst id). */
+function gppControlLabel(obj) {
+  if (!obj) return "";
+  return _gppPropValue(obj, "label") || String(obj.id || "");
+}
+/* Volle Gruppen-Kennung ("GC", "GC.1") für beide Schemata. */
+function gppGroupLabel(group) {
+  if (!group) return "";
+  const id = String(group.id || "");
+  const label = _gppPropValue(group, "label");
+  if (!label) return id;
+  if (!id || id.startsWith("_") || label === id || label.includes(".")) return label;
+  return id; /* altes Schema: Untergruppe "GC.1" trägt nur Label "1" */
+}
+/* Praktik-Kürzel ("GC") aus Control/Gruppe oder einem Label-String. */
+function gppPracticeOf(objOrLabel) {
+  /* gppGroupLabel deckt auch Controls ab (altes Schema ohne Label → id, neues → Label). */
+  const l = typeof objOrLabel === "string" ? objOrLabel : gppGroupLabel(objOrLabel);
+  return String(l || "").split(".")[0];
+}
+/* Natürliche Sortierung von Labels: GC.1.2 < GC.1.10. */
+function gppCompareLabels(a, b) {
+  return String(a || "").localeCompare(String(b || ""), "de", { numeric: true, sensitivity: "base" });
+}
+/* Echte id des Statement-Parts (nie konstruieren — ein Control hat abweichende Part-ids). */
+function gppStatementPartId(control) {
+  if (!control) return "";
+  const p = (control.parts || []).find(x => x && x.name === "statement");
+  return (p && p.id) || `${control.id}_smt`;
+}
+/* Index über einen (aufgelösten) Katalog: id → Control, Label/alt-identifier/Part-id → id.
+   resolve(ref) akzeptiert id, Label (auch "#GC.1.1"), alt-identifier oder Part-id;
+   ids gewinnen vor Labels. */
+function gppControlIndex(catalog) {
+  const cat = catalog && catalog.catalog ? catalog.catalog : catalog;
+  const byId = new Map(), labelToId = new Map(), labelLcToId = new Map(), altToId = new Map(), partToId = new Map();
+  const groupById = new Map(), groupLabelToId = new Map(), parentOf = new Map();
+  const addControl = (c, parent) => {
+    if (!c || !c.id) return;
+    byId.set(c.id, c);
+    if (parent) parentOf.set(c.id, parent);
+    const label = gppControlLabel(c);
+    if (label && !labelToId.has(label)) labelToId.set(label, c.id);
+    if (label && !labelLcToId.has(label.toLowerCase())) labelLcToId.set(label.toLowerCase(), c.id);
+    const alt = _gppPropValue(c, "alt-identifier");
+    if (alt) altToId.set(alt.replace(/^_/, ""), c.id);
+    const walkParts = parts => (parts || []).forEach(p => { if (p && p.id) partToId.set(p.id, c.id); if (p) walkParts(p.parts); });
+    walkParts(c.parts);
+    (c.controls || []).forEach(sc => addControl(sc, parent));
+  };
+  const walkGroups = (groups, parent) => (groups || []).forEach(g => {
+    if (!g) return;
+    if (g.id) {
+      groupById.set(g.id, g);
+      const gl = gppGroupLabel(g);
+      if (gl && !groupLabelToId.has(gl)) groupLabelToId.set(gl, g.id);
+      if (parent) parentOf.set(g.id, parent);
+    }
+    (g.controls || []).forEach(c => addControl(c, g));
+    walkGroups(g.groups, g);
+  });
+  if (cat) { walkGroups(cat.groups, null); (cat.controls || []).forEach(c => addControl(c, null)); }
+  const resolveId = ref => {
+    if (ref == null) return "";
+    const r = String(ref).trim().replace(/^#/, "");
+    if (!r) return "";
+    if (byId.has(r)) return r;
+    if (labelToId.has(r)) return labelToId.get(r);
+    if (altToId.has(r.replace(/^_/, ""))) return altToId.get(r.replace(/^_/, ""));
+    if (partToId.has(r)) return partToId.get(r);
+    return labelLcToId.get(r.toLowerCase()) || "";
+  };
+  return {
+    byId, labelToId, altToId, partToId, groupById, groupLabelToId,
+    resolveId,
+    resolve(ref) { const id = resolveId(ref); return id ? byId.get(id) || null : null; },
+    /* Label zu einer Referenz; unbekannte Referenzen bleiben unverändert. */
+    label(ref) {
+      const id = resolveId(ref);
+      if (id) return gppControlLabel(byId.get(id));
+      const r = String(ref == null ? "" : ref).replace(/^#/, "");
+      return groupById.has(r) ? gppGroupLabel(groupById.get(r)) : r;
+    },
+    group(ref) {
+      const r = String(ref == null ? "" : ref).replace(/^#/, "");
+      return groupById.get(r) || groupById.get(groupLabelToId.get(r)) || null;
+    },
+    parent(id) { return parentOf.get(id) || null; },
+    controls() { return [...byId.values()]; },
+  };
+}
 
 function gppSource(sourceId, pinnedDefaultUrl) {
   if (gppReleaseManifest.expertOverridesEnabled()) {
@@ -3723,14 +3829,32 @@ const gppMappings = {
 
   /* ----- Abfragen ----- */
   status(stdId) { const st = this._st(stdId); return st ? st.status : "unknown"; },
+  /* Mapping-Dateien referenzieren Controls je nach Stand per id ("_<uuid>") oder
+     Label ("GC.1.1"). Mit useCatalog(katalog) wird beides gegen den geladenen
+     Katalog aufgelöst (id zuerst, dann Label). */
+  _catIndex: null,
+  useCatalog(catalogOrIndex) {
+    this._catIndex = catalogOrIndex && typeof catalogOrIndex.resolveId === "function" ? catalogOrIndex : (catalogOrIndex ? gppControlIndex(catalogOrIndex) : null);
+    this._index = null;
+  },
+  _lookup(st, controlId) {
+    if (!st || !controlId) return undefined;
+    if (st.byControl[controlId]) return st.byControl[controlId];
+    const idx = this._catIndex;
+    if (!idx) return undefined;
+    const id = idx.resolveId(controlId);
+    if (id && st.byControl[id]) return st.byControl[id];
+    const label = id ? gppControlLabel(idx.byId.get(id)) : "";
+    return label ? st.byControl[label] : undefined;
+  },
   entries(stdId, controlId) {
     const st = this._st(stdId);
-    return (st && st.status === "ok" && st.byControl[controlId]) || [];
+    return (st && st.status === "ok" && this._lookup(st, controlId)) || [];
   },
   /* Trefferzahl, oder null solange (noch) nichts geladen ist. */
   count(stdId, controlId) {
     const st = this._st(stdId);
-    return st && st.status === "ok" ? (st.byControl[controlId] || []).length : null;
+    return st && st.status === "ok" ? (this._lookup(st, controlId) || []).length : null;
   },
   has(stdId, controlId) { return this.entries(stdId, controlId).length > 0; },
   /* Anzeige-ID: C5 groß (OIS-01-01B), NIS2 ohne Präfix (2.1.2). */
@@ -3757,7 +3881,10 @@ const gppMappings = {
       });
       this._index = new Map([...idx].map(([cid, set]) => [cid, [...set]]));
     }
-    return this._index.get(controlId) || [];
+    const direkt = this._index.get(controlId);
+    if (direkt || !this._catIndex) return direkt || [];
+    const id = this._catIndex.resolveId(controlId);
+    return this._index.get(id) || this._index.get(id ? gppControlLabel(this._catIndex.byId.get(id)) : "") || [];
   },
   /* Rückwärtssuche: trifft die Eingabe eine gemappte Ziel-ID des Controls?
      Verglichen wird segmentweise ab dem Anfang der ID — „A.8.2" findet A.8.2, aber
@@ -3823,7 +3950,7 @@ const gppMappings = {
     if (!st || st.status === "idle") return { text: "", cls: "", title: "noch nicht geladen — wird beim Öffnen geladen" };
     if (st.status === "loading") return { text: "…", cls: "is-empty", title: "wird geladen" };
     if (st.status === "missing") return { text: "–", cls: "is-missing", title: GPP_MAPPING_MISSING_TEXT };
-    const n = (st.byControl[controlId] || []).length;
+    const n = (this._lookup(st, controlId) || []).length;
     return { text: String(n), cls: n ? "has-hits" : "is-empty", title: n === 1 ? "1 Zuordnung" : n + " Zuordnungen" };
   },
   _pillHtml(def, controlId) {
@@ -3949,7 +4076,7 @@ const gppMappings = {
         + `</div>`;
     }
     const notes = st.notes.map(n => `<p class="gpp-map-note">${gppEsc(n)}</p>`).join("");
-    const list = (st.byControl[controlId] || []).slice();
+    const list = (this._lookup(st, controlId) || []).slice();
     if (!list.length) {
       return head + notes + `<p class="gpp-map-empty">${gppEsc(def.empty || `Kein Mapping zu ${def.name} für dieses Control hinterlegt.`)}</p>`;
     }

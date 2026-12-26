@@ -49,19 +49,19 @@
           "text": "Baustein IND.2.4 im BSI-IT-Grundschutz-Katalog Edition 2023 (benutzerdefinierte OSCAL-Ausgabe)"
         }
       ],
-      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin dc44ea4fb581). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
+      "remarks": "Erzeugt von Gpp-ai-tool 5.2.0 (stage_ED23_profiles_enhanced). Die Anforderungen des Bausteins sind Gruppen mit dem Originaltext als Part „overview“ (amtlicher Wortlaut des XML-Kompendiums 2023); die Controls stammen aus dem Anwenderkatalog Grundschutz++ (Pin 6d4a2b8b9cd9). Jede Zuordnung nennt ihre Herkunft in der Prop ed23-anforderung des Controls."
     },
     "imports": [
       {
-        "href": "#1743f782-c978-51fd-acd0-81168bc1727f",
+        "href": "#6ac44b3c-472f-50ec-9f9f-be5f03591af1",
         "include-controls": [
           {
             "with-ids": [
-              "ARCH.2.2.5",
-              "ARCH.5.1",
-              "BES.2.1.6",
-              "BES.5.5",
-              "KONF.4.4"
+              "_43badc07-0172-4666-9a72-0c0289b7f540",
+              "_025c298a-7c8d-441d-b9d5-a1422556c6e1",
+              "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6",
+              "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8",
+              "_2e782e35-d708-49c3-b022-76616ae204be"
             ]
           }
         ]
@@ -126,10 +126,10 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "ARCH.2.2.5",
-                          "ARCH.5.1",
-                          "BES.5.5",
-                          "KONF.4.4"
+                          "_43badc07-0172-4666-9a72-0c0289b7f540",
+                          "_025c298a-7c8d-441d-b9d5-a1422556c6e1",
+                          "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8",
+                          "_2e782e35-d708-49c3-b022-76616ae204be"
                         ]
                       }
                     ]
@@ -184,7 +184,7 @@
                     "include-controls": [
                       {
                         "with-ids": [
-                          "BES.2.1.6"
+                          "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6"
                         ]
                       }
                     ]
@@ -199,15 +199,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "1743f782-c978-51fd-acd0-81168bc1727f",
-          "title": "Grundschutz++-resolved_catalog.json @ dc44ea4fb581",
+          "uuid": "6ac44b3c-472f-50ec-9f9f-be5f03591af1",
+          "title": "Grundschutz++-resolved_catalog.json @ 6d4a2b8b9cd9",
           "rlinks": [
             {
-              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
               "hashes": [
                 {
                   "algorithm": "SHA-256",
-                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                  "value": "ae9cdc7ff3aaeb000632148f19631281a60fb6f74c75a75806f8086d69c1f697"
                 }
               ]
             }
@@ -235,14 +235,14 @@
     "modify": {
       "alters": [
         {
-          "control-id": "ARCH.2.2.5",
+          "control-id": "_43badc07-0172-4666-9a72-0c0289b7f540",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ARCH.2.2.5_stm",
+              "by-id": "_43badc07-0172-4666-9a72-0c0289b7f540_smt",
               "parts": [
                 {
-                  "id": "ARCH.2.2.5-m1_custom",
+                  "id": "_43badc07-0172-4666-9a72-0c0289b7f540-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -263,19 +263,19 @@
                   "prose": "OT-Systeme sind direkt mit dem Büronetz verbunden.",
                   "parts": [
                     {
-                      "id": "ARCH.2.2.5-m1_custom_gdn",
+                      "id": "_43badc07-0172-4666-9a72-0c0289b7f540-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Steuerungsanlagen sind für administrative Zwecke aus dem internen Netz erreichbar."
                     },
                     {
-                      "id": "ARCH.2.2.5-m1_custom_asm",
+                      "id": "_43badc07-0172-4666-9a72-0c0289b7f540-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Ping-Test von einem Büro-Arbeitsplatz auf eine speicherprogrammierbare Steuerung."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.2.5-m2_custom",
+                  "id": "_43badc07-0172-4666-9a72-0c0289b7f540-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -296,19 +296,19 @@
                   "prose": "OT-Systeme befinden sich in einem isolierten VLAN.",
                   "parts": [
                     {
-                      "id": "ARCH.2.2.5-m2_custom_gdn",
+                      "id": "_43badc07-0172-4666-9a72-0c0289b7f540-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Logische Trennung der Produktionsanlagen ohne strikte Gateway-Filterung."
                     },
                     {
-                      "id": "ARCH.2.2.5-m2_custom_asm",
+                      "id": "_43badc07-0172-4666-9a72-0c0289b7f540-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Switch-Ports der OT-Komponenten auf korrekte VLAN-ID."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.2.5-m3_custom",
+                  "id": "_43badc07-0172-4666-9a72-0c0289b7f540-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -329,19 +329,19 @@
                   "prose": "Architektur für Netze SOLLTE Verbindungen zwischen OT-Systemen und anderen IT-Systemen einschränken.",
                   "parts": [
                     {
-                      "id": "ARCH.2.2.5-m3_custom_gdn",
+                      "id": "_43badc07-0172-4666-9a72-0c0289b7f540-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz eines Security-Gateways (Industrial Firewall) am Übergang zwischen IT und OT."
                     },
                     {
-                      "id": "ARCH.2.2.5-m3_custom_asm",
+                      "id": "_43badc07-0172-4666-9a72-0c0289b7f540-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Überprüfung der Firewall-Regeln am Übergang IT/OT auf Minimalprinzip."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.2.5-m4_custom",
+                  "id": "_43badc07-0172-4666-9a72-0c0289b7f540-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -362,19 +362,19 @@
                   "prose": "Einrichtung einer DMZ für den Datenaustausch zwischen IT und OT.",
                   "parts": [
                     {
-                      "id": "ARCH.2.2.5-m4_custom_gdn",
+                      "id": "_43badc07-0172-4666-9a72-0c0289b7f540-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Keine direkte Kommunikation möglich; Datenaustausch nur über dedizierte Übergabeserver."
                     },
                     {
-                      "id": "ARCH.2.2.5-m4_custom_asm",
+                      "id": "_43badc07-0172-4666-9a72-0c0289b7f540-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Verifikation, dass kein direkter IP-Traffic zwischen IT und OT geroutet wird."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.2.2.5-m5_custom",
+                  "id": "_43badc07-0172-4666-9a72-0c0289b7f540-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -395,12 +395,12 @@
                   "prose": "Luftspalt (Air Gap) oder unidirektionale Datendioden für OT-Netze.",
                   "parts": [
                     {
-                      "id": "ARCH.2.2.5-m5_custom_gdn",
+                      "id": "_43badc07-0172-4666-9a72-0c0289b7f540-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Physische Trennung oder Einsatz von Hardware, die nur eine Senderichtung erlaubt."
                     },
                     {
-                      "id": "ARCH.2.2.5-m5_custom_asm",
+                      "id": "_43badc07-0172-4666-9a72-0c0289b7f540-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Physische Prüfung der Netzwerkverbindung und Test der Einweg-Kommunikation."
                     }
@@ -422,14 +422,14 @@
           ]
         },
         {
-          "control-id": "ARCH.5.1",
+          "control-id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1",
           "adds": [
             {
               "position": "ending",
-              "by-id": "ARCH.5.1_stm",
+              "by-id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1_smt",
               "parts": [
                 {
-                  "id": "ARCH.5.1-m1_custom",
+                  "id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -450,19 +450,19 @@
                   "prose": "Verbindungen sind zwischen allen internen Systemen standardmäßig erlaubt.",
                   "parts": [
                     {
-                      "id": "ARCH.5.1-m1_custom_gdn",
+                      "id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Flaches Netzwerk ohne nennenswerte interne Firewalling-Maßnahmen."
                     },
                     {
-                      "id": "ARCH.5.1-m1_custom_asm",
+                      "id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Nutzen Sie `nmap` von einem Client, um die Erreichbarkeit kritischer Server-Ports zu prüfen."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.5.1-m2_custom",
+                  "id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -483,19 +483,19 @@
                   "prose": "Einschränkung von Verbindungen durch statische Access Control Lists (ACLs).",
                   "parts": [
                     {
-                      "id": "ARCH.5.1-m2_custom_gdn",
+                      "id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Filterung auf Basis von IP-Adressen und Portnummern an den VLAN-Gateways."
                     },
                     {
-                      "id": "ARCH.5.1-m2_custom_asm",
+                      "id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die ACLs auf den Verteil-Switches mittels `show access-lists`."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.5.1-m3_custom",
+                  "id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -516,19 +516,19 @@
                   "prose": "Architektur für Netze SOLLTE Verbindungen zwischen IT-Systemen einschränken.",
                   "parts": [
                     {
-                      "id": "ARCH.5.1-m3_custom_gdn",
+                      "id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Die Architektur für Netze SOLLTE Verbindungen zwischen IT-Systemen einschränken, um die Ausbreitung von Angriffen zu minimieren."
                     },
                     {
-                      "id": "ARCH.5.1-m3_custom_asm",
+                      "id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Untersuchen Sie das Firewall-Regelwerk auf die Einhaltung des Minimalprinzip-Grundsatzes."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.5.1-m4_custom",
+                  "id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -549,19 +549,19 @@
                   "prose": "Mikrosegmentierung bis auf Ebene einzelner virtueller Maschinen oder Container.",
                   "parts": [
                     {
-                      "id": "ARCH.5.1-m4_custom_gdn",
+                      "id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Application-Aware Firewalls, die Protokolle inhaltlich prüfen."
                     },
                     {
-                      "id": "ARCH.5.1-m4_custom_asm",
+                      "id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die Segmentierungs-Regeln in der Virtualisierungsplattform."
                     }
                   ]
                 },
                 {
-                  "id": "ARCH.5.1-m5_custom",
+                  "id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -582,12 +582,12 @@
                   "prose": "Zero-Trust Architektur mit dynamischer Authentifizierung jeder Verbindung.",
                   "parts": [
                     {
-                      "id": "ARCH.5.1-m5_custom_gdn",
+                      "id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Verbindungen werden nur nach erfolgreicher Identitätsprüfung des Clients und Dienstes erlaubt."
                     },
                     {
-                      "id": "ARCH.5.1-m5_custom_asm",
+                      "id": "_025c298a-7c8d-441d-b9d5-a1422556c6e1-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Validieren Sie die Policy-Engine auf Verweigerung bei fehlendem Identitätsnachweis."
                     }
@@ -609,14 +609,14 @@
           ]
         },
         {
-          "control-id": "BES.2.1.6",
+          "control-id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BES.2.1.6_stm",
+              "by-id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6_smt",
               "parts": [
                 {
-                  "id": "BES.2.1.6-m1_custom",
+                  "id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -637,19 +637,19 @@
                   "prose": "Der Bedarf an Support- und Wartungsverträgen wird bei der Beschaffung nur vereinzelt und informell berücksichtigt.",
                   "parts": [
                     {
-                      "id": "BES.2.1.6-m1_custom_gdn",
+                      "id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Bei der Beschaffung von Maschinen wird der Bedarf an Support- und Wartungsverträgen nur ad-hoc und ohne Bezug zum Schutzbedarf geprüft."
                     },
                     {
-                      "id": "BES.2.1.6-m1_custom_asm",
+                      "id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie stichprobenartig, ob bei der Beschaffung von Maschinen überhaupt Support- oder Wartungsverträge berücksichtigt wurden."
                     }
                   ]
                 },
                 {
-                  "id": "BES.2.1.6-m2_custom",
+                  "id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -670,19 +670,19 @@
                   "prose": "Das Beschaffungsmanagement dokumentiert den Bedarf an Wartungsverträgen pauschal ohne exakte Ausrichtung am Schutzbedarf.",
                   "parts": [
                     {
-                      "id": "BES.2.1.6-m2_custom_gdn",
+                      "id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Für kritische Maschinen werden grundsätzlich Standard-Wartungsverträge abgeschlossen, jedoch ohne formale Ableitung aus dem Verfügbarkeits-Schutzbedarf."
                     },
                     {
-                      "id": "BES.2.1.6-m2_custom_asm",
+                      "id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie Beschaffungsdokumente darauf, ob Standard-Wartungsverträge abgeschlossen wurden, auch wenn die Schutzbedarfsanalyse fehlt."
                     }
                   ]
                 },
                 {
-                  "id": "BES.2.1.6-m3_custom",
+                  "id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -703,19 +703,19 @@
                   "prose": "Beschaffungsmanagement für IT-Produkte SOLLTE den Bedarf an Support- und Wartungsverträgen basierend auf dem Schutzbedarf für Verfügbarkeit dokumentieren.",
                   "parts": [
                     {
-                      "id": "BES.2.1.6-m3_custom_gdn",
+                      "id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Leiten Sie die Anforderungen an Reaktionszeiten und Ersatzteilverfügbarkeit in Wartungsverträgen direkt aus dem festgestellten Schutzbedarf für die Verfügbarkeit der Maschine ab."
                     },
                     {
-                      "id": "BES.2.1.6-m3_custom_asm",
+                      "id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie im Vertragsmanagement (z. B. per Datenbankabfrage), ob für alle IT-Produkte die Supportverträge dokumentiert und mit dem Verfügbarkeits-Schutzbedarf verknüpft sind."
                     }
                   ]
                 },
                 {
-                  "id": "BES.2.1.6-m4_custom",
+                  "id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -736,19 +736,19 @@
                   "prose": "Der Bedarf sowie spezifische SLAs für Support- und Wartungsverträge werden im Beschaffungsprozess zwingend und teilautomatisiert aus dem Schutzbedarf abgeleitet.",
                   "parts": [
                     {
-                      "id": "BES.2.1.6-m4_custom_gdn",
+                      "id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Integrieren Sie die Schutzbedarfsfeststellung in den Beschaffungs-Workflow, sodass passende SLA-Anforderungen für Wartungsverträge automatisch vorgeschlagen und überwacht werden."
                     },
                     {
-                      "id": "BES.2.1.6-m4_custom_asm",
+                      "id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie automatisiert per Skript über die API des Asset-Managements, ob für alle Assets mit hohem Verfügbarkeitsbedarf gültige SLA-Parameter hinterlegt sind."
                     }
                   ]
                 },
                 {
-                  "id": "BES.2.1.6-m5_custom",
+                  "id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -769,12 +769,12 @@
                   "prose": "Das Beschaffungsmanagement nutzt eine vollautomatisierte Integration von ISMS und CMDB, um Supportverträge kontinuierlich und dynamisch an den Schutzbedarf anzupassen.",
                   "parts": [
                     {
-                      "id": "BES.2.1.6-m5_custom_gdn",
+                      "id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Verknüpfen Sie das ISMS, CMDB und Vertragsmanagement über APIs, um bei Schutzbedarfsänderungen von Maschinen automatisch Vertragsanpassungen für Support und Wartung anzustoßen."
                     },
                     {
-                      "id": "BES.2.1.6-m5_custom_asm",
+                      "id": "_0cdd35ea-188d-4731-99e3-27b5dbe8eca6-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie per API-Abfrage im GRC-System, ob Abweichungen zwischen aktuellem Asset-Schutzbedarf und hinterlegten Vertrags-SLAs vollautomatisch erkannt und gemeldet werden."
                     }
@@ -796,14 +796,14 @@
           ]
         },
         {
-          "control-id": "BES.5.5",
+          "control-id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8",
           "adds": [
             {
               "position": "ending",
-              "by-id": "BES.5.5_stm",
+              "by-id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8_smt",
               "parts": [
                 {
-                  "id": "BES.5.5-m1_custom",
+                  "id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -824,19 +824,19 @@
                   "prose": "Allgemeine Vertraulichkeitsvereinbarung (NDA) liegt vor.",
                   "parts": [
                     {
-                      "id": "BES.5.5-m1_custom_gdn",
+                      "id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Spezifische Nutzungsregeln für Cloud-Assets fehlen."
                     },
                     {
-                      "id": "BES.5.5-m1_custom_asm",
+                      "id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung des unterzeichneten NDAs."
                     }
                   ]
                 },
                 {
-                  "id": "BES.5.5-m2_custom",
+                  "id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -857,19 +857,19 @@
                   "prose": "Nutzungsverbote für kommerzielle Zwecke sind definiert.",
                   "parts": [
                     {
-                      "id": "BES.5.5-m2_custom_gdn",
+                      "id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Anbieter darf Daten nicht für eigenes Training/Marketing nutzen."
                     },
                     {
-                      "id": "BES.5.5-m2_custom_asm",
+                      "id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Sichtung der 'Acceptable Use Policy' im Vertrag."
                     }
                   ]
                 },
                 {
-                  "id": "BES.5.5-m3_custom",
+                  "id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -890,19 +890,19 @@
                   "prose": "Beschaffungsmanagement für Dienstleistungen SOLLTE Regelungen zur Nutzung der Daten und damit verbundenen Assets vereinbaren.",
                   "parts": [
                     {
-                      "id": "BES.5.5-m3_custom_gdn",
+                      "id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Detaillierte Festlegung der Nutzungsbefugnisse und Grenzen."
                     },
                     {
-                      "id": "BES.5.5-m3_custom_asm",
+                      "id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Abgleich der Nutzungsregeln mit der Datenklassifizierung."
                     }
                   ]
                 },
                 {
-                  "id": "BES.5.5-m4_custom",
+                  "id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -923,19 +923,19 @@
                   "prose": "Granulare Zugriffsregeln für Personal des Anbieters.",
                   "parts": [
                     {
-                      "id": "BES.5.5-m4_custom_gdn",
+                      "id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Festlegung, welche Rollen beim Anbieter Zugriff haben dürfen."
                     },
                     {
-                      "id": "BES.5.5-m4_custom_asm",
+                      "id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfung der Rollendefinitionen in den Vertragsanhängen."
                     }
                   ]
                 },
                 {
-                  "id": "BES.5.5-m5_custom",
+                  "id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -956,12 +956,12 @@
                   "prose": "Technisch erzwungene Datenverwendungseinschränkungen.",
                   "parts": [
                     {
-                      "id": "BES.5.5-m5_custom_gdn",
+                      "id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Einsatz von Confidential Computing zur Isolation der Daten."
                     },
                     {
-                      "id": "BES.5.5-m5_custom_asm",
+                      "id": "_cc1f6483-3c4d-4258-8f4c-f1d4dbff69c8-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Verifikation der Enclave-Konfiguration in den Systemlogs."
                     }
@@ -983,14 +983,14 @@
           ]
         },
         {
-          "control-id": "KONF.4.4",
+          "control-id": "_2e782e35-d708-49c3-b022-76616ae204be",
           "adds": [
             {
               "position": "ending",
-              "by-id": "KONF.4.4_stm",
+              "by-id": "_2e782e35-d708-49c3-b022-76616ae204be_smt",
               "parts": [
                 {
-                  "id": "KONF.4.4-m1_custom",
+                  "id": "_2e782e35-d708-49c3-b022-76616ae204be-m1_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1011,19 +1011,19 @@
                   "prose": "Fernwartung ist ad-hoc und ohne Kopplung an ein zentrales IAM-System aktiviert.",
                   "parts": [
                     {
-                      "id": "KONF.4.4-m1_custom_gdn",
+                      "id": "_2e782e35-d708-49c3-b022-76616ae204be-m1_custom_gdn",
                       "name": "guidance",
                       "prose": "Nutzen Sie grundlegende Zugriffskontrollen wie IP-Filterung für Fernwartungszugänge."
                     },
                     {
-                      "id": "KONF.4.4-m1_custom_asm",
+                      "id": "_2e782e35-d708-49c3-b022-76616ae204be-m1_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie offene Ports mit `ss -tulpn` und dokumentieren Sie aktive Fernwartungssitzungen."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.4.4-m2_custom",
+                  "id": "_2e782e35-d708-49c3-b022-76616ae204be-m2_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1044,19 +1044,19 @@
                   "prose": "Fernwartungsfunktionen sind manuell auf notwendige Dienste und Benutzer eingeschränkt.",
                   "parts": [
                     {
-                      "id": "KONF.4.4-m2_custom_gdn",
+                      "id": "_2e782e35-d708-49c3-b022-76616ae204be-m2_custom_gdn",
                       "name": "guidance",
                       "prose": "Deaktivieren Sie nicht benötigte Fernwartungsprotokolle in der Systemkonfiguration."
                     },
                     {
-                      "id": "KONF.4.4-m2_custom_asm",
+                      "id": "_2e782e35-d708-49c3-b022-76616ae204be-m2_custom_asm",
                       "name": "assessment",
                       "prose": "Kontrollieren Sie die Konfigurationsdateien (z.B. /etc/ssh/sshd_config) auf erlaubte Benutzer."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.4.4-m3_custom",
+                  "id": "_2e782e35-d708-49c3-b022-76616ae204be-m3_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1077,19 +1077,19 @@
                   "prose": "Konfiguration für IT-Systeme SOLLTE Fernwartungsfunktionen im Einklang mit den zugehörigen Anforderungen zum Identitäts- und Berechtigungsmanagement einschränken.",
                   "parts": [
                     {
-                      "id": "KONF.4.4-m3_custom_gdn",
+                      "id": "_2e782e35-d708-49c3-b022-76616ae204be-m3_custom_gdn",
                       "name": "guidance",
                       "prose": "Setzen Sie die im IAM definierten Rollen und Richtlinien für jeden Fernwartungszugriff technisch um."
                     },
                     {
-                      "id": "KONF.4.4-m3_custom_asm",
+                      "id": "_2e782e35-d708-49c3-b022-76616ae204be-m3_custom_asm",
                       "name": "assessment",
                       "prose": "Gleichen Sie die aktiven Berechtigungen der Fernwartungstools mit der IAM-Datenbank ab."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.4.4-m4_custom",
+                  "id": "_2e782e35-d708-49c3-b022-76616ae204be-m4_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1110,19 +1110,19 @@
                   "prose": "Fernwartung wird zentral gesteuert und jeder Zugriff wird proaktiv überwacht und protokolliert.",
                   "parts": [
                     {
-                      "id": "KONF.4.4-m4_custom_gdn",
+                      "id": "_2e782e35-d708-49c3-b022-76616ae204be-m4_custom_gdn",
                       "name": "guidance",
                       "prose": "Implementieren Sie ein Gateway für Fernwartung, das dedizierte Sitzungsschlüssel erzwingt."
                     },
                     {
-                      "id": "KONF.4.4-m4_custom_asm",
+                      "id": "_2e782e35-d708-49c3-b022-76616ae204be-m4_custom_asm",
                       "name": "assessment",
                       "prose": "Auditieren Sie die Logs des Fernwartungs-Gateways auf unautorisierte Zugriffsversuche."
                     }
                   ]
                 },
                 {
-                  "id": "KONF.4.4-m5_custom",
+                  "id": "_2e782e35-d708-49c3-b022-76616ae204be-m5_custom",
                   "name": "statement",
                   "props": [
                     {
@@ -1143,12 +1143,12 @@
                   "prose": "Fernwartung erfolgt über Just-in-Time (JIT) Zugriff mit automatisierter Sitzungsaufzeichnung.",
                   "parts": [
                     {
-                      "id": "KONF.4.4-m5_custom_gdn",
+                      "id": "_2e782e35-d708-49c3-b022-76616ae204be-m5_custom_gdn",
                       "name": "guidance",
                       "prose": "Automatisieren Sie die Zugriffserteilung basierend auf genehmigten Tickets und Zeitfenstern."
                     },
                     {
-                      "id": "KONF.4.4-m5_custom_asm",
+                      "id": "_2e782e35-d708-49c3-b022-76616ae204be-m5_custom_asm",
                       "name": "assessment",
                       "prose": "Prüfen Sie die automatisierte Sitzungsbeendigung und die Integrität der Video-Audit-Logs."
                     }
