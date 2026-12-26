@@ -4098,6 +4098,260 @@ test('#32 ERRATA E-009 / Issue #67: Tailoring-Parameter inline, KI-Zwischenstand
   expect(pageErrors).toEqual([]);
 });
 
+test('#33 SdT 6d4a2b8 UUID-IDs + label-Prop: alle Werkzeuge zeigen lesbare Control-Labels statt Roh-UUIDs', async ({ page }) => {
+  await blockExternal(page);
+  const pageErrors = [];
+  page.on('pageerror', e => pageErrors.push(String(e)));
+
+  const UUID_ID = '_80351189-6ffc-495e-a995-6219b9704724';
+  const ALT_UUID = '80351189-6ffc-495e-a995-6219b9704724';
+  const UUID_ID2 = '_90451189-6ffc-495e-a995-6219b9704725';
+  const COMP_UUID = 'aaaaaaaa-1111-4222-8333-bbbbbbbbbbbb';
+  const sdt6d4Catalog = {
+    catalog: {
+      uuid: '1743f782-c978-51fd-acd0-81168bc1727f',
+      metadata: { title: 'BSI GS++ (6d4a2b8)', version: '2026-12-18', 'last-modified': '2026-12-18T00:00:00Z', 'oscal-version': '1.2.4' },
+      groups: [{
+        id: '_11111111-2222-4333-8444-555555555555',
+        title: 'Governance & Compliance',
+        props: [{ name: 'label', value: 'GC' }],
+        groups: [{
+          id: '_22222222-3333-4444-8555-666666666666',
+          title: 'ISMS-Leitlinie',
+          props: [{ name: 'label', value: 'GC.1' }],
+          controls: [
+            {
+              id: UUID_ID,
+              title: 'Aufbau eines ISMS',
+              props: [
+                { name: 'label', value: 'GC.1.1' },
+                { name: 'alt-identifier', value: ALT_UUID },
+                { name: 'sec_level', value: 'normal-SdT' },
+                { name: 'effort_level', value: '2' },
+              ],
+              parts: [{
+                id: `${UUID_ID}_smt`,
+                name: 'statement',
+                props: [{ name: 'modal_verb', value: 'MUSS' }],
+                prose: 'Die Institution MUSS ein ISMS aufbauen.',
+              }],
+            },
+            {
+              id: UUID_ID2,
+              title: 'Rollen dokumentieren',
+              props: [
+                { name: 'label', value: 'GC.1.2' },
+                { name: 'alt-identifier', value: '90451189-6ffc-495e-a995-6219b9704725' },
+                { name: 'sec_level', value: 'normal-SdT' },
+                { name: 'effort_level', value: '1' },
+              ],
+              parts: [{
+                id: `${UUID_ID2}_smt`,
+                name: 'statement',
+                props: [{ name: 'modal_verb', value: 'SOLLTE' }],
+                prose: 'Die Institution SOLLTE Rollen dokumentieren.',
+              }],
+            },
+          ],
+        }],
+      }],
+    },
+  };
+
+  // 1. GSpp-Viewer: Katalog aus Set laden -> Karte zeigt GC.1.1, Gruppen zeigen GC / GC.1, Modal-Titel zeigt GC.1.1
+  await page.goto('/GSpp-Viewer.html');
+  await page.evaluate(async ({ cat }) => {
+    gppArtefacts.setActiveSet('sdt-6d4-labels');
+    await gppArtefacts.save({
+      stage: 'author', kind: 'catalog', tool: 'import',
+      title: 'BSI GS++ 6d4a2b8', filename: 'sdt-6d4-catalog.json', data: cat,
+    });
+  }, { cat: sdt6d4Catalog });
+  await expect(page.locator('#setCatalogSelect')).toContainText('BSI GS++ 6d4a2b8');
+  await page.selectOption('#setCatalogSelect', { label: 'BSI GS++ 6d4a2b8 — sdt-6d4-catalog.json' });
+  await page.locator('#loadSetCatalogBtn').click();
+  await expect(page.locator('.control-card')).toHaveCount(2);
+  const viewerCheck = await page.evaluate(({ uuidId }) => {
+    const card = document.getElementById(uuidId);
+    const badgeText = card?.querySelector('.badge-id')?.textContent?.trim() || '';
+    const groupIds = [...document.querySelectorAll('.group-id')].map(el => el.textContent.trim());
+    openModalById(uuidId);
+    const modalTitle = document.getElementById('modalTitle')?.textContent || '';
+    const navResolved = viewerCtlIndex.resolveId('GC.1.1');
+    return { hasCard: Boolean(card), badgeText, groupIds, modalTitle, navResolved };
+  }, { uuidId: UUID_ID });
+
+  expect(viewerCheck.hasCard).toBe(true);
+  expect(viewerCheck.badgeText).toBe('GC.1.1');
+  expect(viewerCheck.groupIds).toEqual(['GC', 'GC.1']);
+  expect(viewerCheck.modalTitle).toContain('GC.1.1');
+  expect(viewerCheck.navResolved).toBe(UUID_ID);
+
+  // 2. SSP anlegen, das auf UUID_ID verweist, mit eingebettetem 6d4a2b8-Katalog in back-matter -> ssp_ausfuellen.html pruefen
+  const sspCheck = await page.evaluate(async ({ cat, uuidId, compUuid }) => {
+    const catB64 = btoa(unescape(encodeURIComponent(JSON.stringify(cat))));
+    const sspDoc = {
+      'system-security-plan': {
+        uuid: '33333333-4444-4555-8666-777777777777',
+        metadata: { title: 'SSP 6d4a2b8 Test', version: '1.0', 'last-modified': '2026-12-18T00:00:00Z', 'oscal-version': '1.2.4' },
+        'import-profile': { href: '#prof' },
+        'system-characteristics': {
+          'system-ids': [{ 'identifier-type': 'https://ietf.org/rfc/rfc4122', id: '44444444-5555-4666-8777-888888888888' }],
+          'system-name': 'Test-Verbund 6d4', description: 'Test',
+          'system-information': { 'information-types': [{ uuid: '55555555-6666-4777-8888-999999999999', title: 'Info', description: 'Desc', 'confidentiality-impact': { base: 'normal' }, 'integrity-impact': { base: 'normal' }, 'availability-impact': { base: 'normal' } }] },
+          'security-impact-level': { 'security-objective-confidentiality': 'normal', 'security-objective-integrity': 'normal', 'security-objective-availability': 'normal' },
+          status: { state: 'operational' },
+          'authorization-boundary': { description: 'Grenze' },
+        },
+        'system-implementation': {
+          components: [{ uuid: compUuid, type: 'this-system', title: 'Kern-System', description: 'Root', status: { state: 'operational' } }],
+        },
+        'control-implementation': {
+          description: 'Impl',
+          'implemented-requirements': [{
+            uuid: '66666666-7777-4888-8999-aaaaaaaaaaaa',
+            'control-id': uuidId,
+            'by-components': [{
+              uuid: '77777777-8888-4999-8aaa-bbbbbbbbbbbb',
+              'component-uuid': compUuid,
+              description: 'In Umsetzung',
+              'implementation-status': { state: 'partial' },
+            }],
+          }],
+        },
+        'back-matter': {
+          resources: [{
+            uuid: '88888888-9999-4aaa-8bbb-cccccccccccc',
+            title: 'BSI GS++ 6d4a2b8',
+            base64: { 'media-type': 'application/json', value: catB64 },
+          }],
+        },
+      },
+    };
+    await gppArtefacts.save({
+      stage: 'model', kind: 'ssp', tool: 'ssp_generator',
+      title: 'SSP 6d4a2b8 Test', filename: 'ssp_6d4.json', data: sspDoc,
+    });
+    return true;
+  }, { cat: sdt6d4Catalog, uuidId: UUID_ID, compUuid: COMP_UUID });
+  expect(sspCheck).toBe(true);
+
+  await page.goto('/ssp_ausfuellen.html');
+  await page.waitForFunction(() => window.__sspBootReady);
+  await page.evaluate(() => window.__sspBootReady);
+  const editorCheck = await page.evaluate(({ uuidId }) => {
+    const implArea = document.getElementById('impl-area');
+    const entry = implArea?.querySelector(`.ctrl-entry[data-cid="${CSS.escape(uuidId)}"]`);
+    const entryText = entry?.textContent || '';
+    const hasLabelFilter = Boolean(document.querySelector('#sb-filters select[data-filter="label"]'));
+    const hasRedundantLabelBadge = Array.from(entry?.querySelectorAll('span') || []).some(s => /^label:/i.test(s.textContent.trim()));
+    return {
+      foundEntry: Boolean(entry),
+      showsReadableLabel: entryText.includes('GC.1.1'),
+      leaksRawUuid: entryText.includes(uuidId),
+      hasLabelFilter,
+      hasRedundantLabelBadge,
+      resolvedViaLabel: ctlId('GC.1.1'),
+    };
+  }, { uuidId: UUID_ID });
+
+  expect(editorCheck.foundEntry).toBe(true);
+  expect(editorCheck.showsReadableLabel).toBe(true);
+  expect(editorCheck.leaksRawUuid).toBe(false);
+  expect(editorCheck.hasLabelFilter).toBe(false);
+  expect(editorCheck.hasRedundantLabelBadge).toBe(false);
+  expect(editorCheck.resolvedViaLabel).toBe(UUID_ID);
+
+  // 3. pruefung_ap_ar.html: zeigt GC.1.1, erzeugt AR mit kanonischer target-id = UUID_ID und lesbarem Titel GC.1.1
+  await page.goto('/pruefung_ap_ar.html');
+  await page.waitForFunction((uid) => typeof S !== 'undefined' && S.allCids.has(uid), UUID_ID);
+  const arCheck = await page.evaluate(async ({ cat, uuidId, compUuid }) => {
+    indexAssessmentCatalogObj(cat.catalog, true);
+    renderControls();
+    const row = document.querySelector(`.ctrl-row[data-cid="${CSS.escape(uuidId)}"]`);
+    const rowText = row?.textContent || '';
+    window.setF(uuidId, compUuid, 'status', 'not-satisfied');
+    window.setF(uuidId, compUuid, 'remarks', 'ISMS-Leitlinie fehlt noch');
+    const built = buildAR();
+    await gppArtefacts.save({
+      stage: 'assess', kind: 'ar', tool: 'pruefung_ap_ar',
+      title: 'AR 6d4a2b8', filename: 'ar_6d4.json', data: built.doc,
+    });
+    const f0 = built.doc['assessment-results'].results[0].findings[0];
+    return {
+      rowShowsLabel: rowText.includes('GC.1.1'),
+      rowLeaksUuid: rowText.includes(uuidId),
+      resolvedByLabel: catId('GC.1.1'),
+      findingTargetId: f0.target['target-id'],
+      findingTitle: f0.title,
+    };
+  }, { cat: sdt6d4Catalog, uuidId: UUID_ID, compUuid: COMP_UUID });
+
+  expect(arCheck.rowShowsLabel).toBe(true);
+  expect(arCheck.rowLeaksUuid).toBe(false);
+  expect(arCheck.resolvedByLabel).toBe(UUID_ID);
+  expect(arCheck.findingTargetId).toBe(UUID_ID);
+  expect(arCheck.findingTitle).toContain('GC.1.1');
+  expect(arCheck.findingTitle).not.toContain(UUID_ID);
+
+  // 4. abarbeiten_POAM_generator.html: importiert AR-Befund -> Item-Titel & buildPOAM() nutzen GC.1.1, OSCAL control-id bleibt UUID_ID
+  await page.goto('/abarbeiten_POAM_generator.html');
+  await page.waitForFunction((uid) => typeof P !== 'undefined' && P.items.some(it => it.controlId === uid), UUID_ID);
+  const poamCheck = await page.evaluate(({ uuidId }) => {
+    const it = P.items.find(x => x.controlId === uuidId);
+    const built = buildPOAM();
+    const pi = built.doc['plan-of-action-and-milestones']['poam-items'][0];
+    return {
+      itemControlId: it?.controlId || '',
+      itemTitle: it?.title || '',
+      poamItemTitle: pi?.title || '',
+      poamRelatedControlId: pi?.['related-findings']?.[0]?.['finding-uuid'] ? it.controlId : '',
+    };
+  }, { uuidId: UUID_ID });
+
+  expect(poamCheck.itemControlId).toBe(UUID_ID);
+  expect(poamCheck.itemTitle).toContain('GC.1.1');
+  expect(poamCheck.itemTitle).not.toContain(UUID_ID);
+  expect(poamCheck.poamItemTitle).toContain('GC.1.1');
+  expect(poamCheck.poamItemTitle).not.toContain(UUID_ID);
+
+  // 5. gpp-agent.js: /stats GC und trace_control('GC.1.1') nutzen lesbare Labels statt Roh-UUIDs
+  await page.goto('/index.html');
+  await page.waitForFunction(() => !!window.gppAgent);
+  const agentCheck = await page.evaluate(async ({ cat, uuidId }) => {
+    gppAgent.catalogIndex.loadFromObject(cat, { commit: '6d4a2b8', sha256: 'x', pinned: true });
+    const trace = await gppAgent.tools.find(t => t.name === 'trace_control').execute({ control_id: 'GC.1.1' });
+    const ov = gppAgent.catalogIndex.resolveControl('GC.1.1');
+    const getCtl = await gppAgent.tools.find(t => t.name === 'get_control').execute({ control_id: 'GC.1.1' });
+    document.getElementById('btn-agent').click();
+    document.getElementById('gpp-agent-input').value = '/stats GC';
+    document.getElementById('gpp-agent-send').click();
+    await new Promise(r => setTimeout(r, 250));
+    const chatText = document.getElementById('gpp-agent-log')?.textContent || '';
+    return {
+      resolvedId: ov?.id,
+      resolvedLabel: ov?.label,
+      traceId: trace.data.source.id,
+      traceLabel: trace.data.source.label,
+      traceGaps: trace.data.gaps.map(g => g.message),
+      getCtlLabel: getCtl.control.label,
+      chatShowsLabel: chatText.includes('GC.1.1'),
+      chatLeaksUuid: chatText.includes(uuidId),
+    };
+  }, { cat: sdt6d4Catalog, uuidId: UUID_ID });
+
+  expect(agentCheck.resolvedId).toBe(UUID_ID);
+  expect(agentCheck.resolvedLabel).toBe('GC.1.1');
+  expect(agentCheck.traceId).toBe(UUID_ID);
+  expect(agentCheck.traceLabel).toBe('GC.1.1');
+  expect(agentCheck.traceGaps.every(m => !m.includes(UUID_ID))).toBe(true);
+  expect(agentCheck.getCtlLabel).toBe('GC.1.1');
+  expect(agentCheck.chatShowsLabel).toBe(true);
+  expect(agentCheck.chatLeaksUuid).toBe(false);
+  expect(pageErrors).toEqual([]);
+});
+
+
 
 
 

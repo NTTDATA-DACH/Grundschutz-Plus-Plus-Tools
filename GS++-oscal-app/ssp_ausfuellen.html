@@ -2037,6 +2037,15 @@ Controls (ID · Titel · Anforderung · Stufen):
 
     /* Lesbare Kennung eines Controls (SdT ab 6d4a2b8: id = _<uuid>, Label in prop "label"). */
     function ctlLabel(cid) { const cc = catalogControlMap.get(cid); return cc ? gppControlLabel(cc) : cid; }
+    function ctlId(ref) {
+        if (!ref) return '';
+        if (catalogControlMap.has(ref)) return ref;
+        const low = String(ref).trim().toLowerCase();
+        for (const [id, cc] of catalogControlMap.entries()) {
+            if (id.toLowerCase() === low || gppControlLabel(cc).toLowerCase() === low) return id;
+        }
+        return ref;
+    }
 
     function processCatalogData(c) {
         function scan(items) {
@@ -2166,7 +2175,7 @@ Controls (ID · Titel · Anforderung · Stufen):
            ein kaputter Filter. */
         const propText = values.map(([, v]) => v).join(' ');
         return {
-            haystack: `${cid} ${cc?.title || ''} ${prose} ${component.title || ''} ${component.description || ''} ${propText}`.toLowerCase(),
+            haystack: `${cid} ${ctlLabel(cid)} ${cc?.title || ''} ${prose} ${component.title || ''} ${component.description || ''} ${propText}`.toLowerCase(),
             values
         };
     }
@@ -2422,7 +2431,8 @@ Controls (ID · Titel · Anforderung · Stufen):
                 try { compHtml += renderControlEntry(cid, c, sMap.get(cid), dMap.get(cid), pMap); }
                 catch(renderErr) {
                     console.warn('Render-Fehler bei Control', cid, renderErr);
-                    compHtml += `<div class="ctrl-entry border border-red-700 bg-red-900/20 rounded-lg p-3" data-cid="${cid}" data-comp="${c.uuid}" data-filter="|status:open|" data-search="${cid.toLowerCase()}"><p class="text-red-400 text-xs">◬ Render-Fehler bei <strong>${cid}</strong>: ${renderErr.message}</p></div>`;
+                    const lbl = ctlLabel(cid);
+                    compHtml += `<div class="ctrl-entry border border-red-700 bg-red-900/20 rounded-lg p-3" data-cid="${implEsc(cid)}" data-comp="${c.uuid}" data-filter="|status:open|" data-search="${implEsc((cid + ' ' + lbl).toLowerCase())}"><p class="text-red-400 text-xs">◬ Render-Fehler bei <strong>${implEsc(lbl)}</strong>: ${implEsc(renderErr.message)}</p></div>`;
                 }
             });
             else compHtml += `<p class="text-xs text-slate-500">Keine spezifischen Controls zugewiesen.</p>`;
@@ -2457,7 +2467,7 @@ Controls (ID · Titel · Anforderung · Stufen):
         let fHtml = `<input type="text" id="global-search" value="${implEsc(implementationView.term)}" class="inp text-[10px] w-full mb-2 font-mono" placeholder="Suche (Text/ID)..." oninput="applyFilters(true)">`;
         Object.keys(filterOpts).sort().forEach(k => {
             const kl = k.toLowerCase();
-            if(kl === 'alt-identifier') return;
+            if(kl === 'alt-identifier' || kl === 'label') return;
             const label = configMap[kl] || getPropConfig(kl).label || kl.toUpperCase();
             fHtml += `<select data-filter="${kl}" class="flt-sel inp text-[10px] w-full mb-1.5" onchange="applyFilters()">
                 <option value="">${label}: Alle</option>
@@ -2505,6 +2515,7 @@ Controls (ID · Titel · Anforderung · Stufen):
             catProps.forEach(p => {
                 if (!p) return;
                 const pName = p.name || ''; const pVal = p.value || '';
+                if (pName.toLowerCase() === 'label') return;
                 const conf = getPropConfig(pName);
                 // Schutzziel-Wert 0 = wirkt nicht auf dieses Schutzziel -> Badge unterdrücken
                 if (conf.schutzziel && pVal === '0') return;
@@ -2695,25 +2706,25 @@ Controls (ID · Titel · Anforderung · Stufen):
     window.triggerAI = async (rk, cid, type, forceRefresh = false) => {
         const out = document.getElementById(`ai-out-${rk}`);
         const loader = document.getElementById(`loader-${rk}`);
+        const lbl = ctlLabel(cid);
         out.classList.remove('hidden');
 
         if (!forceRefresh && aiCache[cid] && aiCache[cid][type]) {
-            L.debug(`${cid} · ${type}: aus dem lokalen KI-Cache bedient (kein API-Call).`);
+            L.debug(`${lbl} · ${type}: aus dem lokalen KI-Cache bedient (kein API-Call).`);
             out.innerHTML = gppRenderMarkdown(aiCache[cid][type]) + `<button onclick="triggerAI('${rk}','${cid}','${type}',true)" class="text-[9px] text-violet-400 hover:text-white mt-2 font-bold uppercase block text-right w-full">⋯ Neu generieren</button>`;
             return;
         }
 
-        if (!gppCfg.ready()) { L.warn(`${cid} · ${type}: kein API-Key für das Backend konfiguriert — Abbruch.`); return alert("Bitte erst Backend, Modell und API-Key in config.html hinterlegen."); }
+        if (!gppCfg.ready()) { L.warn(`${lbl} · ${type}: kein API-Key für das Backend konfiguriert — Abbruch.`); return alert("Bitte erst Backend, Modell und API-Key in config.html hinterlegen."); }
 
         loader.style.display = 'block';
         out.innerHTML = '<span class="text-slate-400 text-xs italic">KI analysiert …</span>';
 
         const cc = catalogControlMap.get(cid);
-        const title = cc?.title || cid;
+        const title = cc?.title || lbl;
         const prose = cc?.parts?.find(p => p && p.name==='statement')?.prose || '';
         const guidance = cc?.parts?.find(p => p && p.name==='guidance')?.prose || '';
 
-        const lbl = ctlLabel(cid);
         const prefix = lbl.substring(0, lbl.lastIndexOf('.') + 1);
         let relatedControlsText = "";
 
@@ -2728,7 +2739,7 @@ Controls (ID · Titel · Anforderung · Stufen):
             });
 
             if (siblings.length > 0) {
-                L.debug(`${cid}: ${Math.min(siblings.length, 10)} Nachbar-Control(s) zur Abgrenzung angehängt (von ${siblings.length} im Modul, deterministisch aus dem Katalog).`);
+                L.debug(`${lbl}: ${Math.min(siblings.length, 10)} Nachbar-Control(s) zur Abgrenzung angehängt (von ${siblings.length} im Modul, deterministisch aus dem Katalog).`);
                 relatedControlsText = `\n\nBeachte zur inhaltlichen Abgrenzung, dass es im selben Modul auch noch diese ähnlichen Controls gibt. Diese sind HIER NICHT THEMA! Bitte stelle sicher, dass sich deine Antwort inhaltlich nicht mit ihnen überschneidet:\n${siblings.slice(0, 10).join('\n')}`;
             }
         }
@@ -2746,14 +2757,14 @@ Controls (ID · Titel · Anforderung · Stufen):
 
         const tAi = performance.now();
         try {
-            const txt = await callAI(prompt, system, `${cid} · ${promptKind}`);
+            const txt = await callAI(prompt, system, `${lbl} · ${promptKind}`);
             if(!aiCache[cid]) aiCache[cid] = {};
             aiCache[cid][type] = txt;
             autoSave();
-            L.ok(`${cid} · ${promptKind} fertig — ${(txt.length / 1024).toFixed(1)} kB in ${Math.round(performance.now() - tAi)}ms (inkl. Retries), im Cache abgelegt.`);
+            L.ok(`${lbl} · ${promptKind} fertig — ${(txt.length / 1024).toFixed(1)} kB in ${Math.round(performance.now() - tAi)}ms (inkl. Retries), im Cache abgelegt.`);
             out.innerHTML = gppRenderMarkdown(txt) + `<button onclick="triggerAI('${rk}','${cid}','${type}',true)" class="text-[9px] text-violet-400 hover:text-white mt-2 font-bold uppercase block text-right w-full">⋯ Neu generieren</button>`;
         } catch(e) {
-            L.err(`${cid} · ${promptKind}: ${truncErr(e.message)}`);
+            L.err(`${lbl} · ${promptKind}: ${truncErr(e.message)}`);
             out.innerHTML = `<span class="text-red-400 text-xs">Fehler: ${gppEscapeHtml(truncErr(e.message))}</span>`;
         }
         finally { loader.style.display = 'none'; }
@@ -3354,20 +3365,26 @@ Controls (ID · Titel · Anforderung · Stufen):
                 if (!z.some(c => String(c ?? '').trim())) continue;        // Leerzeile
                 gelesen++;
                 const nr = i + 1;                                          // Zeilennummer wie in Excel
-                const cid = zell(z, 'cid');
-                if (!cid) { probleme.push(`Zeile ${nr}: ohne Control-ID.`); continue; }
+                const rawCid = zell(z, 'cid');
+                if (!rawCid) { probleme.push(`Zeile ${nr}: ohne Control-ID.`); continue; }
+                let cid = rawCid;
 
                 let uuid = zell(z, 'uuid');
                 if (!uuid) {
                     const t = zell(z, 'komp').toLowerCase();
                     uuid = (t && nachTitel.get(t)) || (comps.length === 1 ? comps[0].uuid : '');
-                    if (!uuid) { probleme.push(`Zeile ${nr} (${cid}): Komponente nicht bestimmbar — Spalte "Komponenten-UUID" fehlt oder ist leer.`); continue; }
+                    if (!uuid) { probleme.push(`Zeile ${nr} (${ctlLabel(rawCid)}): Komponente nicht bestimmbar — Spalte "Komponenten-UUID" fehlt oder ist leer.`); continue; }
                 }
                 const modell = modelle.get(uuid);
-                if (!modell) { probleme.push(`Zeile ${nr} (${cid}): Komponente ${uuid} gibt es in diesem SSP nicht.`); continue; }
-                if (!modell.ids.has(cid)) { probleme.push(`Zeile ${nr}: Control ${cid} gehört nicht zu „${modell.comp.title || uuid}".`); continue; }
+                if (!modell) { probleme.push(`Zeile ${nr} (${ctlLabel(rawCid)}): Komponente ${uuid} gibt es in diesem SSP nicht.`); continue; }
+                if (!modell.ids.has(cid)) {
+                    const resolved = ctlId(rawCid);
+                    if (resolved && modell.ids.has(resolved)) cid = resolved;
+                    else { probleme.push(`Zeile ${nr}: Control ${ctlLabel(rawCid)} gehört nicht zu „${modell.comp.title || uuid}".`); continue; }
+                }
+                const cidLbl = ctlLabel(cid);
                 const schluessel = cid + '||' + uuid;
-                if (gesehen.has(schluessel)) { probleme.push(`Zeile ${nr} (${cid}): kommt ein zweites Mal vor — nur die erste Zeile zählt.`); continue; }
+                if (gesehen.has(schluessel)) { probleme.push(`Zeile ${nr} (${cidLbl}): kommt ein zweites Mal vor — nur die erste Zeile zählt.`); continue; }
                 gesehen.add(schluessel);
 
                 const sReq = modell.sMap.get(cid);
@@ -3387,13 +3404,13 @@ Controls (ID · Titel · Anforderung · Stufen):
                     const treffer = XLS_STATUS.find(s => s.label.toLowerCase() === kl || (s.state && s.state === kl));
                     if (!roh || kl === 'open') eingehend.state = '';
                     else if (treffer) eingehend.state = treffer.state;
-                    else { probleme.push(`Zeile ${nr} (${cid}): Status "${roh}" ist keiner der erlaubten Werte.`); continue; }
+                    else { probleme.push(`Zeile ${nr} (${cidLbl}): Status "${roh}" ist keiner der erlaubten Werte.`); continue; }
                 }
                 if (spalte.kommentar != null) eingehend.description = zell(z, 'kommentar');
                 if (spalte.bearbeiter != null) eingehend.name = zell(z, 'bearbeiter');
                 if (spalte.datum != null) {
                     const d = xlsDatum(zell(z, 'datum'));
-                    if (!d.ok) { probleme.push(`Zeile ${nr} (${cid}): "${zell(z, 'datum')}" ist kein Datum (erwartet JJJJ-MM-TT).`); continue; }
+                    if (!d.ok) { probleme.push(`Zeile ${nr} (${cidLbl}): "${zell(z, 'datum')}" ist kein Datum (erwartet JJJJ-MM-TT).`); continue; }
                     eingehend.date = d.wert;
                 }
                 if (spalte.reifegrad != null) {
@@ -3405,7 +3422,7 @@ Controls (ID · Titel · Anforderung · Stufen):
                         const treffer = stmts.find(s => (s['statement-id'] || '').toLowerCase() === kl || (s.description || '').toLowerCase() === kl);
                         if (!treffer) {
                             const moeglich = stmts.map(s => s.description || s['statement-id'] || '').filter(Boolean).join(', ');
-                            probleme.push(`Zeile ${nr} (${cid}): Reifegrad "${roh}" gibt es hier nicht — möglich: ${moeglich || 'keiner'}.`);
+                            probleme.push(`Zeile ${nr} (${cidLbl}): Reifegrad "${roh}" gibt es hier nicht — möglich: ${moeglich || 'keiner'}.`);
                             continue;
                         }
                         eingehend.statementId = treffer['statement-id'] || '';
@@ -3431,7 +3448,7 @@ Controls (ID · Titel · Anforderung · Stufen):
                             rowHasConflict = true;
                             conflicts.push({
                                 kind: 'control',
-                                label: `${cid} (${modell.comp.title || uuid})`,
+                                label: `${cidLbl} (${modell.comp.title || uuid})`,
                                 fieldLabel: fm.label,
                                 fieldKey: fm.key,
                                 baseVal, sspVal, xlsVal,
@@ -4104,16 +4121,18 @@ Controls (ID · Titel · Anforderung · Stufen):
             },
             navigate(args = {}) {
                 if (args.controlId) {
+                    const cid = ctlId(args.controlId);
+                    const lbl = ctlLabel(cid);
                     const s = document.getElementById('global-search');
-                    if (s) { s.value = args.controlId; if (typeof window.applyFilters === 'function') window.applyFilters(false); }
-                    const row = document.querySelector(`.ctrl-entry[data-cid="${CSS.escape(args.controlId)}"]`);
+                    if (s) { s.value = lbl; if (typeof window.applyFilters === 'function') window.applyFilters(false); }
+                    const row = document.querySelector(`.ctrl-entry[data-cid="${CSS.escape(cid)}"]`);
                     if (row) {
                         row.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         row.classList.add('gpp-agent-flash');
                         setTimeout(() => row.classList.remove('gpp-agent-flash'), 1800);
-                        return { found: true, controlId: args.controlId };
+                        return { found: true, controlId: cid, label: lbl };
                     }
-                    return { found: false, controlId: args.controlId };
+                    return { found: false, controlId: cid, label: lbl };
                 }
                 return { ok: true };
             },

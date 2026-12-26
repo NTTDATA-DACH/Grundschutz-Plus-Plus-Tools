@@ -4015,7 +4015,10 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
             const covered = collectCoveredControlIds();
             let exactHits = 0;
             analysis.controls.forEach(control => {
-                if (!control.coveredBy && covered.has(control.controlId)) { control.coveredBy = control.controlId; exactHits++; }
+                if (!control.coveredBy) {
+                    const canonId = covered.has(control.controlId) ? control.controlId : findCanonicalCatalogId(control.controlId);
+                    if (canonId && covered.has(canonId)) { control.coveredBy = canonId; exactHits++; }
+                }
             });
             if (exactHits > 0) aiLog('info', `Abdeckung: ${exactHits} Control(s) exakt über ID in Assets/Profilen gefunden`);
             if (analysis.coverageCompletedAt) return;
@@ -4080,8 +4083,8 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
         function activateAIDocumentAnalysis(normalized) {
             const covered = collectCoveredControlIds();
             normalized.controls.forEach(control => {
-                if (control.coveredBy || covered.has(control.controlId)) return;
                 const canonicalCatalogId = findCanonicalCatalogId(control.controlId);
+                if (control.coveredBy || covered.has(control.controlId) || (canonicalCatalogId && covered.has(canonicalCatalogId))) return;
                 if (canonicalCatalogId) {
                     bpState.manualControls.add(canonicalCatalogId);
                     bpState.aiImportedControlIds.add(canonicalCatalogId);
@@ -8645,7 +8648,7 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                         const props = [];
                         if (aiControl.coverageSource === 'bsi-itgs-mapping' && aiControl.controlId !== cid) props.push({
                             name: 'coverage-source', ns: OSCAL_NAMESPACES.aiDocumentAnalysis,
-                            value: `${aiControl.controlId} → ${cid}`, remarks: aiControl.coverageRationale || undefined
+                            value: `${aiControl.controlId} → ${ctlLabel(cid)}`, remarks: aiControl.coverageRationale || undefined
                         });
                         // Issue #29: Verantwortlichkeit als auflösbare responsible-role
                         // führen, wenn sie sich einer der metadata/roles zuordnen lässt.
@@ -9235,12 +9238,14 @@ Verfügbare Controls als Kandidaten für mitigatingControlIds (ID: Titel):
                 navigate(args = {}) {
                     if (args.section && typeof navigateToSection === 'function') navigateToSection(args.section);
                     if (args.controlId) {
+                        const canonId = findCanonicalCatalogId(args.controlId) || args.controlId;
+                        const q = ctlLabel(canonId);
                         const inp = document.getElementById('tailoring-search-input');
-                        if (inp) inp.value = args.controlId;
-                        tailoringFilterDock?.set('q', args.controlId);
+                        if (inp) inp.value = q;
+                        tailoringFilterDock?.set('q', q);
                         if (typeof navigateToSection === 'function') navigateToSection('sec-tailoring');
-                        renderTailoredList(args.controlId);
-                        return { found: true, controlId: args.controlId };
+                        renderTailoredList(q);
+                        return { found: true, controlId: canonId };
                     }
                     return { ok: true };
                 },

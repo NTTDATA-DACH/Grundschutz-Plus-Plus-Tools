@@ -2896,16 +2896,16 @@ function s3AddControl() {
   if (!eingabe) return;
   const cid = s2ResolveId(eingabe) || eingabe;   // Label (GC.1.1) → echte id
   const p = s3Profile(); if (!p) return;
-  if (s3WithIds(p).includes(cid)) { l.warn(`${cid} steht bereits im Profil.`); return; }
+  if (s3WithIds(p).includes(cid)) { l.warn(`${s2Label(cid)} steht bereits im Profil.`); return; }
   if (s3.removed.has(cid)) { s3Toggle(cid, true); inp.value = ""; return; }
   if (!s3KnownIds().has(cid)) {
-    if (!confirm(`„${cid}" ist nicht im geladenen Katalog. Trotzdem aufnehmen?`)) return;
+    if (!confirm(`„${s2Label(cid)}" ist nicht im geladenen Katalog. Trotzdem aufnehmen?`)) return;
   }
   s3WithIds(p).push(cid);
   inp.value = "";
   renderS3Editor();
   s3SaveSoon();
-  l.ok(`${cid} ins Profil aufgenommen.`);
+  l.ok(`${s2Label(cid)} ins Profil aufgenommen.`);
 }
 
 $("s3-controls").addEventListener("change", ev => {
@@ -3207,7 +3207,7 @@ async function runChecker() {
       const sentBlock = (p.mapped_sentences || []).length
         ? (p.mapped_sentences || []).map(m => `  [${m.anforderung_id}, Satz ${m.sentence_idx}] ${m.sentence_text}`).join("\n")
         : "  (keine Sätze gemappt — coverage=missing)";
-      return `=== PAIR ${i+1}: ${p.control_id} ===
+      return `=== PAIR ${i+1}: ${s2Label(p.control_id)} ===
 KERNEL-CONTROL:
   Titel: ${p.control_title || ""}
   Statement: ${(p.control_statement || "").replace(/\s+/g," ").slice(0,900)}
@@ -3228,7 +3228,8 @@ Beurteile, ob diese Sätze inhaltlich tatsächlich zu dem Kernel-Control passen:
     const prompt = buildPrompt("check", { pairs: pairsBlock });
     const parsed = await llmJson(prompt, `checker ${idx+1}/${chunks.length}`, SCHEMA_CHECK, checkerRoute);
     for (const v of (parsed?.validations || [])) {
-      const slot = state.implReqs.find(s => s.control_id === v.item_id);
+      const resolvedItemId = s2ResolveId(v.item_id) || v.item_id;
+      const slot = state.implReqs.find(s => s.control_id === v.item_id || s.control_id === resolvedItemId);
       if (slot) slot.validation = v;
     }
   });
@@ -3626,14 +3627,15 @@ if (typeof gppAgentHost !== "undefined") {
     },
     navigate(args = {}) {
       if (args.controlId) {
-        const el = document.querySelector(`[data-cid="${CSS.escape(args.controlId)}"]`);
+        const cid = s2ResolveId(args.controlId) || args.controlId;
+        const el = document.querySelector(`[data-cid="${CSS.escape(cid)}"]`);
         if (el) {
           el.scrollIntoView({ behavior: "smooth", block: "center" });
           el.classList.add("gpp-agent-flash");
           setTimeout(() => el.classList.remove("gpp-agent-flash"), 1800);
-          return { found: true, controlId: args.controlId };
+          return { found: true, controlId: cid, label: s2Label(cid) };
         }
-        return { found: false, controlId: args.controlId };
+        return { found: false, controlId: cid, label: s2Label(cid) };
       }
       return { ok: true };
     },
@@ -3704,12 +3706,13 @@ if (typeof gppAgentHost !== "undefined") {
         prof.imports[0]["include-controls"] = [{ "with-ids": [] }];
       }
       const list = prof.imports[0]["include-controls"][0]["with-ids"] || (prof.imports[0]["include-controls"][0]["with-ids"] = []);
+      const cid = payload.controlId ? (s2ResolveId(payload.controlId) || payload.controlId) : payload.controlId;
       if (payload.action === "include") {
-        if (!list.includes(payload.controlId)) list.push(payload.controlId);
-        if (typeof s3 !== "undefined" && s3.removed) s3.removed.delete(payload.controlId);
+        if (!list.includes(cid)) list.push(cid);
+        if (typeof s3 !== "undefined" && s3.removed) s3.removed.delete(cid);
       }
       if (payload.action === "exclude") {
-        const filtered = list.filter(id => id !== payload.controlId);
+        const filtered = list.filter(id => id !== cid);
         if (!filtered.length) throw new Error("Das letzte Control eines Profil-Imports darf nicht entfernt werden (OSCAL minItems: 1).");
         prof.imports[0]["include-controls"][0]["with-ids"] = filtered;
       }
@@ -3723,10 +3726,10 @@ if (typeof gppAgentHost !== "undefined") {
       if (payload.action === "add_guidance_part") {
         if (!prof.modify) prof.modify = {};
         if (!Array.isArray(prof.modify.alters)) prof.modify.alters = [];
-        let alt = prof.modify.alters.find(a => a["control-id"] === payload.controlId);
-        if (!alt) { alt = { "control-id": payload.controlId, adds: [] }; prof.modify.alters.push(alt); }
+        let alt = prof.modify.alters.find(a => a["control-id"] === cid);
+        if (!alt) { alt = { "control-id": cid, adds: [] }; prof.modify.alters.push(alt); }
         if (!Array.isArray(alt.adds)) alt.adds = [];
-        const partId = `${payload.controlId}_agent_note`;
+        const partId = `${cid}_agent_note`;
         alt.adds = alt.adds.filter(ad => !(ad.parts || []).some(pt => pt && pt.id === partId));
         alt.adds.push({
           position: "ending",

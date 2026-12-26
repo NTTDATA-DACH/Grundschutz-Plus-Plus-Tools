@@ -852,7 +852,7 @@ function importAR(d,fn){
 
         const rskTxt = rk?.description || '';
         const remTxt = f.remarks || f.description || '';
-        const itemTitle = `Maßnahme: ${f.targetId} — ${ct(f.targetId).title||''}`.trim();
+        const itemTitle = `Maßnahme: ${ctLabel(f.targetId)} — ${ct(f.targetId).title||''}`.trim();
         const fallbackDesc = rskTxt || remTxt;
 
         if (subjectsList.length > 0) {
@@ -1438,7 +1438,7 @@ function updateCompFilter() {
 window.togI=i=>{const auf=!POAM_OPEN.has(i);if(auf)POAM_OPEN.add(i);else POAM_OPEN.delete(i);
     document.getElementById('ib-'+i)?.classList.toggle('open',auf);document.getElementById('ich-'+i)?.classList.toggle('open',auf)};
 window.upd=(i,k,v)=>{P.items[i][k]=v};
-window.delI=i=>{if(!confirm('Löschen?'))return;const it=P.items[i];l.warn(`Item gelöscht: ${it?.controlId||'(ohne Control)'}`);P.items.splice(i,1);render()};
+window.delI=i=>{if(!confirm('Löschen?'))return;const it=P.items[i];l.warn(`Item gelöscht: ${it?.controlId?ctLabel(it.controlId):'(ohne Control)'}`);P.items.splice(i,1);render()};
 window.addMan=()=>{
     /* Filter und Anzeigegrenze zuruecksetzen, sonst faellt der neue Eintrag
        hinter die 100er-Grenze oder durch einen aktiven Komponentenfilter — er
@@ -1490,10 +1490,10 @@ function buildPOAM(){
     // der Original-Status bleibt im poam-item als Prop "status" erhalten.
     const oscalRisks=P.items.filter(it=>it.status!=='closed').map(it=>{
         const r={uuid:it.riskUuids?.[0]||crypto.randomUUID(),title:it.title,description:it.description||it.title,statement:it.riskText||it.description||it.title,status:(it.status==='risk-accepted'||it.status.includes('deviation'))?'deviation-approved':'open'};
-        if(it.remediation){r.remediations=[{uuid:crypto.randomUUID(),lifecycle:'planned',title:`Remediation: ${it.controlId}`,description:it.remediation,
+        if(it.remediation){r.remediations=[{uuid:crypto.randomUUID(),lifecycle:'planned',title:`Remediation: ${ctLabel(it.controlId)}`,description:it.remediation,
             ...(it.milestones.length?{tasks:it.milestones.map(ms=>({uuid:ms.uuid,type:'milestone',title:ms.title,...(ms.dueDate?{timing:{"on-date":{date:`${ms.dueDate}T00:00:00Z`}}}:{}),...(ms.done?{props:[{name:"status",value:"completed"}]}:{})}))}:{})}]}
         if(it.deviationJustification)r['risk-log']={entries:[{uuid:crypto.randomUUID(),title:'Abweichung',description:it.deviationJustification,start:ts}]};return r});
-    const oscalItems=P.items.map(it=>{const item={uuid:it.uuid,title:it.title,description:it.description||`POA&M: ${it.controlId}`,props:[{name:"priority",value:it.priority},{name:"status",value:it.status}]};
+    const oscalItems=P.items.map(it=>{const item={uuid:it.uuid,title:it.title,description:it.description||`POA&M: ${ctLabel(it.controlId)}`,props:[{name:"priority",value:it.priority},{name:"status",value:it.status}]};
         if(it.deadline)item.props.push({name:"deadline",value:it.deadline});if(it.responsible)item.props.push({name:"responsible",value:it.responsible});
         if(it.component)item.props.push({name:"component-title",value:it.component});
         if(it.componentUuid)item.props.push({name:"component-uuid",ns:"http://csrc.nist.gov/ns/oscal",value:it.componentUuid});
@@ -1571,9 +1571,10 @@ if(typeof gppAgentHost!=='undefined'){
             if(args.section&&typeof window.showSection==='function')window.showSection(args.section);
             if(args.controlId){
                 if(typeof window.showSection==='function')window.showSection('items-area');
+                const cid=ctId(args.controlId);
                 const txt=document.getElementById('flt-txt');
-                if(txt){txt.value=args.controlId;window.flt()}
-                return{found:filteredPoamItems().length>0,controlId:args.controlId};
+                if(txt){txt.value=ctLabel(cid);window.flt()}
+                return{found:filteredPoamItems().length>0,controlId:cid};
             }
             return{ok:true};
         },

@@ -1515,19 +1515,21 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
 
             responseArea.classList.add('active');
 
+            const ownLabel = card.dataset.label || controlId;
+
             if (!forceRefresh && aiCache[controlId] && aiCache[controlId][type]) {
                 const cachedRes = aiCache[controlId][type];
                 contentArea.innerHTML = gppRenderMarkdown(cachedRes) +
                     `<div class="ai-refresh-row">
                         <button class="ai-refresh-btn" onclick="triggerAI('${gppAttrArg(controlId)}', '${gppAttrArg(type)}', true)">▶ Neu generieren</button>
                     </div>`;
-                L.debug(`Cache-Treffer ${controlId} · ${type} (${(cachedRes.length / 1024).toFixed(1)}kb) — kein API-Aufruf`);
+                L.debug(`Cache-Treffer ${ownLabel} · ${type} (${(cachedRes.length / 1024).toFixed(1)}kb) — kein API-Aufruf`);
                 return;
             }
 
-            const label = `${controlId} · ${type}`;
+            const label = `${ownLabel} · ${type}`;
             L.info(`KI-Anfrage gestartet: ${label} · Backend ${backendLabel()} · Modell ${currentBackendModel()}${forceRefresh ? ' (erzwungene Neugenerierung)' : ''}`);
-            taskBegin(`KI · ${controlId}`);
+            taskBegin(`KI · ${ownLabel}`);
             loader.style.display = 'block';
             contentArea.innerHTML = '<i>KI analysiert …</i>';
 
@@ -1535,7 +1537,6 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
             const prose = card.querySelector('.statement-prose')?.textContent || "";
 			const guidance = card.querySelector('.guidance-box')?.textContent || "";
 
-            const ownLabel = card.dataset.label || controlId;
             const prefix = ownLabel.substring(0, ownLabel.lastIndexOf('.') + 1);
             let relatedControlsText = "";
 
@@ -1579,12 +1580,12 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
                         <button class="ai-refresh-btn" onclick="triggerAI('${gppAttrArg(controlId)}', '${gppAttrArg(type)}', true)">▶ Neu generieren</button>
                     </div>`;
                 L.ok(`KI-Antwort gespeichert: ${label} (${(response.length / 1024).toFixed(1)}kb, Cache-Einträge: ${Object.keys(aiCache).length})`);
-                taskEnd(`KI · ${controlId} fertig`, true);
+                taskEnd(`KI · ${ownLabel} fertig`, true);
 
             } catch (e) {
 				contentArea.innerHTML = `<span class="ai-error">Fehler bei der KI-Anfrage (${escapeHtml(truncateError(e.message))}).</span>`;
                 L.err(`KI-Anfrage ${label} fehlgeschlagen: ${truncateError(e.message)}`);
-                taskEnd(`KI · ${controlId} Fehler`, false);
+                taskEnd(`KI · ${ownLabel} Fehler`, false);
             } finally {
                 loader.style.display = 'none';
             }
@@ -2306,7 +2307,8 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
         window.openModalById = (id) => {
             const el = document.getElementById(id);
             const data = JSON.parse(el.dataset.jsonData);
-            document.getElementById('modalTitle').textContent = `JSON: ${data.id}`;
+            const ctlLbl = gppControlLabel(data);
+            document.getElementById('modalTitle').textContent = ctlLbl && ctlLbl !== data.id ? `JSON: ${ctlLbl} (${data.id})` : `JSON: ${data.id}`;
             document.getElementById('modalBody').textContent = JSON.stringify(data, null, 2);
             document.getElementById('jsonModal').style.display = 'block';
         };
@@ -2456,7 +2458,8 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
                 },
                 navigate(args = {}) {
                     if (args.controlId) {
-                        const card = document.getElementById(args.controlId);
+                        const resolvedId = viewerCtlIndex.resolveId(args.controlId) || args.controlId;
+                        const card = document.getElementById(resolvedId) || document.getElementById(args.controlId);
                         if (!card) return { found: false, controlId: args.controlId };
                         card.classList.remove('hidden');
                         let p = card.parentElement;
@@ -2468,7 +2471,7 @@ eine KI. Dein Satzbau ist Abwechslungsreich, konkret, präßise und du nutzt kei
                         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         card.classList.add('gpp-agent-flash');
                         setTimeout(() => card.classList.remove('gpp-agent-flash'), 1800);
-                        return { found: true, controlId: args.controlId };
+                        return { found: true, controlId: card.id };
                     }
                     return { ok: true };
                 }
